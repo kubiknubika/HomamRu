@@ -4,6 +4,8 @@ import { installErrorScreen, showErrorScreen } from "./diagnostics/errorScreen.t
 import { pickStorage } from "./save/saveStorage.ts";
 import "./styles.css";
 import { App } from "./ui/App.tsx";
+import { UpdatePrompt } from "./ui/UpdatePrompt.tsx";
+import { UpdateProvider } from "./ui/UpdateProvider.tsx";
 
 function requireElement(id: string): HTMLElement {
   const element = document.getElementById(id);
@@ -18,6 +20,9 @@ installErrorScreen();
 // Ошибку при отрисовке интерфейса React сюда и приносит: показываем тот же экран.
 createRoot(requireElement("ui"), { onUncaughtError: showErrorScreen }).render(
   <StrictMode>
-    <App gameParent={requireElement("game")} storage={pickStorage()} />
+    <UpdateProvider>
+      <App gameParent={requireElement("game")} storage={pickStorage()} />
+      <UpdatePrompt />
+    </UpdateProvider>
   </StrictMode>,
 );

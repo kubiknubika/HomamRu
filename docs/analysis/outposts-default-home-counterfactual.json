@@ -1,0 +1,168 @@
+{
+  "seed": 30001,
+  "order": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "index": 166,
+  "initialFingerprint": "6005dcbac2b7e5092a0b3b2f14d2af16c0b97a036afc94d5da76d7dfe0bcfbd5",
+  "chosen": {
+    "type": "moveHero",
+    "player": 0,
+    "heroId": "A",
+    "path": [
+      "W"
+    ]
+  },
+  "forced": {
+    "type": "endTurn",
+    "player": 0
+  },
+  "original": {
+    "winner": 3,
+    "day": 32,
+    "byTime": false,
+    "firstElim": 8,
+    "captures": [
+      {
+        "day": 7,
+        "owner": 3,
+        "previousOwner": 0,
+        "fought": false
+      }
+    ],
+    "finalFingerprint": "ac829a99f01f4d87beb7ba082b6d09f7ba0e82a7636cea943c75392ac80d61b5",
+    "firstCommands": [
+      {
+        "type": "moveHero",
+        "player": 0,
+        "heroId": "A",
+        "path": [
+          "W"
+        ]
+      },
+      {
+        "type": "endTurn",
+        "player": 0
+      },
+      {
+        "type": "build",
+        "player": 1,
+        "townId": "o2",
+        "building": "citadel"
+      },
+      {
+        "type": "moveHero",
+        "player": 1,
+        "heroId": "B",
+        "path": [
+          "S",
+          "S",
+          "S",
+          "S",
+          "S",
+          "S",
+          "S",
+          "S",
+          "S",
+          "S"
+        ]
+      },
+      {
+        "type": "endTurn",
+        "player": 1
+      },
+      {
+        "type": "build",
+        "player": 2,
+        "townId": "o3",
+        "building": "citadel"
+      }
+    ]
+  },
+  "forcedContinuation": {
+    "winner": 3,
+    "day": 47,
+    "byTime": false,
+    "firstElim": 45,
+    "captures": [
+      {
+        "day": 28,
+        "owner": 1,
+        "previousOwner": 0,
+        "fought": false
+      },
+      {
+        "day": 29,
+        "owner": 0,
+        "previousOwner": 1,
+        "fought": true
+      },
+      {
+        "day": 45,
+        "owner": 3,
+        "previousOwner": 0,
+        "fought": true
+      }
+    ],
+    "finalFingerprint": "e1370be067bb2d7e122321f369c9508cca327db40e7ea80cc0d7deef7b613057",
+    "firstCommands": [
+      {
+        "type": "build",
+        "player": 1,
+        "townId": "o2",
+        "building": "citadel"
+      },
+      {
+        "type": "moveHero",
+        "player": 1,
+        "heroId": "B",
+        "path": [
+          "S",
+          "S",
+          "S",
+          "S",
+          "S",
+          "S",
+          "S",
+          "S",
+          "S",
+          "S"
+        ]
+      },
+      {
+        "type": "endTurn",
+        "player": 1
+      },
+      {
+        "type": "build",
+        "player": 2,
+        "townId": "o3",
+        "building": "citadel"
+      },
+      {
+        "type": "moveHero",
+        "player": 2,
+        "heroId": "H2",
+        "path": [
+          "N",
+          "N",
+          "N",
+          "N",
+          "N",
+          "N",
+          "N",
+          "N",
+          "N",
+          "N"
+        ]
+      },
+      {
+        "type": "endTurn",
+        "player": 2
+      }
+    ]
+  }
+}

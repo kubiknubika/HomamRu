@@ -9,6 +9,7 @@ import { installCameraControl } from "./cameraControl.ts";
 import { creatureName } from "./captions.ts";
 import type { FrameMeter } from "./frameMeter.ts";
 import { cellAt, cellCenter, TILE } from "./geometry.ts";
+import { preloadMapAssets } from "./mapAssets.ts";
 import { createObjectStub, objectStubKey, ZONE_ALPHA, ZONE_COLOR } from "./objectStubs.ts";
 import { stubActions } from "./stubSync.ts";
 import type { Session } from "./session.ts";
@@ -62,6 +63,10 @@ export class MapScene extends Phaser.Scene {
     this.frameMeter.add(delta);
   }
 
+  preload(): void {
+    preloadMapAssets(this);
+  }
+
   create(): void {
     const { state } = this.session.getSnapshot();
     this.createTerrain(state);
@@ -101,7 +106,14 @@ export class MapScene extends Phaser.Scene {
       [...row].map((symbol) => (symbol === "." ? LAND_TILE : OBSTACLE_TILE)),
     );
     const tilemap = this.make.tilemap({ data, tileWidth: TILE, tileHeight: TILE });
-    const tileset = tilemap.addTilesetImage("terrain", TERRAIN_TEXTURE, TILE, TILE, 0, 0);
+    const tileset = tilemap.addTilesetImage(
+      "terrain",
+      this.textures.exists("map-terrain") ? "map-terrain" : TERRAIN_TEXTURE,
+      TILE,
+      TILE,
+      0,
+      0,
+    );
     if (tileset === null) {
       throw new Error("Не удалось создать набор плиток местности.");
     }
@@ -223,7 +235,8 @@ export class MapScene extends Phaser.Scene {
     for (const hero of state.heroes) {
       const center = cellCenter(hero);
       const stub =
-        this.heroes.get(hero.id) ?? createHeroStub(this, hero.id, hero.owner).setDepth(HERO_DEPTH);
+        this.heroes.get(hero.id) ??
+        createHeroStub(this, hero.id, hero.owner, hero.kind).setDepth(HERO_DEPTH);
       this.heroes.set(hero.id, stub.setPosition(center.x, center.y));
     }
   }

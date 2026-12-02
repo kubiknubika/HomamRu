@@ -1,0 +1,74 @@
+# Новая карта: docs/mechanics/26-trial-maps.md.
+id: long-detour
+name: Длинный обход
+daysLimit: 120
+terrain:
+  - ".............................."
+  - ".............................."
+  - ".............................."
+  - ".............................."
+  - ".............................."
+  - ".............................."
+  - ".........###.................."
+  - ".........###.................."
+  - ".............................."
+  - ".............................."
+  - ".............................."
+  - "#######..############..#######"
+  - "#######..############..#######"
+  - ".............................."
+  - ".............................."
+  - ".............................."
+  - "..................###........."
+  - "..................###........."
+  - ".............................."
+  - ".............................."
+  - ".............................."
+  - ".............................."
+  - ".............................."
+  - ".............................."
+players:
+  - hero:
+      x: 14
+      y: 2
+      attack: 1
+      defense: 1
+      army:
+        - { creature: militia, count: 20 }
+        - { creature: slinger, count: 8 }
+    resources: { gold: 4000, wood: 5, ore: 5 }
+  - kind: computer
+    hero:
+      x: 15
+      y: 21
+      attack: 1
+      defense: 1
+      army:
+        - { creature: militia, count: 20 }
+        - { creature: slinger, count: 8 }
+    resources: { gold: 4000, wood: 5, ore: 5 }
+objects:
+  - { type: town, x: 14, y: 4, buildings: [tavern, fort, militia-yard], owner: 0 }
+  - { type: town, x: 15, y: 19, buildings: [tavern, fort, militia-yard], owner: 1 }
+  - { type: pile, x: 12, y: 2, resource: gold, amount: 800 }
+  - { type: pile, x: 17, y: 21, resource: gold, amount: 800 }
+  - { type: pile, x: 16, y: 4, resource: wood, amount: 6 }
+  - { type: pile, x: 13, y: 19, resource: wood, amount: 6 }
+  - { type: pile, x: 12, y: 6, resource: ore, amount: 6 }
+  - { type: pile, x: 17, y: 17, resource: ore, amount: 6 }
+  - { type: mine, x: 17, y: 2, kind: gold-mine }
+  - { type: mine, x: 12, y: 21, kind: gold-mine }
+  - { type: mine, x: 20, y: 5, kind: sawmill }
+  - { type: mine, x: 9, y: 18, kind: sawmill }
+  - { type: mine, x: 5, y: 4, kind: ore-pit }
+  - { type: mine, x: 24, y: 19, kind: ore-pit }
+  - { type: guard, x: 7, y: 10, creature: militia, count: 16 }
+  - { type: guard, x: 22, y: 13, creature: militia, count: 16 }
+  - { type: pile, x: 6, y: 9, resource: gold, amount: 1000 }
+  - { type: pile, x: 23, y: 14, resource: gold, amount: 1000 }
+  - { type: guard, x: 3, y: 7, creature: halfling, count: 8 }
+  - { type: guard, x: 26, y: 16, creature: halfling, count: 8 }
+  - { type: mine, x: 3, y: 8, kind: sulfur-dune }
+  - { type: mine, x: 26, y: 15, kind: sulfur-dune }
+  - { type: pile, x: 2, y: 8, resource: sulfur, amount: 4 }
+  - { type: pile, x: 27, y: 15, resource: sulfur, amount: 4 }

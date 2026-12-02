@@ -1,0 +1,439 @@
+{
+  "startDay": 85,
+  "games": [
+    {
+      "mapId": "four-outposts",
+      "seed": 1,
+      "order": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "index": 2328,
+      "fingerprint": "c3d82d292a6c24104b6cf548316dae24182ef7c06b6e0bef0e2a1cf240c0305a",
+      "living": [
+        1,
+        3
+      ],
+      "heroOwners": [
+        1,
+        3
+      ],
+      "commandCount": 865,
+      "sameCommands": true,
+      "sameFinalState": true,
+      "finalFingerprint": "4a8d617dddd478974d49b0adaec88cbd11b558ec4b9bc42c90819f5d538375a2",
+      "result": {
+        "winner": 1,
+        "day": 121,
+        "byTime": true
+      }
+    },
+    {
+      "mapId": "four-outposts",
+      "seed": 2,
+      "order": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "index": 2282,
+      "fingerprint": "1f30aa60784eb1f4034f5a2999eb6dcd5cf9ee764ca9cce02b88ad255d818202",
+      "living": [
+        0,
+        1
+      ],
+      "heroOwners": [
+        0,
+        1
+      ],
+      "commandCount": 810,
+      "sameCommands": true,
+      "sameFinalState": true,
+      "finalFingerprint": "7ad6395660fcc22906624a87b45f26271cac49f8295cb9afb9593eba5fcf0eae",
+      "result": {
+        "winner": 0,
+        "day": 121,
+        "byTime": true
+      }
+    },
+    {
+      "mapId": "four-outposts",
+      "seed": 5,
+      "order": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "index": 1906,
+      "fingerprint": "5a2ef0f387a0aee6fa75df85d5cc16c87c1b3ff2fa4072e5ca6f100f0a6ed1fc",
+      "living": [
+        0,
+        1
+      ],
+      "heroOwners": [
+        0,
+        1
+      ],
+      "commandCount": 802,
+      "sameCommands": true,
+      "sameFinalState": true,
+      "finalFingerprint": "d64fed39459af29564eb44b053adfb27adaab21bf281da6fe4cef19aa7449f82",
+      "result": {
+        "winner": 0,
+        "day": 121,
+        "byTime": true
+      }
+    },
+    {
+      "mapId": "four-outposts",
+      "seed": 7,
+      "order": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "index": 1136,
+      "fingerprint": "f28633bcda00a8a9e78a283add4f4a49774a02561b9166e6f5f82a1c58445350",
+      "living": [
+        0,
+        3
+      ],
+      "heroOwners": [
+        3,
+        0
+      ],
+      "commandCount": 282,
+      "sameCommands": true,
+      "sameFinalState": true,
+      "finalFingerprint": "b672648c6e3002e1244abbbdd5c1a982c41de040207bd8f9e3b29fe741d13ab7",
+      "result": {
+        "winner": 3,
+        "day": 121,
+        "byTime": true
+      }
+    },
+    {
+      "mapId": "four-outposts",
+      "seed": 11,
+      "order": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "index": 1195,
+      "fingerprint": "58aa33707d04a685d083183719e6ac7b6af13f58c43ef6e6b1f767ad7c5fd615",
+      "living": [
+        1,
+        2
+      ],
+      "heroOwners": [
+        2,
+        1
+      ],
+      "commandCount": 832,
+      "sameCommands": true,
+      "sameFinalState": true,
+      "finalFingerprint": "683f317abc72a224c5a7e20b3b268b22005e27083f044c1978c04f173b3fbab2",
+      "result": {
+        "winner": 1,
+        "day": 121,
+        "byTime": true
+      }
+    },
+    {
+      "mapId": "four-outposts",
+      "seed": 2,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "index": 2221,
+      "fingerprint": "6b4b5d8bbca0b7fe1406588b743e054e82eb1bde6f0280683cbc9c7f1439ff81",
+      "living": [
+        0,
+        2
+      ],
+      "heroOwners": [
+        0,
+        2
+      ],
+      "commandCount": 741,
+      "sameCommands": true,
+      "sameFinalState": true,
+      "finalFingerprint": "d1ad0087ff3ad87ff3a7eedc2bc1283118cdc7cdb3d86fbef32a6ab60f272ec6",
+      "result": {
+        "winner": 0,
+        "day": 121,
+        "byTime": true
+      }
+    },
+    {
+      "mapId": "four-outposts",
+      "seed": 2,
+      "order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "index": 2131,
+      "fingerprint": "d75636f2bc717fbcd51f09bf0af6c876b67dd857d4d0beb0ac5146cba630c930",
+      "living": [
+        1,
+        2
+      ],
+      "heroOwners": [
+        1,
+        2
+      ],
+      "commandCount": 846,
+      "sameCommands": true,
+      "sameFinalState": true,
+      "finalFingerprint": "851da12fd20ba8493601cec91facc7ac90289191c92bc3e0f2382a2a1ff5fc84",
+      "result": {
+        "winner": 1,
+        "day": 121,
+        "byTime": true
+      }
+    },
+    {
+      "mapId": "four-outposts",
+      "seed": 6,
+      "order": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "index": 1796,
+      "fingerprint": "2a7b2ffa39b31159d7c8ab2b06b76a847c4023b0dae0e74252f4e353b0b64650",
+      "living": [
+        1,
+        3
+      ],
+      "heroOwners": [
+        1,
+        3
+      ],
+      "commandCount": 631,
+      "sameCommands": true,
+      "sameFinalState": true,
+      "finalFingerprint": "d12e0002a36fc9946a58920f097a633036f77ad158ea7f1dc008db15f4701028",
+      "result": {
+        "winner": 1,
+        "day": 121,
+        "byTime": true
+      }
+    },
+    {
+      "mapId": "four-outposts",
+      "seed": 9,
+      "order": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "index": 1936,
+      "fingerprint": "fb47fe1b597367774dea9969b657199741c44d75fa4f7ced211e1c647b9a28d6",
+      "living": [
+        0,
+        1
+      ],
+      "heroOwners": [
+        0,
+        1
+      ],
+      "commandCount": 864,
+      "sameCommands": true,
+      "sameFinalState": true,
+      "finalFingerprint": "2202f77e3724bb31340f23f657a5f7003dd82d578b9b5d65df19738dcd1aad4d",
+      "result": {
+        "winner": 0,
+        "day": 121,
+        "byTime": true
+      }
+    },
+    {
+      "mapId": "four-outposts",
+      "seed": 12,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "index": 1615,
+      "fingerprint": "eb8d84a298d3c7d6e9db52e256f1a6f5a5275632c33014b07268677673c71f3b",
+      "living": [
+        0,
+        2
+      ],
+      "heroOwners": [
+        0,
+        2
+      ],
+      "commandCount": 216,
+      "sameCommands": true,
+      "sameFinalState": true,
+      "finalFingerprint": "2aef2b48965668c7362b9236e49091ebe9bacc37b189410ebcbf012dc0cdc18f",
+      "result": {
+        "winner": 2,
+        "day": 121,
+        "byTime": true
+      }
+    },
+    {
+      "mapId": "four-outposts",
+      "seed": 2,
+      "order": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "index": 2125,
+      "fingerprint": "5ac6214b606370febbe68490427aa2f72ba2ea9959a322080710c0e719e54b31",
+      "living": [
+        1,
+        2
+      ],
+      "heroOwners": [
+        1,
+        2
+      ],
+      "commandCount": 741,
+      "sameCommands": true,
+      "sameFinalState": true,
+      "finalFingerprint": "217881cedba3237b5cbde523ec1cc23c1bf46c8d198f731195c1b1e7e319e9fd",
+      "result": {
+        "winner": 1,
+        "day": 121,
+        "byTime": true
+      }
+    },
+    {
+      "mapId": "four-outposts",
+      "seed": 3,
+      "order": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "index": 1038,
+      "fingerprint": "919f06a3c44f1b3322c2f73d90bbc8708e34f91232b6e9ff6c823a0890e61f30",
+      "living": [
+        0,
+        1
+      ],
+      "heroOwners": [
+        1,
+        0
+      ],
+      "commandCount": 216,
+      "sameCommands": true,
+      "sameFinalState": true,
+      "finalFingerprint": "b6b828bb1dd8872011c860d06b0baad253245459afd71b23df9d2d3b22bd3b7d",
+      "result": {
+        "winner": 1,
+        "day": 121,
+        "byTime": true
+      }
+    },
+    {
+      "mapId": "four-outposts",
+      "seed": 6,
+      "order": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "index": 2338,
+      "fingerprint": "2b5dde66ef49f521a2309161d9f5dbeaa58bdedbb102a7ac831149bdc4143bef",
+      "living": [
+        0,
+        1
+      ],
+      "heroOwners": [
+        0,
+        1
+      ],
+      "commandCount": 968,
+      "sameCommands": true,
+      "sameFinalState": true,
+      "finalFingerprint": "30f2173e04155964c0ee86b87811817b0bc003ccfbaae0f144d3eb78c0b448d8",
+      "result": {
+        "winner": 0,
+        "day": 121,
+        "byTime": true
+      }
+    },
+    {
+      "mapId": "four-outposts",
+      "seed": 9,
+      "order": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "index": 1072,
+      "fingerprint": "7a64d928675b2521cd5375da01ef2b0479c9e42817fd0db1cae9a0e442a432dd",
+      "living": [
+        0,
+        2
+      ],
+      "heroOwners": [
+        0,
+        2
+      ],
+      "commandCount": 268,
+      "sameCommands": true,
+      "sameFinalState": true,
+      "finalFingerprint": "9b7b3f666720eb97d8f9d1dc6091aaf147471988f6bdf30e69782726d65dfeda",
+      "result": {
+        "winner": 2,
+        "day": 121,
+        "byTime": true
+      }
+    },
+    {
+      "mapId": "three-frontiers",
+      "seed": 4,
+      "order": [
+        2,
+        0,
+        1
+      ],
+      "index": 1049,
+      "fingerprint": "aa76be7efdba3933d11d0b65dfbcdf43a227b77e091d776d3d280c11f100d4da",
+      "living": [
+        0,
+        2
+      ],
+      "heroOwners": [
+        0,
+        2
+      ],
+      "commandCount": 411,
+      "sameCommands": true,
+      "sameFinalState": true,
+      "finalFingerprint": "e69e81b2a39b87919412576b097ea2c54bc215409648ce991dcfdf2f35a23944",
+      "result": {
+        "winner": 0,
+        "day": 121,
+        "byTime": true
+      }
+    }
+  ]
+}

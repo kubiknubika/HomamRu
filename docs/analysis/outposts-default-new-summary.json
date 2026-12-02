@@ -1,0 +1,116 @@
+{
+  "firstSeed": 30001,
+  "seedCount": 60,
+  "baseline": {
+    "games": 60,
+    "wins": [
+      19,
+      11,
+      15,
+      15
+    ],
+    "byTime": 12,
+    "meanDay": 74.91666666666667,
+    "medianDay": 68.5,
+    "eliminatedFirst": 39,
+    "medianEliminationDay": 40,
+    "firstBattle": {
+      "attacker": 60,
+      "defender": 0,
+      "none": 0
+    },
+    "snapshots": [
+      {
+        "day": 8,
+        "games": 60,
+        "alive": 60,
+        "meanMines": 1.9333333333333333,
+        "meanArmy": 4115
+      },
+      {
+        "day": 15,
+        "games": 60,
+        "alive": 56,
+        "meanMines": 2.2666666666666666,
+        "meanArmy": 5297.333333333333
+      },
+      {
+        "day": 29,
+        "games": 59,
+        "alive": 45,
+        "meanMines": 1.9491525423728813,
+        "meanArmy": 12690.50847457627
+      }
+    ]
+  },
+  "candidate": {
+    "games": 60,
+    "wins": [
+      15,
+      23,
+      9,
+      13
+    ],
+    "byTime": 7,
+    "meanDay": 65.33333333333333,
+    "medianDay": 58,
+    "eliminatedFirst": 42,
+    "medianEliminationDay": 28,
+    "firstBattle": {
+      "attacker": 59,
+      "defender": 1,
+      "none": 0
+    },
+    "snapshots": [
+      {
+        "day": 8,
+        "games": 60,
+        "alive": 60,
+        "meanMines": 2.316666666666667,
+        "meanArmy": 5522.333333333333
+      },
+      {
+        "day": 15,
+        "games": 60,
+        "alive": 48,
+        "meanMines": 1.7666666666666666,
+        "meanArmy": 6248.333333333333
+      },
+      {
+        "day": 29,
+        "games": 57,
+        "alive": 36,
+        "meanMines": 1.4385964912280702,
+        "meanArmy": 11120
+      }
+    ]
+  },
+  "newDeadlines": [
+    30003,
+    30012,
+    30014,
+    30016,
+    30034,
+    30036,
+    30043
+  ],
+  "removedDeadlines": [
+    30009,
+    30010,
+    30011,
+    30023,
+    30024,
+    30026,
+    30028,
+    30031,
+    30032,
+    30033,
+    30045,
+    30048
+  ],
+  "firstWinFlips": {
+    "gained": 11,
+    "lost": 15
+  },
+  "changedWinners": 46
+}

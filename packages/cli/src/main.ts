@@ -9,7 +9,8 @@
  * pnpm run play --mages [число] — сводка «маг против не мага» на равных армиях (по умолчанию 1000);
  * pnpm run play --rivals [число] [карта] — сводка партий «компьютер против компьютера»
  * (по умолчанию 100 партий на карте test-rivals; карта — имя файла из data/maps без расширения);
- * pnpm run play --rival <сид> [карта] — одна такая партия целиком.
+ * pnpm run play --rival <сид> [карта] — одна такая партия целиком;
+ * pnpm run play --balance-study <вариант> <число> <первый сид> [карта] — диагностика перекоса.
  */
 import { readFileSync } from "node:fs";
 import { isMapSpell } from "@homamru/core";
@@ -26,6 +27,8 @@ import {
   runScenarioFile,
 } from "./files.ts";
 import { runComputerGames, showComputerGame } from "./rivals.ts";
+import { BALANCE_MODES, runBalanceStudy } from "./balanceStudy.ts";
+import type { BalanceMode } from "./balanceStudy.ts";
 import type { ScenarioRun } from "./scenario.ts";
 
 function print(text: string): void {
@@ -76,7 +79,31 @@ function battleSpells(): SpellDefinition[] {
 }
 
 function main(args: readonly string[]): boolean {
-  const [mode, value, mapId] = args;
+  const [mode, value, mapId, firstSeed, studyMapId] = args;
+  if (mode === "--balance-study") {
+    const variant = value ?? "original";
+    const count = Number(mapId ?? 40);
+    const seed = Number(firstSeed ?? 1);
+    const studyMap = studyMapId ?? "four-corners";
+    if (
+      !BALANCE_MODES.some((candidate) => candidate === variant) ||
+      !Number.isSafeInteger(count) ||
+      count < 1 ||
+      !Number.isSafeInteger(seed) ||
+      seed < 1 ||
+      !Number.isSafeInteger(seed + count) ||
+      !/^[a-z0-9-]+$/.test(studyMap)
+    ) {
+      print(
+        "Использование: --balance-study <вариант> <число партий> <первый сид> [карта]; варианты: " +
+          BALANCE_MODES.join(", "),
+      );
+      return false;
+    }
+    return playAuto(
+      runBalanceStudy(variant as BalanceMode, count, seed, loadRivalsMap(studyMap), loadDefaults()),
+    );
+  }
   if (mode === "--autobattles") {
     const count = value === undefined ? DEFAULT_AUTO_BATTLES : Number(value);
     return playAuto(runAutoBattles(count, loadCreatures(), "field", battleSpells()));

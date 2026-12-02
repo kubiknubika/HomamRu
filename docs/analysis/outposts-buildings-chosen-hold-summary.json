@@ -1,0 +1,927 @@
+{
+  "mapId": "four-outposts",
+  "firstSeed": 80001,
+  "seedCount": 12,
+  "baseline": {
+    "games": 288,
+    "winsByOrder": [
+      39,
+      85,
+      75,
+      89
+    ],
+    "winsBySide": [
+      86,
+      67,
+      60,
+      75
+    ],
+    "winsByOrderAndSide": [
+      [
+        12,
+        11,
+        6,
+        10
+      ],
+      [
+        23,
+        20,
+        21,
+        21
+      ],
+      [
+        24,
+        18,
+        11,
+        22
+      ],
+      [
+        27,
+        18,
+        22,
+        22
+      ]
+    ],
+    "byTime": 48,
+    "meanDay": 67.31597222222223,
+    "medianDay": 58.5,
+    "p95Day": 121,
+    "orderSpreadPercentagePoints": 17.36111111111111
+  },
+  "candidate": {
+    "games": 288,
+    "winsByOrder": [
+      72,
+      56,
+      64,
+      96
+    ],
+    "winsBySide": [
+      79,
+      88,
+      65,
+      56
+    ],
+    "winsByOrderAndSide": [
+      [
+        19,
+        25,
+        17,
+        11
+      ],
+      [
+        16,
+        21,
+        10,
+        9
+      ],
+      [
+        15,
+        18,
+        14,
+        17
+      ],
+      [
+        29,
+        24,
+        24,
+        19
+      ]
+    ],
+    "byTime": 41,
+    "meanDay": 63.46527777777778,
+    "medianDay": 52.5,
+    "p95Day": 121,
+    "orderSpreadPercentagePoints": 13.88888888888889
+  },
+  "newDeadlines": [
+    {
+      "seed": 80001,
+      "order": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "baseDay": 78,
+      "candidateDay": 121
+    },
+    {
+      "seed": 80001,
+      "order": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "baseDay": 39,
+      "candidateDay": 121
+    },
+    {
+      "seed": 80002,
+      "order": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "baseDay": 31,
+      "candidateDay": 121
+    },
+    {
+      "seed": 80002,
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "baseDay": 25,
+      "candidateDay": 121
+    },
+    {
+      "seed": 80002,
+      "order": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "baseDay": 81,
+      "candidateDay": 121
+    },
+    {
+      "seed": 80002,
+      "order": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "baseDay": 60,
+      "candidateDay": 121
+    },
+    {
+      "seed": 80002,
+      "order": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "baseDay": 41,
+      "candidateDay": 121
+    },
+    {
+      "seed": 80002,
+      "order": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "baseDay": 46,
+      "candidateDay": 121
+    },
+    {
+      "seed": 80002,
+      "order": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "baseDay": 19,
+      "candidateDay": 121
+    },
+    {
+      "seed": 80003,
+      "order": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "baseDay": 54,
+      "candidateDay": 121
+    },
+    {
+      "seed": 80004,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "baseDay": 34,
+      "candidateDay": 121
+    },
+    {
+      "seed": 80004,
+      "order": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "baseDay": 62,
+      "candidateDay": 121
+    },
+    {
+      "seed": 80005,
+      "order": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "baseDay": 108,
+      "candidateDay": 121
+    },
+    {
+      "seed": 80005,
+      "order": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "baseDay": 42,
+      "candidateDay": 121
+    },
+    {
+      "seed": 80005,
+      "order": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "baseDay": 106,
+      "candidateDay": 121
+    },
+    {
+      "seed": 80006,
+      "order": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "baseDay": 59,
+      "candidateDay": 121
+    },
+    {
+      "seed": 80006,
+      "order": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "baseDay": 73,
+      "candidateDay": 121
+    },
+    {
+      "seed": 80006,
+      "order": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "baseDay": 94,
+      "candidateDay": 121
+    },
+    {
+      "seed": 80007,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "baseDay": 41,
+      "candidateDay": 121
+    },
+    {
+      "seed": 80007,
+      "order": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "baseDay": 40,
+      "candidateDay": 121
+    },
+    {
+      "seed": 80008,
+      "order": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "baseDay": 98,
+      "candidateDay": 121
+    },
+    {
+      "seed": 80008,
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "baseDay": 38,
+      "candidateDay": 121
+    },
+    {
+      "seed": 80008,
+      "order": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "baseDay": 70,
+      "candidateDay": 121
+    },
+    {
+      "seed": 80008,
+      "order": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "baseDay": 65,
+      "candidateDay": 121
+    },
+    {
+      "seed": 80009,
+      "order": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "baseDay": 52,
+      "candidateDay": 121
+    },
+    {
+      "seed": 80009,
+      "order": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "baseDay": 64,
+      "candidateDay": 121
+    },
+    {
+      "seed": 80010,
+      "order": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "baseDay": 41,
+      "candidateDay": 121
+    },
+    {
+      "seed": 80010,
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "baseDay": 49,
+      "candidateDay": 121
+    },
+    {
+      "seed": 80010,
+      "order": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "baseDay": 55,
+      "candidateDay": 121
+    },
+    {
+      "seed": 80010,
+      "order": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "baseDay": 52,
+      "candidateDay": 121
+    },
+    {
+      "seed": 80010,
+      "order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "baseDay": 31,
+      "candidateDay": 121
+    },
+    {
+      "seed": 80011,
+      "order": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "baseDay": 120,
+      "candidateDay": 121
+    },
+    {
+      "seed": 80011,
+      "order": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "baseDay": 48,
+      "candidateDay": 121
+    },
+    {
+      "seed": 80012,
+      "order": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "baseDay": 24,
+      "candidateDay": 121
+    }
+  ],
+  "removedDeadlines": [
+    {
+      "seed": 80001,
+      "order": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "baseDay": 121,
+      "candidateDay": 101
+    },
+    {
+      "seed": 80001,
+      "order": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "baseDay": 121,
+      "candidateDay": 43
+    },
+    {
+      "seed": 80001,
+      "order": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "baseDay": 121,
+      "candidateDay": 50
+    },
+    {
+      "seed": 80002,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "baseDay": 121,
+      "candidateDay": 55
+    },
+    {
+      "seed": 80002,
+      "order": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "baseDay": 121,
+      "candidateDay": 33
+    },
+    {
+      "seed": 80002,
+      "order": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "baseDay": 121,
+      "candidateDay": 34
+    },
+    {
+      "seed": 80002,
+      "order": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "baseDay": 121,
+      "candidateDay": 47
+    },
+    {
+      "seed": 80002,
+      "order": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "baseDay": 121,
+      "candidateDay": 34
+    },
+    {
+      "seed": 80003,
+      "order": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "baseDay": 121,
+      "candidateDay": 71
+    },
+    {
+      "seed": 80003,
+      "order": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "baseDay": 121,
+      "candidateDay": 32
+    },
+    {
+      "seed": 80003,
+      "order": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "baseDay": 121,
+      "candidateDay": 94
+    },
+    {
+      "seed": 80003,
+      "order": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "baseDay": 121,
+      "candidateDay": 43
+    },
+    {
+      "seed": 80004,
+      "order": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "baseDay": 121,
+      "candidateDay": 41
+    },
+    {
+      "seed": 80004,
+      "order": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "baseDay": 121,
+      "candidateDay": 34
+    },
+    {
+      "seed": 80004,
+      "order": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "baseDay": 121,
+      "candidateDay": 43
+    },
+    {
+      "seed": 80005,
+      "order": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "baseDay": 121,
+      "candidateDay": 107
+    },
+    {
+      "seed": 80005,
+      "order": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "baseDay": 121,
+      "candidateDay": 98
+    },
+    {
+      "seed": 80005,
+      "order": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "baseDay": 121,
+      "candidateDay": 26
+    },
+    {
+      "seed": 80005,
+      "order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "baseDay": 121,
+      "candidateDay": 61
+    },
+    {
+      "seed": 80006,
+      "order": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "baseDay": 121,
+      "candidateDay": 32
+    },
+    {
+      "seed": 80006,
+      "order": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "baseDay": 121,
+      "candidateDay": 34
+    },
+    {
+      "seed": 80006,
+      "order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "baseDay": 121,
+      "candidateDay": 35
+    },
+    {
+      "seed": 80007,
+      "order": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "baseDay": 121,
+      "candidateDay": 41
+    },
+    {
+      "seed": 80007,
+      "order": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "baseDay": 121,
+      "candidateDay": 44
+    },
+    {
+      "seed": 80008,
+      "order": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "baseDay": 121,
+      "candidateDay": 107
+    },
+    {
+      "seed": 80008,
+      "order": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "baseDay": 121,
+      "candidateDay": 55
+    },
+    {
+      "seed": 80008,
+      "order": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "baseDay": 121,
+      "candidateDay": 54
+    },
+    {
+      "seed": 80009,
+      "order": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "baseDay": 121,
+      "candidateDay": 73
+    },
+    {
+      "seed": 80009,
+      "order": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "baseDay": 121,
+      "candidateDay": 42
+    },
+    {
+      "seed": 80009,
+      "order": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "baseDay": 121,
+      "candidateDay": 65
+    },
+    {
+      "seed": 80009,
+      "order": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "baseDay": 121,
+      "candidateDay": 72
+    },
+    {
+      "seed": 80009,
+      "order": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "baseDay": 121,
+      "candidateDay": 49
+    },
+    {
+      "seed": 80010,
+      "order": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "baseDay": 121,
+      "candidateDay": 43
+    },
+    {
+      "seed": 80010,
+      "order": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "baseDay": 121,
+      "candidateDay": 15
+    },
+    {
+      "seed": 80010,
+      "order": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "baseDay": 121,
+      "candidateDay": 108
+    },
+    {
+      "seed": 80010,
+      "order": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "baseDay": 121,
+      "candidateDay": 66
+    },
+    {
+      "seed": 80012,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "baseDay": 121,
+      "candidateDay": 94
+    },
+    {
+      "seed": 80012,
+      "order": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "baseDay": 121,
+      "candidateDay": 31
+    },
+    {
+      "seed": 80012,
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "baseDay": 121,
+      "candidateDay": 27
+    },
+    {
+      "seed": 80012,
+      "order": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "baseDay": 121,
+      "candidateDay": 62
+    },
+    {
+      "seed": 80012,
+      "order": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "baseDay": 121,
+      "candidateDay": 42
+    }
+  ],
+  "changedWinners": 201
+}

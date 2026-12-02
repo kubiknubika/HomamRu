@@ -1,0 +1,330 @@
+--- a/packages/core/src/opponent.ts
++++ b/packages/core/src/opponent.ts
+@@ -9,6 +9,7 @@
+ import { heroChoosingSkill } from "./hero.ts";
+ import { BOOK_PRICE, learnableSpells } from "./magic.ts";
+ import { armyValue } from "./army.ts";
++import { heroStrength, townUnder, weeklySafe } from "./opponentRisk.ts";
+ import { accepted, townCommand, townsOf } from "./opponentTown.ts";
+ import { findPath } from "./pathfinding.ts";
+ import type { PathResult } from "./pathfinding.ts";
+@@ -45,17 +46,6 @@
+   return state.heroes.find((hero) => at(hero, cell));
+ }
+ 
+-/** Город, в котором стоит герой, если это город его владельца. */
+-function townUnder(state: GameState, hero: HeroState): TownState | undefined {
+-  return townsOf(state, hero.owner).find((town) => at(hero, town));
+-}
+-
+-/** Сила героя как цели: в своём городе он обороняется вместе с гарнизоном. */
+-function heroStrength(state: GameState, enemy: HeroState): number {
+-  const garrison = townUnder(state, enemy)?.garrison ?? [];
+-  return armyValue(state, [...enemy.army, ...garrison]);
+-}
+-
+ /** Хватает ли перевеса, чтобы напасть на цель такой силы. */
+ function canBeat(state: GameState, hero: HeroState, strength: number): boolean {
+   return armyValue(state, hero.army) * PERCENT >= strength * state.opponent.advantagePercent;
+@@ -208,12 +198,18 @@
+   return (hash ^ (hash >>> 16)) >>> 0;
+ }
+ 
+-/** Ближайшая бесплатная цель без зависимости от порядка объектов. */
+-function freePath(state: GameState, targets: readonly CellTarget[]): FoundPath | undefined {
+-  const scored = targets.map((target) => {
+-    const hash = targetHash(state, target.cell);
+-    return { target, hash };
+-  });
++/** Ближайшая безопасная от нового прироста бесплатная цель без зависимости от порядка объектов. */
++function freePath(
++  state: GameState,
++  hero: HeroState,
++  targets: readonly CellTarget[],
++): FoundPath | undefined {
++  const scored = targets
++    .filter((target) => weeklySafe(state, hero, target.path))
++    .map((target) => {
++      const hash = targetHash(state, target.cell);
++      return { target, hash };
++    });
+   return scored.toSorted(
+     (a, b) =>
+       a.target.path.cost - b.target.path.cost ||
+@@ -223,13 +219,13 @@
+   )[0]?.target.path;
+ }
+ 
+-/** Чужой герой, которого можно победить и достать сегодня: ближайший. */
++/** Чужой герой, которого можно победить и достать за три дня: ближайший. */
+ function huntPath(state: GameState, hero: HeroState): FoundPath | undefined {
+   const foes = state.heroes.filter(
+     (other) => other.owner !== hero.owner && canBeat(state, hero, heroStrength(state, other)),
+   );
+   const path = nearest(pathsTo(state, hero, foes))?.path;
+-  return path !== undefined && path.days <= 1 ? path : undefined;
++  return path !== undefined && path.days <= 3 ? path : undefined;
+ }
+ 
+ /** Свой город, где накопился большой гарнизон: ближайший. Стоя в своём городе, герой никуда не идёт. */
+@@ -262,7 +258,8 @@
+     hero,
+     state.objects.filter((object) => isFree(state, hero, object)),
+   );
+-  const attack = freePath(state, free) ?? attackPath(state, hero);
++  const attack =
++    freePath(state, hero, free) ?? (free.length === 0 ? attackPath(state, hero) : undefined);
+   if (attack !== undefined) {
+     return attack;
+   }
+@@ -270,7 +267,8 @@
+   if (townUnder(state, hero) !== undefined) {
+     return undefined;
+   }
+-  return nearest(pathsTo(state, hero, townsOf(state, hero.owner)))?.path;
++  const home = nearest(pathsTo(state, hero, townsOf(state, hero.owner)))?.path;
++  return home !== undefined && weeklySafe(state, hero, home) ? home : undefined;
+ }
+ 
+ /** Команда герою: пройти сегодняшнюю часть пути к цели. */
+--- /dev/null
++++ b/packages/core/src/opponentRisk.ts
+@@ -0,0 +1,89 @@
++/** Прогноз нового подкрепления противника к началу следующей недели. */
++import { armyValue } from "./army.ts";
++import { applyCommand } from "./commands.ts";
++import { movementFor } from "./heroIds.ts";
++import { townsOf } from "./opponentTown.ts";
++import { findPath } from "./pathfinding.ts";
++import { calendarOf } from "./time.ts";
++import { startTownDay } from "./town.ts";
++import type { PathResult } from "./pathfinding.ts";
++import type { GameState, HeroState, TownState } from "./types.ts";
++
++const PERCENT = 100;
++
++/** Свой город, в котором стоит герой. */
++export function townUnder(state: GameState, hero: HeroState): TownState | undefined {
++  return townsOf(state, hero.owner).find((town) => town.x === hero.x && town.y === hero.y);
++}
++
++/** Сила героя вместе с гарнизоном своего города. */
++export function heroStrength(state: GameState, hero: HeroState): number {
++  const garrison = townUnder(state, hero)?.garrison ?? [];
++  return armyValue(state, [...hero.army, ...garrison]);
++}
++
++/** Верхняя оценка найма: не учитывает ограничение отрядов и другие будущие расходы. */
++function affordableStock(state: GameState, town: TownState): number {
++  const gold = state.players[town.owner]?.resources.gold ?? 0;
++  return Math.min(armyValue(state, town.available), gold);
++}
++
++/** Не остаётся ли герой после движения под новым ударом в начале следующей недели. */
++export function weeklySafe(
++  state: GameState,
++  hero: HeroState,
++  path: Extract<PathResult, { found: true }>,
++): boolean {
++  const enemies = state.heroes.filter(
++    (enemy) => enemy.owner < hero.owner && townUnder(state, enemy) !== undefined,
++  );
++  if (calendarOf(state.day).weekday !== 7 || enemies.length === 0) {
++    return true;
++  }
++  const steps = path.steps.slice(0, path.stepsToday);
++  if (steps.length === 0) {
++    return true;
++  }
++  const move = applyCommand(state, {
++    type: "moveHero",
++    player: hero.owner,
++    heroId: hero.id,
++    path: steps,
++  });
++  // Прогноз только для передвижения без боя; реальное состояние не меняется.
++  if (!move.ok || move.state.battle !== null) {
++    return true;
++  }
++  const after = move.state;
++  const moved = after.heroes.find((candidate) => candidate.id === hero.id);
++  if (moved === undefined) {
++    return true;
++  }
++  const future = startTownDay(after, true, []);
++  const mine = heroStrength(after, moved);
++  return !enemies.some((enemy) => {
++    const currentTown = townUnder(after, enemy);
++    const nextTown = townUnder(future, enemy);
++    if (currentTown === undefined || nextTown === undefined) {
++      return false;
++    }
++    const strength = heroStrength(after, enemy);
++    const current = strength + affordableStock(after, currentTown);
++    const next = strength + affordableStock(future, nextTown);
++    const required = mine * state.opponent.advantagePercent;
++    // Правило касается только новой угрозы от прироста, а не любого сильного врага.
++    if (current * PERCENT >= required || next * PERCENT < required) {
++      return false;
++    }
++    const projected = {
++      ...future,
++      heroes: future.heroes.map((candidate) =>
++        candidate.id === enemy.id
++          ? { ...candidate, movement: movementFor(candidate.skills) }
++          : candidate,
++      ),
++    };
++    const enemyPath = findPath(projected, enemy.id, moved);
++    return enemyPath.found && enemyPath.days === 1;
++  });
++}
+--- /dev/null
++++ b/packages/core/src/opponentWeeklyRisk.test.ts
+@@ -0,0 +1,95 @@
++// Компьютер замечает прирост противника до опасного конца недели.
++import { describe, expect, it } from "vitest";
++import { army, duel, put } from "./duelKit.ts";
++import { NO_RESOURCES } from "./objects.ts";
++import { chooseMapCommand } from "./opponent.ts";
++import type { GameState, MapObjectDefinition } from "./types.ts";
++
++const home: MapObjectDefinition = {
++  type: "town",
++  x: 7,
++  y: 4,
++  owner: 0,
++  buildings: ["tavern", "fort", "militia-yard"],
++};
++const risky: MapObjectDefinition = { type: "mine", x: 3, y: 4, kind: "sawmill" };
++const safe: MapObjectDefinition = { type: "mine", x: 4, y: 7, kind: "ore-pit" };
++
++function position(withSafe = false): GameState {
++  const base = duel(
++    withSafe ? [home, risky, safe] : [home, risky],
++    army("militia:140"),
++    army("militia:100"),
++  );
++  return put(
++    put(
++      {
++        ...base,
++        day: 7,
++        currentPlayer: 1,
++        map: {
++          ...base.map,
++          width: 20,
++          height: 10,
++          terrain: Array.from({ length: 10 }, () => ".".repeat(20)),
++        },
++        objects: base.objects.map((object) =>
++          object.type === "town"
++            ? { ...object, x: 15, available: [] }
++            : object.type === "mine"
++              ? {
++                  ...object,
++                  x: object.kind === "sawmill" ? 7 : 4,
++                  y: object.kind === "sawmill" ? 4 : 9,
++                }
++              : object,
++        ),
++        players: base.players.map((player) => ({
++          ...player,
++          resources: { ...NO_RESOURCES, gold: player.id === 0 ? 20000 : 0 },
++        })),
++      },
++      "A",
++      15,
++      4,
++    ),
++    "B",
++    4,
++    4,
++  );
++}
++
++const riskyMove = { type: "moveHero", player: 1, heroId: "B", path: ["E", "E", "E"] };
++
++describe("прирост армии врага на следующей неделе", () => {
++  it("не заканчивает ход у противника, который завтра сможет нанять подкрепление", () => {
++    const state = position();
++    const before = JSON.stringify(state);
++    expect(chooseMapCommand(state)).toEqual({ type: "endTurn", player: 1 });
++    expect(JSON.stringify(state)).toBe(before);
++  });
++
++  it("вместо опасной ближайшей цели выбирает безопасную", () => {
++    expect(chooseMapCommand(position(true))).toEqual({
++      type: "moveHero",
++      player: 1,
++      heroId: "B",
++      path: ["S", "S", "S", "S", "S"],
++    });
++  });
++
++  it("без смены недели или денег на наём путь не запрещён", () => {
++    const state = position();
++    expect(chooseMapCommand({ ...state, day: 6 })).toEqual(riskyMove);
++    expect(
++      chooseMapCommand({
++        ...state,
++        players: state.players.map((p) => ({ ...p, resources: NO_RESOURCES })),
++      }),
++    ).toEqual(riskyMove);
++  });
++
++  it("если враг не в своём городе, прирост не даёт ему немедленного усиления", () => {
++    expect(chooseMapCommand(put(position(), "A", 14, 4))).toEqual(riskyMove);
++  });
++});
+--- /dev/null
++++ b/packages/core/src/opponentPursuit.test.ts
+@@ -0,0 +1,28 @@
++import { describe, expect, it } from "vitest";
++import { army, duel, put } from "./duelKit.ts";
++import { chooseMapCommand } from "./opponent.ts";
++import type { MapObjectDefinition } from "./types.ts";
++
++const mine: MapObjectDefinition = { type: "mine", x: 0, y: 1, kind: "sawmill" };
++
++describe("преследование достижимого противника", () => {
++  it("идёт к слабому герою за два дня, не бросаясь к ближайшей шахте", () => {
++    const base = duel([mine], army("militia:100"), army("militia:10"));
++    const field = {
++      ...base,
++      map: {
++        ...base.map,
++        width: 20,
++        height: 8,
++        terrain: Array.from({ length: 8 }, () => ".".repeat(20)),
++      },
++    };
++    const state = put(field, "B", 13, 0);
++    expect(chooseMapCommand(state)).toEqual({
++      type: "moveHero",
++      player: 0,
++      heroId: "A",
++      path: Array(10).fill("E"),
++    });
++  });
++});
+--- a/docs/mechanics/42-opponent.md
++++ b/docs/mechanics/42-opponent.md
+@@ -38,7 +38,7 @@
+ Первое подходящее:
+ 
+ 1. **Оборона.** Герой противника может дойти до моего города за два дня, и мой герой с гарнизоном сильнее его: если этого врага можно победить (перевес 1,5) — идти на него; иначе — идти в город и стоять там.
+-2. **Враг рядом** *(добавлено на шаге 7.2)*. Чужой герой, которого можно победить (перевес 1,5) и до которого можно дойти сегодня, — идти на него.
++2. **Враг рядом** *(добавлено на шаге 7.2)*. Чужой герой, которого можно победить (перевес 1,5) и до которого можно дойти за три дня, — идти на него. Решение пересматривается после каждого действия: противник может переместиться или усилиться.
+ 3. **За гарнизоном** *(добавлено на шаге 7.2)*. В своём городе накопился гарнизон не меньше 60 % армии героя (по цене найма) — идти в город и забрать его.
+ 4. **Без боя.** Ближайшее из того, что берётся без боя: кучка, ничья или чужая шахта, пустой чужой город. При равной цене пути цель выбирается независимо от порядка объектов, как описано ниже.
+ 5. **Нападение.** Самая слабая цель, которую можно победить (перевес 1,5): охранник, чужой герой, чужой город. При равной силе целей — ближайшая.
+@@ -50,6 +50,8 @@
+ 
+ **Как считать угрозу по дням.** Если противник ещё не ходил сегодня, берётся путь с его текущим запасом хода; день, в котором он действует сейчас, считается первым. Если противник уже завершил ход, его оставшиеся очки нельзя использовать до завтра: для оценки пути берётся полный запас следующего дня с учётом навыков, а к сроку прибавляется один день. Это только прогноз ИИ, состояние и запас хода врага не меняются. Один и тот же расчёт используется для обороны и для запрета выхода из города при смертельной угрозе.
+ 
++**Новый прирост у врага.** При выборе бесплатной цели в последний день недели компьютер учитывает противника, уже походившего и стоящего в своём городе. Он мысленно проходит сегодняшнюю часть пути и смотрит, сможет ли противник на следующем ходу дойти до получившейся позиции. Если за счёт недельного прироста возможная сила противника впервые достигает обычного перевеса для нападения, эта цель пока исключается. Возможная сила — герой и гарнизон плюс верхняя оценка найма: меньшая из общей цены ожидающих существ и имеющегося золота. Она может завышать реальный наём; будущий доход, стоимость строительства, ограничения армии, магия и бой не моделируются. Если другие бесплатные цели безопасны, выбирается ближайшая из них; если нет — герой пытается вернуться в свой город, проверяя и этот путь на ту же угрозу, либо ждёт. Когда бесплатных целей вообще нет, прежний выбор атаки сохраняется. Это прогноз, а не изменение состояния, он не заменяет общую защиту от противника.
++
+ ### 3. Верная смерть *(добавлено на шаге 7.7)*
+ 
+ Герой стоит в своём городе, а враг, который сильнее его вместе с гарнизоном, дойдёт до этого города за два дня — тогда герой **не выходит из города**: стоит и ждёт. Иначе компьютер сам ведёт свежего героя под сильного врага и теряет его каждый день, платя за нового 2500 золота.

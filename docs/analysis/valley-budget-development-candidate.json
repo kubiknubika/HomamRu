@@ -1,0 +1,86 @@
+{
+  "mapId": "open-valley",
+  "comparisons": {
+    "original": {
+      "mapId": "open-valley",
+      "mode": "original",
+      "count": 60,
+      "normal": {
+        "wins": [
+          25,
+          35
+        ],
+        "time": 1,
+        "equalArmy": 0,
+        "equalArmyAndAssets": 0
+      },
+      "reversed": {
+        "wins": [
+          36,
+          24
+        ],
+        "time": 0,
+        "equalArmy": 0,
+        "equalArmyAndAssets": 0
+      },
+      "pairs": {
+        "firstWinsBoth": 7,
+        "secondWinsBoth": 18,
+        "player0WinsBoth": 18,
+        "player1WinsBoth": 17
+      }
+    },
+    "swapped": {
+      "mapId": "open-valley",
+      "mode": "swapped",
+      "count": 60,
+      "normal": {
+        "wins": [
+          30,
+          30
+        ],
+        "time": 0,
+        "equalArmy": 0,
+        "equalArmyAndAssets": 0
+      },
+      "reversed": {
+        "wins": [
+          32,
+          28
+        ],
+        "time": 0,
+        "equalArmy": 0,
+        "equalArmyAndAssets": 0
+      },
+      "pairs": {
+        "firstWinsBoth": 12,
+        "secondWinsBoth": 14,
+        "player0WinsBoth": 18,
+        "player1WinsBoth": 16
+      }
+    }
+  },
+  "assessment": {
+    "symmetryProblems": [],
+    "sideWins": [
+      119,
+      121
+    ],
+    "firstWinsByStartingSide": [
+      53,
+      54
+    ],
+    "casesPerSide": 120,
+    "turnWins": [
+      107,
+      133
+    ],
+    "maxSidePercent": 60,
+    "maxFirstWinDifferencePercent": 20,
+    "maxTurnPercent": 60,
+    "sideImbalance": false,
+    "firstWinDifference": false,
+    "turnImbalance": false,
+    "imbalance": false
+  }
+}

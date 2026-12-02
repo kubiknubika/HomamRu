@@ -1,0 +1,598 @@
+{
+  "interval": [
+    85,
+    120
+  ],
+  "games": 34,
+  "alive85": {
+    "2": 33,
+    "3": 1,
+    "4": 0
+  },
+  "allAliveHome85": 14,
+  "allAliveHomeAllDays": 11,
+  "noLateBattle": 14,
+  "noLateCapture": 28,
+  "noLateMove": 11,
+  "battleAndHireOnAtLeast32Days": 18,
+  "rows": [
+    {
+      "seed": 80001,
+      "order": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "alive85": 2,
+      "allAliveHome85": false,
+      "allAliveHomeDays": 0,
+      "lateBattles": 33,
+      "lateCaptures": 2,
+      "lateMoves": 105,
+      "battleAndHireDays": 33,
+      "lastBattleDay": 120
+    },
+    {
+      "seed": 80001,
+      "order": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "alive85": 2,
+      "allAliveHome85": false,
+      "allAliveHomeDays": 0,
+      "lateBattles": 36,
+      "lateCaptures": 0,
+      "lateMoves": 108,
+      "battleAndHireDays": 36,
+      "lastBattleDay": 120
+    },
+    {
+      "seed": 80002,
+      "order": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "alive85": 2,
+      "allAliveHome85": false,
+      "allAliveHomeDays": 0,
+      "lateBattles": 36,
+      "lateCaptures": 0,
+      "lateMoves": 108,
+      "battleAndHireDays": 36,
+      "lastBattleDay": 120
+    },
+    {
+      "seed": 80002,
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "alive85": 2,
+      "allAliveHome85": false,
+      "allAliveHomeDays": 0,
+      "lateBattles": 0,
+      "lateCaptures": 0,
+      "lateMoves": 65,
+      "battleAndHireDays": 0,
+      "lastBattleDay": 43
+    },
+    {
+      "seed": 80002,
+      "order": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "alive85": 2,
+      "allAliveHome85": false,
+      "allAliveHomeDays": 0,
+      "lateBattles": 36,
+      "lateCaptures": 0,
+      "lateMoves": 90,
+      "battleAndHireDays": 36,
+      "lastBattleDay": 120
+    },
+    {
+      "seed": 80002,
+      "order": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "alive85": 2,
+      "allAliveHome85": true,
+      "allAliveHomeDays": 36,
+      "lateBattles": 0,
+      "lateCaptures": 0,
+      "lateMoves": 0,
+      "battleAndHireDays": 0,
+      "lastBattleDay": 28
+    },
+    {
+      "seed": 80002,
+      "order": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "alive85": 2,
+      "allAliveHome85": true,
+      "allAliveHomeDays": 36,
+      "lateBattles": 0,
+      "lateCaptures": 0,
+      "lateMoves": 0,
+      "battleAndHireDays": 0,
+      "lastBattleDay": 25
+    },
+    {
+      "seed": 80002,
+      "order": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "alive85": 2,
+      "allAliveHome85": false,
+      "allAliveHomeDays": 0,
+      "lateBattles": 36,
+      "lateCaptures": 0,
+      "lateMoves": 91,
+      "battleAndHireDays": 36,
+      "lastBattleDay": 120
+    },
+    {
+      "seed": 80002,
+      "order": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "alive85": 2,
+      "allAliveHome85": true,
+      "allAliveHomeDays": 36,
+      "lateBattles": 0,
+      "lateCaptures": 0,
+      "lateMoves": 0,
+      "battleAndHireDays": 0,
+      "lastBattleDay": 43
+    },
+    {
+      "seed": 80003,
+      "order": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "alive85": 2,
+      "allAliveHome85": true,
+      "allAliveHomeDays": 36,
+      "lateBattles": 0,
+      "lateCaptures": 0,
+      "lateMoves": 0,
+      "battleAndHireDays": 0,
+      "lastBattleDay": 34
+    },
+    {
+      "seed": 80004,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "alive85": 2,
+      "allAliveHome85": false,
+      "allAliveHomeDays": 0,
+      "lateBattles": 33,
+      "lateCaptures": 0,
+      "lateMoves": 107,
+      "battleAndHireDays": 33,
+      "lastBattleDay": 120
+    },
+    {
+      "seed": 80004,
+      "order": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "alive85": 2,
+      "allAliveHome85": false,
+      "allAliveHomeDays": 0,
+      "lateBattles": 34,
+      "lateCaptures": 2,
+      "lateMoves": 103,
+      "battleAndHireDays": 33,
+      "lastBattleDay": 120
+    },
+    {
+      "seed": 80005,
+      "order": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "alive85": 2,
+      "allAliveHome85": false,
+      "allAliveHomeDays": 0,
+      "lateBattles": 36,
+      "lateCaptures": 0,
+      "lateMoves": 108,
+      "battleAndHireDays": 36,
+      "lastBattleDay": 120
+    },
+    {
+      "seed": 80005,
+      "order": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "alive85": 2,
+      "allAliveHome85": false,
+      "allAliveHomeDays": 0,
+      "lateBattles": 36,
+      "lateCaptures": 0,
+      "lateMoves": 108,
+      "battleAndHireDays": 36,
+      "lastBattleDay": 120
+    },
+    {
+      "seed": 80005,
+      "order": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "alive85": 2,
+      "allAliveHome85": true,
+      "allAliveHomeDays": 36,
+      "lateBattles": 0,
+      "lateCaptures": 0,
+      "lateMoves": 0,
+      "battleAndHireDays": 0,
+      "lastBattleDay": 46
+    },
+    {
+      "seed": 80006,
+      "order": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "alive85": 2,
+      "allAliveHome85": true,
+      "allAliveHomeDays": 36,
+      "lateBattles": 0,
+      "lateCaptures": 0,
+      "lateMoves": 0,
+      "battleAndHireDays": 0,
+      "lastBattleDay": 13
+    },
+    {
+      "seed": 80006,
+      "order": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "alive85": 2,
+      "allAliveHome85": false,
+      "allAliveHomeDays": 0,
+      "lateBattles": 36,
+      "lateCaptures": 0,
+      "lateMoves": 108,
+      "battleAndHireDays": 36,
+      "lastBattleDay": 120
+    },
+    {
+      "seed": 80006,
+      "order": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "alive85": 2,
+      "allAliveHome85": false,
+      "allAliveHomeDays": 0,
+      "lateBattles": 23,
+      "lateCaptures": 3,
+      "lateMoves": 95,
+      "battleAndHireDays": 23,
+      "lastBattleDay": 120
+    },
+    {
+      "seed": 80007,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "alive85": 2,
+      "allAliveHome85": true,
+      "allAliveHomeDays": 7,
+      "lateBattles": 0,
+      "lateCaptures": 0,
+      "lateMoves": 75,
+      "battleAndHireDays": 0,
+      "lastBattleDay": 32
+    },
+    {
+      "seed": 80007,
+      "order": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "alive85": 2,
+      "allAliveHome85": false,
+      "allAliveHomeDays": 0,
+      "lateBattles": 36,
+      "lateCaptures": 0,
+      "lateMoves": 108,
+      "battleAndHireDays": 36,
+      "lastBattleDay": 120
+    },
+    {
+      "seed": 80008,
+      "order": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "alive85": 2,
+      "allAliveHome85": false,
+      "allAliveHomeDays": 0,
+      "lateBattles": 36,
+      "lateCaptures": 0,
+      "lateMoves": 90,
+      "battleAndHireDays": 36,
+      "lastBattleDay": 120
+    },
+    {
+      "seed": 80008,
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "alive85": 2,
+      "allAliveHome85": false,
+      "allAliveHomeDays": 0,
+      "lateBattles": 36,
+      "lateCaptures": 0,
+      "lateMoves": 108,
+      "battleAndHireDays": 36,
+      "lastBattleDay": 120
+    },
+    {
+      "seed": 80008,
+      "order": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "alive85": 2,
+      "allAliveHome85": true,
+      "allAliveHomeDays": 36,
+      "lateBattles": 0,
+      "lateCaptures": 0,
+      "lateMoves": 0,
+      "battleAndHireDays": 0,
+      "lastBattleDay": 42
+    },
+    {
+      "seed": 80008,
+      "order": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "alive85": 3,
+      "allAliveHome85": true,
+      "allAliveHomeDays": 25,
+      "lateBattles": 0,
+      "lateCaptures": 0,
+      "lateMoves": 38,
+      "battleAndHireDays": 0,
+      "lastBattleDay": 30
+    },
+    {
+      "seed": 80009,
+      "order": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "alive85": 2,
+      "allAliveHome85": false,
+      "allAliveHomeDays": 0,
+      "lateBattles": 36,
+      "lateCaptures": 0,
+      "lateMoves": 90,
+      "battleAndHireDays": 36,
+      "lastBattleDay": 120
+    },
+    {
+      "seed": 80009,
+      "order": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "alive85": 2,
+      "allAliveHome85": false,
+      "allAliveHomeDays": 0,
+      "lateBattles": 34,
+      "lateCaptures": 2,
+      "lateMoves": 106,
+      "battleAndHireDays": 34,
+      "lastBattleDay": 120
+    },
+    {
+      "seed": 80010,
+      "order": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "alive85": 2,
+      "allAliveHome85": true,
+      "allAliveHomeDays": 36,
+      "lateBattles": 0,
+      "lateCaptures": 0,
+      "lateMoves": 0,
+      "battleAndHireDays": 0,
+      "lastBattleDay": 21
+    },
+    {
+      "seed": 80010,
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "alive85": 2,
+      "allAliveHome85": true,
+      "allAliveHomeDays": 36,
+      "lateBattles": 0,
+      "lateCaptures": 0,
+      "lateMoves": 0,
+      "battleAndHireDays": 0,
+      "lastBattleDay": 15
+    },
+    {
+      "seed": 80010,
+      "order": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "alive85": 2,
+      "allAliveHome85": false,
+      "allAliveHomeDays": 0,
+      "lateBattles": 35,
+      "lateCaptures": 0,
+      "lateMoves": 106,
+      "battleAndHireDays": 35,
+      "lastBattleDay": 120
+    },
+    {
+      "seed": 80010,
+      "order": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "alive85": 2,
+      "allAliveHome85": true,
+      "allAliveHomeDays": 7,
+      "lateBattles": 6,
+      "lateCaptures": 2,
+      "lateMoves": 76,
+      "battleAndHireDays": 3,
+      "lastBattleDay": 118
+    },
+    {
+      "seed": 80010,
+      "order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "alive85": 2,
+      "allAliveHome85": true,
+      "allAliveHomeDays": 36,
+      "lateBattles": 0,
+      "lateCaptures": 0,
+      "lateMoves": 0,
+      "battleAndHireDays": 0,
+      "lastBattleDay": 48
+    },
+    {
+      "seed": 80011,
+      "order": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "alive85": 2,
+      "allAliveHome85": false,
+      "allAliveHomeDays": 0,
+      "lateBattles": 36,
+      "lateCaptures": 0,
+      "lateMoves": 108,
+      "battleAndHireDays": 36,
+      "lastBattleDay": 120
+    },
+    {
+      "seed": 80011,
+      "order": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "alive85": 2,
+      "allAliveHome85": false,
+      "allAliveHomeDays": 0,
+      "lateBattles": 36,
+      "lateCaptures": 1,
+      "lateMoves": 109,
+      "battleAndHireDays": 36,
+      "lastBattleDay": 120
+    },
+    {
+      "seed": 80012,
+      "order": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "alive85": 2,
+      "allAliveHome85": true,
+      "allAliveHomeDays": 36,
+      "lateBattles": 0,
+      "lateCaptures": 0,
+      "lateMoves": 0,
+      "battleAndHireDays": 0,
+      "lastBattleDay": 36
+    }
+  ]
+}

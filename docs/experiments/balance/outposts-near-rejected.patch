@@ -1,0 +1,204 @@
+diff --git a/data/maps/four-outposts.yaml b/data/maps/four-outposts.yaml
+--- a/data/maps/four-outposts.yaml
++++ b/data/maps/four-outposts.yaml
+@@ -36,8 +36,8 @@
+   - "..............................."
+ players:
+   - hero:
+-      x: 3
+-      y: 3
++      x: 4
++      y: 5
+       attack: 1
+       defense: 1
+       army:
+@@ -46,8 +46,8 @@
+     resources: { gold: 12000, wood: 15, ore: 15 }
+   - kind: computer
+     hero:
+-      x: 27
+-      y: 3
++      x: 25
++      y: 4
+       attack: 1
+       defense: 1
+       army:
+@@ -56,8 +56,8 @@
+     resources: { gold: 12000, wood: 15, ore: 15 }
+   - kind: computer
+     hero:
+-      x: 27
+-      y: 27
++      x: 26
++      y: 25
+       attack: 1
+       defense: 1
+       army:
+@@ -66,8 +66,8 @@
+     resources: { gold: 12000, wood: 15, ore: 15 }
+   - kind: computer
+     hero:
+-      x: 3
+-      y: 27
++      x: 5
++      y: 26
+       attack: 1
+       defense: 1
+       army:
+diff --git a/docs/experiments/balance/outposts-near-prototype.md b/docs/experiments/balance/outposts-near-prototype.md
+new file mode 100644
+--- /dev/null
++++ b/docs/experiments/balance/outposts-near-prototype.md
+@@ -0,0 +1,5 @@
++# Опыт: герои на соседней клетке от городов
++
++Только для опытной копии. На карте «Четыре заставы» четыре героя начинают на клетках (4,5), (25,4), (26,25), (5,26), соответственно рядом с городами (5,5), (25,5), (25,25), (5,25). Координаты получены 90-градусным поворотом и занимают свободные клетки. Исходные координаты (3,3), (27,3), (27,27), (3,27). Меняются только стартовые позиции героев; объекты, города, армии, бюджет и порядок прежние. Гипотеза: более быстрый доступ к найму и пополнению способен изменить раннюю асимметрию обороны и захвата шахт; это не предсказывает пользу и меняет человеческую игру.
++
++Сперва тест должен падать на исходной карте и проходить на опытной, сохраняя полное содержание карты и проверку поворотов. Для принятия необходимо проанализировать попарные 24 перестановки и сиды 1–6 и 7–12, отдельно новых и исчезнувших исходов по сроку, среднюю длительность, баланс по очереди и позициям, контроль других карт и прежние регрессии; при заметных регрессиях опыт отвергается. Проверить полные начальные отпечатки с нормализацией изменённых стартовых координат; это не означает идентичности фактических карт. Ранее использованные сиды зависимы, человеческая игра не проверена.
+diff --git a/packages/cli/src/outpostsNearPrototype.test.ts b/packages/cli/src/outpostsNearPrototype.test.ts
+new file mode 100644
+--- /dev/null
++++ b/packages/cli/src/outpostsNearPrototype.test.ts
+@@ -0,0 +1,32 @@
++import { fileURLToPath } from "node:url";
++import { expect, it } from "vitest";
++import { loadMap, loadRivalsMap } from "./files.ts";
++
++it("герои на свободных соседних клетках вокруг городов; всё остальное неизменно", () => {
++  const original = loadMap(fileURLToPath(new URL("./outpostsNearOriginal.yaml", import.meta.url)));
++  const candidate = loadRivalsMap("four-outposts");
++  expect(candidate.players.map(({ hero }) => [hero.x, hero.y])).toEqual([
++    [4, 5],
++    [25, 4],
++    [26, 25],
++    [5, 26],
++  ]);
++  expect({
++    ...candidate,
++    players: candidate.players.map((player, index) => ({
++      ...player,
++      hero: {
++        ...player.hero,
++        x: original.players[index]?.hero.x,
++        y: original.players[index]?.hero.y,
++      },
++    })),
++  }).toEqual(original);
++  for (const [i, player] of candidate.players.entries()) {
++    const next = candidate.players[(i + 1) % 4];
++    expect(next?.hero).toEqual({ ...player.hero, x: 30 - player.hero.y, y: player.hero.x });
++    expect(
++      candidate.objects?.some((object) => object.x === player.hero.x && object.y === player.hero.y),
++    ).toBe(false);
++  }
++});
+diff --git a/packages/cli/src/outpostsNearOriginal.yaml b/packages/cli/src/outpostsNearOriginal.yaml
+new file mode 100644
+--- /dev/null
++++ b/packages/cli/src/outpostsNearOriginal.yaml
+@@ -0,0 +1,105 @@
++# Пробная карта: docs/mechanics/26-trial-maps.md.
++id: four-outposts
++name: Четыре заставы
++daysLimit: 120
++terrain:
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++players:
++  - hero:
++      x: 3
++      y: 3
++      attack: 1
++      defense: 1
++      army:
++        - { creature: militia, count: 20 }
++        - { creature: slinger, count: 8 }
++    resources: { gold: 12000, wood: 15, ore: 15 }
++  - kind: computer
++    hero:
++      x: 27
++      y: 3
++      attack: 1
++      defense: 1
++      army:
++        - { creature: militia, count: 20 }
++        - { creature: slinger, count: 8 }
++    resources: { gold: 12000, wood: 15, ore: 15 }
++  - kind: computer
++    hero:
++      x: 27
++      y: 27
++      attack: 1
++      defense: 1
++      army:
++        - { creature: militia, count: 20 }
++        - { creature: slinger, count: 8 }
++    resources: { gold: 12000, wood: 15, ore: 15 }
++  - kind: computer
++    hero:
++      x: 3
++      y: 27
++      attack: 1
++      defense: 1
++      army:
++        - { creature: militia, count: 20 }
++        - { creature: slinger, count: 8 }
++    resources: { gold: 12000, wood: 15, ore: 15 }
++objects:
++  - { type: town, x: 5, y: 5, buildings: [tavern, fort, militia-yard], owner: 0 }
++  - { type: town, x: 25, y: 5, buildings: [tavern, fort, militia-yard], owner: 1 }
++  - { type: town, x: 25, y: 25, buildings: [tavern, fort, militia-yard], owner: 2 }
++  - { type: town, x: 5, y: 25, buildings: [tavern, fort, militia-yard], owner: 3 }
++  - { type: pile, x: 4, y: 2, resource: gold, amount: 800 }
++  - { type: pile, x: 2, y: 6, resource: wood, amount: 6 }
++  - { type: pile, x: 8, y: 4, resource: ore, amount: 6 }
++  - { type: mine, x: 4, y: 8, kind: gold-mine }
++  - { type: mine, x: 8, y: 2, kind: sawmill }
++  - { type: mine, x: 2, y: 10, kind: ore-pit }
++  - { type: pile, x: 28, y: 4, resource: gold, amount: 800 }
++  - { type: pile, x: 24, y: 2, resource: wood, amount: 6 }
++  - { type: pile, x: 26, y: 8, resource: ore, amount: 6 }
++  - { type: mine, x: 22, y: 4, kind: gold-mine }
++  - { type: mine, x: 28, y: 8, kind: sawmill }
++  - { type: mine, x: 20, y: 2, kind: ore-pit }
++  - { type: pile, x: 26, y: 28, resource: gold, amount: 800 }
++  - { type: pile, x: 28, y: 24, resource: wood, amount: 6 }
++  - { type: pile, x: 22, y: 26, resource: ore, amount: 6 }
++  - { type: mine, x: 26, y: 22, kind: gold-mine }
++  - { type: mine, x: 22, y: 28, kind: sawmill }
++  - { type: mine, x: 28, y: 20, kind: ore-pit }
++  - { type: pile, x: 2, y: 26, resource: gold, amount: 800 }
++  - { type: pile, x: 6, y: 28, resource: wood, amount: 6 }
++  - { type: pile, x: 4, y: 22, resource: ore, amount: 6 }
++  - { type: mine, x: 8, y: 26, kind: gold-mine }
++  - { type: mine, x: 2, y: 22, kind: sawmill }
++  - { type: mine, x: 10, y: 28, kind: ore-pit }

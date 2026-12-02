@@ -23,6 +23,7 @@ import type { Overlay } from "./GameDialogs.tsx";
 import { Hud } from "./Hud.tsx";
 import { ProblemScreen, StartScreen, UnreadableScreen } from "./StartScreens.tsx";
 import { TEXT } from "./texts.ts";
+import { useUpdateSettings } from "./UpdateProvider.tsx";
 
 interface AppProps {
   /** Элемент страницы, в котором Phaser рисует карту. */
@@ -60,6 +61,7 @@ function noSnapshot(): null {
 
 /** Держит партию, сохранение и холст Phaser. */
 export function App({ gameParent, storage }: AppProps) {
+  const { setSettingsOpen } = useUpdateSettings();
   const [phase, setPhase] = useState<Phase>({ kind: "loading" });
   const [overlay, setOverlay] = useState<Overlay>(NO_OVERLAY);
   const [saver, setSaver] = useState<Saver | null>(null);
@@ -176,6 +178,7 @@ export function App({ gameParent, storage }: AppProps) {
   if (phase.kind === "start") {
     return (
       <StartScreen
+        onUpdates={() => setSettingsOpen(true)}
         adapted={phase.adapted}
         confirming={overlay.kind === "confirmNew"}
         onContinue={() => {
@@ -288,6 +291,7 @@ export function App({ gameParent, storage }: AppProps) {
           setTrial(createBattleSession(trialBattle.state, undefined, 0, trialBattle.opening));
         }}
         onDump={exportDump}
+        onUpdates={() => setSettingsOpen(true)}
       />
     </>
   );

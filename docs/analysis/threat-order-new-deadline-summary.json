@@ -1,0 +1,1305 @@
+{
+  "fromDay": 85,
+  "throughDay": 120,
+  "games": [
+    {
+      "mapId": "four-outposts",
+      "seed": 1,
+      "order": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "baseline": {
+        "winner": 1,
+        "day": 53,
+        "byTime": false
+      },
+      "candidate": {
+        "winner": 1,
+        "day": 121,
+        "byTime": true
+      },
+      "firstDifference": {
+        "index": 328,
+        "day": 11,
+        "player": 0,
+        "before": "691e6a0d5e9065f840312d808799287d2d7748686b007f3f5e8f619310dc5b7b",
+        "baselineCommand": {
+          "type": "moveHero",
+          "player": 0,
+          "heroId": "A",
+          "path": [
+            "N",
+            "NW",
+            "NW",
+            "NW",
+            "NW"
+          ]
+        },
+        "candidateCommand": {
+          "type": "moveHero",
+          "player": 0,
+          "heroId": "A",
+          "path": [
+            "SE",
+            "SE",
+            "SE",
+            "SE"
+          ]
+        }
+      },
+      "late": {
+        "battles": 33,
+        "heroBattles": 33,
+        "fieldBattles": 32,
+        "hires": 33,
+        "captures": 2,
+        "daysWithBattle": 33,
+        "repeatingVictoryAndRehire": [
+          {
+            "participants": [
+              1,
+              3,
+              "H3"
+            ],
+            "days": [
+              85,
+              87,
+              89,
+              91,
+              92,
+              93,
+              94,
+              95,
+              96,
+              97,
+              98,
+              99,
+              100,
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              118,
+              119,
+              120
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "mapId": "four-outposts",
+      "seed": 11,
+      "order": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "baseline": {
+        "winner": 3,
+        "day": 63,
+        "byTime": false
+      },
+      "candidate": {
+        "winner": 1,
+        "day": 121,
+        "byTime": true
+      },
+      "firstDifference": {
+        "index": 313,
+        "day": 15,
+        "player": 1,
+        "before": "1e6db1c18b86692891abd7cc7689b7f3eab2c16e794c003f0782faa26a5d2c6b",
+        "baselineCommand": {
+          "type": "moveHero",
+          "player": 1,
+          "heroId": "B",
+          "path": [
+            "E",
+            "E",
+            "E",
+            "E",
+            "NE",
+            "NE",
+            "NE",
+            "NE"
+          ]
+        },
+        "candidateCommand": {
+          "type": "moveHero",
+          "player": 1,
+          "heroId": "B",
+          "path": [
+            "N",
+            "N",
+            "N",
+            "N",
+            "NW"
+          ]
+        }
+      },
+      "late": {
+        "battles": 22,
+        "heroBattles": 22,
+        "fieldBattles": 18,
+        "hires": 22,
+        "captures": 3,
+        "daysWithBattle": 22,
+        "repeatingVictoryAndRehire": [
+          {
+            "participants": [
+              1,
+              2,
+              "H2"
+            ],
+            "days": [
+              99,
+              100,
+              101,
+              102,
+              104,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              118,
+              119,
+              120
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "mapId": "four-outposts",
+      "seed": 12,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "baseline": {
+        "winner": 2,
+        "day": 91,
+        "byTime": false
+      },
+      "candidate": {
+        "winner": 2,
+        "day": 121,
+        "byTime": true
+      },
+      "firstDifference": {
+        "index": 250,
+        "day": 9,
+        "player": 1,
+        "before": "38d89f4ecb6ea24db292c887af512e7e83e36a6c99e5e1cb850b042208494199",
+        "baselineCommand": {
+          "type": "moveHero",
+          "player": 1,
+          "heroId": "B",
+          "path": [
+            "W",
+            "SW",
+            "S",
+            "SW",
+            "SW",
+            "SW",
+            "SW"
+          ]
+        },
+        "candidateCommand": {
+          "type": "moveHero",
+          "player": 1,
+          "heroId": "B",
+          "path": [
+            "SW"
+          ]
+        }
+      },
+      "late": {
+        "battles": 0,
+        "heroBattles": 0,
+        "fieldBattles": 0,
+        "hires": 0,
+        "captures": 0,
+        "daysWithBattle": 0,
+        "repeatingVictoryAndRehire": []
+      }
+    },
+    {
+      "mapId": "four-outposts",
+      "seed": 2,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "baseline": {
+        "winner": 2,
+        "day": 42,
+        "byTime": false
+      },
+      "candidate": {
+        "winner": 0,
+        "day": 121,
+        "byTime": true
+      },
+      "firstDifference": {
+        "index": 239,
+        "day": 9,
+        "player": 0,
+        "before": "c2e9e6976803829f1d6b12111dd8a1a86009bc2d3be88d009130eb197e8097b8",
+        "baselineCommand": {
+          "type": "endTurn",
+          "player": 0
+        },
+        "candidateCommand": {
+          "type": "moveHero",
+          "player": 0,
+          "heroId": "A",
+          "path": [
+            "S",
+            "S",
+            "S",
+            "S",
+            "S",
+            "S",
+            "S",
+            "S"
+          ]
+        }
+      },
+      "late": {
+        "battles": 36,
+        "heroBattles": 36,
+        "fieldBattles": 36,
+        "hires": 36,
+        "captures": 0,
+        "daysWithBattle": 36,
+        "repeatingVictoryAndRehire": [
+          {
+            "participants": [
+              0,
+              2,
+              "H2"
+            ],
+            "days": [
+              85,
+              86,
+              87,
+              88,
+              89,
+              90,
+              91,
+              92,
+              93,
+              94,
+              95,
+              96,
+              97,
+              98,
+              99,
+              100,
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              118,
+              119,
+              120
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "mapId": "four-outposts",
+      "seed": 2,
+      "order": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "baseline": {
+        "winner": 0,
+        "day": 46,
+        "byTime": false
+      },
+      "candidate": {
+        "winner": 1,
+        "day": 121,
+        "byTime": true
+      },
+      "firstDifference": {
+        "index": 271,
+        "day": 10,
+        "player": 2,
+        "before": "51e863bd03de29d605c84f21e6e6e13bf42d81401d615943cc407f8ba24a7ea6",
+        "baselineCommand": {
+          "type": "endTurn",
+          "player": 2
+        },
+        "candidateCommand": {
+          "type": "moveHero",
+          "player": 2,
+          "heroId": "H2",
+          "path": [
+            "SE",
+            "SE",
+            "S"
+          ]
+        }
+      },
+      "late": {
+        "battles": 32,
+        "heroBattles": 32,
+        "fieldBattles": 32,
+        "hires": 32,
+        "captures": 0,
+        "daysWithBattle": 32,
+        "repeatingVictoryAndRehire": [
+          {
+            "participants": [
+              1,
+              2,
+              "H2"
+            ],
+            "days": [
+              85,
+              86,
+              87,
+              88,
+              89,
+              90,
+              91,
+              92,
+              97,
+              98,
+              99,
+              100,
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              118,
+              119,
+              120
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "mapId": "four-outposts",
+      "seed": 2,
+      "order": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "baseline": {
+        "winner": 2,
+        "day": 104,
+        "byTime": false
+      },
+      "candidate": {
+        "winner": 0,
+        "day": 121,
+        "byTime": true
+      },
+      "firstDifference": {
+        "index": 388,
+        "day": 11,
+        "player": 2,
+        "before": "8a748cb26547cd225f09a5090824b8e02f3df79dded581eae6d7c75e87c46d44",
+        "baselineCommand": {
+          "type": "moveHero",
+          "player": 2,
+          "heroId": "H2",
+          "path": [
+            "N",
+            "N",
+            "NE"
+          ]
+        },
+        "candidateCommand": {
+          "type": "moveHero",
+          "player": 2,
+          "heroId": "H2",
+          "path": [
+            "SE",
+            "SE",
+            "SE",
+            "SE",
+            "S",
+            "S",
+            "S",
+            "S"
+          ]
+        }
+      },
+      "late": {
+        "battles": 35,
+        "heroBattles": 35,
+        "fieldBattles": 35,
+        "hires": 35,
+        "captures": 0,
+        "daysWithBattle": 35,
+        "repeatingVictoryAndRehire": [
+          {
+            "participants": [
+              0,
+              1,
+              "B"
+            ],
+            "days": [
+              85,
+              86,
+              87,
+              88,
+              89,
+              90,
+              91,
+              92,
+              93,
+              94,
+              95,
+              96,
+              97,
+              98,
+              99,
+              100,
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              115,
+              116,
+              117,
+              118,
+              119,
+              120
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "mapId": "four-outposts",
+      "seed": 2,
+      "order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "baseline": {
+        "winner": 1,
+        "day": 38,
+        "byTime": false
+      },
+      "candidate": {
+        "winner": 1,
+        "day": 121,
+        "byTime": true
+      },
+      "firstDifference": {
+        "index": 731,
+        "day": 29,
+        "player": 2,
+        "before": "9e749ca2603cc12e2afa45994f584cce9d2632425826d93a76d922dac0686698",
+        "baselineCommand": {
+          "type": "moveHero",
+          "player": 2,
+          "heroId": "H2",
+          "path": [
+            "E",
+            "SE",
+            "SE"
+          ]
+        },
+        "candidateCommand": {
+          "type": "moveHero",
+          "player": 2,
+          "heroId": "H2",
+          "path": [
+            "SW",
+            "SW",
+            "W",
+            "W",
+            "W",
+            "W",
+            "W"
+          ]
+        }
+      },
+      "late": {
+        "battles": 35,
+        "heroBattles": 35,
+        "fieldBattles": 35,
+        "hires": 35,
+        "captures": 0,
+        "daysWithBattle": 35,
+        "repeatingVictoryAndRehire": [
+          {
+            "participants": [
+              1,
+              2,
+              "H2"
+            ],
+            "days": [
+              85,
+              86,
+              87,
+              88,
+              89,
+              90,
+              91,
+              92,
+              94,
+              95,
+              96,
+              97,
+              98,
+              99,
+              100,
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              118,
+              119,
+              120
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "mapId": "four-outposts",
+      "seed": 3,
+      "order": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "baseline": {
+        "winner": 3,
+        "day": 48,
+        "byTime": false
+      },
+      "candidate": {
+        "winner": 1,
+        "day": 121,
+        "byTime": true
+      },
+      "firstDifference": {
+        "index": 274,
+        "day": 10,
+        "player": 2,
+        "before": "b7a88a9ae02574809ea6bd6369dc7337c18e584ca2c45650ea5dc0bcbbb9686d",
+        "baselineCommand": {
+          "type": "endTurn",
+          "player": 2
+        },
+        "candidateCommand": {
+          "type": "moveHero",
+          "player": 2,
+          "heroId": "H2",
+          "path": [
+            "NE",
+            "NE",
+            "E"
+          ]
+        }
+      },
+      "late": {
+        "battles": 0,
+        "heroBattles": 0,
+        "fieldBattles": 0,
+        "hires": 0,
+        "captures": 0,
+        "daysWithBattle": 0,
+        "repeatingVictoryAndRehire": []
+      }
+    },
+    {
+      "mapId": "four-outposts",
+      "seed": 5,
+      "order": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "baseline": {
+        "winner": 3,
+        "day": 26,
+        "byTime": false
+      },
+      "candidate": {
+        "winner": 0,
+        "day": 121,
+        "byTime": true
+      },
+      "firstDifference": {
+        "index": 320,
+        "day": 15,
+        "player": 1,
+        "before": "1458ee174d4de7542a491b27b440eba8f7db07ad0e6ecb242af54aa986d091a5",
+        "baselineCommand": {
+          "type": "moveHero",
+          "player": 1,
+          "heroId": "B",
+          "path": [
+            "S",
+            "S",
+            "S",
+            "S",
+            "SE",
+            "SE",
+            "SE",
+            "SE"
+          ]
+        },
+        "candidateCommand": {
+          "type": "moveHero",
+          "player": 1,
+          "heroId": "B",
+          "path": [
+            "NE",
+            "E",
+            "E",
+            "E",
+            "E"
+          ]
+        }
+      },
+      "late": {
+        "battles": 36,
+        "heroBattles": 36,
+        "fieldBattles": 36,
+        "hires": 36,
+        "captures": 0,
+        "daysWithBattle": 36,
+        "repeatingVictoryAndRehire": [
+          {
+            "participants": [
+              0,
+              1,
+              "B"
+            ],
+            "days": [
+              85,
+              86,
+              87,
+              88,
+              89,
+              90,
+              91,
+              92,
+              93,
+              94,
+              95,
+              96,
+              97,
+              98,
+              99,
+              100,
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              118,
+              119,
+              120
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "mapId": "four-outposts",
+      "seed": 6,
+      "order": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "baseline": {
+        "winner": 0,
+        "day": 66,
+        "byTime": false
+      },
+      "candidate": {
+        "winner": 1,
+        "day": 121,
+        "byTime": true
+      },
+      "firstDifference": {
+        "index": 264,
+        "day": 10,
+        "player": 2,
+        "before": "8ed98e71bb449b796da4a7cb49d011f5ec738908363677048f24322abce22d99",
+        "baselineCommand": {
+          "type": "moveHero",
+          "player": 2,
+          "heroId": "H2",
+          "path": [
+            "S",
+            "S"
+          ]
+        },
+        "candidateCommand": {
+          "type": "moveHero",
+          "player": 2,
+          "heroId": "H2",
+          "path": [
+            "W",
+            "W",
+            "NW"
+          ]
+        }
+      },
+      "late": {
+        "battles": 36,
+        "heroBattles": 36,
+        "fieldBattles": 36,
+        "hires": 36,
+        "captures": 0,
+        "daysWithBattle": 36,
+        "repeatingVictoryAndRehire": [
+          {
+            "participants": [
+              1,
+              3,
+              "H3"
+            ],
+            "days": [
+              85,
+              86,
+              87,
+              88,
+              89,
+              90,
+              91,
+              92,
+              93,
+              94,
+              95,
+              96,
+              97,
+              98,
+              99,
+              100,
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              118,
+              119,
+              120
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "mapId": "four-outposts",
+      "seed": 6,
+      "order": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "baseline": {
+        "winner": 2,
+        "day": 57,
+        "byTime": false
+      },
+      "candidate": {
+        "winner": 0,
+        "day": 121,
+        "byTime": true
+      },
+      "firstDifference": {
+        "index": 458,
+        "day": 13,
+        "player": 0,
+        "before": "5656674aab01de1bc385e41fe57ae07a89b5bf06067e398f140c6a760df8f7b3",
+        "baselineCommand": {
+          "type": "moveHero",
+          "player": 0,
+          "heroId": "A",
+          "path": [
+            "W",
+            "SW",
+            "SW",
+            "SW",
+            "SW",
+            "SW",
+            "SW"
+          ]
+        },
+        "candidateCommand": {
+          "type": "moveHero",
+          "player": 0,
+          "heroId": "A",
+          "path": [
+            "E",
+            "E",
+            "E",
+            "E",
+            "E",
+            "SE",
+            "SE"
+          ]
+        }
+      },
+      "late": {
+        "battles": 36,
+        "heroBattles": 36,
+        "fieldBattles": 36,
+        "hires": 36,
+        "captures": 0,
+        "daysWithBattle": 36,
+        "repeatingVictoryAndRehire": [
+          {
+            "participants": [
+              0,
+              1,
+              "B"
+            ],
+            "days": [
+              85,
+              86,
+              87,
+              88,
+              89,
+              90,
+              91,
+              92,
+              93,
+              94,
+              95,
+              96,
+              97,
+              98,
+              99,
+              100,
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              118,
+              119,
+              120
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "mapId": "four-outposts",
+      "seed": 7,
+      "order": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "baseline": {
+        "winner": 1,
+        "day": 63,
+        "byTime": false
+      },
+      "candidate": {
+        "winner": 3,
+        "day": 121,
+        "byTime": true
+      },
+      "firstDifference": {
+        "index": 270,
+        "day": 10,
+        "player": 2,
+        "before": "8e619b262be9802cee07c2b1c41566b273da854b317c7632575c7203766ed7b7",
+        "baselineCommand": {
+          "type": "endTurn",
+          "player": 2
+        },
+        "candidateCommand": {
+          "type": "moveHero",
+          "player": 2,
+          "heroId": "H2",
+          "path": [
+            "SE",
+            "SE",
+            "S"
+          ]
+        }
+      },
+      "late": {
+        "battles": 0,
+        "heroBattles": 0,
+        "fieldBattles": 0,
+        "hires": 0,
+        "captures": 0,
+        "daysWithBattle": 0,
+        "repeatingVictoryAndRehire": []
+      }
+    },
+    {
+      "mapId": "four-outposts",
+      "seed": 9,
+      "order": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "baseline": {
+        "winner": 3,
+        "day": 31,
+        "byTime": false
+      },
+      "candidate": {
+        "winner": 0,
+        "day": 121,
+        "byTime": true
+      },
+      "firstDifference": {
+        "index": 318,
+        "day": 15,
+        "player": 1,
+        "before": "73b2c05c66c65fad884f707431dff86e1993c18d17a387c29352d532a9213857",
+        "baselineCommand": {
+          "type": "moveHero",
+          "player": 1,
+          "heroId": "B",
+          "path": [
+            "E",
+            "E",
+            "E",
+            "E",
+            "NE",
+            "NE",
+            "NE",
+            "NE"
+          ]
+        },
+        "candidateCommand": {
+          "type": "moveHero",
+          "player": 1,
+          "heroId": "B",
+          "path": [
+            "N",
+            "N",
+            "N",
+            "N",
+            "NW"
+          ]
+        }
+      },
+      "late": {
+        "battles": 36,
+        "heroBattles": 36,
+        "fieldBattles": 36,
+        "hires": 36,
+        "captures": 0,
+        "daysWithBattle": 36,
+        "repeatingVictoryAndRehire": [
+          {
+            "participants": [
+              0,
+              1,
+              "B"
+            ],
+            "days": [
+              85,
+              86,
+              87,
+              88,
+              89,
+              90,
+              91,
+              92,
+              93,
+              94,
+              95,
+              96,
+              97,
+              98,
+              99,
+              100,
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              118,
+              119,
+              120
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "mapId": "four-outposts",
+      "seed": 9,
+      "order": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "baseline": {
+        "winner": 2,
+        "day": 85,
+        "byTime": false
+      },
+      "candidate": {
+        "winner": 2,
+        "day": 121,
+        "byTime": true
+      },
+      "firstDifference": {
+        "index": 376,
+        "day": 13,
+        "player": 2,
+        "before": "5d672e90fcf23c9e9950d21e9b810284032c82fad9664039a24799cb1e2aa5d9",
+        "baselineCommand": {
+          "type": "endTurn",
+          "player": 2
+        },
+        "candidateCommand": {
+          "type": "moveHero",
+          "player": 2,
+          "heroId": "H2",
+          "path": [
+            "N",
+            "NW",
+            "NW"
+          ]
+        }
+      },
+      "late": {
+        "battles": 0,
+        "heroBattles": 0,
+        "fieldBattles": 0,
+        "hires": 0,
+        "captures": 0,
+        "daysWithBattle": 0,
+        "repeatingVictoryAndRehire": []
+      }
+    },
+    {
+      "mapId": "three-frontiers",
+      "seed": 4,
+      "order": [
+        2,
+        0,
+        1
+      ],
+      "baseline": {
+        "winner": 0,
+        "day": 73,
+        "byTime": false
+      },
+      "candidate": {
+        "winner": 0,
+        "day": 121,
+        "byTime": true
+      },
+      "firstDifference": {
+        "index": 359,
+        "day": 19,
+        "player": 0,
+        "before": "1742ce2111e9fc34fba9e196e7c7a4c67a1c72ede15e748de4eba7532b9bab42",
+        "baselineCommand": {
+          "type": "moveHero",
+          "player": 0,
+          "heroId": "A",
+          "path": [
+            "E",
+            "E",
+            "E",
+            "E",
+            "E",
+            "E",
+            "E",
+            "SE",
+            "E"
+          ]
+        },
+        "candidateCommand": {
+          "type": "moveHero",
+          "player": 0,
+          "heroId": "A",
+          "path": [
+            "E",
+            "E",
+            "E",
+            "E",
+            "E",
+            "E",
+            "E",
+            "E"
+          ]
+        }
+      },
+      "late": {
+        "battles": 3,
+        "heroBattles": 3,
+        "fieldBattles": 2,
+        "hires": 3,
+        "captures": 0,
+        "daysWithBattle": 3,
+        "repeatingVictoryAndRehire": [
+          {
+            "participants": [
+              0,
+              2,
+              "H2"
+            ],
+            "days": [
+              118,
+              120
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

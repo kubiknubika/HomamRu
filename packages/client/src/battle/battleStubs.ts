@@ -1,9 +1,10 @@
 /**
  * Заглушки боя (догма 14): поле и отряды рисуются кодом.
- * Настоящие картинки появятся позже и будут искаться по идентификатору существа.
+ * При наличии картинки она выбирается по точному идентификатору существа.
  */
 import type { StackState } from "@homamru/core";
 import type * as Phaser from "phaser";
+import { battleAssetKey } from "./battleAssets.ts";
 
 export const FIELD_LINE_COLOR = 0x23361a;
 
@@ -64,6 +65,7 @@ const FONT = "system-ui, sans-serif";
 export interface StackStub {
   readonly container: Phaser.GameObjects.Container;
   readonly count: Phaser.GameObjects.Text;
+  readonly side: 0 | 1;
   /** Метки заклинаний на отряде: полезного и вредного. */
   readonly good: Phaser.GameObjects.Arc;
   readonly bad: Phaser.GameObjects.Arc;
@@ -74,6 +76,8 @@ export interface StackStub {
  * у стрелка — жёлтый треугольник.
  */
 export function createStackStub(scene: Phaser.Scene, stack: StackState, size: number): StackStub {
+  const key = battleAssetKey("units", stack.creature.id);
+  const illustrated = scene.textures.exists(key);
   const circle = scene.add.circle(0, -size * 0.1, size * 0.36, SIDE_COLORS[stack.side]);
   circle.setStrokeStyle(2, 0x000000, 0.5);
   const letter = scene.add
@@ -85,16 +89,26 @@ export function createStackStub(scene: Phaser.Scene, stack: StackState, size: nu
     })
     .setOrigin(0.5);
   const count = scene.add
-    .text(0, size * 0.3, String(stack.count), {
+    .text(0, size * 0.3, `${stack.side + 1}: ${stack.count}`, {
       fontFamily: FONT,
       fontSize: `${Math.max(11, Math.round(size * 0.3))}px`,
       fontStyle: "bold",
       color: "#ffffff",
-      backgroundColor: "#14171c",
+      backgroundColor: stack.side === 0 ? "#74231e" : "#193f79",
       padding: { x: 3, y: 0 },
     })
     .setOrigin(0.5);
-  const parts: Phaser.GameObjects.GameObject[] = [circle, letter, count];
+  const parts: Phaser.GameObjects.GameObject[] = [circle];
+  if (illustrated) {
+    const image = scene.add.image(0, -size * 0.1, key).setDisplaySize(size, size);
+    image.setFlipX(stack.side === 1);
+    parts.push(image);
+  } else {
+    parts.push(letter);
+  }
+  // Убираем неиспользуемый текст из списка отображения Phaser.
+  if (illustrated) letter.destroy();
+  parts.push(count);
   if (stack.creature.shots > 0) {
     // Стрелок помечен жёлтым треугольником-«наконечником» справа сверху.
     const tip = size * 0.16;
@@ -120,7 +134,7 @@ export function createStackStub(scene: Phaser.Scene, stack: StackState, size: nu
     mark.setStrokeStyle(1.5, 0x000000, 0.8).setVisible(false);
   }
   parts.push(good, bad);
-  return { container: scene.add.container(0, 0, parts), count, good, bad };
+  return { container: scene.add.container(0, 0, parts), count, side: stack.side, good, bad };
 }
 
 /** Всплывающее число урона над целью. */

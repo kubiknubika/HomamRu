@@ -1,0 +1,25 @@
+{
+  "initialFingerprint": "70537385e0bc49ea4ac9832122fa8245faafc426851b683bd395faf4b8ed4003",
+  "requestedTurns": 4,
+  "forcedDays": [
+    9,
+    10,
+    11,
+    12
+  ],
+  "completed": true,
+  "result": {
+    "winner": 1,
+    "day": 121,
+    "byTime": true
+  },
+  "firstTownLoss": {
+    "day": 13,
+    "type": "townCaptured",
+    "townId": "o1",
+    "owner": 3,
+    "previousOwner": 0,
+    "fought": false
+  },
+  "finalFingerprint": "6abb4d3816118d44dea0fcb6c64c8e1d9cd56d74545e4d9563e8693efb57b3ac"
+}

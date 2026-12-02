@@ -53,7 +53,7 @@ export function readFate(
   return { eliminated, townlessDays: counting ? saved7 : null };
 }
 
-/** Итог партии: победитель — только тот, кто не выбыл, и только на карте для нескольких. */
+/** Победитель не выбыл; одиночная победа допустима только после срока карты. */
 export function readOutcome(
   loose: LooseState,
   fates: readonly Fate[],
@@ -62,6 +62,9 @@ export function readOutcome(
     return { outcome: loose.outcome, winner: DEFAULTS.winner };
   }
   const { winner } = loose;
-  const valid = winner !== null && fates.length > 1 && fates[winner]?.eliminated === false;
+  const limit = loose.map.daysLimit;
+  const soloVictory = fates.length === 1 && limit !== undefined && loose.day > limit;
+  const valid =
+    winner !== null && (fates.length > 1 || soloVictory) && fates[winner]?.eliminated === false;
   return valid ? { outcome: "victory", winner } : { outcome: DEFAULTS.outcome, winner: null };
 }

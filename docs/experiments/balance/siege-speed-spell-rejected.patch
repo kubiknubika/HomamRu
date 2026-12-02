@@ -1,0 +1,21 @@
+--- a/packages/core/src/battle/aiSpells.ts
++++ b/packages/core/src/battle/aiSpells.ts
+@@ -3,6 +3,7 @@
+  * Спецификация: docs/mechanics/63-opponent-magic.md.
+  */
+ import type { SpellDefinition, SpellEffect } from "../spells.ts";
++import { nearestEnemy } from "./aiMoves.ts";
+ import { bestAreaCast, HEALTH } from "./aiArea.ts";
+ import { controlWorth, immunityWorth, isMelee, strikeOf, strongest } from "./aiControl.ts";
+ import { bestFieldCast } from "./aiField.ts";
+@@ -100,7 +101,9 @@
+ 
+ /** Отряд ближнего боя, ещё не дошедший до врага. */
+ function approaching(state: BattleState, stack: StackState): boolean {
+-  return isMelee(stack) && !hasAdjacentEnemy(state, stack);
++  return isMelee(stack) && !hasAdjacentEnemy(state, stack) &&
++    (state.siege === null || stack.creature.flying ||
++      nearestEnemy(state, stack, state.stacks.filter((foe) => foe.side !== stack.side && isAlive(foe) && !isMachine(foe)), true) !== undefined);
+ }
+ 
+ /** Наибольший урон, который герой стороны может нанести заклинанием школы `school`. */

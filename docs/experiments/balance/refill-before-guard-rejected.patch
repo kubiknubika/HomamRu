@@ -1,0 +1,30 @@
+--- a/packages/core/src/opponent.ts
++++ b/packages/core/src/opponent.ts
+@@ -4,6 +4,7 @@
+  * Спецификация: docs/mechanics/42-opponent.md.
+  */
+ import { guardBattleCommand } from "./battleAuto.ts";
++import { applyCommand } from "./commands.ts";
+ import { guardWatching } from "./guards.ts";
+ import { movementFor } from "./heroIds.ts";
+ import { heroChoosingSkill } from "./hero.ts";
+@@ -291,9 +292,17 @@
+     hero,
+     state.objects.filter((object) => isFree(state, hero, object)),
+   );
+-  const attack =
+-    freePath(state, hero, free) ?? (free.length === 0 ? attackPath(state, hero) : undefined);
++  const freeTarget = freePath(state, hero, free);
++  const attack = freeTarget ?? (free.length === 0 ? attackPath(state, hero) : undefined);
+   if (attack !== undefined) {
++    if (freeTarget === undefined) {
++      const steps = attack.steps.slice(0, attack.stepsToday);
++      const simulated = applyCommand(state, { type: "moveHero", player: hero.owner, heroId: hero.id, path: steps });
++      if (simulated.ok && simulated.state.battle?.guardId != null) {
++        const town = nearest(pathsTo(state, hero, townsOf(state, hero.owner).filter(t => armyValue(state, t.garrison) * 100 >= armyValue(state, hero.army) * 40)));
++        if (town !== undefined) return town.path;
++      }
++    }
+     return attack;
+   }
+   // За пополнением: в ближайший свой город; в городе — ждать.

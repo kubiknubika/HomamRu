@@ -1,0 +1,1 @@
+{"command":{"type":"moveHero","player":1,"heroId":"B","path":["W","W","W","W","W","W","W","W","W","W"]},"winner":1,"day":91,"byTime":false,"battles":2,"hires":1,"captures":[{"day":89,"townId":"o3","owner":0,"previousOwner":1},{"day":89,"townId":"o3","owner":1,"previousOwner":0},{"day":91,"townId":"o2","owner":1,"previousOwner":0}]}

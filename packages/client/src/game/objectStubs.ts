@@ -6,6 +6,7 @@ import { MINE_INCOME } from "@homamru/core";
 import type { ObjectState } from "@homamru/core";
 import type * as Phaser from "phaser";
 import { TILE } from "./geometry.ts";
+import { objectAsset } from "./mapAssets.ts";
 import { playerColor } from "./stubs.ts";
 
 /**
@@ -112,6 +113,23 @@ export function createObjectStub(
   object: ObjectState,
   creatureName: string,
 ): Phaser.GameObjects.Container {
+  const key = objectAsset(object);
+  if (scene.textures.exists(key)) {
+    const image = scene.add.image(0, 0, key).setDisplaySize(TILE, TILE);
+    if ((object.type === "town" || object.type === "mine") && object.owner !== null) {
+      const badge = scene.add
+        .circle(TILE * 0.31, -TILE * 0.3, TILE * 0.16, playerColor(object.owner))
+        .setStrokeStyle(2, TOWN_OUTLINE_COLOR);
+      const label = scene.add
+        .text(TILE * 0.31, -TILE * 0.3, String(object.owner + 1), {
+          ...LETTER_STYLE,
+          fontSize: `${TILE * 0.22}px`,
+        })
+        .setOrigin(0.5);
+      return scene.add.container(0, 0, [image, badge, label]);
+    }
+    return scene.add.container(0, 0, [image]);
+  }
   if (object.type === "pile") {
     return scene.add.container(0, 0, pileParts(scene, RESOURCE_COLORS[object.resource]));
   }

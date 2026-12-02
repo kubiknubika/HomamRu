@@ -1,0 +1,333 @@
+{
+  "mapId": "four-outposts",
+  "firstSeed": 7,
+  "seedCount": 6,
+  "baseline": {
+    "games": 144,
+    "winsByOrder": [
+      40,
+      22,
+      31,
+      51
+    ],
+    "winsBySide": [
+      41,
+      32,
+      34,
+      37
+    ],
+    "winsByOrderAndSide": [
+      [
+        14,
+        10,
+        5,
+        11
+      ],
+      [
+        5,
+        6,
+        6,
+        5
+      ],
+      [
+        8,
+        6,
+        11,
+        6
+      ],
+      [
+        14,
+        10,
+        12,
+        15
+      ]
+    ],
+    "byTime": 14,
+    "meanDay": 61.90972222222222,
+    "medianDay": 49,
+    "p95Day": 121,
+    "orderSpreadPercentagePoints": 20.13888888888889
+  },
+  "candidate": {
+    "games": 144,
+    "winsByOrder": [
+      41,
+      17,
+      32,
+      54
+    ],
+    "winsBySide": [
+      43,
+      30,
+      36,
+      35
+    ],
+    "winsByOrderAndSide": [
+      [
+        14,
+        9,
+        7,
+        11
+      ],
+      [
+        4,
+        4,
+        5,
+        4
+      ],
+      [
+        9,
+        6,
+        11,
+        6
+      ],
+      [
+        16,
+        11,
+        13,
+        14
+      ]
+    ],
+    "byTime": 17,
+    "meanDay": 63.548611111111114,
+    "medianDay": 52.5,
+    "p95Day": 121,
+    "orderSpreadPercentagePoints": 25.694444444444443
+  },
+  "newDeadlines": [
+    {
+      "seed": 7,
+      "order": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "baseDay": 44,
+      "candidateDay": 121
+    },
+    {
+      "seed": 9,
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "baseDay": 100,
+      "candidateDay": 121
+    },
+    {
+      "seed": 9,
+      "order": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "baseDay": 59,
+      "candidateDay": 121
+    },
+    {
+      "seed": 9,
+      "order": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "baseDay": 45,
+      "candidateDay": 121
+    },
+    {
+      "seed": 10,
+      "order": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "baseDay": 73,
+      "candidateDay": 121
+    },
+    {
+      "seed": 11,
+      "order": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "baseDay": 95,
+      "candidateDay": 121
+    },
+    {
+      "seed": 11,
+      "order": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "baseDay": 50,
+      "candidateDay": 121
+    },
+    {
+      "seed": 11,
+      "order": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "baseDay": 98,
+      "candidateDay": 121
+    },
+    {
+      "seed": 11,
+      "order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "baseDay": 40,
+      "candidateDay": 121
+    },
+    {
+      "seed": 12,
+      "order": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "baseDay": 98,
+      "candidateDay": 121
+    },
+    {
+      "seed": 12,
+      "order": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "baseDay": 27,
+      "candidateDay": 121
+    },
+    {
+      "seed": 12,
+      "order": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "baseDay": 101,
+      "candidateDay": 121
+    }
+  ],
+  "removedDeadlines": [
+    {
+      "seed": 7,
+      "order": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "baseDay": 121,
+      "candidateDay": 83
+    },
+    {
+      "seed": 8,
+      "order": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "baseDay": 121,
+      "candidateDay": 93
+    },
+    {
+      "seed": 8,
+      "order": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "baseDay": 121,
+      "candidateDay": 73
+    },
+    {
+      "seed": 10,
+      "order": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "baseDay": 121,
+      "candidateDay": 114
+    },
+    {
+      "seed": 10,
+      "order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "baseDay": 121,
+      "candidateDay": 98
+    },
+    {
+      "seed": 12,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "baseDay": 121,
+      "candidateDay": 80
+    },
+    {
+      "seed": 12,
+      "order": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "baseDay": 121,
+      "candidateDay": 38
+    },
+    {
+      "seed": 12,
+      "order": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "baseDay": 121,
+      "candidateDay": 40
+    },
+    {
+      "seed": 12,
+      "order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "baseDay": 121,
+      "candidateDay": 102
+    }
+  ],
+  "changedWinners": 17
+}

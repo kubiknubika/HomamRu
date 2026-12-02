@@ -1,0 +1,67 @@
+--- a/packages/core/src/opponent.ts
++++ b/packages/core/src/opponent.ts
+@@ -9,7 +9,7 @@
+ import { heroChoosingSkill } from "./hero.ts";
+ import { BOOK_PRICE, learnableSpells } from "./magic.ts";
+ import { armyValue } from "./army.ts";
+-import { heroStrength, townUnder, weeklySafe } from "./opponentRisk.ts";
++import { heroStrength, immediateSafe, townUnder, weeklySafe } from "./opponentRisk.ts";
+ import { accepted, townCommand, townsOf } from "./opponentTown.ts";
+ import { findOpponentPath } from "./pathfinding.ts";
+ import type { PathResult } from "./pathfinding.ts";
+@@ -231,7 +231,7 @@
+   targets: readonly CellTarget[],
+ ): FoundPath | undefined {
+   const scored = targets
+-    .filter((target) => weeklySafe(state, hero, target.path))
++    .filter((target) => weeklySafe(state, hero, target.path) && immediateSafe(state, hero, target.path))
+     .map((target) => {
+       const hash = targetHash(state, target.cell);
+       return { target, hash };
+@@ -296,7 +296,7 @@
+     return undefined;
+   }
+   const home = nearest(pathsTo(state, hero, townsOf(state, hero.owner)))?.path;
+-  return home !== undefined && weeklySafe(state, hero, home) ? home : undefined;
++  return home !== undefined && weeklySafe(state, hero, home) && immediateSafe(state, hero, home) ? home : undefined;
+ }
+ 
+ /** Команда герою: пройти сегодняшнюю часть пути к цели. */
+--- a/packages/core/src/opponentRisk.ts
++++ b/packages/core/src/opponentRisk.ts
+@@ -4,6 +4,7 @@
+ import { movementFor } from "./heroIds.ts";
+ import { townsOf } from "./opponentTown.ts";
+ import { findOpponentPath } from "./pathfinding.ts";
++import { firstPlayer } from "./players.ts";
+ import { calendarOf } from "./time.ts";
+ import { startTownDay } from "./town.ts";
+ import type { PathResult } from "./pathfinding.ts";
+@@ -85,5 +86,27 @@
+     };
+     const enemyPath = findOpponentPath(projected, enemy.id, moved);
+     return enemyPath.found && enemyPath.days === 1;
++  });
++}
++
++/** Опасен ли доступный свободный путь в конце хода для героя. */
++export function immediateSafe(state: GameState, hero: HeroState, path: Extract<PathResult, { found: true }>): boolean {
++  const mine = heroStrength(state, hero);
++  const enemies = state.heroes.filter((enemy) => enemy.owner !== hero.owner && heroStrength(state, enemy) * 100 >= mine * state.opponent.advantagePercent);
++  if (enemies.length === 0) return true;
++  const steps = path.steps.slice(0, path.stepsToday);
++  if (steps.length === 0) return true;
++  const result = applyCommand(state, { type: "moveHero", player: hero.owner, heroId: hero.id, path: steps });
++  if (!result.ok || result.state.battle !== null) return true;
++  const after = result.state;
++  const moved = after.heroes.find((candidate) => candidate.id === hero.id);
++  if (moved === undefined) return true;
++  return !enemies.some((enemy) => {
++    const projected = firstPlayer(state) === hero.owner ? after : {
++      ...after,
++      heroes: after.heroes.map((candidate) => candidate.id === enemy.id ? {...candidate, movement: movementFor(candidate.skills)} : candidate),
++    };
++    const enemyPath = findOpponentPath(projected, enemy.id, moved);
++    return enemyPath.found && enemyPath.days === 1;
+   });
+ }

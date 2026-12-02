@@ -184,6 +184,20 @@ function schedule(steps: readonly Direction[], movement: number, daily: number) 
  * у которого раньше встречается направление, стоящее раньше в списке DIRECTIONS.
  */
 export function findPath(state: GameState, heroId: string, target: Position): PathResult {
+  return searchPath(state, heroId, target, false);
+}
+
+/** Кратчайший путь для компьютера с симметричным выбором начала долгого пути. */
+export function findOpponentPath(state: GameState, heroId: string, target: Position): PathResult {
+  return searchPath(state, heroId, target, true);
+}
+
+function searchPath(
+  state: GameState,
+  heroId: string,
+  target: Position,
+  towardTarget: boolean,
+): PathResult {
   const hero = state.heroes.find((candidate) => candidate.id === heroId);
   const { map } = state;
   if (hero === undefined || !isLand(map, target.x, target.y)) {
@@ -206,7 +220,21 @@ export function findPath(state: GameState, heroId: string, target: Position): Pa
   let y = hero.y;
   let left = cost;
   while (left > 0) {
-    const next = STEPS.find((step) => {
+    // При равной цене путь, который сегодня не пройти, выбирается относительно цели,
+    // а не сторон света. Обычный запрос и короткие пути сохраняют прежний порядок.
+    let directions = STEPS;
+    if (towardTarget && cost > hero.movement) {
+      const dx = target.x - x;
+      const dy = target.y - y;
+      const ax = Math.abs(dx);
+      const ay = Math.abs(dy);
+      const sx = ax >= ay ? Math.sign(dx) : 0;
+      const sy = ay >= ax ? Math.sign(dy) : 0;
+      const anchor = STEPS.findIndex((step) => step.delta.dx === sx && step.delta.dy === sy);
+      const rank = (index: number) => (index - anchor + STEPS.length) % STEPS.length;
+      directions = STEPS.toSorted((a, b) => rank(STEPS.indexOf(a)) - rank(STEPS.indexOf(b)));
+    }
+    const next = directions.find((step) => {
       const cell = (y + step.delta.dy) * map.width + (x + step.delta.dx);
       return (
         terrainAllowsStep(map, x, y, step.delta) &&

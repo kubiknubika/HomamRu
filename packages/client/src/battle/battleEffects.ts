@@ -128,7 +128,7 @@ export function showStrike(
       text.destroy();
     },
   });
-  stub.count.setText(String(strike.left));
+  stub.count.setText(`${stub.side + 1}: ${strike.left}`);
   scene.tweens.add({
     targets: stub.container,
     alpha: 0.2,
@@ -175,7 +175,7 @@ export function showSpell(
         text.destroy();
       },
     });
-    stub.count.setText(String(outcome.left));
+    stub.count.setText(`${stub.side + 1}: ${outcome.left}`);
   }
   scene.tweens.add({
     targets: flash,

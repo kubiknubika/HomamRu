@@ -5,6 +5,8 @@
 import type { BattleEvent, BattleState, Cell, StackState } from "@homamru/core";
 import * as Phaser from "phaser";
 import type { FrameMeter } from "../game/frameMeter.ts";
+import { preloadBattleAssets } from "./battleAssets.ts";
+import { createBattleGround } from "./battleGround.ts";
 import { showLabel, showSpell, showStrike, tracePath } from "./battleEffects.ts";
 import { drawBattleField } from "./battleFieldView.ts";
 import { ghostIds, highlightsOf } from "./battleHighlights.ts";
@@ -41,6 +43,8 @@ export class BattleScene extends Phaser.Scene {
   private readonly stubs = new Map<string, StackStub>();
   private layout: BattleLayout = layoutOf({ x: 0, y: 0, width: 1, height: 1 });
   private field: Phaser.GameObjects.Graphics | undefined;
+  private siegeArt: Phaser.GameObjects.Container | undefined;
+  private grass: Phaser.GameObjects.Image | undefined;
   private highlights: Phaser.GameObjects.Graphics | undefined;
   /** События, которые ещё предстоит показать. */
   private pending: BattleEvent[] = [];
@@ -60,8 +64,13 @@ export class BattleScene extends Phaser.Scene {
     this.frameMeter.add(delta);
   }
 
+  preload(): void {
+    preloadBattleAssets(this);
+  }
+
   create(): void {
     this.field = this.add.graphics();
+    this.siegeArt = this.add.container(0, 0);
     this.highlights = this.add.graphics().setDepth(HIGHLIGHT_DEPTH);
     this.rebuild();
 
@@ -99,6 +108,8 @@ export class BattleScene extends Phaser.Scene {
       height: Math.max(1, height - BOTTOM_HEIGHT - MARGIN * 2),
     });
     const { state } = this.session.getSnapshot();
+    this.grass?.destroy();
+    this.grass = createBattleGround(this, this.layout, state);
     this.drawField(state);
     for (const stub of this.stubs.values()) {
       stub.container.destroy();
@@ -120,7 +131,14 @@ export class BattleScene extends Phaser.Scene {
 
   private drawField(state: BattleState): void {
     if (this.field !== undefined) {
-      drawBattleField(this.field, this.layout, state, this.session.getSnapshot().playerSide);
+      drawBattleField(
+        this.field,
+        this.layout,
+        state,
+        this.session.getSnapshot().playerSide,
+        this.grass !== undefined,
+        this.siegeArt,
+      );
     }
   }
 
@@ -139,7 +157,9 @@ export class BattleScene extends Phaser.Scene {
         .setVisible(stack.count > 0 || ghost)
         .setDepth(ghost ? GHOST_DEPTH : STACK_DEPTH)
         .setAlpha(alpha);
-      stub.count.setText(stack.cloneOf === undefined ? String(stack.count) : `${stack.count}к`);
+      stub.count.setText(
+        `${stack.side + 1}: ${stack.count}${stack.cloneOf === undefined ? "" : "к"}`,
+      );
       stub.good.setVisible(stack.effects.some((effect) => !effect.negative));
       stub.bad.setVisible(stack.effects.some((effect) => effect.negative));
     }

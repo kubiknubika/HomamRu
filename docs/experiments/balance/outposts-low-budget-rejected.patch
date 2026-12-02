@@ -1,0 +1,185 @@
+diff --git a/data/maps/four-outposts.yaml b/data/maps/four-outposts.yaml
+--- a/data/maps/four-outposts.yaml
++++ b/data/maps/four-outposts.yaml
+@@ -43,7 +43,7 @@
+       army:
+         - { creature: militia, count: 20 }
+         - { creature: slinger, count: 8 }
+-    resources: { gold: 12000, wood: 15, ore: 15 }
++    resources: { gold: 4000, wood: 5, ore: 5 }
+   - kind: computer
+     hero:
+       x: 27
+@@ -53,7 +53,7 @@
+       army:
+         - { creature: militia, count: 20 }
+         - { creature: slinger, count: 8 }
+-    resources: { gold: 12000, wood: 15, ore: 15 }
++    resources: { gold: 4000, wood: 5, ore: 5 }
+   - kind: computer
+     hero:
+       x: 27
+@@ -63,7 +63,7 @@
+       army:
+         - { creature: militia, count: 20 }
+         - { creature: slinger, count: 8 }
+-    resources: { gold: 12000, wood: 15, ore: 15 }
++    resources: { gold: 4000, wood: 5, ore: 5 }
+   - kind: computer
+     hero:
+       x: 3
+@@ -73,7 +73,7 @@
+       army:
+         - { creature: militia, count: 20 }
+         - { creature: slinger, count: 8 }
+-    resources: { gold: 12000, wood: 15, ore: 15 }
++    resources: { gold: 4000, wood: 5, ore: 5 }
+ objects:
+   - { type: town, x: 5, y: 5, buildings: [tavern, fort, militia-yard], owner: 0 }
+   - { type: town, x: 25, y: 5, buildings: [tavern, fort, militia-yard], owner: 1 }
+diff --git a/docs/experiments/balance/outposts-budget-prototype.md b/docs/experiments/balance/outposts-budget-prototype.md
+new file mode 100644
+--- /dev/null
++++ b/docs/experiments/balance/outposts-budget-prototype.md
+@@ -0,0 +1,5 @@
++# Опыт: одинаковое сокращение стартового бюджета застав
++
++Только в отдельной опытной копии, не принято. На карте «Четыре заставы» все четыре позиции начинают с одинаковым бюджетом 4000 золота, 5 дерева и 5 руды вместо 12000/15/15. Поле, герои, армии, города, объекты, порядок игроков и срок сохранены. Это тот же бюджет, что ранее уменьшил перекос очереди на «Длинном обходе», а не персональная компенсация позиции; игра человека и темп застройки меняются, успех на другом плане не гарантирован. Текущие игровые правила и другие карты не меняются.
++
++До возможного переноса сравнить все 24 перестановки по сидам в двух диапазонах, победы по очереди и позициям, исходы по сроку, отдельно новые и исчезнувшие сроки, среднюю длительность и тесты, включая регрессии долгих партий. Проверить, что стартовое состояние при восстановлении бюджета исходными величинами совпадает по полному хешу с базой и что прочие карты и двухсторонние серии не изменились. Сначала записать и проверить тест содержимого карты; до изменения он должен падать, после — проходить. Исходы на одной серии подвержены корреляции и не означают баланса против человека.
+diff --git a/packages/cli/src/outpostsBudgetPrototype.test.ts b/packages/cli/src/outpostsBudgetPrototype.test.ts
+new file mode 100644
+--- /dev/null
++++ b/packages/cli/src/outpostsBudgetPrototype.test.ts
+@@ -0,0 +1,21 @@
++import { fileURLToPath } from "node:url";
++import { expect, it } from "vitest";
++import { loadMap, loadRivalsMap } from "./files.ts";
++
++it("у всех застав одинаковый опытный бюджет, остальные данные карты не изменены", () => {
++  const original = loadMap(
++    fileURLToPath(new URL("./fourOutpostsBudgetOriginal.yaml", import.meta.url)),
++  );
++  const candidate = loadRivalsMap("four-outposts");
++  expect(candidate.players).toHaveLength(4);
++  for (const player of candidate.players) {
++    expect(player.resources).toEqual({ gold: 4000, wood: 5, ore: 5 });
++  }
++  expect({
++    ...candidate,
++    players: candidate.players.map((player, index) => ({
++      ...player,
++      resources: original.players[index]?.resources,
++    })),
++  }).toEqual(original);
++});
+diff --git a/packages/cli/src/fourOutpostsBudgetOriginal.yaml b/packages/cli/src/fourOutpostsBudgetOriginal.yaml
+new file mode 100644
+--- /dev/null
++++ b/packages/cli/src/fourOutpostsBudgetOriginal.yaml
+@@ -0,0 +1,105 @@
++# Пробная карта: docs/mechanics/26-trial-maps.md.
++id: four-outposts
++name: Четыре заставы
++daysLimit: 120
++terrain:
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++players:
++  - hero:
++      x: 3
++      y: 3
++      attack: 1
++      defense: 1
++      army:
++        - { creature: militia, count: 20 }
++        - { creature: slinger, count: 8 }
++    resources: { gold: 12000, wood: 15, ore: 15 }
++  - kind: computer
++    hero:
++      x: 27
++      y: 3
++      attack: 1
++      defense: 1
++      army:
++        - { creature: militia, count: 20 }
++        - { creature: slinger, count: 8 }
++    resources: { gold: 12000, wood: 15, ore: 15 }
++  - kind: computer
++    hero:
++      x: 27
++      y: 27
++      attack: 1
++      defense: 1
++      army:
++        - { creature: militia, count: 20 }
++        - { creature: slinger, count: 8 }
++    resources: { gold: 12000, wood: 15, ore: 15 }
++  - kind: computer
++    hero:
++      x: 3
++      y: 27
++      attack: 1
++      defense: 1
++      army:
++        - { creature: militia, count: 20 }
++        - { creature: slinger, count: 8 }
++    resources: { gold: 12000, wood: 15, ore: 15 }
++objects:
++  - { type: town, x: 5, y: 5, buildings: [tavern, fort, militia-yard], owner: 0 }
++  - { type: town, x: 25, y: 5, buildings: [tavern, fort, militia-yard], owner: 1 }
++  - { type: town, x: 25, y: 25, buildings: [tavern, fort, militia-yard], owner: 2 }
++  - { type: town, x: 5, y: 25, buildings: [tavern, fort, militia-yard], owner: 3 }
++  - { type: pile, x: 4, y: 2, resource: gold, amount: 800 }
++  - { type: pile, x: 2, y: 6, resource: wood, amount: 6 }
++  - { type: pile, x: 8, y: 4, resource: ore, amount: 6 }
++  - { type: mine, x: 4, y: 8, kind: gold-mine }
++  - { type: mine, x: 8, y: 2, kind: sawmill }
++  - { type: mine, x: 2, y: 10, kind: ore-pit }
++  - { type: pile, x: 28, y: 4, resource: gold, amount: 800 }
++  - { type: pile, x: 24, y: 2, resource: wood, amount: 6 }
++  - { type: pile, x: 26, y: 8, resource: ore, amount: 6 }
++  - { type: mine, x: 22, y: 4, kind: gold-mine }
++  - { type: mine, x: 28, y: 8, kind: sawmill }
++  - { type: mine, x: 20, y: 2, kind: ore-pit }
++  - { type: pile, x: 26, y: 28, resource: gold, amount: 800 }
++  - { type: pile, x: 28, y: 24, resource: wood, amount: 6 }
++  - { type: pile, x: 22, y: 26, resource: ore, amount: 6 }
++  - { type: mine, x: 26, y: 22, kind: gold-mine }
++  - { type: mine, x: 22, y: 28, kind: sawmill }
++  - { type: mine, x: 28, y: 20, kind: ore-pit }
++  - { type: pile, x: 2, y: 26, resource: gold, amount: 800 }
++  - { type: pile, x: 6, y: 28, resource: wood, amount: 6 }
++  - { type: pile, x: 4, y: 22, resource: ore, amount: 6 }
++  - { type: mine, x: 8, y: 26, kind: gold-mine }
++  - { type: mine, x: 2, y: 22, kind: sawmill }
++  - { type: mine, x: 10, y: 28, kind: ore-pit }

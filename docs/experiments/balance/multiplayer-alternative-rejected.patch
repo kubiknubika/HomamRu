@@ -1,0 +1,117 @@
+diff --git a/packages/core/src/opponent.ts b/packages/core/src/opponent.ts
+--- a/packages/core/src/opponent.ts
++++ b/packages/core/src/opponent.ts
+@@ -9,7 +9,7 @@
+ import { heroChoosingSkill } from "./hero.ts";
+ import { BOOK_PRICE, learnableSpells } from "./magic.ts";
+ import { armyValue } from "./army.ts";
+-import { heroStrength, recruitSafeGuard, townUnder, weeklySafe } from "./opponentRisk.ts";
++import { heroStrength, recruitSafeGuard, riskyThird, townUnder, weeklySafe } from "./opponentRisk.ts";
+ import { accepted, townCommand, townsOf } from "./opponentTown.ts";
+ import { findOpponentPath } from "./pathfinding.ts";
+ import type { PathResult } from "./pathfinding.ts";
+@@ -308,8 +308,15 @@
+ function heroCommand(state: GameState, hero: HeroState): Command | undefined {
+   const path = goalPath(state, hero);
+   const steps = path?.steps.slice(0, path.stepsToday) ?? [];
+-  if (steps.length === 0) {
+-    return undefined;
++  if (steps.length === 0 || path === undefined) return undefined;
++  if (riskyThird(state, hero, path)) {
++    // Если город под угрозой, не отдавать его ради сторонней цели.
++    if (defencePath(state, hero) !== null) return undefined;
++    const free = pathsTo(state, hero, state.objects.filter((object) => isFree(state, hero, object)));
++    const alternative = freePath(state, hero, free);
++    const safeSteps = alternative?.steps.slice(0, alternative.stepsToday) ?? [];
++    if (!alternative || safeSteps.length === 0 || riskyThird(state, hero, alternative)) return undefined;
++    return accepted(state, { type: "moveHero", player: hero.owner, heroId: hero.id, path: safeSteps });
+   }
+   return accepted(state, { type: "moveHero", player: hero.owner, heroId: hero.id, path: steps });
+ }
+diff --git a/packages/core/src/opponentRisk.ts b/packages/core/src/opponentRisk.ts
+--- a/packages/core/src/opponentRisk.ts
++++ b/packages/core/src/opponentRisk.ts
+@@ -135,3 +135,27 @@
+   const enemyPath = findOpponentPath(projected, enemy.id, moved);
+   return !enemyPath.found || enemyPath.days !== 1;
+ }
++
++/** Эксперимент: опасность от третьего героя после победы в поле. */
++export function riskyThird(state: GameState, hero: HeroState, path: Extract<PathResult, { found: true }>): boolean {
++  if (state.players.filter(p=>!p.eliminated).length < 3 ||
++    (state.map.daysLimit !== undefined && state.map.daysLimit - state.day <= 28)) return false;
++  const steps=path.steps.slice(0,path.stepsToday);
++  if(steps.length===0) return false;
++  const move=applyCommand(state,{type:'moveHero',player:hero.owner,heroId:hero.id,path:steps});
++  if(!move.ok || move.state.battle===null || move.state.battle.townId!==null || move.state.battle.guardId!==null) return false;
++  const defender=state.heroes.find(h=>h.id===move.state.battle?.defenderHeroId);
++  const moved=move.state.heroes.find(h=>h.id===hero.id);
++  if(!defender || !moved) return false;
++  const left=Math.max(0,armyValue(state,hero.army)-Math.floor(armyValue(state,defender.army)/2));
++  const remaining=move.state.heroes.filter(h=>h.id!==defender.id).map(h=>h.owner < hero.owner ? {...h,movement:movementFor(h.skills)}:h);
++  const projected={...move.state,battle:null,heroes:remaining};
++  return remaining.some(enemy=>{
++    if(enemy.owner===hero.owner || enemy.owner===defender.owner || state.players[enemy.owner]?.eliminated) return false;
++    const town=townUnder(projected,enemy);
++    const strength=heroStrength(projected,enemy)+(town ? affordableStock(projected,town):0);
++    if(strength*100 < left*state.opponent.advantagePercent)return false;
++    const enemyPath=findOpponentPath(projected,enemy.id,moved);
++    return enemyPath.found && enemyPath.days===1;
++  });
++}
+diff --git a/packages/core/src/opponentThirdPrototype.test.ts b/packages/core/src/opponentThirdPrototype.test.ts
+new file mode 100644
+--- /dev/null
++++ b/packages/core/src/opponentThirdPrototype.test.ts
+@@ -0,0 +1,41 @@
++import { createGame } from './game.ts';
++import { chooseMapCommand } from './opponent.ts';
++import { CONTENT } from './testkit.ts';
++import { describe, expect, it } from 'vitest';
++function position() {
++ const result=createGame({id:'risk-three',name:'risk',terrain:Array(8).fill('........'),players:[
++  {kind:'computer', hero:{x:1,y:1,army:[{creature:'militia',count:100}]}},
++  {kind:'computer', hero:{x:3,y:1,army:[{creature:'militia',count:30}]}},
++  {kind:'computer', hero:{x:4,y:2,army:[{creature:'militia',count:150}]}},
++ ]},1,CONTENT);
++ if(!result.ok)throw Error(JSON.stringify(result.errors));
++ return result.state;
++}
++describe('прототип третьего участника',()=>{
++ it('откладывает бой, после которого третий может сразу ударить',()=>{
++  const state=position(), before=JSON.stringify(state);
++  expect(chooseMapCommand(state)).toEqual({type:'endTurn',player:0});
++  expect(JSON.stringify(state)).toBe(before);
++ });
++ it('не запрещает атаку, когда третьему не хватает сил или движения',()=>{
++  const state=position();
++  const weak={...state, heroes:state.heroes.map(h=>h.owner===2?{...h,army:[{creature:'militia',count:100}]}:h)};
++  const immobile={...state, heroes:state.heroes.map(h=>h.owner===2?{...h,movement:0}:h)};
++  const attack={type:'moveHero',player:0,heroId:'A',path:['E','E']};
++  expect(chooseMapCommand(weak)).toEqual(attack);
++  expect(chooseMapCommand(immobile)).toEqual(attack);
++ });
++ it('не меняет поведение в дуэли или последнем месяце',()=>{
++  const state=position();
++  const duel={...state, players:state.players.map(p=>p.id===2?{...p,eliminated:true}:p),heroes:state.heroes.filter(h=>h.owner!==2)};
++  const final={...state,day:92,map:{...state.map,daysLimit:120}};
++  const attack={type:'moveHero',player:0,heroId:'A',path:['E','E']};
++  expect(chooseMapCommand(duel)).toEqual(attack);
++  expect(chooseMapCommand(final)).toEqual(attack);
++ });
++});
++it('вместо опасного боя занимает свободную шахту, если городу ничто не угрожает',()=>{
++ const state=position();
++ const alternative={...state,objects:[...state.objects,{id:'o77',type:'mine' as const,x:1,y:2,kind:'sawmill' as const,owner:null}]};
++ expect(chooseMapCommand(alternative)).toEqual({type:'moveHero',player:0,heroId:'A',path:['S']});
++});
+diff --git a/docs/experiments/balance/multiplayer-third-prototype.md b/docs/experiments/balance/multiplayer-third-prototype.md
+new file mode 100644
+--- /dev/null
++++ b/docs/experiments/balance/multiplayer-third-prototype.md
+@@ -0,0 +1,5 @@
++# Эксперимент: третья сторона после полевого боя
++
++Только изолированный прототип, не принятая механика. В партии с хотя бы тремя живыми участниками до последних 28 дней проверяется выбранный путь, который сейчас начинает бой с чужим героем в поле. После воображаемой победы стоимость оставшейся армии равна стоимости своей минус половина цены армии защитника (не ниже нуля). Выигравший стоит на клетке начала боя, побеждённый удалён. Для каждого третьего героя определяется, доступно ли ему за его следующий ход напасть на это место до следующего хода нападающего: ещё не ходившим в этот день — текущий остаток, уже ходившим — полный запас следующего дня. Если сила такого героя с возможным гарнизоном и верхней оценкой найма из занятого города составляет не менее обычного перевеса для нападения, а путь не длиннее одного хода, атака откладывается и герой ждёт. Бой, магия, действия остальных, новый наём побеждённого и будущие расходы не моделируются. Оценка может ошибаться. Состояние партии не изменяется. При двух живых игроках, в осаде, против охраны и в последние 28 дней этот прогноз не действует. Пример: 100 против 30 ополченцев, оценка остатка 85; третий с 150 может дойти и имеет перевес, атака откладывается; 100 против 85 не хватает.
++
++Вариант: при опасном бое компьютер, если оборона города не требует стоять, вместо ожидания выбирает ближайшую бесплатную цель, безопасную по старому недельному прогнозу. Если такой цели нет или город требует защиты, ждёт. Это не полный поиск безопасного плана: захват шахты и перемещения остальных не прогнозируются.

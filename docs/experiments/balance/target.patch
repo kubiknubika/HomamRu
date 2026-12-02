@@ -1,0 +1,22 @@
+--- a/packages/core/src/opponent.ts
++++ b/packages/core/src/opponent.ts
+@@ -153,7 +153,8 @@
+       targets.push({ path, strength });
+     }
+   };
+-  for (const object of state.objects) {
++  const objects = state.map.starts[hero.owner]!.x * 2 >= state.map.width ? state.objects.toReversed() : state.objects;
++  for (const object of objects) {
+     const strength = strengthOf(state, hero, object);
+     if (strength !== undefined) {
+       add(object, strength);
+@@ -174,7 +175,8 @@
+ }
+ 
+ function pathsTo(state: GameState, hero: HeroState, cells: readonly Position[]): Target[] {
+-  return cells.flatMap((cell) => {
++  const ordered = state.map.starts[hero.owner]!.x * 2 >= state.map.width ? cells.toReversed() : cells;
++  return ordered.flatMap((cell) => {
+     const path = pathTo(state, hero, cell);
+     return path === undefined ? [] : [{ path, strength: 0 }];
+   });

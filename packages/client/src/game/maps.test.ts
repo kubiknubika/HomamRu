@@ -25,6 +25,20 @@ describe("карты экрана", () => {
     }
   });
 
+  it.each([
+    ["two-passes", "Два прохода (пробная)"],
+    ["open-valley", "Открытая долина (пробная)"],
+    ["long-detour", "Длинный обход (пробная)"],
+  ])("новая карта %s доступна человеку против компьютера", (id, label) => {
+    const index = mapIndexOf(id);
+    const state = startGame(index);
+    expect(index).not.toBe(0);
+    expect(mapLabel(index)).toBe(label);
+    expect(state.map.id).toBe(id);
+    expect(state.players.map((player) => player.kind)).toEqual(["human", "computer"]);
+    expect(state.map.daysLimit).toBe(120);
+  });
+
   it("неизвестный номер карты — ошибка, а не молчаливая партия", () => {
     expect(() => startGame(MAP_COUNT)).toThrow(/Карты с номером/);
   });

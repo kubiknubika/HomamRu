@@ -1,0 +1,54 @@
+--- a/data/maps/four-outposts.yaml
++++ b/data/maps/four-outposts.yaml
+@@ -79,27 +79,27 @@
+   - { type: town, x: 25, y: 5, buildings: [tavern, fort, militia-yard], owner: 1 }
+   - { type: town, x: 25, y: 25, buildings: [tavern, fort, militia-yard], owner: 2 }
+   - { type: town, x: 5, y: 25, buildings: [tavern, fort, militia-yard], owner: 3 }
+-  - { type: pile, x: 4, y: 2, resource: gold, amount: 800 }
+-  - { type: pile, x: 2, y: 6, resource: wood, amount: 6 }
+-  - { type: pile, x: 8, y: 4, resource: ore, amount: 6 }
+-  - { type: mine, x: 4, y: 8, kind: gold-mine }
+-  - { type: mine, x: 8, y: 2, kind: sawmill }
+-  - { type: mine, x: 2, y: 10, kind: ore-pit }
+-  - { type: pile, x: 28, y: 4, resource: gold, amount: 800 }
+-  - { type: pile, x: 24, y: 2, resource: wood, amount: 6 }
+-  - { type: pile, x: 26, y: 8, resource: ore, amount: 6 }
+-  - { type: mine, x: 22, y: 4, kind: gold-mine }
+-  - { type: mine, x: 28, y: 8, kind: sawmill }
+-  - { type: mine, x: 20, y: 2, kind: ore-pit }
+-  - { type: pile, x: 26, y: 28, resource: gold, amount: 800 }
+-  - { type: pile, x: 28, y: 24, resource: wood, amount: 6 }
+-  - { type: pile, x: 22, y: 26, resource: ore, amount: 6 }
+-  - { type: mine, x: 26, y: 22, kind: gold-mine }
+-  - { type: mine, x: 22, y: 28, kind: sawmill }
+-  - { type: mine, x: 28, y: 20, kind: ore-pit }
+-  - { type: pile, x: 2, y: 26, resource: gold, amount: 800 }
+-  - { type: pile, x: 6, y: 28, resource: wood, amount: 6 }
+-  - { type: pile, x: 4, y: 22, resource: ore, amount: 6 }
+-  - { type: mine, x: 8, y: 26, kind: gold-mine }
+-  - { type: mine, x: 2, y: 22, kind: sawmill }
+-  - { type: mine, x: 10, y: 28, kind: ore-pit }
++  - { type: pile, x: 2, y: 4, resource: gold, amount: 800 }
++  - { type: pile, x: 6, y: 2, resource: wood, amount: 6 }
++  - { type: pile, x: 4, y: 8, resource: ore, amount: 6 }
++  - { type: mine, x: 8, y: 4, kind: gold-mine }
++  - { type: mine, x: 2, y: 8, kind: sawmill }
++  - { type: mine, x: 10, y: 2, kind: ore-pit }
++  - { type: pile, x: 26, y: 2, resource: gold, amount: 800 }
++  - { type: pile, x: 28, y: 6, resource: wood, amount: 6 }
++  - { type: pile, x: 22, y: 4, resource: ore, amount: 6 }
++  - { type: mine, x: 26, y: 8, kind: gold-mine }
++  - { type: mine, x: 22, y: 2, kind: sawmill }
++  - { type: mine, x: 28, y: 10, kind: ore-pit }
++  - { type: pile, x: 28, y: 26, resource: gold, amount: 800 }
++  - { type: pile, x: 24, y: 28, resource: wood, amount: 6 }
++  - { type: pile, x: 26, y: 22, resource: ore, amount: 6 }
++  - { type: mine, x: 22, y: 26, kind: gold-mine }
++  - { type: mine, x: 28, y: 22, kind: sawmill }
++  - { type: mine, x: 20, y: 28, kind: ore-pit }
++  - { type: pile, x: 4, y: 28, resource: gold, amount: 800 }
++  - { type: pile, x: 2, y: 24, resource: wood, amount: 6 }
++  - { type: pile, x: 8, y: 26, resource: ore, amount: 6 }
++  - { type: mine, x: 4, y: 22, kind: gold-mine }
++  - { type: mine, x: 8, y: 28, kind: sawmill }
++  - { type: mine, x: 2, y: 20, kind: ore-pit }

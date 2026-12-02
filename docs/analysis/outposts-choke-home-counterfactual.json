@@ -1,0 +1,90 @@
+{
+  "initialFingerprint": "70537385e0bc49ea4ac9832122fa8245faafc426851b683bd395faf4b8ed4003",
+  "originalCommand": {
+    "type": "moveHero",
+    "player": 0,
+    "heroId": "A",
+    "path": [
+      "E",
+      "E",
+      "E",
+      "E"
+    ]
+  },
+  "forcedCommand": {
+    "type": "endTurn",
+    "player": 0
+  },
+  "ordinary": {
+    "result": {
+      "winner": 2,
+      "day": 60,
+      "byTime": false
+    },
+    "firstTownLoss": {
+      "day": 12,
+      "type": "townCaptured",
+      "townId": "o1",
+      "owner": 3,
+      "previousOwner": 0,
+      "fought": false
+    },
+    "firstHeroMove": {
+      "day": 9,
+      "from": {
+        "x": 5,
+        "y": 5
+      },
+      "command": {
+        "type": "moveHero",
+        "player": 0,
+        "heroId": "A",
+        "path": [
+          "E",
+          "E",
+          "E",
+          "E"
+        ]
+      }
+    },
+    "finalFingerprint": "9d79ba9aada14bd4b0b8c65a72ef270a20c1ab3989b46d4d78d260044b365386"
+  },
+  "forced": {
+    "result": {
+      "winner": 2,
+      "day": 48,
+      "byTime": false
+    },
+    "firstTownLoss": {
+      "day": 12,
+      "type": "townCaptured",
+      "townId": "o1",
+      "owner": 3,
+      "previousOwner": 0,
+      "fought": false
+    },
+    "firstHeroMove": {
+      "day": 10,
+      "from": {
+        "x": 5,
+        "y": 5
+      },
+      "command": {
+        "type": "moveHero",
+        "player": 0,
+        "heroId": "A",
+        "path": [
+          "E",
+          "E",
+          "E",
+          "E",
+          "SE",
+          "SE",
+          "SE",
+          "SE"
+        ]
+      }
+    },
+    "finalFingerprint": "f7a523f7f51235c0c1f4608e6be9758eb4eab1576be2c571641db772c6aa9166"
+  }
+}

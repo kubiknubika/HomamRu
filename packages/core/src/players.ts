@@ -170,7 +170,7 @@ export function timeLimitResult(state: GameState, events: GameEvent[]): GameStat
     return null;
   }
   const alive = state.players.filter((player) => !player.eliminated);
-  if (alive.length <= 1) {
+  if (alive.length === 0 || (alive.length === 1 && state.players.length !== 1)) {
     return null;
   }
   const ranked = alive

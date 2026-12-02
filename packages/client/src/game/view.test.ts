@@ -174,6 +174,43 @@ describe("чем кончилась партия", () => {
     });
   });
 
+  it("исход по сроку показывает причину победителю и проигравшему", () => {
+    const state = { ...duel(), day: 121, map: { ...duel().map, daysLimit: 120 } };
+    expect(endingOf({ ...state, outcome: "victory", winner: 0 })).toEqual({
+      kind: "victory",
+      days: 121,
+      reason: "time",
+    });
+    expect(endingOf({ ...state, outcome: "victory", winner: 1 })).toEqual({
+      kind: "defeat",
+      reason: "time",
+    });
+    expect(endingOf({ ...state, day: 120, outcome: "victory", winner: 0 })).toEqual({
+      kind: "victory",
+      days: 120,
+    });
+  });
+
+  it("выбывший человек наблюдает; после окончания по сроку видит причину своего выбывания", () => {
+    const base = duel();
+    const players = base.players.map((player) =>
+      player.id === 0 ? { ...player, eliminated: true, townlessDays: TOWNLESS_DAYS } : player,
+    );
+    const state = { ...base, players, day: 121, map: { ...base.map, daysLimit: 120 } };
+    expect(endingOf(state)).toBeNull();
+    expect(endingOf({ ...state, outcome: "victory", winner: 1 })).toEqual({
+      kind: "defeat",
+      reason: "townless",
+    });
+    const withoutTownless = players.map((player) => ({ ...player, townlessDays: null }));
+    expect(endingOf({ ...state, players: withoutTownless, outcome: "victory", winner: 1 })).toEqual(
+      {
+        kind: "defeat",
+        reason: "nothing",
+      },
+    );
+  });
+
   it("семь дней без города — поражение с особой причиной", () => {
     const state = duel();
     const players = state.players.map((player) =>

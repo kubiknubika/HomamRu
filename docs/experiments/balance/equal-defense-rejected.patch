@@ -1,0 +1,11 @@
+--- a/packages/core/src/opponent.ts
++++ b/packages/core/src/opponent.ts
+@@ -108,7 +108,7 @@
+     const threat = enemies.find((enemy) => {
+       const days = enemyDaysToTown(state, enemy, town);
+       const near = days !== undefined && days <= THREAT_DAYS;
+-      return near && mine + armyValue(state, town.garrison) > armyValue(state, enemy.army);
++      return near && mine + armyValue(state, town.garrison) >= armyValue(state, enemy.army);
+     });
+     if (threat !== undefined) {
+       const strike =

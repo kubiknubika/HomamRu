@@ -1,0 +1,13 @@
+--- a/packages/core/src/battle/ai.ts
++++ b/packages/core/src/battle/ai.ts
+@@ -176,6 +176,10 @@
+   return (
+     chooseAttack(state, me, enemies, dry) ??
+     chooseAttack(state, me, machines, dry) ??
++    (me.side === 0 && me.creature.flying && me.turn === "ready" &&
++      enemies.some((enemy) => enemy.creature.flying && enemy.turn === "ready")
++      ? { type: "battleWait", side: me.side }
++      : undefined) ??
+     chooseApproach(state, me, enemies, dry, onFoot) ??
+     (onFoot ? leaveBridge(state, me) : undefined) ??
+     defend

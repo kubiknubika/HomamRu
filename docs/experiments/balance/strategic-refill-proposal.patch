@@ -1,0 +1,61 @@
+--- a/packages/core/src/opponent.ts
++++ b/packages/core/src/opponent.ts
+@@ -261,11 +261,8 @@
+   return path !== undefined && path.days <= 3 ? path : undefined;
+ }
+ 
+-/** Свой город, где накопился большой гарнизон: ближайший. Стоя в своём городе, герой никуда не идёт. */
++/** Ближайший свой город, где накопился большой гарнизон, в том числе из другого города. */
+ function refillPath(state: GameState, hero: HeroState): FoundPath | undefined {
+-  if (townUnder(state, hero) !== undefined) {
+-    return undefined;
+-  }
+   const need = armyValue(state, hero.army) * REFILL_PERCENT;
+   const rich = townsOf(state, hero.owner).filter(
+     (town) => armyValue(state, town.garrison) * PERCENT >= need,
+--- /dev/null
++++ b/packages/cli/src/outpostsRefillPrototype.test.ts
+@@ -0,0 +1,43 @@
++import { gunzipSync } from "node:zlib";
++import { readFileSync } from "node:fs";
++import { applyCommand, chooseMapCommand } from "@homamru/core";
++import type { GameState } from "@homamru/core";
++import { expect, it } from "vitest";
++
++function position(): GameState {
++  return JSON.parse(
++    gunzipSync(
++      readFileSync(
++        new URL("../../../docs/analysis/outposts-refill-before-end-turn.json.gz", import.meta.url),
++      ),
++    ).toString("utf8"),
++  ) as GameState;
++}
++it("герой в своём городе может выйти за большим гарнизоном другого города", () => {
++  const state = position();
++  const before = JSON.stringify(state),
++    command = chooseMapCommand(state);
++  expect(command).toEqual({ type: "moveHero", player: 1, heroId: "B", path: Array(10).fill("W") });
++  expect(applyCommand(state, command).ok).toBe(true);
++  expect(JSON.stringify(state)).toBe(before);
++});
++it("без накопленного гарнизона ожидание сохраняется", () => {
++  const s = position();
++  const state = {
++    ...s,
++    objects: s.objects.map((o) =>
++      o.type === "town" && o.owner === 1 ? { ...o, garrison: [] } : o,
++    ),
++  };
++  expect(chooseMapCommand(state)).toEqual({ type: "endTurn", player: 1 });
++});
++it("смертельная угроза своему городу по-прежнему выше пополнения", () => {
++  const s = position();
++  const state = {
++    ...s,
++    heroes: s.heroes.map((h) =>
++      h.owner === 0 ? { ...h, x: 25, y: 24, army: [{ creature: "militia", count: 10000 }] } : h,
++    ),
++  };
++  expect(chooseMapCommand(state)).toEqual({ type: "endTurn", player: 1 });
++});

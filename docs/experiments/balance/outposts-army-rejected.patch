@@ -1,0 +1,281 @@
+diff --git a/data/maps/four-outposts.yaml b/data/maps/four-outposts.yaml
+--- a/data/maps/four-outposts.yaml
++++ b/data/maps/four-outposts.yaml
+@@ -41,7 +41,7 @@
+       attack: 1
+       defense: 1
+       army:
+-        - { creature: militia, count: 20 }
++        - { creature: militia, count: 30 }
+         - { creature: slinger, count: 8 }
+     resources: { gold: 12000, wood: 15, ore: 15 }
+   - kind: computer
+@@ -51,7 +51,7 @@
+       attack: 1
+       defense: 1
+       army:
+-        - { creature: militia, count: 20 }
++        - { creature: militia, count: 30 }
+         - { creature: slinger, count: 8 }
+     resources: { gold: 12000, wood: 15, ore: 15 }
+   - kind: computer
+@@ -61,7 +61,7 @@
+       attack: 1
+       defense: 1
+       army:
+-        - { creature: militia, count: 20 }
++        - { creature: militia, count: 30 }
+         - { creature: slinger, count: 8 }
+     resources: { gold: 12000, wood: 15, ore: 15 }
+   - kind: computer
+@@ -71,7 +71,7 @@
+       attack: 1
+       defense: 1
+       army:
+-        - { creature: militia, count: 20 }
++        - { creature: militia, count: 30 }
+         - { creature: slinger, count: 8 }
+     resources: { gold: 12000, wood: 15, ore: 15 }
+ objects:
+diff --git a/docs/experiments/balance/outposts-army-prototype.md b/docs/experiments/balance/outposts-army-prototype.md
+new file mode 100644
+--- /dev/null
++++ b/docs/experiments/balance/outposts-army-prototype.md
+@@ -0,0 +1,5 @@
++# Опыт: одинаковое стартовое подкрепление на «Четырёх заставах»
++
++Только в отдельной копии. В отличие от предыдущих отвергнутых проб уменьшения бюджета и изменения положения героя, каждая сторона начинает с 30 вместо 20 ополченцев; 8 пращников, стартовый бюджет 12000/15/15, геометрия, объекты, очередь и срок остаются прежними. Симметрия сохраняется. Гипотеза: немного более сильные начальные армии изменят предсказание ранней угрозы и исход первых боёв, потенциально повлияв на преимущество очереди; считать это причиной перекоса нельзя. Это изменение возможностей человека и темпа боя, не только ИИ. Ранее похожая настройка армий проверялась на другой карте в комбинации с меньшим бюджетом, не на этих условиях (см. `analysis/turn-order-experiment.md`).
++
++Сначала тест сравнивает все четыре состава и полное содержимое карты после восстановления численности; он должен падать до изменения. Проверить поворотную симметрию, 24 перестановки на сидах 1–6 и 7–12, новые/исчезнувшие сроки, открытия и старые регрессии. Нормализовать только изменённые стартовые отряды при сравнении полных начальных отпечатков; исходные и опытные состояния действительно различны. Контроль рубежей; при явной регрессии не переносить в игру. Сохранять все предыдущие опыты и результаты. ИИ против ИИ не доказывает баланса с человеком.
+diff --git a/packages/cli/src/outpostsArmyOriginal.yaml b/packages/cli/src/outpostsArmyOriginal.yaml
+new file mode 100644
+--- /dev/null
++++ b/packages/cli/src/outpostsArmyOriginal.yaml
+@@ -0,0 +1,105 @@
++# Пробная карта: docs/mechanics/26-trial-maps.md.
++id: four-outposts
++name: Четыре заставы
++daysLimit: 120
++terrain:
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++players:
++  - hero:
++      x: 3
++      y: 3
++      attack: 1
++      defense: 1
++      army:
++        - { creature: militia, count: 20 }
++        - { creature: slinger, count: 8 }
++    resources: { gold: 12000, wood: 15, ore: 15 }
++  - kind: computer
++    hero:
++      x: 27
++      y: 3
++      attack: 1
++      defense: 1
++      army:
++        - { creature: militia, count: 20 }
++        - { creature: slinger, count: 8 }
++    resources: { gold: 12000, wood: 15, ore: 15 }
++  - kind: computer
++    hero:
++      x: 27
++      y: 27
++      attack: 1
++      defense: 1
++      army:
++        - { creature: militia, count: 20 }
++        - { creature: slinger, count: 8 }
++    resources: { gold: 12000, wood: 15, ore: 15 }
++  - kind: computer
++    hero:
++      x: 3
++      y: 27
++      attack: 1
++      defense: 1
++      army:
++        - { creature: militia, count: 20 }
++        - { creature: slinger, count: 8 }
++    resources: { gold: 12000, wood: 15, ore: 15 }
++objects:
++  - { type: town, x: 5, y: 5, buildings: [tavern, fort, militia-yard], owner: 0 }
++  - { type: town, x: 25, y: 5, buildings: [tavern, fort, militia-yard], owner: 1 }
++  - { type: town, x: 25, y: 25, buildings: [tavern, fort, militia-yard], owner: 2 }
++  - { type: town, x: 5, y: 25, buildings: [tavern, fort, militia-yard], owner: 3 }
++  - { type: pile, x: 4, y: 2, resource: gold, amount: 800 }
++  - { type: pile, x: 2, y: 6, resource: wood, amount: 6 }
++  - { type: pile, x: 8, y: 4, resource: ore, amount: 6 }
++  - { type: mine, x: 4, y: 8, kind: gold-mine }
++  - { type: mine, x: 8, y: 2, kind: sawmill }
++  - { type: mine, x: 2, y: 10, kind: ore-pit }
++  - { type: pile, x: 28, y: 4, resource: gold, amount: 800 }
++  - { type: pile, x: 24, y: 2, resource: wood, amount: 6 }
++  - { type: pile, x: 26, y: 8, resource: ore, amount: 6 }
++  - { type: mine, x: 22, y: 4, kind: gold-mine }
++  - { type: mine, x: 28, y: 8, kind: sawmill }
++  - { type: mine, x: 20, y: 2, kind: ore-pit }
++  - { type: pile, x: 26, y: 28, resource: gold, amount: 800 }
++  - { type: pile, x: 28, y: 24, resource: wood, amount: 6 }
++  - { type: pile, x: 22, y: 26, resource: ore, amount: 6 }
++  - { type: mine, x: 26, y: 22, kind: gold-mine }
++  - { type: mine, x: 22, y: 28, kind: sawmill }
++  - { type: mine, x: 28, y: 20, kind: ore-pit }
++  - { type: pile, x: 2, y: 26, resource: gold, amount: 800 }
++  - { type: pile, x: 6, y: 28, resource: wood, amount: 6 }
++  - { type: pile, x: 4, y: 22, resource: ore, amount: 6 }
++  - { type: mine, x: 8, y: 26, kind: gold-mine }
++  - { type: mine, x: 2, y: 22, kind: sawmill }
++  - { type: mine, x: 10, y: 28, kind: ore-pit }
+diff --git a/packages/cli/src/outpostsArmyPrototype.test.ts b/packages/cli/src/outpostsArmyPrototype.test.ts
+new file mode 100644
+--- /dev/null
++++ b/packages/cli/src/outpostsArmyPrototype.test.ts
+@@ -0,0 +1,22 @@
++import { fileURLToPath } from "node:url";
++import { expect, it } from "vitest";
++import { loadMap, loadRivalsMap } from "./files.ts";
++
++it("одинаковое подкрепление ополчения, остальное содержимое карты сохранено", () => {
++  const original = loadMap(fileURLToPath(new URL("./outpostsArmyOriginal.yaml", import.meta.url)));
++  const candidate = loadRivalsMap("four-outposts");
++  expect(candidate.players.map(({ hero }) => hero.army)).toEqual(
++    Array.from({ length: 4 }, () => [
++      { creature: "militia", count: 30 },
++      { creature: "slinger", count: 8 },
++    ]),
++  );
++  const restored = {
++    ...candidate,
++    players: candidate.players.map((player, index) => ({
++      ...player,
++      hero: { ...player.hero, army: original.players[index]?.hero.army },
++    })),
++  };
++  expect(restored).toEqual(original);
++});
+diff --git a/packages/cli/src/outpostsArmyFingerprint.test.ts b/packages/cli/src/outpostsArmyFingerprint.test.ts
+new file mode 100644
+--- /dev/null
++++ b/packages/cli/src/outpostsArmyFingerprint.test.ts
+@@ -0,0 +1,25 @@
++import { spawnSync } from "node:child_process";
++import { readFileSync } from "node:fs";
++import { fileURLToPath } from "node:url";
++import { expect, it } from "vitest";
++
++it("нормализованные начальные состояния опытной армии совпадают с полными отпечатками базы", () => {
++  const script = fileURLToPath(
++    new URL("../../../scripts/multiplayer-outposts-army-fingerprint.mjs", import.meta.url),
++  );
++  const run = spawnSync(process.execPath, [script, "1", "1"], { encoding: "utf8", timeout: 30000 });
++  expect(run.status).toBe(0);
++  expect(run.stderr).toBe("");
++  const candidate = JSON.parse(run.stdout) as {
++    rows: { seed: number; order: number[]; fingerprint: string }[];
++  };
++  const saved = JSON.parse(
++    readFileSync(
++      new URL("../../../docs/analysis/outposts-budget-results.json", import.meta.url),
++      "utf8",
++    ),
++  ) as { baselineFingerprints: { rows: { seed: number; order: number[]; fingerprint: string }[] } };
++  expect(candidate.rows).toHaveLength(24);
++  expect(candidate.rows).toEqual(saved.baselineFingerprints.rows.filter((row) => row.seed === 1));
++  expect(spawnSync(process.execPath, [script, "1", "0"], { encoding: "utf8" }).status).not.toBe(0);
++}, 40000);
+diff --git a/scripts/multiplayer-outposts-army-fingerprint.mjs b/scripts/multiplayer-outposts-army-fingerprint.mjs
+new file mode 100644
+--- /dev/null
++++ b/scripts/multiplayer-outposts-army-fingerprint.mjs
+@@ -0,0 +1,60 @@
++// Нормализация только стартового ополчения для проверки опытной карты.
++// node scripts/multiplayer-outposts-army-fingerprint.mjs 1 12
++import { createHash } from "node:crypto";
++import { createGame } from "../packages/core/src/index.ts";
++import { loadDefaults, loadRivalsMap } from "../packages/cli/src/files.ts";
++import { assignSides, permutations } from "./multiplayer-balance-lib.mjs";
++
++const [firstText, countText, ...extra] = process.argv.slice(2);
++const [first, count] = [firstText, countText].map(Number);
++if (
++  extra.length ||
++  ![first, count, first + count - 1].every((n) => Number.isSafeInteger(n) && n > 0)
++)
++  throw new Error("Укажите первый сид и число сидов.");
++const map = loadRivalsMap("four-outposts");
++const armies = [20, 30].map((size) =>
++  JSON.stringify([
++    { creature: "militia", count: size },
++    { creature: "slinger", count: 8 },
++  ]),
++);
++if (
++  map.players.length !== 4 ||
++  !armies.includes(JSON.stringify(map.players[0].hero.army)) ||
++  !map.players.every(
++    (player) => JSON.stringify(player.hero.army) === JSON.stringify(map.players[0].hero.army),
++  )
++)
++  throw new Error("Неизвестные стартовые армии.");
++const content = loadDefaults();
++const rows = [];
++for (const order of permutations(map.players.map((_, index) => index)))
++  for (let seed = first; seed < first + count; seed++) {
++    const game = createGame(assignSides(map, order), seed, content);
++    if (!game.ok) throw new Error(JSON.stringify(game.errors));
++    if (
++      game.state.heroes.length !== 4 ||
++      !game.state.heroes.every(
++        (hero) => JSON.stringify(hero.army) === JSON.stringify(map.players[0].hero.army),
++      )
++    )
++      throw new Error("Неожиданное начальное состояние армии");
++    const normalized = {
++      ...game.state,
++      heroes: game.state.heroes.map((hero) => ({
++        ...hero,
++        army: hero.army.map((unit) =>
++          unit.creature === "militia" ? { ...unit, count: 20 } : unit,
++        ),
++      })),
++    };
++    rows.push({
++      seed,
++      order,
++      fingerprint: createHash("sha256").update(JSON.stringify(normalized)).digest("hex"),
++    });
++  }
++process.stdout.write(
++  `${JSON.stringify({ mapId: "four-outposts", firstSeed: first, seedCount: count, rows })}\n`,
++);

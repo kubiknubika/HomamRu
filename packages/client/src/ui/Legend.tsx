@@ -1,5 +1,6 @@
 import { QUANTITY_SCALE } from "@homamru/core";
 import type { GameState } from "@homamru/core";
+import { playerColor } from "../game/stubs.ts";
 import { Dialog, DialogButton } from "./Dialog.tsx";
 
 interface LegendProps {
@@ -17,7 +18,7 @@ const ROWS = [
     "Г",
     "Город противника: с гарнизоном или героем — бой, пустой — захват",
   ],
-  ["legend-guard", "О", "Охранник; буква — первая буква существа. Сколько их — в подписи"],
+  ["legend-guard", "О", "Охранник: рисунок или буква существа. Сколько их — в подписи"],
   ["legend-mine legend-wood", "", "Лесопилка: дерево каждый день"],
   ["legend-mine legend-ore", "", "Рудник: руда каждый день"],
   ["legend-mine legend-gold", "", "Золотая шахта: золото каждый день"],
@@ -25,8 +26,8 @@ const ROWS = [
   ["legend-mine legend-sulfur", "", "Серный карьер: сера каждый день"],
   ["legend-mine legend-crystal", "", "Кристальная пещера: кристаллы каждый день"],
   ["legend-mine legend-gems", "", "Самоцветный пруд: самоцветы каждый день"],
-  ["legend-flag", "", "Флажок на шахте: шахта занята, цвет — владелец"],
-  ["legend-pile legend-gold", "", "Кучка ресурса: цвет тот же, что у шахты этого ресурса"],
+  ["legend-flag", "", "Флажок или круг с номером: объект занят, цвет и номер — владелец"],
+  ["legend-pile legend-gold", "", "Кучка ресурса: рисунок или ромб цвета ресурса"],
   ["legend-obstacle", "", "Препятствие: пройти нельзя"],
   ["legend-dot legend-today", "", "Путь: сюда герой дойдёт сегодня"],
   ["legend-dot legend-later", "", "Путь: сюда — в следующие дни"],
@@ -45,6 +46,9 @@ export function Legend({ state, onClose }: LegendProps) {
     .join(", ");
   return (
     <Dialog title="Обозначения">
+      <div className="dialog-text">
+        Значки ниже показывают заглушки; некоторые объекты на карте уже изображены рисунками.
+      </div>
       <div className="legend">
         {ROWS.map(([icon, letter, text]) => (
           <div key={text} className="legend-row">
@@ -55,6 +59,26 @@ export function Legend({ state, onClose }: LegendProps) {
           </div>
         ))}
       </div>
+      {state.players.length > 2 && (
+        <div className="legend">
+          {state.players.map((player) => (
+            <div key={player.id} className="legend-row">
+              <span className="legend-cell">
+                <span
+                  className="legend-icon legend-hero"
+                  style={{
+                    backgroundColor: `#${playerColor(player.id).toString(16).padStart(6, "0")}`,
+                  }}
+                />
+              </span>
+              <span>
+                Игрок {player.id + 1}
+                {player.kind === "human" ? " — вы" : " — компьютер"}
+              </span>
+            </div>
+          ))}
+        </div>
+      )}
       <div className="dialog-text">Буквы охранников: {letters}.</div>
       <div className="dialog-text">
         <b>Сколько охранников — от меньшего к большему</b>

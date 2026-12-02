@@ -81,11 +81,11 @@ describe("проверка карты", () => {
     expect(errors[0]?.message).toContain("строка 3, столбец 5");
   });
 
-  it("отвергает карту без игроков и с тремя игроками", () => {
+  it("отвергает карту без игроков и с пятью игроками", () => {
     expect(validateMap(mapOf({ players: [] }), CREATURES)).toContainEqual(
       expect.objectContaining({ field: "players" }),
     );
-    const players = [0, 1, 2].map((x) => ({ hero: { x, y: 0, army: TEST_ARMY } }));
+    const players = [0, 1, 2, 3, 4].map((x) => ({ hero: { x, y: 0, army: TEST_ARMY } }));
     expect(validateMap(mapOf({ players }), CREATURES)).toContainEqual(
       expect.objectContaining({ field: "players" }),
     );
