@@ -1,0 +1,11 @@
+--- a/packages/core/src/opponent.ts
++++ b/packages/core/src/opponent.ts
+@@ -14,7 +14,7 @@
+ import type { Command, GameState, HeroState, ObjectState, Position, TownState } from "./types.ts";
+ 
+ /** За сколько дней враг должен дойти до города, чтобы герой пошёл его оборонять. */
+-const THREAT_DAYS = 2;
++const THREAT_DAYS = 5;
+ /** Гарнизон не меньше стольких процентов армии героя — герой идёт за ним в город. */
+ const REFILL_PERCENT = 60;
+ const PERCENT = 100;

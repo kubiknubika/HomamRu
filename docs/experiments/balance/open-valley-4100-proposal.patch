@@ -1,0 +1,127 @@
+diff --git a/data/maps/open-valley.yaml b/data/maps/open-valley.yaml
+--- a/data/maps/open-valley.yaml
++++ b/data/maps/open-valley.yaml
+@@ -38,7 +38,7 @@
+       army:
+         - { creature: militia, count: 20 }
+         - { creature: slinger, count: 8 }
+-    resources: { gold: 12000, wood: 15, ore: 15 }
++    resources: { gold: 4100, wood: 5, ore: 5 }
+   - kind: computer
+     hero:
+       x: 23
+@@ -48,7 +48,7 @@
+       army:
+         - { creature: militia, count: 20 }
+         - { creature: slinger, count: 8 }
+-    resources: { gold: 12000, wood: 15, ore: 15 }
++    resources: { gold: 4100, wood: 5, ore: 5 }
+ objects:
+   - { type: town, x: 4, y: 4, buildings: [tavern, fort, militia-yard], owner: 0 }
+   - { type: town, x: 21, y: 21, buildings: [tavern, fort, militia-yard], owner: 1 }
+diff --git a/packages/cli/src/valleyBudgetOriginal.yaml b/packages/cli/src/valleyBudgetOriginal.yaml
+new file mode 100644
+--- /dev/null
++++ b/packages/cli/src/valleyBudgetOriginal.yaml
+@@ -0,0 +1,76 @@
++# Новая карта: docs/mechanics/26-trial-maps.md.
++id: open-valley
++name: Открытая долина
++daysLimit: 120
++terrain:
++  - ".........................."
++  - ".........................."
++  - ".........................."
++  - ".........................."
++  - ".........##..............."
++  - ".........##..............."
++  - ".........##..............."
++  - ".........................."
++  - ".........................."
++  - ".........................."
++  - ".........................."
++  - ".........................."
++  - ".....##.....#......##....."
++  - ".....##......#.....##....."
++  - ".........................."
++  - ".........................."
++  - ".........................."
++  - ".........................."
++  - ".........................."
++  - "...............##........."
++  - "...............##........."
++  - "...............##........."
++  - ".........................."
++  - ".........................."
++  - ".........................."
++  - ".........................."
++players:
++  - hero:
++      x: 2
++      y: 2
++      attack: 1
++      defense: 1
++      army:
++        - { creature: militia, count: 20 }
++        - { creature: slinger, count: 8 }
++    resources: { gold: 12000, wood: 15, ore: 15 }
++  - kind: computer
++    hero:
++      x: 23
++      y: 23
++      attack: 1
++      defense: 1
++      army:
++        - { creature: militia, count: 20 }
++        - { creature: slinger, count: 8 }
++    resources: { gold: 12000, wood: 15, ore: 15 }
++objects:
++  - { type: town, x: 4, y: 4, buildings: [tavern, fort, militia-yard], owner: 0 }
++  - { type: town, x: 21, y: 21, buildings: [tavern, fort, militia-yard], owner: 1 }
++  - { type: pile, x: 3, y: 1, resource: gold, amount: 800 }
++  - { type: pile, x: 22, y: 24, resource: gold, amount: 800 }
++  - { type: pile, x: 1, y: 5, resource: wood, amount: 6 }
++  - { type: pile, x: 24, y: 20, resource: wood, amount: 6 }
++  - { type: pile, x: 7, y: 3, resource: ore, amount: 6 }
++  - { type: pile, x: 18, y: 22, resource: ore, amount: 6 }
++  - { type: mine, x: 3, y: 6, kind: gold-mine }
++  - { type: mine, x: 22, y: 19, kind: gold-mine }
++  - { type: mine, x: 7, y: 1, kind: sawmill }
++  - { type: mine, x: 18, y: 24, kind: sawmill }
++  - { type: mine, x: 2, y: 9, kind: ore-pit }
++  - { type: mine, x: 23, y: 16, kind: ore-pit }
++  - { type: guard, x: 12, y: 8, creature: slinger, count: 12 }
++  - { type: guard, x: 13, y: 17, creature: slinger, count: 12 }
++  - { type: mine, x: 12, y: 9, kind: gold-mine }
++  - { type: mine, x: 13, y: 16, kind: gold-mine }
++  - { type: guard, x: 8, y: 11, creature: boar, count: 5 }
++  - { type: guard, x: 17, y: 14, creature: boar, count: 5 }
++  - { type: mine, x: 8, y: 10, kind: gem-pond }
++  - { type: mine, x: 17, y: 15, kind: gem-pond }
++  - { type: pile, x: 7, y: 11, resource: gems, amount: 4 }
++  - { type: pile, x: 18, y: 14, resource: gems, amount: 4 }
+diff --git a/packages/cli/src/valleyBudgetCandidate.test.ts b/packages/cli/src/valleyBudgetCandidate.test.ts
+new file mode 100644
+--- /dev/null
++++ b/packages/cli/src/valleyBudgetCandidate.test.ts
+@@ -0,0 +1,20 @@
++import { fileURLToPath } from "node:url";
++import { expect, it } from "vitest";
++import { loadMap, loadRivalsMap } from "./files.ts";
++
++it("долина: равный бюджет 4100/5/5, остальная карта неизменна", () => {
++  const original = loadMap(fileURLToPath(new URL("./valleyBudgetOriginal.yaml", import.meta.url)));
++  const candidate = loadRivalsMap("open-valley");
++  expect(candidate.players.map(({ resources }) => resources)).toEqual([
++    { gold: 4100, wood: 5, ore: 5 },
++    { gold: 4100, wood: 5, ore: 5 },
++  ]);
++  const restored = {
++    ...candidate,
++    players: candidate.players.map((player, index) => ({
++      ...player,
++      resources: original.players[index]?.resources,
++    })),
++  };
++  expect(restored).toEqual(original);
++});

@@ -1,0 +1,268 @@
+diff --git a/data/maps/four-outposts.yaml b/data/maps/four-outposts.yaml
+index bfd8f74..5455110 100644
+--- a/data/maps/four-outposts.yaml
++++ b/data/maps/four-outposts.yaml
+@@ -3,37 +3,37 @@ id: four-outposts
+ name: Четыре заставы
+ daysLimit: 120
+ terrain:
++  - "...............#..............."
++  - "...............#..............."
++  - "...............#..............."
++  - "...............#..............."
++  - "...............#..............."
++  - "...............#..............."
++  - "...............#..............."
++  - "...............#..............."
++  - "...............#..............."
++  - "...............#..............."
++  - "...............#..............."
+   - "..............................."
+   - "..............................."
+   - "..............................."
+   - "..............................."
++  - "###########.........###########"
+   - "..............................."
+   - "..............................."
+   - "..............................."
+   - "..............................."
+-  - "..............................."
+-  - "..............................."
+-  - "..............................."
+-  - "..............................."
+-  - "..............................."
+-  - "..............................."
+-  - "..............................."
+-  - "..............................."
+-  - "..............................."
+-  - "..............................."
+-  - "..............................."
+-  - "..............................."
+-  - "..............................."
+-  - "..............................."
+-  - "..............................."
+-  - "..............................."
+-  - "..............................."
+-  - "..............................."
+-  - "..............................."
+-  - "..............................."
+-  - "..............................."
+-  - "..............................."
+-  - "..............................."
++  - "...............#..............."
++  - "...............#..............."
++  - "...............#..............."
++  - "...............#..............."
++  - "...............#..............."
++  - "...............#..............."
++  - "...............#..............."
++  - "...............#..............."
++  - "...............#..............."
++  - "...............#..............."
++  - "...............#..............."
+ players:
+   - hero:
+       x: 3
+diff --git a/docs/experiments/balance/outposts-choke-original.yaml b/docs/experiments/balance/outposts-choke-original.yaml
+new file mode 100644
+index 0000000..bfd8f74
+--- /dev/null
++++ b/docs/experiments/balance/outposts-choke-original.yaml
+@@ -0,0 +1,105 @@
++# Пробная карта: docs/mechanics/26-trial-maps.md.
++id: four-outposts
++name: Четыре заставы
++daysLimit: 120
++terrain:
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++players:
++  - hero:
++      x: 3
++      y: 3
++      attack: 1
++      defense: 1
++      army:
++        - { creature: militia, count: 20 }
++        - { creature: slinger, count: 8 }
++    resources: { gold: 12000, wood: 15, ore: 15 }
++  - kind: computer
++    hero:
++      x: 27
++      y: 3
++      attack: 1
++      defense: 1
++      army:
++        - { creature: militia, count: 20 }
++        - { creature: slinger, count: 8 }
++    resources: { gold: 12000, wood: 15, ore: 15 }
++  - kind: computer
++    hero:
++      x: 27
++      y: 27
++      attack: 1
++      defense: 1
++      army:
++        - { creature: militia, count: 20 }
++        - { creature: slinger, count: 8 }
++    resources: { gold: 12000, wood: 15, ore: 15 }
++  - kind: computer
++    hero:
++      x: 3
++      y: 27
++      attack: 1
++      defense: 1
++      army:
++        - { creature: militia, count: 20 }
++        - { creature: slinger, count: 8 }
++    resources: { gold: 12000, wood: 15, ore: 15 }
++objects:
++  - { type: town, x: 5, y: 5, buildings: [tavern, fort, militia-yard], owner: 0 }
++  - { type: town, x: 25, y: 5, buildings: [tavern, fort, militia-yard], owner: 1 }
++  - { type: town, x: 25, y: 25, buildings: [tavern, fort, militia-yard], owner: 2 }
++  - { type: town, x: 5, y: 25, buildings: [tavern, fort, militia-yard], owner: 3 }
++  - { type: pile, x: 4, y: 2, resource: gold, amount: 800 }
++  - { type: pile, x: 2, y: 6, resource: wood, amount: 6 }
++  - { type: pile, x: 8, y: 4, resource: ore, amount: 6 }
++  - { type: mine, x: 4, y: 8, kind: gold-mine }
++  - { type: mine, x: 8, y: 2, kind: sawmill }
++  - { type: mine, x: 2, y: 10, kind: ore-pit }
++  - { type: pile, x: 28, y: 4, resource: gold, amount: 800 }
++  - { type: pile, x: 24, y: 2, resource: wood, amount: 6 }
++  - { type: pile, x: 26, y: 8, resource: ore, amount: 6 }
++  - { type: mine, x: 22, y: 4, kind: gold-mine }
++  - { type: mine, x: 28, y: 8, kind: sawmill }
++  - { type: mine, x: 20, y: 2, kind: ore-pit }
++  - { type: pile, x: 26, y: 28, resource: gold, amount: 800 }
++  - { type: pile, x: 28, y: 24, resource: wood, amount: 6 }
++  - { type: pile, x: 22, y: 26, resource: ore, amount: 6 }
++  - { type: mine, x: 26, y: 22, kind: gold-mine }
++  - { type: mine, x: 22, y: 28, kind: sawmill }
++  - { type: mine, x: 28, y: 20, kind: ore-pit }
++  - { type: pile, x: 2, y: 26, resource: gold, amount: 800 }
++  - { type: pile, x: 6, y: 28, resource: wood, amount: 6 }
++  - { type: pile, x: 4, y: 22, resource: ore, amount: 6 }
++  - { type: mine, x: 8, y: 26, kind: gold-mine }
++  - { type: mine, x: 2, y: 22, kind: sawmill }
++  - { type: mine, x: 10, y: 28, kind: ore-pit }
+diff --git a/packages/cli/src/outpostsChokePrototype.test.ts b/packages/cli/src/outpostsChokePrototype.test.ts
+new file mode 100644
+index 0000000..09316c7
+--- /dev/null
++++ b/packages/cli/src/outpostsChokePrototype.test.ts
+@@ -0,0 +1,44 @@
++import { resolve } from "node:path";
++import { expect, it } from "vitest";
++import { loadMap, loadRivalsMap } from "./files.ts";
++
++it("задаёт только четыре симметричные преграды с открытыми центральными проходами", () => {
++  const map = loadRivalsMap("four-outposts");
++  const baseline = loadMap(
++    resolve(import.meta.dirname, "../../../docs/experiments/balance/outposts-choke-original.yaml"),
++  );
++  const expected = Array.from({ length: 31 }, (_, y) =>
++    Array.from({ length: 31 }, (_cell, x) =>
++      (x === 15 && (y <= 10 || y >= 20)) || (y === 15 && (x <= 10 || x >= 20)) ? "#" : ".",
++    ).join(""),
++  );
++  expect(map.terrain).toEqual(expected);
++  expect({ ...map, terrain: baseline.terrain }).toEqual(baseline);
++  for (let y = 0; y < 31; y++)
++    for (let x = 0; x < 31; x++) expect(map.terrain[y]?.[x]).toBe(map.terrain[x]?.[30 - y]);
++  // Проверяем связность всех свободных клеток прямыми шагами; значит, и все старты связаны.
++  const seen = new Set<string>(["0,0"]),
++    queue = [[0, 0]];
++  for (let i = 0; i < queue.length; i++) {
++    const [x, y] = queue[i] ?? [];
++    if (x === undefined || y === undefined) throw new Error("Нет клетки");
++    for (const [dx, dy] of [
++      [1, 0],
++      [-1, 0],
++      [0, 1],
++      [0, -1],
++    ]) {
++      if (dx === undefined || dy === undefined) throw new Error("Нет направления");
++      const nx = x + dx,
++        ny = y + dy,
++        id = `${nx},${ny}`;
++      if (map.terrain[ny]?.[nx] === "." && !seen.has(id)) {
++        seen.add(id);
++        queue.push([nx, ny]);
++      }
++    }
++  }
++  expect(seen.size).toBe(31 * 31 - 44);
++  for (const player of map.players)
++    expect(seen.has(`${player.hero.x},${player.hero.y}`)).toBe(true);
++});
+diff --git a/scripts/multiplayer-outposts-choke-fingerprint.mjs b/scripts/multiplayer-outposts-choke-fingerprint.mjs
+new file mode 100644
+index 0000000..ca09cc5
+--- /dev/null
++++ b/scripts/multiplayer-outposts-choke-fingerprint.mjs
+@@ -0,0 +1,36 @@
++// Нормализует только 44 опытные клетки местности перед хешированием полного состояния.
++import { createHash } from "node:crypto";
++import { createGame } from "../packages/core/src/index.ts";
++import { loadDefaults, loadRivalsMap } from "../packages/cli/src/files.ts";
++import { assignSides, permutations } from "./multiplayer-balance-lib.mjs";
++
++const [firstText, countText, ...extra] = process.argv.slice(2);
++const [first, count] = [firstText, countText].map(Number);
++if (
++  extra.length ||
++  ![first, count, first + count - 1].every((n) => Number.isSafeInteger(n) && n > 0)
++)
++  throw new Error("Укажите первый сид и число сидов.");
++const map = loadRivalsMap("four-outposts"),
++  baseline = Array(31).fill(".".repeat(31));
++const choke = Array.from({ length: 31 }, (_, y) =>
++  Array.from({ length: 31 }, (_cell, x) =>
++    (x === 15 && (y <= 10 || y >= 20)) || (y === 15 && (x <= 10 || x >= 20)) ? "#" : ".",
++  ).join(""),
++);
++if (![baseline, choke].some((terrain) => JSON.stringify(map.terrain) === JSON.stringify(terrain)))
++  throw new Error("Неизвестная местность застав.");
++const rows = [],
++  content = loadDefaults();
++for (const order of permutations([0, 1, 2, 3]))
++  for (let seed = first; seed < first + count; seed++) {
++    const created = createGame(assignSides(map, order), seed, content);
++    if (!created.ok) throw new Error(JSON.stringify(created.errors));
++    const state = { ...created.state, map: { ...created.state.map, terrain: baseline } };
++    rows.push({
++      seed,
++      order,
++      fingerprint: createHash("sha256").update(JSON.stringify(state)).digest("hex"),
++    });
++  }
++process.stdout.write(`${JSON.stringify({ firstSeed: first, seedCount: count, rows })}\n`);

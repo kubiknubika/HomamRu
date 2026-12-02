@@ -1,0 +1,118 @@
+{
+  "firstSeed": 81001,
+  "seedCount": 60,
+  "baseline": {
+    "games": 60,
+    "wins": [
+      13,
+      22,
+      14,
+      11
+    ],
+    "byTime": 12,
+    "meanDay": 68.65,
+    "medianDay": 55.5,
+    "eliminatedFirst": 44,
+    "medianEliminationDay": 32,
+    "firstBattle": {
+      "attacker": 60,
+      "defender": 0,
+      "none": 0
+    },
+    "snapshots": [
+      {
+        "day": 8,
+        "games": 60,
+        "alive": 60,
+        "meanMines": 2.1,
+        "meanArmy": 4234
+      },
+      {
+        "day": 15,
+        "games": 60,
+        "alive": 59,
+        "meanMines": 2.1,
+        "meanArmy": 5237.333333333333
+      },
+      {
+        "day": 29,
+        "games": 59,
+        "alive": 44,
+        "meanMines": 1.847457627118644,
+        "meanArmy": 12011.864406779661
+      }
+    ]
+  },
+  "candidate": {
+    "games": 60,
+    "wins": [
+      15,
+      18,
+      10,
+      17
+    ],
+    "byTime": 15,
+    "meanDay": 74.43333333333334,
+    "medianDay": 65.5,
+    "eliminatedFirst": 37,
+    "medianEliminationDay": 37,
+    "firstBattle": {
+      "attacker": 56,
+      "defender": 3,
+      "none": 1
+    },
+    "snapshots": [
+      {
+        "day": 8,
+        "games": 60,
+        "alive": 60,
+        "meanMines": 2.7,
+        "meanArmy": 6340
+      },
+      {
+        "day": 15,
+        "games": 60,
+        "alive": 60,
+        "meanMines": 2.15,
+        "meanArmy": 9383.333333333334
+      },
+      {
+        "day": 29,
+        "games": 60,
+        "alive": 47,
+        "meanMines": 2.25,
+        "meanArmy": 16072.666666666666
+      }
+    ]
+  },
+  "newDeadlines": [
+    81001,
+    81007,
+    81010,
+    81018,
+    81021,
+    81034,
+    81036,
+    81038,
+    81040,
+    81053,
+    81057,
+    81059
+  ],
+  "removedDeadlines": [
+    81008,
+    81022,
+    81028,
+    81029,
+    81033,
+    81042,
+    81045,
+    81046,
+    81058
+  ],
+  "firstWinFlips": {
+    "gained": 13,
+    "lost": 11
+  },
+  "changedWinners": 46
+}

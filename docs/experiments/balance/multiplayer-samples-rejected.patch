@@ -1,0 +1,127 @@
+diff --git a/packages/core/src/opponent.ts b/packages/core/src/opponent.ts
+--- a/packages/core/src/opponent.ts
++++ b/packages/core/src/opponent.ts
+@@ -9,7 +9,7 @@
+ import { heroChoosingSkill } from "./hero.ts";
+ import { BOOK_PRICE, learnableSpells } from "./magic.ts";
+ import { armyValue } from "./army.ts";
+-import { heroStrength, recruitSafeGuard, townUnder, weeklySafe } from "./opponentRisk.ts";
++import { heroStrength, recruitSafeGuard, riskyRehire, townUnder, weeklySafe } from "./opponentRisk.ts";
+ import { accepted, townCommand, townsOf } from "./opponentTown.ts";
+ import { findOpponentPath } from "./pathfinding.ts";
+ import type { PathResult } from "./pathfinding.ts";
+@@ -308,7 +308,7 @@
+ function heroCommand(state: GameState, hero: HeroState): Command | undefined {
+   const path = goalPath(state, hero);
+   const steps = path?.steps.slice(0, path.stepsToday) ?? [];
+-  if (steps.length === 0) {
++  if (steps.length === 0 || (path !== undefined && riskyRehire(state, hero, path))) {
+     return undefined;
+   }
+   return accepted(state, { type: "moveHero", player: hero.owner, heroId: hero.id, path: steps });
+diff --git a/packages/core/src/opponentRisk.ts b/packages/core/src/opponentRisk.ts
+--- a/packages/core/src/opponentRisk.ts
++++ b/packages/core/src/opponentRisk.ts
+@@ -1,5 +1,6 @@
+ /** Прогноз подкрепления противника и угрозы после движения героя. */
+ import { armyValue } from "./army.ts";
++import { chooseBattleCommand } from "./battle/ai.ts";
+ import { applyCommand } from "./commands.ts";
+ import { movementFor } from "./heroIds.ts";
+ import { townsOf } from "./opponentTown.ts";
+@@ -135,3 +136,46 @@
+   const enemyPath = findOpponentPath(projected, enemy.id, moved);
+   return !enemyPath.found || enemyPath.days !== 1;
+ }
++
++/** Эксперимент: может ли проигравший быстро восстановиться после полевого боя. */
++export function riskyRehire(state: GameState, hero: HeroState, path: Extract<PathResult, { found: true }>): boolean {
++  if (state.players.filter((p) => !p.eliminated).length < 3 ||
++      (state.map.daysLimit !== undefined && state.map.daysLimit - state.day <= 28)) return false;
++  const steps = path.steps.slice(0, path.stepsToday);
++  if (steps.length === 0) return false;
++  const move = applyCommand(state, {type:'moveHero', player:hero.owner, heroId:hero.id, path:steps});
++  if (!move.ok || move.state.battle === null || move.state.battle.townId !== null || move.state.battle.guardId !== null) return false;
++  const enemy = state.heroes.find((h) => h.id === move.state.battle?.defenderHeroId);
++  const moved = move.state.heroes.find((h) => h.id === hero.id);
++  if (!enemy || !moved) return false;
++  const player = state.players[enemy.owner];
++  const offer = player?.tavern[0];
++  const budget = (player?.resources.gold ?? 0) - state.tavern.price;
++  if (!offer || budget < 0) return false;
++  const predictions: number[] = [];
++  for (const seed of [0x12345678, 0x09abcdef, 0xc001d00d]) {
++    const hypothetical = applyCommand({...state, rng:{s:seed}}, {type:'moveHero',player:hero.owner,heroId:hero.id,path:steps});
++    if (!hypothetical.ok || hypothetical.state.battle === null) return false;
++    let sample = hypothetical.state;
++    for (let i = 0; sample.battle !== null && i < 2000; i += 1) {
++      const command = chooseBattleCommand(sample.battle.state);
++      if (!command) return false;
++      const applied = applyCommand(sample, command);
++      if (!applied.ok) return false;
++      sample = applied.state;
++    }
++    if (sample.battle !== null) return false;
++    const survivor = sample.heroes.find(h => h.id === hero.id);
++    predictions.push(survivor ? armyValue(sample, survivor.army) : 0);
++  }
++  const left = predictions.reduce((a,b)=>a+b,0) / predictions.length;
++  return townsOf(state, enemy.owner).some((town) => {
++    if (!town.buildings.some((id) => state.buildings.some((b) => b.id === id && b.tavern)) ||
++        state.heroes.some((h) => h.id !== enemy.id && h.x === town.x && h.y === town.y)) return false;
++    const potential = armyValue(state, offer.army) + armyValue(state, town.garrison) + Math.min(armyValue(state, town.available), budget);
++    if (potential * 3 < left * 2) return false;
++    const simulated = {...move.state, battle:null, heroes: move.state.heroes.map((h) => h.id === enemy.id ? {...h,x:town.x,y:town.y,movement:movementFor([]),skills:[]} : h)};
++    const approach = findOpponentPath(simulated, enemy.id, moved);
++    return approach.found && approach.days <= 2;
++  });
++}
+diff --git a/packages/cli/src/multiplayerRehirePrototype.test.ts b/packages/cli/src/multiplayerRehirePrototype.test.ts
+new file mode 100644
+--- /dev/null
++++ b/packages/cli/src/multiplayerRehirePrototype.test.ts
+@@ -0,0 +1,28 @@
++// Тест экспериментальной гипотезы на реальном начале четырёх застав, сид 1.
++import { applyCommand, chooseMapCommand, createGame } from '@homamru/core';
++import type { Command, GameState } from '@homamru/core';
++import { readFileSync } from 'node:fs';
++import { expect, it } from 'vitest';
++import { loadDefaults, loadRivalsMap } from './files.ts';
++
++function position(): GameState {
++  const map = loadRivalsMap('four-outposts');
++  const made = createGame({...map, players: map.players.map(player=>({...player,kind:'computer'}))},1,loadDefaults());
++  if(!made.ok)throw new Error(JSON.stringify(made.errors));
++  let state=made.state;
++  const commands = JSON.parse(readFileSync(new URL('./multiplayerRehireOpening.json', import.meta.url), 'utf8')) as Command[];
++  for (const command of commands) {
++    const result=applyCommand(state,command);
++    if(!result.ok) throw new Error(result.message);
++    state=result.state;
++  }
++  return state;
++}
++it('опасное возрождение защитника заставляет отложить бой',()=>{
++  const state=position();
++  const before=JSON.stringify(state);
++  expect(state.day).toBe(5);
++  expect(state.currentPlayer).toBe(0);
++  expect(chooseMapCommand(state)).toEqual({type:'endTurn',player:0});
++  expect(JSON.stringify(state)).toBe(before);
++});
+diff --git a/packages/cli/src/multiplayerRehireOpening.json b/packages/cli/src/multiplayerRehireOpening.json
+new file mode 100644
+--- /dev/null
++++ b/packages/cli/src/multiplayerRehireOpening.json
+@@ -0,0 +1 @@
++[{"type":"build","player":0,"townId":"o1","building":"town-hall"},{"type":"recruit","player":0,"townId":"o1","creature":"militia","count":14},{"type":"moveHero","player":0,"heroId":"A","path":["NE"]},{"type":"moveHero","player":0,"heroId":"A","path":["S","S","SW"]},{"type":"moveHero","player":0,"heroId":"A","path":["SE","S","S"]},{"type":"moveHero","player":0,"heroId":"A","path":["SW"]},{"type":"endTurn","player":0},{"type":"build","player":1,"townId":"o2","building":"town-hall"},{"type":"recruit","player":1,"townId":"o2","creature":"militia","count":14},{"type":"moveHero","player":1,"heroId":"B","path":["SE"]},{"type":"moveHero","player":1,"heroId":"B","path":["W","W","NW"]},{"type":"moveHero","player":1,"heroId":"B","path":["SW","W","W"]},{"type":"moveHero","player":1,"heroId":"B","path":["NW"]},{"type":"endTurn","player":1},{"type":"build","player":2,"townId":"o3","building":"town-hall"},{"type":"recruit","player":2,"townId":"o3","creature":"militia","count":14},{"type":"moveHero","player":2,"heroId":"H2","path":["SW"]},{"type":"moveHero","player":2,"heroId":"H2","path":["N","N","NE"]},{"type":"moveHero","player":2,"heroId":"H2","path":["N","N","NW"]},{"type":"moveHero","player":2,"heroId":"H2","path":["NE"]},{"type":"endTurn","player":2},{"type":"build","player":3,"townId":"o4","building":"town-hall"},{"type":"recruit","player":3,"townId":"o4","creature":"militia","count":14},{"type":"moveHero","player":3,"heroId":"H3","path":["NW"]},{"type":"moveHero","player":3,"heroId":"H3","path":["E","E","SE"]},{"type":"moveHero","player":3,"heroId":"H3","path":["NE","E","E"]},{"type":"moveHero","player":3,"heroId":"H3","path":["SE"]},{"type":"endTurn","player":3},{"type":"build","player":0,"townId":"o1","building":"mage-guild"},{"type":"moveHero","player":0,"heroId":"A","path":["N","N","NE","NE"]},{"type":"buyBook","player":0,"townId":"o1"},{"type":"transfer","player":0,"townId":"o1","from":"garrison","creature":"militia","count":14},{"type":"endTurn","player":0},{"type":"build","player":1,"townId":"o2","building":"mage-guild"},{"type":"moveHero","player":1,"heroId":"B","path":["E","E","SE","SE"]},{"type":"buyBook","player":1,"townId":"o2"},{"type":"transfer","player":1,"townId":"o2","from":"garrison","creature":"militia","count":14},{"type":"endTurn","player":1},{"type":"build","player":2,"townId":"o3","building":"mage-guild"},{"type":"moveHero","player":2,"heroId":"H2","path":["S","S","SW","SW"]},{"type":"buyBook","player":2,"townId":"o3"},{"type":"transfer","player":2,"townId":"o3","from":"garrison","creature":"militia","count":14},{"type":"endTurn","player":2},{"type":"build","player":3,"townId":"o4","building":"mage-guild"},{"type":"moveHero","player":3,"heroId":"H3","path":["SE"]},{"type":"moveHero","player":3,"heroId":"H3","path":["W","W","NW","NW","NW"]},{"type":"buyBook","player":3,"townId":"o4"},{"type":"transfer","player":3,"townId":"o4","from":"garrison","creature":"militia","count":14},{"type":"moveHero","player":3,"heroId":"H3","path":["N","N"]},{"type":"endTurn","player":3},{"type":"build","player":0,"townId":"o1","building":"slinger-range"},{"type":"recruit","player":0,"townId":"o1","creature":"slinger","count":9},{"type":"transfer","player":0,"townId":"o1","from":"garrison","creature":"slinger","count":9},{"type":"endTurn","player":0},{"type":"build","player":1,"townId":"o2","building":"slinger-range"},{"type":"recruit","player":1,"townId":"o2","creature":"slinger","count":9},{"type":"transfer","player":1,"townId":"o2","from":"garrison","creature":"slinger","count":9},{"type":"endTurn","player":1},{"type":"build","player":2,"townId":"o3","building":"slinger-range"},{"type":"recruit","player":2,"townId":"o3","creature":"slinger","count":9},{"type":"transfer","player":2,"townId":"o3","from":"garrison","creature":"slinger","count":9},{"type":"moveHero","player":2,"heroId":"H2","path":["SW","W","W"]},{"type":"moveHero","player":2,"heroId":"H2","path":["S","SW"]},{"type":"moveHero","player":2,"heroId":"H2","path":["N","NE","NE"]},{"type":"endTurn","player":2},{"type":"build","player":3,"townId":"o4","building":"slinger-range"},{"type":"recruit","player":3,"townId":"o4","creature":"slinger","count":9},{"type":"moveHero","player":3,"heroId":"H3","path":["NW"]},{"type":"moveHero","player":3,"heroId":"H3","path":["W","W","NW"]},{"type":"moveHero","player":3,"heroId":"H3","path":["N","N","N","N","N"]},{"type":"endTurn","player":3},{"type":"build","player":0,"townId":"o1","building":"smithy"},{"type":"endTurn","player":0},{"type":"build","player":1,"townId":"o2","building":"smithy"},{"type":"moveHero","player":1,"heroId":"B","path":["SE","S","S"]},{"type":"moveHero","player":1,"heroId":"B","path":["E","SE"]},{"type":"moveHero","player":1,"heroId":"B","path":["W","NW","NW"]},{"type":"endTurn","player":1},{"type":"build","player":2,"townId":"o3","building":"smithy"},{"type":"moveHero","player":2,"heroId":"H2","path":["NE","NE","NE","N","NE"]},{"type":"moveHero","player":2,"heroId":"H2","path":["N","N","N"]},{"type":"endTurn","player":2},{"type":"build","player":3,"townId":"o4","building":"smithy"},{"type":"moveHero","player":3,"heroId":"H3","path":["N","N","N","N","N","N","N"]},{"type":"moveHero","player":3,"heroId":"H3","path":["NE","NE"]},{"type":"endTurn","player":3},{"type":"build","player":0,"townId":"o1","building":"barracks"},{"type":"recruit","player":0,"townId":"o1","creature":"armsman","count":4},{"type":"transfer","player":0,"townId":"o1","from":"garrison","creature":"armsman","count":4}]
+diff --git a/docs/experiments/balance/multiplayer-rehire-prototype.md b/docs/experiments/balance/multiplayer-rehire-prototype.md
+new file mode 100644
+--- /dev/null
++++ b/docs/experiments/balance/multiplayer-rehire-prototype.md
+@@ -0,0 +1,5 @@
++# Эксперимент: прогноз повторного найма после полевого боя
++
++Только изолированный прототип, не принятая механика. В партии с хотя бы тремя живыми участниками до последних 28 дней прогнозируется первый бой с чужим героем в поле, который выбранный путь начинает сейчас. Остаток армии нападающего оценивается средним по трём пробным боям двух ИИ со специально заданными жребиями 0x12345678, 0x09abcdef и 0xc001d00d, вместо фактического состояния случайности партии. Проигранный бой даёт ноль. Каждый пробный бой ограничен 2000 командами; при ошибке или исчерпании лимита прогноз не запрещает атаку. Если побеждённый имеет город с таверной, достаточно золота на найм и предложение героя, то прогноз его силы — стоимость армии первого предложения плюс гарнизон и верхняя оценка найма за оставшееся золото. Если три прогнозируемых единицы не меньше двух единиц оценённого остатка нападающего (то есть не менее двух третей), а от города до позиции после боя — не больше двух ходов, то такое движение откладывается, герой ждёт. Недельный прирост, развитие города, бой, заклинания, потери и реакция других врагов не моделируются. Это нарочно грубая гипотеза, не достоверный прогноз. Поиск пути выполняется на копии, прогноз ничего не применяет к настоящему состоянию. На дуэлях, охранниках, осадах и в последние 28 дней прежнее поведение остаётся.
++
++Пример: 4940 против 2840, оценка остатка 3520. Повторный герой 1760 и гарнизон 900: 2660, больше двух третей от 3520, атака откладывается при городе в пределах двух ходов. При нехватке золота или отсутствии таверны атака не задерживается. Константы выбраны для эксперимента, а не как правила.

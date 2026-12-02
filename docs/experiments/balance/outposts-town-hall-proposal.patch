@@ -1,0 +1,17 @@
+--- a/data/maps/four-outposts.yaml
++++ b/data/maps/four-outposts.yaml
+@@ -75,10 +75,10 @@
+         - { creature: slinger, count: 8 }
+     resources: { gold: 12000, wood: 15, ore: 15 }
+ objects:
+-  - { type: town, x: 5, y: 5, buildings: [tavern, fort, militia-yard], owner: 0 }
+-  - { type: town, x: 25, y: 5, buildings: [tavern, fort, militia-yard], owner: 1 }
+-  - { type: town, x: 25, y: 25, buildings: [tavern, fort, militia-yard], owner: 2 }
+-  - { type: town, x: 5, y: 25, buildings: [tavern, fort, militia-yard], owner: 3 }
++  - { type: town, x: 5, y: 5, buildings: [tavern, fort, militia-yard, town-hall], owner: 0 }
++  - { type: town, x: 25, y: 5, buildings: [tavern, fort, militia-yard, town-hall], owner: 1 }
++  - { type: town, x: 25, y: 25, buildings: [tavern, fort, militia-yard, town-hall], owner: 2 }
++  - { type: town, x: 5, y: 25, buildings: [tavern, fort, militia-yard, town-hall], owner: 3 }
+   - { type: pile, x: 4, y: 2, resource: gold, amount: 800 }
+   - { type: pile, x: 2, y: 6, resource: wood, amount: 6 }
+   - { type: pile, x: 8, y: 4, resource: ore, amount: 6 }

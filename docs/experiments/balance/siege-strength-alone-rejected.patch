@@ -1,0 +1,52 @@
+--- a/packages/core/src/opponent.ts
++++ b/packages/core/src/opponent.ts
+@@ -68,6 +68,13 @@
+   return heroes + garrisons;
+ }
+ 
++/** Пробная оценка укреплений только для обычного порога нападения, без изменения риска по сроку. */
++function siegeStrength(state: GameState, hero: HeroState): number {
++  const town = townUnder(state, hero);
++  const fortified = town !== undefined && ["fort", "citadel", "castle"].some((id) => town.buildings.includes(id));
++  return heroStrength(state, hero) * (fortified ? 2 : 1);
++}
++
+ /** Перед сроком отстающий может напасть равной, а на последней неделе почти равной армией. */
+ function canRisk(state: GameState, hero: HeroState, enemy: HeroState): boolean {
+   const limit = state.map.daysLimit;
+@@ -112,7 +119,7 @@
+     });
+     if (threat !== undefined) {
+       const strike =
+-        canBeat(state, hero, heroStrength(state, threat)) || canRisk(state, hero, threat)
++        canBeat(state, hero, siegeStrength(state, threat)) || canRisk(state, hero, threat)
+           ? pathTo(state, hero, threat)
+           : undefined;
+       return strike ?? pathTo(state, hero, town);
+@@ -182,7 +189,7 @@
+   }
+   // Герой в городе обороняется вместе с гарнизоном: он считается как герой.
+   const defended = object.garrison.length > 0 && heroAt(state, object) === undefined;
+-  return defended ? armyValue(state, object.garrison) : undefined;
++  return defended ? armyValue(state, object.garrison) * (["fort", "citadel", "castle"].some((id) => object.buildings.includes(id)) ? 2 : 1) : undefined;
+ }
+ 
+ /** Всё, на что можно напасть: охранники, чужие герои, чужие города с гарнизоном. */
+@@ -201,7 +208,7 @@
+     }
+   }
+   for (const enemy of state.heroes.filter((other) => other.owner !== hero.owner)) {
+-    add(enemy, heroStrength(state, enemy));
++    add(enemy, siegeStrength(state, enemy));
+   }
+   return targets;
+ }
+@@ -255,7 +262,7 @@
+   const foes = state.heroes.filter(
+     (other) =>
+       other.owner !== hero.owner &&
+-      (canBeat(state, hero, heroStrength(state, other)) || canRisk(state, hero, other)),
++      (canBeat(state, hero, siegeStrength(state, other)) || canRisk(state, hero, other)),
+   );
+   const path = nearest(pathsTo(state, hero, foes))?.path;
+   return path !== undefined && path.days <= 3 ? path : undefined;

@@ -1,0 +1,82 @@
+--- a/packages/core/src/opponent.ts
++++ b/packages/core/src/opponent.ts
+@@ -19,11 +19,6 @@
+ const THREAT_DAYS = 2;
+ /** Гарнизон не меньше стольких процентов армии героя — герой идёт за ним в город. */
+ const REFILL_PERCENT = 60;
+-/** За столько дней до срока отстающий компьютер может рискнуть равной армией. */
+-const LATE_RISK_DAYS = 28;
+-/** В последнюю неделю допускается небольшой недобор относительно армии защитника. */
+-const FINAL_RISK_DAYS = 7;
+-const FINAL_RISK_PERCENT = 99;
+ const PERCENT = 100;
+ 
+ type FoundPath = Extract<PathResult, { found: true }>;
+@@ -56,31 +51,6 @@
+   return armyValue(state, hero.army) * PERCENT >= strength * state.opponent.advantagePercent;
+ }
+ 
+-/** Сила всех армий игрока по тому же критерию, что и победа по сроку. */
+-function totalArmy(state: GameState, owner: number): number {
+-  const heroes = state.heroes
+-    .filter((hero) => hero.owner === owner)
+-    .reduce((total, hero) => total + armyValue(state, hero.army), 0);
+-  const garrisons = townsOf(state, owner).reduce(
+-    (total, town) => total + armyValue(state, town.garrison),
+-    0,
+-  );
+-  return heroes + garrisons;
+-}
+-
+-/** Перед сроком отстающий может напасть равной, а на последней неделе почти равной армией. */
+-function canRisk(state: GameState, hero: HeroState, enemy: HeroState): boolean {
+-  const limit = state.map.daysLimit;
+-  return (
+-    limit !== undefined &&
+-    limit - state.day <= LATE_RISK_DAYS &&
+-    totalArmy(state, hero.owner) < totalArmy(state, enemy.owner) &&
+-    (armyValue(state, hero.army) >= heroStrength(state, enemy) ||
+-      (limit - state.day < FINAL_RISK_DAYS &&
+-        armyValue(state, hero.army) * PERCENT >= heroStrength(state, enemy) * FINAL_RISK_PERCENT))
+-  );
+-}
+-
+ /** Сколько календарных дней до города с учётом того, ходил ли враг сегодня. */
+ function enemyDaysToTown(state: GameState, enemy: HeroState, town: TownState): number | undefined {
+   const alreadyMoved = enemy.owner < state.currentPlayer;
+@@ -111,10 +81,9 @@
+       return near && mine + armyValue(state, town.garrison) > armyValue(state, enemy.army);
+     });
+     if (threat !== undefined) {
+-      const strike =
+-        canBeat(state, hero, heroStrength(state, threat)) || canRisk(state, hero, threat)
+-          ? pathTo(state, hero, threat)
+-          : undefined;
++      const strike = canBeat(state, hero, heroStrength(state, threat))
++        ? pathTo(state, hero, threat)
++        : undefined;
+       return strike ?? pathTo(state, hero, town);
+     }
+   }
+@@ -208,8 +177,8 @@
+ 
+ /** Самая слабая цель, которую можно победить; при равной силе — ближайшая. */
+ function attackPath(state: GameState, hero: HeroState): FoundPath | undefined {
+-  const beatable = attackTargets(state, hero).filter(
+-    (target) => canBeat(state, hero, target.strength) && recruitSafeGuard(state, hero, target.path),
++  const beatable = attackTargets(state, hero).filter((target) =>
++    canBeat(state, hero, target.strength) && recruitSafeGuard(state, hero, target.path),
+   );
+   return beatable.toSorted((a, b) => a.strength - b.strength || a.path.cost - b.path.cost)[0]?.path;
+ }
+@@ -253,9 +222,7 @@
+ /** Чужой герой, которого можно победить и достать за три дня: ближайший. */
+ function huntPath(state: GameState, hero: HeroState): FoundPath | undefined {
+   const foes = state.heroes.filter(
+-    (other) =>
+-      other.owner !== hero.owner &&
+-      (canBeat(state, hero, heroStrength(state, other)) || canRisk(state, hero, other)),
++    (other) => other.owner !== hero.owner && canBeat(state, hero, heroStrength(state, other)),
+   );
+   const path = nearest(pathsTo(state, hero, foes))?.path;
+   return path !== undefined && path.days <= 3 ? path : undefined;

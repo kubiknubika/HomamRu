@@ -22,8 +22,12 @@ export function FrameCounter({ frameMeter }: FrameCounterProps) {
   }, [frameMeter]);
 
   return (
-    <div className="hud hud-frames">
-      Кадров: {stats.fps} · мин {stats.minFps} · худший {stats.worstFrameMs} мс
+    <div
+      className="hud hud-frames"
+      title="Средняя и минимальная частота кадров; длительность худшего кадра"
+      aria-label={`Средняя частота ${stats.fps}, минимальная ${stats.minFps} кадров в секунду, худший кадр ${stats.worstFrameMs} миллисекунд`}
+    >
+      К/с {stats.fps}/{stats.minFps} · {stats.worstFrameMs} мс
       {BUILD_ID !== null && <div className="hud-build">Сборка {BUILD_ID}</div>}
     </div>
   );

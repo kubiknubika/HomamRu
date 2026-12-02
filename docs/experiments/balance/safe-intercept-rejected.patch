@@ -1,0 +1,201 @@
+diff --git a/packages/core/src/opponent.ts b/packages/core/src/opponent.ts
+index 5155c9b..952b4b9 100644
+--- a/packages/core/src/opponent.ts
++++ b/packages/core/src/opponent.ts
+@@ -9,7 +9,13 @@ import { movementFor } from "./heroIds.ts";
+ import { heroChoosingSkill } from "./hero.ts";
+ import { BOOK_PRICE, learnableSpells } from "./magic.ts";
+ import { armyValue } from "./army.ts";
+-import { heroStrength, recruitSafeGuard, townUnder, weeklySafe } from "./opponentRisk.ts";
++import {
++  heroStrength,
++  recruitSafeGuard,
++  townUnder,
++  weeklySafe,
++  unsafeLastTownIntercept,
++} from "./opponentRisk.ts";
+ import { accepted, townCommand, townsOf } from "./opponentTown.ts";
+ import { findOpponentPath } from "./pathfinding.ts";
+ import type { PathResult } from "./pathfinding.ts";
+@@ -115,6 +121,7 @@ function defencePath(state: GameState, hero: HeroState): FoundPath | undefined |
+         canBeat(state, hero, heroStrength(state, threat)) || canRisk(state, hero, threat)
+           ? pathTo(state, hero, threat)
+           : undefined;
++      if (strike !== undefined && unsafeLastTownIntercept(state, hero, strike)) return undefined;
+       return strike ?? pathTo(state, hero, town);
+     }
+   }
+diff --git a/packages/core/src/opponentRisk.ts b/packages/core/src/opponentRisk.ts
+index 05c8fb4..878f4a8 100644
+--- a/packages/core/src/opponentRisk.ts
++++ b/packages/core/src/opponentRisk.ts
+@@ -135,3 +135,50 @@ export function recruitSafeGuard(
+   const enemyPath = findOpponentPath(projected, enemy.id, moved);
+   return !enemyPath.found || enemyPath.days !== 1;
+ }
++
++/** Опыт: не оставлять последний пустой город под ударом незавершённым перехватом. */
++export function unsafeLastTownIntercept(
++  state: GameState,
++  hero: HeroState,
++  path: Extract<PathResult, { found: true }>,
++): boolean {
++  const town = townUnder(state, hero);
++  if (
++    town === undefined ||
++    town.garrison.length !== 0 ||
++    townsOf(state, hero.owner).length !== 1 ||
++    path.stepsToday === 0 ||
++    path.stepsToday >= path.steps.length
++  )
++    return false;
++  const move = applyCommand(state, {
++    type: "moveHero",
++    player: hero.owner,
++    heroId: hero.id,
++    path: path.steps.slice(0, path.stepsToday),
++  });
++  if (!move.ok || move.state.battle !== null) return false;
++  const moved = move.state.heroes.find((h) => h.id === hero.id);
++  if (moved === undefined || (moved.x === town.x && moved.y === town.y)) return false;
++  const later = new Set<number>();
++  for (
++    let next = nextPlayerAfter(state, hero.owner);
++    next !== null;
++    next = nextPlayerAfter(state, next)
++  )
++    later.add(next);
++  return move.state.heroes.some((enemy) => {
++    if (enemy.owner === hero.owner || state.players[enemy.owner]?.eliminated !== false)
++      return false;
++    const future = later.has(enemy.owner)
++      ? move.state
++      : {
++          ...move.state,
++          heroes: move.state.heroes.map((h) =>
++            h.id === enemy.id ? { ...h, movement: movementFor(h.skills) } : h,
++          ),
++        };
++    const route = findOpponentPath(future, enemy.id, town);
++    return route.found && route.steps.length > 0 && route.stepsToday === route.steps.length;
++  });
++}
+diff --git a/packages/cli/src/safeIntercept.experiment.test.ts b/packages/cli/src/safeIntercept.experiment.test.ts
+new file mode 100644
+index 0000000..dbbe72e
+--- /dev/null
++++ b/packages/cli/src/safeIntercept.experiment.test.ts
+@@ -0,0 +1,113 @@
++import { readFileSync } from "node:fs";
++import { gunzipSync } from "node:zlib";
++import { expect, it } from "vitest";
++import { chooseMapCommand } from "../../core/src/opponent.ts";
++import { unsafeLastTownIntercept } from "../../core/src/opponentRisk.ts";
++import { findOpponentPath } from "../../core/src/pathfinding.ts";
++import { nextPlayerAfter } from "../../core/src/players.ts";
++import type { GameState } from "../../core/src/types.ts";
++
++const source = JSON.parse(
++  gunzipSync(
++    readFileSync(
++      new URL("../../../docs/analysis/outposts-default-home-state.json.gz", import.meta.url),
++    ),
++  ).toString(),
++) as GameState;
++const state = () => structuredClone(source);
++function check(s: GameState) {
++  const hero = s.heroes.find((h) => h.id === "A");
++  const enemy = s.heroes.find((h) => h.id === "H3");
++  if (!hero || !enemy) throw new Error("Нет героев");
++  const path = findOpponentPath(s, hero.id, enemy);
++  if (!path.found) throw new Error("No path");
++  return unsafeLastTownIntercept(s, hero, path);
++}
++it("останавливает реальный незавершённый перехват, но допускает завершённый", () => {
++  const s = state();
++  expect(check(s)).toBe(true);
++  expect(chooseMapCommand(s)).toEqual({ type: "endTurn", player: 0 });
++  const fast = { ...s, heroes: s.heroes.map((h) => (h.id === "A" ? { ...h, movement: 1000 } : h)) };
++  expect(check(fast)).toBe(false);
++  expect(chooseMapCommand(fast)).toMatchObject({ type: "moveHero", heroId: "A" });
++});
++it("не запрещает выход при гарнизоне, втором городе или недоступности города врагам", () => {
++  const s = state();
++  const garrison = {
++    ...s,
++    objects: s.objects.map((o) =>
++      o.id === "o1" && o.type === "town"
++        ? { ...o, garrison: [{ creature: "militia", count: 1 }] }
++        : o,
++    ),
++  };
++  expect(check(garrison)).toBe(false);
++  const second = {
++    ...s,
++    objects: s.objects.map((o) => (o.id === "o2" && o.type === "town" ? { ...o, owner: 0 } : o)),
++  };
++  expect(check(second)).toBe(false);
++  const slow = { ...s, heroes: s.heroes.map((h) => (h.owner !== 0 ? { ...h, movement: 0 } : h)) };
++  expect(check(slow)).toBe(false);
++});
++it("враг, уже ходивший сегодня, получает полный запас следующего дня", () => {
++  const s = state();
++  const reordered = {
++    ...s,
++    currentPlayer: 2,
++    heroes: s.heroes.map((h) =>
++      h.id === "A"
++        ? { ...h, owner: 2 }
++        : h.id === "H3"
++          ? { ...h, owner: 0, movement: 0 }
++          : { ...h, owner: 2 },
++    ),
++    objects: s.objects.map((o) =>
++      o.id === "o1" && o.type === "town"
++        ? { ...o, owner: 2 }
++        : o.type === "town" && o.owner === 2
++          ? { ...o, owner: 1 }
++          : o,
++    ),
++  };
++  expect(check(reordered)).toBe(true);
++});
++it("проверяет другого врага, не только цель перехвата", () => {
++  const s = state();
++  const other = {
++    ...s,
++    heroes: s.heroes.map((h) =>
++      h.id === "H3"
++        ? { ...h, movement: 0 }
++        : h.id === "H2"
++          ? { ...h, x: 5, y: 7, movement: 1000 }
++          : h,
++    ),
++  };
++  expect(check(other)).toBe(true);
++});
++it("направление очереди определяет восстановление движения", () => {
++  const s = state();
++  const zero = { ...s, heroes: s.heroes.map((h) => (h.owner !== 0 ? { ...h, movement: 0 } : h)) };
++  const reversed = nextPlayerAfter(s, 0) === null;
++  expect(check(zero)).toBe(reversed);
++  const reordered = {
++    ...s,
++    currentPlayer: 2,
++    heroes: s.heroes.map((h) =>
++      h.id === "A"
++        ? { ...h, owner: 2 }
++        : h.id === "H3"
++          ? { ...h, owner: 0, movement: 0 }
++          : { ...h, owner: 2 },
++    ),
++    objects: s.objects.map((o) =>
++      o.id === "o1" && o.type === "town"
++        ? { ...o, owner: 2 }
++        : o.type === "town" && o.owner === 2
++          ? { ...o, owner: 1 }
++          : o,
++    ),
++  };
++  expect(check(reordered)).toBe(!reversed);
++});

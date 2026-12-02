@@ -1,7 +1,8 @@
 /**
  * Ходы простого компьютера боя: выстрел, удар, подход. Спецификация: docs/mechanics/15-battle-ai.md.
  */
-import { attackOf, computeDamage, defenseOf, halvingsOf } from "./damage.ts";
+import { attackOf, computeDamage, defenseOf, halvingsOf, skillPercent } from "./damage.ts";
+import { fixedDamage, strikePercent } from "./effects.ts";
 import { cellIndex, distance } from "./hex.ts";
 import type { Cell } from "./hex.ts";
 import { attackCells, canShoot, reachableCells, walkSteps } from "./queries.ts";
@@ -18,12 +19,17 @@ function expectedDamage(
   kind: StrikeKind,
 ): number {
   const { damageMin, damageMax } = attacker.creature;
+  const fixed = fixedDamage(attacker);
+  const base = (fixed === null ? damageMin + damageMax : 2 * fixed) * attacker.count;
+  const percent =
+    (strikePercent(attacker, target, kind) * skillPercent(state, attacker, target, kind)) / 100;
   const damage = computeDamage(
-    (damageMin + damageMax) * attacker.count,
+    base,
     attackOf(state, attacker, kind),
     defenseOf(state, target),
     false,
     halvingsOf(state, kind, attacker, target),
+    percent,
   );
   const health = (target.count - 1) * target.creature.health + target.firstHealth;
   return Math.min(damage, 2 * health);

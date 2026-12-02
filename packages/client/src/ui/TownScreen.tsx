@@ -1,12 +1,13 @@
-import { guildLevel, RESOURCES } from "@homamru/core";
+import { guildLevel } from "@homamru/core";
 import type { GameState, TownState } from "@homamru/core";
 import { useState, useSyncExternalStore } from "react";
-import { RESOURCE_NAMES } from "../game/captions.ts";
 import { hasMarket } from "../game/marketTexts.ts";
 import type { Session } from "../game/session.ts";
 import { amountsText, buildingGives, buildingStatus, recruitRows } from "../game/townTexts.ts";
 import type { RecruitRow } from "../game/townTexts.ts";
 import { Messages } from "./Messages.tsx";
+import { ResourceBar } from "./Resources.tsx";
+import { townBackdrop } from "./townBackdrop.ts";
 import { TownArmies } from "./TownArmies.tsx";
 import { TownMarket } from "./TownMarket.tsx";
 import { TownGuild } from "./TownGuild.tsx";
@@ -162,17 +163,9 @@ export function TownScreen({ session, town }: TownScreenProps) {
   return (
     <div className="backdrop">
       <div className="town">
-        <div className="town-top">
+        <div className="town-top" style={townBackdrop(town.faction)}>
           <div className="town-title">Город</div>
-          {resources !== undefined && (
-            <div className="hud-resources">
-              {RESOURCES.map((resource) => (
-                <span key={resource} className={`hud-resource hud-resource-${resource}`}>
-                  {RESOURCE_NAMES[resource]} {resources[resource]}
-                </span>
-              ))}
-            </div>
-          )}
+          {resources !== undefined && <ResourceBar resources={resources} />}
           <button type="button" className="town-button town-close" onClick={session.closeTown}>
             Закрыть
           </button>

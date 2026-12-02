@@ -1,0 +1,439 @@
+{
+  "mapId": "three-frontiers",
+  "firstSeed": 1,
+  "seedCount": 6,
+  "players": 3,
+  "permutations": 6,
+  "summary": {
+    "games": 36,
+    "winsByOrder": [
+      13,
+      14,
+      9
+    ],
+    "winsBySide": [
+      9,
+      13,
+      14
+    ],
+    "winsByOrderAndSide": [
+      [
+        6,
+        3,
+        4
+      ],
+      [
+        1,
+        6,
+        7
+      ],
+      [
+        2,
+        4,
+        3
+      ]
+    ],
+    "byTime": 1,
+    "meanDay": 46.75
+  },
+  "unfinished": [],
+  "failures": [],
+  "games": [
+    {
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "seed": 1,
+      "winner": 1,
+      "day": 33,
+      "byTime": false
+    },
+    {
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "seed": 2,
+      "winner": 0,
+      "day": 62,
+      "byTime": false
+    },
+    {
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "seed": 3,
+      "winner": 1,
+      "day": 35,
+      "byTime": false
+    },
+    {
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "seed": 4,
+      "winner": 0,
+      "day": 59,
+      "byTime": false
+    },
+    {
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "seed": 5,
+      "winner": 1,
+      "day": 43,
+      "byTime": false
+    },
+    {
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "seed": 6,
+      "winner": 0,
+      "day": 45,
+      "byTime": false
+    },
+    {
+      "order": [
+        0,
+        2,
+        1
+      ],
+      "seed": 1,
+      "winner": 1,
+      "day": 26,
+      "byTime": false
+    },
+    {
+      "order": [
+        0,
+        2,
+        1
+      ],
+      "seed": 2,
+      "winner": 0,
+      "day": 53,
+      "byTime": false
+    },
+    {
+      "order": [
+        0,
+        2,
+        1
+      ],
+      "seed": 3,
+      "winner": 1,
+      "day": 71,
+      "byTime": false
+    },
+    {
+      "order": [
+        0,
+        2,
+        1
+      ],
+      "seed": 4,
+      "winner": 0,
+      "day": 61,
+      "byTime": false
+    },
+    {
+      "order": [
+        0,
+        2,
+        1
+      ],
+      "seed": 5,
+      "winner": 0,
+      "day": 52,
+      "byTime": false
+    },
+    {
+      "order": [
+        0,
+        2,
+        1
+      ],
+      "seed": 6,
+      "winner": 1,
+      "day": 30,
+      "byTime": false
+    },
+    {
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "seed": 1,
+      "winner": 0,
+      "day": 59,
+      "byTime": false
+    },
+    {
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "seed": 2,
+      "winner": 2,
+      "day": 27,
+      "byTime": false
+    },
+    {
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "seed": 3,
+      "winner": 1,
+      "day": 23,
+      "byTime": false
+    },
+    {
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "seed": 4,
+      "winner": 2,
+      "day": 47,
+      "byTime": false
+    },
+    {
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "seed": 5,
+      "winner": 0,
+      "day": 36,
+      "byTime": false
+    },
+    {
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "seed": 6,
+      "winner": 2,
+      "day": 58,
+      "byTime": false
+    },
+    {
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "seed": 1,
+      "winner": 1,
+      "day": 58,
+      "byTime": false
+    },
+    {
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "seed": 2,
+      "winner": 0,
+      "day": 31,
+      "byTime": false
+    },
+    {
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "seed": 3,
+      "winner": 1,
+      "day": 41,
+      "byTime": false
+    },
+    {
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "seed": 4,
+      "winner": 2,
+      "day": 48,
+      "byTime": false
+    },
+    {
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "seed": 5,
+      "winner": 1,
+      "day": 45,
+      "byTime": false
+    },
+    {
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "seed": 6,
+      "winner": 1,
+      "day": 121,
+      "byTime": true
+    },
+    {
+      "order": [
+        2,
+        0,
+        1
+      ],
+      "seed": 1,
+      "winner": 2,
+      "day": 68,
+      "byTime": false
+    },
+    {
+      "order": [
+        2,
+        0,
+        1
+      ],
+      "seed": 2,
+      "winner": 2,
+      "day": 60,
+      "byTime": false
+    },
+    {
+      "order": [
+        2,
+        0,
+        1
+      ],
+      "seed": 3,
+      "winner": 2,
+      "day": 46,
+      "byTime": false
+    },
+    {
+      "order": [
+        2,
+        0,
+        1
+      ],
+      "seed": 4,
+      "winner": 0,
+      "day": 73,
+      "byTime": false
+    },
+    {
+      "order": [
+        2,
+        0,
+        1
+      ],
+      "seed": 5,
+      "winner": 2,
+      "day": 44,
+      "byTime": false
+    },
+    {
+      "order": [
+        2,
+        0,
+        1
+      ],
+      "seed": 6,
+      "winner": 0,
+      "day": 25,
+      "byTime": false
+    },
+    {
+      "order": [
+        2,
+        1,
+        0
+      ],
+      "seed": 1,
+      "winner": 1,
+      "day": 21,
+      "byTime": false
+    },
+    {
+      "order": [
+        2,
+        1,
+        0
+      ],
+      "seed": 2,
+      "winner": 1,
+      "day": 55,
+      "byTime": false
+    },
+    {
+      "order": [
+        2,
+        1,
+        0
+      ],
+      "seed": 3,
+      "winner": 0,
+      "day": 40,
+      "byTime": false
+    },
+    {
+      "order": [
+        2,
+        1,
+        0
+      ],
+      "seed": 4,
+      "winner": 0,
+      "day": 25,
+      "byTime": false
+    },
+    {
+      "order": [
+        2,
+        1,
+        0
+      ],
+      "seed": 5,
+      "winner": 1,
+      "day": 29,
+      "byTime": false
+    },
+    {
+      "order": [
+        2,
+        1,
+        0
+      ],
+      "seed": 6,
+      "winner": 2,
+      "day": 33,
+      "byTime": false
+    }
+  ]
+}

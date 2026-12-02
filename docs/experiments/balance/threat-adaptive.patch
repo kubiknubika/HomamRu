@@ -1,0 +1,15 @@
+--- a/packages/core/src/opponent.ts
++++ b/packages/core/src/opponent.ts
+@@ -65,9 +65,11 @@
+   const mine = armyValue(state, hero.army);
+   const enemies = state.heroes.filter((other) => other.owner !== hero.owner);
+   for (const town of townsOf(state, hero.owner)) {
++    const homePath = findPath(state, hero.id, town);
++    const horizon = homePath.found ? Math.max(THREAT_DAYS, homePath.days + 1) : THREAT_DAYS;
+     const threat = enemies.find((enemy) => {
+       const path = findPath(state, enemy.id, town);
+-      const near = path.found && path.days <= THREAT_DAYS;
++      const near = path.found && path.days <= horizon;
+       return near && mine + armyValue(state, town.garrison) > armyValue(state, enemy.army);
+     });
+     if (threat !== undefined) {

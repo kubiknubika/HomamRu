@@ -1,0 +1,100 @@
+{
+  "firstSeed": 20001,
+  "seedCount": 12,
+  "baseline": {
+    "games": 12,
+    "wins": [
+      3,
+      8,
+      1,
+      0
+    ],
+    "byTime": 3,
+    "meanDay": 79.33333333333333,
+    "medianDay": 78,
+    "eliminatedFirst": 9,
+    "medianEliminationDay": 28,
+    "firstBattle": {
+      "attacker": 12,
+      "defender": 0,
+      "none": 0
+    },
+    "snapshots": [
+      {
+        "day": 8,
+        "games": 12,
+        "alive": 12,
+        "meanMines": 2.1666666666666665,
+        "meanArmy": 4278.333333333333
+      },
+      {
+        "day": 15,
+        "games": 12,
+        "alive": 12,
+        "meanMines": 2.1666666666666665,
+        "meanArmy": 5786.666666666667
+      },
+      {
+        "day": 29,
+        "games": 11,
+        "alive": 7,
+        "meanMines": 1,
+        "meanArmy": 9420
+      }
+    ]
+  },
+  "candidate": {
+    "games": 12,
+    "wins": [
+      2,
+      7,
+      1,
+      2
+    ],
+    "byTime": 4,
+    "meanDay": 75.83333333333333,
+    "medianDay": 63,
+    "eliminatedFirst": 7,
+    "medianEliminationDay": 27,
+    "firstBattle": {
+      "attacker": 12,
+      "defender": 0,
+      "none": 0
+    },
+    "snapshots": [
+      {
+        "day": 8,
+        "games": 12,
+        "alive": 12,
+        "meanMines": 2.8333333333333335,
+        "meanArmy": 5441.666666666667
+      },
+      {
+        "day": 15,
+        "games": 12,
+        "alive": 11,
+        "meanMines": 1.75,
+        "meanArmy": 6406.666666666667
+      },
+      {
+        "day": 29,
+        "games": 12,
+        "alive": 7,
+        "meanMines": 1.75,
+        "meanArmy": 8821.666666666666
+      }
+    ]
+  },
+  "newDeadlines": [
+    20005,
+    20012
+  ],
+  "removedDeadlines": [
+    20004
+  ],
+  "firstWinFlips": {
+    "gained": 2,
+    "lost": 3
+  },
+  "changedWinners": 6
+}

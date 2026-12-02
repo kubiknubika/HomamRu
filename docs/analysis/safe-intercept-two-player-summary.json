@@ -1,0 +1,171 @@
+{
+  "open-valley": {
+    "count": 120,
+    "baseline": {
+      "firstWins": 55,
+      "secondWins": 65,
+      "byTime": 0,
+      "meanDay": 37.55833333333333,
+      "medianDay": 33.0
+    },
+    "candidate": {
+      "firstWins": 56,
+      "secondWins": 64,
+      "byTime": 0,
+      "meanDay": 41.59166666666667,
+      "medianDay": 32.5
+    },
+    "cells": [
+      {
+        "side": "original",
+        "order": "normal",
+        "baselineFirst": 15,
+        "candidateFirst": 16,
+        "newDeadlines": [],
+        "removedDeadlines": [],
+        "changedWinners": 5
+      },
+      {
+        "side": "original",
+        "order": "reversed",
+        "baselineFirst": 14,
+        "candidateFirst": 14,
+        "newDeadlines": [],
+        "removedDeadlines": [],
+        "changedWinners": 2
+      },
+      {
+        "side": "swapped",
+        "order": "normal",
+        "baselineFirst": 13,
+        "candidateFirst": 13,
+        "newDeadlines": [],
+        "removedDeadlines": [],
+        "changedWinners": 2
+      },
+      {
+        "side": "swapped",
+        "order": "reversed",
+        "baselineFirst": 13,
+        "candidateFirst": 13,
+        "newDeadlines": [],
+        "removedDeadlines": [],
+        "changedWinners": 2
+      }
+    ]
+  },
+  "long-detour": {
+    "count": 120,
+    "baseline": {
+      "firstWins": 49,
+      "secondWins": 71,
+      "byTime": 0,
+      "meanDay": 25.941666666666666,
+      "medianDay": 18.0
+    },
+    "candidate": {
+      "firstWins": 49,
+      "secondWins": 71,
+      "byTime": 0,
+      "meanDay": 25.941666666666666,
+      "medianDay": 18.0
+    },
+    "cells": [
+      {
+        "side": "original",
+        "order": "normal",
+        "baselineFirst": 15,
+        "candidateFirst": 15,
+        "newDeadlines": [],
+        "removedDeadlines": [],
+        "changedWinners": 0
+      },
+      {
+        "side": "original",
+        "order": "reversed",
+        "baselineFirst": 10,
+        "candidateFirst": 10,
+        "newDeadlines": [],
+        "removedDeadlines": [],
+        "changedWinners": 0
+      },
+      {
+        "side": "swapped",
+        "order": "normal",
+        "baselineFirst": 10,
+        "candidateFirst": 10,
+        "newDeadlines": [],
+        "removedDeadlines": [],
+        "changedWinners": 0
+      },
+      {
+        "side": "swapped",
+        "order": "reversed",
+        "baselineFirst": 14,
+        "candidateFirst": 14,
+        "newDeadlines": [],
+        "removedDeadlines": [],
+        "changedWinners": 0
+      }
+    ]
+  },
+  "test-rivals": {
+    "count": 120,
+    "baseline": {
+      "firstWins": 63,
+      "secondWins": 57,
+      "byTime": 0,
+      "meanDay": 30.025,
+      "medianDay": 29.0
+    },
+    "candidate": {
+      "firstWins": 35,
+      "secondWins": 85,
+      "byTime": 3,
+      "meanDay": 40.266666666666666,
+      "medianDay": 31.0
+    },
+    "cells": [
+      {
+        "side": "original",
+        "order": "normal",
+        "baselineFirst": 20,
+        "candidateFirst": 16,
+        "newDeadlines": [],
+        "removedDeadlines": [],
+        "changedWinners": 4
+      },
+      {
+        "side": "original",
+        "order": "reversed",
+        "baselineFirst": 12,
+        "candidateFirst": 2,
+        "newDeadlines": [
+          10,
+          11,
+          17
+        ],
+        "removedDeadlines": [],
+        "changedWinners": 10
+      },
+      {
+        "side": "swapped",
+        "order": "normal",
+        "baselineFirst": 12,
+        "candidateFirst": 2,
+        "newDeadlines": [],
+        "removedDeadlines": [],
+        "changedWinners": 10
+      },
+      {
+        "side": "swapped",
+        "order": "reversed",
+        "baselineFirst": 19,
+        "candidateFirst": 15,
+        "newDeadlines": [],
+        "removedDeadlines": [],
+        "changedWinners": 4
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+--- a/packages/core/src/opponent.ts
++++ b/packages/core/src/opponent.ts
+@@ -176,7 +176,7 @@
+ function pathsTo(state: GameState, hero: HeroState, cells: readonly Position[]): Target[] {
+   return cells.flatMap((cell) => {
+     const path = pathTo(state, hero, cell);
+-    return path === undefined ? [] : [{ path, strength: 0 }];
++    return path === undefined ? [] : [{ path, strength: 0, cell }];
+   });
+ }
+ 
+@@ -219,7 +219,14 @@
+     hero,
+     state.objects.filter((object) => isFree(state, hero, object)),
+   );
+-  const attack = nearest(free)?.path ?? attackPath(state, hero);
++  const priority = ["gold", "wood", "ore", "mercury", "sulfur", "crystal", "gems"];
++  const rank = (target: any): number => {
++    const cell = target.cell;
++    const object = state.objects.find(o => o.x === cell.x && o.y === cell.y);
++    const resource = object?.type === "pile" ? object.resource : object?.type === "mine" ? ({ "gold-mine": "gold", "sawmill": "wood", "ore-pit": "ore", "alchemist-lab": "mercury", "sulfur-dune": "sulfur", "crystal-cavern": "crystal", "gem-pond": "gems" } as any)[object.kind] : undefined;
++    return resource === undefined ? 99 : priority.indexOf(resource);
++  };
++  const attack = free.toSorted((a, b) => a.path.cost - b.path.cost || rank(a) - rank(b))[0]?.path ?? attackPath(state, hero);
+   if (attack !== undefined) {
+     return attack;
+   }

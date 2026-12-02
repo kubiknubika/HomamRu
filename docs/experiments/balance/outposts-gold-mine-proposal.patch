@@ -1,0 +1,276 @@
+diff --git a/data/maps/four-outposts.yaml b/data/maps/four-outposts.yaml
+--- a/data/maps/four-outposts.yaml
++++ b/data/maps/four-outposts.yaml
+@@ -82,24 +82,24 @@
+   - { type: pile, x: 4, y: 2, resource: gold, amount: 800 }
+   - { type: pile, x: 2, y: 6, resource: wood, amount: 6 }
+   - { type: pile, x: 8, y: 4, resource: ore, amount: 6 }
+-  - { type: mine, x: 4, y: 8, kind: gold-mine }
++  - { type: mine, x: 2, y: 4, kind: gold-mine }
+   - { type: mine, x: 8, y: 2, kind: sawmill }
+   - { type: mine, x: 2, y: 10, kind: ore-pit }
+   - { type: pile, x: 28, y: 4, resource: gold, amount: 800 }
+   - { type: pile, x: 24, y: 2, resource: wood, amount: 6 }
+   - { type: pile, x: 26, y: 8, resource: ore, amount: 6 }
+-  - { type: mine, x: 22, y: 4, kind: gold-mine }
++  - { type: mine, x: 26, y: 2, kind: gold-mine }
+   - { type: mine, x: 28, y: 8, kind: sawmill }
+   - { type: mine, x: 20, y: 2, kind: ore-pit }
+   - { type: pile, x: 26, y: 28, resource: gold, amount: 800 }
+   - { type: pile, x: 28, y: 24, resource: wood, amount: 6 }
+   - { type: pile, x: 22, y: 26, resource: ore, amount: 6 }
+-  - { type: mine, x: 26, y: 22, kind: gold-mine }
++  - { type: mine, x: 28, y: 26, kind: gold-mine }
+   - { type: mine, x: 22, y: 28, kind: sawmill }
+   - { type: mine, x: 28, y: 20, kind: ore-pit }
+   - { type: pile, x: 2, y: 26, resource: gold, amount: 800 }
+   - { type: pile, x: 6, y: 28, resource: wood, amount: 6 }
+   - { type: pile, x: 4, y: 22, resource: ore, amount: 6 }
+-  - { type: mine, x: 8, y: 26, kind: gold-mine }
++  - { type: mine, x: 4, y: 28, kind: gold-mine }
+   - { type: mine, x: 2, y: 22, kind: sawmill }
+   - { type: mine, x: 10, y: 28, kind: ore-pit }
+diff --git a/packages/cli/src/outpostsGoldMineOriginal.yaml b/packages/cli/src/outpostsGoldMineOriginal.yaml
+new file mode 100644
+--- /dev/null
++++ b/packages/cli/src/outpostsGoldMineOriginal.yaml
+@@ -0,0 +1,105 @@
++# Пробная карта: docs/mechanics/26-trial-maps.md.
++id: four-outposts
++name: Четыре заставы
++daysLimit: 120
++terrain:
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++  - "..............................."
++players:
++  - hero:
++      x: 3
++      y: 3
++      attack: 1
++      defense: 1
++      army:
++        - { creature: militia, count: 20 }
++        - { creature: slinger, count: 8 }
++    resources: { gold: 12000, wood: 15, ore: 15 }
++  - kind: computer
++    hero:
++      x: 27
++      y: 3
++      attack: 1
++      defense: 1
++      army:
++        - { creature: militia, count: 20 }
++        - { creature: slinger, count: 8 }
++    resources: { gold: 12000, wood: 15, ore: 15 }
++  - kind: computer
++    hero:
++      x: 27
++      y: 27
++      attack: 1
++      defense: 1
++      army:
++        - { creature: militia, count: 20 }
++        - { creature: slinger, count: 8 }
++    resources: { gold: 12000, wood: 15, ore: 15 }
++  - kind: computer
++    hero:
++      x: 3
++      y: 27
++      attack: 1
++      defense: 1
++      army:
++        - { creature: militia, count: 20 }
++        - { creature: slinger, count: 8 }
++    resources: { gold: 12000, wood: 15, ore: 15 }
++objects:
++  - { type: town, x: 5, y: 5, buildings: [tavern, fort, militia-yard], owner: 0 }
++  - { type: town, x: 25, y: 5, buildings: [tavern, fort, militia-yard], owner: 1 }
++  - { type: town, x: 25, y: 25, buildings: [tavern, fort, militia-yard], owner: 2 }
++  - { type: town, x: 5, y: 25, buildings: [tavern, fort, militia-yard], owner: 3 }
++  - { type: pile, x: 4, y: 2, resource: gold, amount: 800 }
++  - { type: pile, x: 2, y: 6, resource: wood, amount: 6 }
++  - { type: pile, x: 8, y: 4, resource: ore, amount: 6 }
++  - { type: mine, x: 4, y: 8, kind: gold-mine }
++  - { type: mine, x: 8, y: 2, kind: sawmill }
++  - { type: mine, x: 2, y: 10, kind: ore-pit }
++  - { type: pile, x: 28, y: 4, resource: gold, amount: 800 }
++  - { type: pile, x: 24, y: 2, resource: wood, amount: 6 }
++  - { type: pile, x: 26, y: 8, resource: ore, amount: 6 }
++  - { type: mine, x: 22, y: 4, kind: gold-mine }
++  - { type: mine, x: 28, y: 8, kind: sawmill }
++  - { type: mine, x: 20, y: 2, kind: ore-pit }
++  - { type: pile, x: 26, y: 28, resource: gold, amount: 800 }
++  - { type: pile, x: 28, y: 24, resource: wood, amount: 6 }
++  - { type: pile, x: 22, y: 26, resource: ore, amount: 6 }
++  - { type: mine, x: 26, y: 22, kind: gold-mine }
++  - { type: mine, x: 22, y: 28, kind: sawmill }
++  - { type: mine, x: 28, y: 20, kind: ore-pit }
++  - { type: pile, x: 2, y: 26, resource: gold, amount: 800 }
++  - { type: pile, x: 6, y: 28, resource: wood, amount: 6 }
++  - { type: pile, x: 4, y: 22, resource: ore, amount: 6 }
++  - { type: mine, x: 8, y: 26, kind: gold-mine }
++  - { type: mine, x: 2, y: 22, kind: sawmill }
++  - { type: mine, x: 10, y: 28, kind: ore-pit }
+diff --git a/packages/cli/src/outpostsGoldMinePrototype.test.ts b/packages/cli/src/outpostsGoldMinePrototype.test.ts
+new file mode 100644
+--- /dev/null
++++ b/packages/cli/src/outpostsGoldMinePrototype.test.ts
+@@ -0,0 +1,35 @@
++import { fileURLToPath } from "node:url";
++import { expect, it } from "vitest";
++import { loadMap, loadRivalsMap } from "./files.ts";
++
++it("четыре золотые шахты симметрично ближе к героям, остальная карта прежняя", () => {
++  const original = loadMap(
++    fileURLToPath(new URL("./outpostsGoldMineOriginal.yaml", import.meta.url)),
++  );
++  const map = loadRivalsMap("four-outposts");
++  const positions = [
++    [2, 4],
++    [26, 2],
++    [28, 26],
++    [4, 28],
++  ];
++  const oldPositions = [
++    [4, 8],
++    [22, 4],
++    [26, 22],
++    [8, 26],
++  ];
++  const mines = (map.objects ?? []).filter((o) => o.type === "mine" && o.kind === "gold-mine");
++  expect(mines.map(({ x, y }) => [x, y])).toEqual(positions);
++  const restored = {
++    ...map,
++    objects: map.objects?.map((o) => {
++      if (o.type !== "mine" || o.kind !== "gold-mine") return o;
++      const i = positions.findIndex(([x, y]) => x === o.x && y === o.y);
++      const previous = oldPositions[i];
++      if (previous === undefined) throw new Error("Неизвестная шахта");
++      return { ...o, x: previous[0] ?? 0, y: previous[1] ?? 0 };
++    }),
++  };
++  expect(restored).toEqual(original);
++});
+diff --git a/packages/cli/src/outpostsGoldMineFingerprint.test.ts b/packages/cli/src/outpostsGoldMineFingerprint.test.ts
+new file mode 100644
+--- /dev/null
++++ b/packages/cli/src/outpostsGoldMineFingerprint.test.ts
+@@ -0,0 +1,25 @@
++import { spawnSync } from "node:child_process";
++import { readFileSync } from "node:fs";
++import { fileURLToPath } from "node:url";
++import { expect, it } from "vitest";
++
++it("нормализация шахт сохраняет полные исходные состояния 24 перестановок", () => {
++  const script = fileURLToPath(
++    new URL("../../../scripts/multiplayer-outposts-gold-fingerprint.mjs", import.meta.url),
++  );
++  const run = spawnSync(process.execPath, [script, "1", "1"], { encoding: "utf8", timeout: 30000 });
++  expect(run.status).toBe(0);
++  expect(run.stderr).toBe("");
++  const actual = JSON.parse(run.stdout) as {
++    rows: { seed: number; order: number[]; fingerprint: string }[];
++  };
++  const saved = JSON.parse(
++    readFileSync(
++      new URL("../../../docs/analysis/outposts-army-results.json", import.meta.url),
++      "utf8",
++    ),
++  ) as { baselineFingerprints: { rows: { seed: number; order: number[]; fingerprint: string }[] } };
++  expect(actual.rows).toHaveLength(24);
++  expect(actual.rows).toEqual(saved.baselineFingerprints.rows.filter((row) => row.seed === 1));
++  expect(spawnSync(process.execPath, [script, "0", "1"], { encoding: "utf8" }).status).not.toBe(0);
++}, 40000);
+diff --git a/scripts/multiplayer-outposts-gold-fingerprint.mjs b/scripts/multiplayer-outposts-gold-fingerprint.mjs
+new file mode 100644
+--- /dev/null
++++ b/scripts/multiplayer-outposts-gold-fingerprint.mjs
+@@ -0,0 +1,59 @@
++// Только четыре координаты золотых шахт возвращаются к исходным значениям.
++// node scripts/multiplayer-outposts-gold-fingerprint.mjs 1 6
++import { createHash } from "node:crypto";
++import { createGame } from "../packages/core/src/index.ts";
++import { loadDefaults, loadRivalsMap } from "../packages/cli/src/files.ts";
++import { assignSides, permutations } from "./multiplayer-balance-lib.mjs";
++const [firstText, countText, ...extra] = process.argv.slice(2);
++const [first, count] = [firstText, countText].map(Number);
++if (
++  extra.length ||
++  ![first, count, first + count - 1].every((n) => Number.isSafeInteger(n) && n > 0)
++)
++  throw new Error("Укажите первый сид и число сидов.");
++const old = [
++  [4, 8],
++  [22, 4],
++  [26, 22],
++  [8, 26],
++];
++const moved = [
++  [2, 4],
++  [26, 2],
++  [28, 26],
++  [4, 28],
++];
++const map = loadRivalsMap("four-outposts");
++const mines = (map.objects ?? []).filter((o) => o.type === "mine" && o.kind === "gold-mine");
++const coords = mines.map(({ x, y }) => [x, y]);
++if (
++  map.players.length !== 4 ||
++  (JSON.stringify(coords) !== JSON.stringify(old) &&
++    JSON.stringify(coords) !== JSON.stringify(moved))
++)
++  throw new Error("Неизвестное расположение золотых шахт.");
++const content = loadDefaults(),
++  rows = [];
++for (const order of permutations(map.players.map((_, i) => i)))
++  for (let seed = first; seed < first + count; seed++) {
++    const game = createGame(assignSides(map, order), seed, content);
++    if (!game.ok) throw new Error(JSON.stringify(game.errors));
++    let n = 0;
++    const objects = game.state.objects.map((o) => {
++      if (o.type !== "mine" || o.kind !== "gold-mine") return o;
++      const index = n++;
++      if (!coords[index] || o.x !== coords[index][0] || o.y !== coords[index][1])
++        throw new Error("Начальное состояние шахт изменилось.");
++      return { ...o, x: old[index][0], y: old[index][1] };
++    });
++    if (n !== 4) throw new Error("Не четыре шахты.");
++    const normalized = { ...game.state, objects };
++    rows.push({
++      seed,
++      order,
++      fingerprint: createHash("sha256").update(JSON.stringify(normalized)).digest("hex"),
++    });
++  }
++process.stdout.write(
++  `${JSON.stringify({ mapId: "four-outposts", firstSeed: first, seedCount: count, rows })}\n`,
++);

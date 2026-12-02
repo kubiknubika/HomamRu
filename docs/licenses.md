@@ -6,27 +6,47 @@
 
 ## Ассеты
 
-Графика, звук и шрифты лягут в `packages/client/public/assets/` — этой папки пока нет, её создадут вместе с первым ассетом. Одна строка описывает файл или целую папку. Правила — в `docs/decisions/0005-assets.md`.
+Игровые изображения лежат в `packages/client/public/assets/`. Правила — в `docs/decisions/0005-assets.md`; `pnpm run assets:licenses` проверяет, что каждый файл покрыт отдельной строкой или строкой родительского каталога этой таблицы.
 
 | Файл или папка | Источник | Автор | Лицензия |
 |---|---|---|---|
-| — | ассетов пока нет | — | — |
+| `packages/client/public/assets/terrain` | сгенерировано для проекта, обработано и уменьшено для игры | проект, генерация ИИ | CC BY-SA 4.0 |
+| `packages/client/public/assets/heroes` | сгенерировано для проекта, обработано и уменьшено для игры | проект, генерация ИИ | CC BY-SA 4.0 |
+| `packages/client/public/assets/guards` | сгенерировано для проекта, обработано и уменьшено для игры | проект, генерация ИИ | CC BY-SA 4.0 |
+| `packages/client/public/assets/towns` | сгенерировано для проекта, обработано и уменьшено для игры | проект, генерация ИИ | CC BY-SA 4.0 |
+| `packages/client/public/assets/mines` | сгенерировано для проекта, обработано и уменьшено для игры | проект, генерация ИИ | CC BY-SA 4.0 |
+| `packages/client/public/assets/ui` | сгенерировано для проекта, уменьшено для интерфейса | проект, генерация ИИ | CC BY-SA 4.0 |
+| `packages/client/public/assets/battle` | сгенерировано для проекта, обработано и уменьшено для игры | проект, генерация ИИ | CC BY-SA 4.0 |
+| `packages/client/public/assets/piles` | сгенерировано для проекта, обработано и уменьшено для игры | проект, генерация ИИ | CC BY-SA 4.0 |
 
-Игровых картинок в игре нет ни одной: всё на экране рисуется кодом (догма 14). Значок приложения и заставка к игровым ассетам не относятся — они из шаблона Android, см. ниже.
+Для отсутствующих, повреждённых и ещё не нарисованных изображений остаются кодовые заглушки. Звука и музыки нет.
+
+### Визуальные концепты в документации
+
+| Файл | Источник | Автор | Лицензия |
+|---|---|---|---|
+| `docs/visual/map-concept.png`, `docs/visual/map-concept-refined.png` | сгенерировано для проекта; второй образец — переработка первого | проект, генерация ИИ | CC BY-SA 4.0 |
+| `docs/visual/map-sources/` | сгенерировано для проекта; исходники подготовленных игровых изображений | проект, генерация ИИ | CC BY-SA 4.0 |
+| `docs/visual/battle-sources/` | сгенерировано для проекта; некоторые изображения получены переработкой собственных исходников карты и боя | проект, генерация ИИ | CC BY-SA 4.0 |
+| `docs/visual/interface-sources/` | сгенерировано для проекта; исходники изображений интерфейса | проект, генерация ИИ | CC BY-SA 4.0 |
+| `docs/visual/first-slice-browser.png`, `docs/visual/rare-resources-browser.png`, `docs/visual/interface-town-browser.png`, `docs/visual/interface-hero-browser.png`, `docs/visual/battle-field-browser.png`, `docs/visual/battle-units-browser.png`, `docs/visual/battle-castle-army-browser.png`, `docs/visual/battle-glade-browser.png`, `docs/visual/battle-forest-tower-browser.png`, `docs/visual/battle-tower-inferno-browser.png`, `docs/visual/battle-inferno-army-browser.png`, `docs/visual/battle-dungeon-army-browser.png`, `docs/visual/battle-dungeon-necro-browser.png`, `docs/visual/battle-necro-eight-browser.png`, `docs/visual/battle-stronghold-start-browser.png`, `docs/visual/battle-stronghold-fortress-browser.png`, `docs/visual/battle-fortress-army-browser.png`, `docs/visual/battle-conflux-start-browser.png`, `docs/visual/battle-conflux-neutral-browser.png`, `docs/visual/battle-neutral-final-browser.png`, `docs/visual/battle-siege-art-browser.png`, `docs/visual/battle-siege-walls-browser.png`, `docs/visual/battle-siege-gates-browser.png`, `docs/visual/battle-siege-moat-catapult-browser.png` | снимки работающей игры, содержат подготовленные для проекта изображения | проект, генерация ИИ | CC BY-SA 4.0 |
+
+Это концепты, исходники для дальнейшей обработки и снимок игры, а не ресурсы сборки. Концепты сжаты без изменения пикселей; ни концепты, ни исходники не входят в сборку клиента.
 
 ## Шаблон Android (`packages/client/android/`)
 
-Проект Android создан командой `cap add android` из шаблона `@capacitor/cli` 8.6.0 и хранится в репозитории (`docs/architecture.md`). Сверено с шаблоном из самого пакета (он лежит в `node_modules/@capacitor/cli/assets/android-template.tar.gz`). В шаблоне 52 файла, у нас 54 из-за четырёх отличий: нет `app/build/.npmkeep`, `MainActivity.java` переехал в наш пакет, а `app/capacitor.build.gradle`, `capacitor.settings.gradle` (их пишет `cap sync`) и `debug.p12` в шаблоне отсутствуют. По содержимому своё только `AndroidManifest.xml` (альбомная ориентация), `app/build.gradle` (открытый ключ отладочной сборки), `strings.xml` (название «Герои Ру») и `MainActivity.java` (пакет `io.github.kubiknubika.homamru`). Остальное, включая все 26 картинок и 8 из 9 файлов `*.xml` в `res/`, совпадает с шаблоном побайтно.
+Проект Android создан командой `cap add android` из шаблона `@capacitor/cli` 8.6.0 и хранится в репозитории (`docs/architecture.md`). Сверено с шаблоном из самого пакета (он лежит в `node_modules/@capacitor/cli/assets/android-template.tar.gz`). В шаблоне 52 файла; исходный перенос проекта отличался так: нет `app/build/.npmkeep`, `MainActivity.java` переехал в наш пакет, а `app/capacitor.build.gradle`, `capacitor.settings.gradle` (их пишет `cap sync`) и `debug.p12` в шаблоне отсутствуют. Также добавлен собственный `UpdatePlugin.java` для обновления APK. По содержимому своё только `AndroidManifest.xml` (альбомная ориентация и разрешение установки), `app/build.gradle` (открытый ключ и номер отладочной сборки), `strings.xml` (название «Герои Ру») и `MainActivity.java` (пакет `io.github.kubiknubika.homamru` и регистрация обновлятора). 26 картинок значка и заставки заменены своими; цвет фона адаптивного значка тоже изменён. Остальные файлы ресурсов, кроме `strings.xml`, взяты из шаблона.
 
 | Файл или папка | Источник | Автор | Лицензия |
 |---|---|---|---|
-| `android/app/src/main/res/` — 26 файлов `*.png` (значок `ic_launcher*`, заставка `splash`) и 8 файлов `*.xml` (`ic_launcher*`, `styles`, `activity_main`, `file_paths`; девятый, `values/strings.xml`, наш — в нём название игры) | шаблон `@capacitor/cli` 8.6.0 | Ionic | MIT |
+| `packages/client/android/app/src/main/res/` — значки `ic_launcher*.png`, заставки `splash.png`; исходники `docs/visual/android/` | нарисовано для проекта геометрическими фигурами и градиентом, уменьшено до Android-размеров | проект | CC BY-SA 4.0 |
+| `android/app/src/main/res/` — XML шаблона, кроме изменённых `values/strings.xml` и `values/ic_launcher_background.xml` | шаблон `@capacitor/cli` 8.6.0 | Ionic | MIT |
 | `android/gradle/wrapper/gradle-wrapper.jar`, `gradlew`, `gradlew.bat` | Gradle 8.14.3 | Gradle Inc. | Apache-2.0 |
 | `android/app/debug.p12` | наш ключ, создан для проекта | авторы проекта | не требуется: стороннего материала нет |
 
 Что это значит на практике:
 
-- **Значок приложения и заставка — чужие.** На телефоне «Герои Ру» открывается со значком Capacitor (синие полосы на белом) и такой же заставкой: это картинки из шаблона, своих мы не рисовали. По решению 0005 ассеты появляются вместе с первым ассетом, но значок игрок видит до запуска, поэтому это записано и в `status.md` — материал чужой, но лицензия свободная, так что нарушением он не является.
+- **Значок приложения и заставка — свои.** Исходники и версии для разных плотностей подготовлены для проекта; на устройстве и Android 12+ они ещё не проверены.
 - `gradle-wrapper.jar` в репозитории — обычная практика Gradle, но лицензия у него Apache-2.0, и без записи здесь он был бы «сторонним файлом без лицензии».
 
 ## Документация в `docs/vendor/`

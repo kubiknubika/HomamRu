@@ -1,0 +1,20 @@
+--- a/packages/core/src/opponent.ts
++++ b/packages/core/src/opponent.ts
+@@ -291,8 +291,15 @@
+     hero,
+     state.objects.filter((object) => isFree(state, hero, object)),
+   );
+-  const attack =
+-    freePath(state, hero, free) ?? (free.length === 0 ? attackPath(state, hero) : undefined);
++  const freeGoal = freePath(state, hero, free);
++  const guards = state.objects.filter((object) => object.type === "guard");
++  const nearGuard = nearest(guards.flatMap((guard) => {
++    const path = pathTo(state, hero, guard);
++    return path !== undefined && canBeat(state, hero, armyValue(state, [guard])) && recruitSafeGuard(state, hero, path) ? [{path}] : [];
++  }))?.path;
++  const attack = freeGoal !== undefined && nearGuard !== undefined && nearGuard.cost < freeGoal.cost
++    ? nearGuard
++    : freeGoal ?? (free.length === 0 ? attackPath(state, hero) : undefined);
+   if (attack !== undefined) {
+     return attack;
+   }

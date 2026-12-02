@@ -1,0 +1,1018 @@
+{
+  "baseline": {
+    "mapId": "test-rivals",
+    "mode": "original",
+    "games": [
+      {
+        "seed": 1,
+        "fingerprint": "bf98884f8be47cf9185abae9a0c883d5b50cfde7a54522c79f1c73bb99648e75",
+        "first": 0,
+        "winner": 1,
+        "day": 16,
+        "byTime": false,
+        "scores": [
+          0,
+          4980
+        ],
+        "assets": [
+          0,
+          3
+        ]
+      },
+      {
+        "seed": 2,
+        "fingerprint": "65479c9e21d95e174ffd9f2bd84ed99e1370ca3b5848ce7901fb2df5d6c47485",
+        "first": 0,
+        "winner": 0,
+        "day": 28,
+        "byTime": false,
+        "scores": [
+          20280,
+          0
+        ],
+        "assets": [
+          3,
+          0
+        ]
+      },
+      {
+        "seed": 3,
+        "fingerprint": "34b2f24450410c2f93a41b1973be96ad6d4ab106ac41fc7faebc9c8326bce8ab",
+        "first": 0,
+        "winner": 0,
+        "day": 28,
+        "byTime": false,
+        "scores": [
+          20160,
+          0
+        ],
+        "assets": [
+          3,
+          0
+        ]
+      },
+      {
+        "seed": 4,
+        "fingerprint": "2946c7e5559921b77ead1d90b66ac44eed1b8ccedd335f7cf6645da3cad88665",
+        "first": 0,
+        "winner": 0,
+        "day": 32,
+        "byTime": false,
+        "scores": [
+          2600,
+          0
+        ],
+        "assets": [
+          3,
+          0
+        ]
+      },
+      {
+        "seed": 5,
+        "fingerprint": "5e8dd971dc9491dccc16dc11c2af42535963e26188dfa377f3d1c70356564f97",
+        "first": 0,
+        "winner": 0,
+        "day": 28,
+        "byTime": false,
+        "scores": [
+          19860,
+          0
+        ],
+        "assets": [
+          3,
+          0
+        ]
+      },
+      {
+        "seed": 6,
+        "fingerprint": "318fe03f28afa1314013e30f5199f1f6100922d41063d5fa688750155ba1e6e0",
+        "first": 0,
+        "winner": 0,
+        "day": 23,
+        "byTime": false,
+        "scores": [
+          8060,
+          0
+        ],
+        "assets": [
+          3,
+          0
+        ]
+      },
+      {
+        "seed": 7,
+        "fingerprint": "1e001023f3ba800b5958148c80c9eefa5ef7a7192be16716c5566c0b3a763f06",
+        "first": 0,
+        "winner": 0,
+        "day": 28,
+        "byTime": false,
+        "scores": [
+          20200,
+          0
+        ],
+        "assets": [
+          3,
+          0
+        ]
+      },
+      {
+        "seed": 8,
+        "fingerprint": "e19c0bb415bb54c287458a95e3412433b482cfd8c0483d8494e48e891148427d",
+        "first": 0,
+        "winner": 0,
+        "day": 28,
+        "byTime": false,
+        "scores": [
+          19720,
+          0
+        ],
+        "assets": [
+          3,
+          0
+        ]
+      },
+      {
+        "seed": 9,
+        "fingerprint": "491d7177b7f54a1a792c5231711db1b00e030f81ef7a3b655c5a9a5c1677200d",
+        "first": 0,
+        "winner": 1,
+        "day": 19,
+        "byTime": false,
+        "scores": [
+          0,
+          7240
+        ],
+        "assets": [
+          0,
+          3
+        ]
+      },
+      {
+        "seed": 10,
+        "fingerprint": "e4f1466bc7c30050a0aa3c65c1279a31272c9c07f6b14e68580b8fb82e2c5929",
+        "first": 0,
+        "winner": 0,
+        "day": 28,
+        "byTime": false,
+        "scores": [
+          20000,
+          0
+        ],
+        "assets": [
+          3,
+          0
+        ]
+      },
+      {
+        "seed": 11,
+        "fingerprint": "4ac14417066184cf2bfd896b2bc7a7945f1e039b3437b18387e28fdb8e176527",
+        "first": 0,
+        "winner": 0,
+        "day": 22,
+        "byTime": false,
+        "scores": [
+          5660,
+          0
+        ],
+        "assets": [
+          3,
+          0
+        ]
+      },
+      {
+        "seed": 12,
+        "fingerprint": "5d0b3cb56fdab454bd716c555653d4e5f48f52f294dea366f7f687050ad45f01",
+        "first": 0,
+        "winner": 1,
+        "day": 13,
+        "byTime": false,
+        "scores": [
+          0,
+          4820
+        ],
+        "assets": [
+          0,
+          3
+        ]
+      },
+      {
+        "seed": 13,
+        "fingerprint": "c27b6c04038a220ca1c2b34ff796afdf88927154b18769a7bb10b8cfcc7d4e00",
+        "first": 0,
+        "winner": 1,
+        "day": 16,
+        "byTime": false,
+        "scores": [
+          0,
+          6080
+        ],
+        "assets": [
+          0,
+          3
+        ]
+      },
+      {
+        "seed": 14,
+        "fingerprint": "ae1587eb0bf69bbf73dd293f452b2414024ca9199967889b036214dcb7d4c8d3",
+        "first": 0,
+        "winner": 0,
+        "day": 28,
+        "byTime": false,
+        "scores": [
+          20220,
+          0
+        ],
+        "assets": [
+          3,
+          0
+        ]
+      },
+      {
+        "seed": 15,
+        "fingerprint": "d3ffb5780a4a8d18484819cd166b31f30fc81b27d5ee4e1a64eadc0a769bbd52",
+        "first": 0,
+        "winner": 0,
+        "day": 32,
+        "byTime": false,
+        "scores": [
+          5300,
+          0
+        ],
+        "assets": [
+          3,
+          0
+        ]
+      },
+      {
+        "seed": 16,
+        "fingerprint": "9998a892ee38aa0ae45b7ff1d9f6443c8b20a077ca7b6d998903d2095dec6dd8",
+        "first": 0,
+        "winner": 0,
+        "day": 28,
+        "byTime": false,
+        "scores": [
+          20080,
+          0
+        ],
+        "assets": [
+          3,
+          0
+        ]
+      },
+      {
+        "seed": 17,
+        "fingerprint": "85a290da1ed6ab39da58cebcc4fba3f81248a654354a3698e87ffa22c16fb5fe",
+        "first": 0,
+        "winner": 0,
+        "day": 28,
+        "byTime": false,
+        "scores": [
+          20000,
+          0
+        ],
+        "assets": [
+          3,
+          0
+        ]
+      },
+      {
+        "seed": 18,
+        "fingerprint": "e9fb78b90050729ed28ba6dc6cd9c6c68efef6c44921e1e469a5ba9ddea64950",
+        "first": 0,
+        "winner": 1,
+        "day": 17,
+        "byTime": false,
+        "scores": [
+          0,
+          7120
+        ],
+        "assets": [
+          0,
+          3
+        ]
+      },
+      {
+        "seed": 19,
+        "fingerprint": "59de89e116143bbd4e5284ba973f509d0e8d23a2d883fe3b5d953e32c8786ae5",
+        "first": 0,
+        "winner": 0,
+        "day": 30,
+        "byTime": false,
+        "scores": [
+          7280,
+          0
+        ],
+        "assets": [
+          3,
+          0
+        ]
+      },
+      {
+        "seed": 20,
+        "fingerprint": "fb1534e84b2131399a6a9403030a58531d1e0cf2a5bdecbeb21fc8b5b8a3d393",
+        "first": 0,
+        "winner": 1,
+        "day": 13,
+        "byTime": false,
+        "scores": [
+          0,
+          5320
+        ],
+        "assets": [
+          0,
+          3
+        ]
+      },
+      {
+        "seed": 21,
+        "fingerprint": "92606fddda05d5ab99f960b274b030834b8587eebd635c85e2620847dc0e69cd",
+        "first": 0,
+        "winner": 0,
+        "day": 28,
+        "byTime": false,
+        "scores": [
+          19940,
+          0
+        ],
+        "assets": [
+          3,
+          0
+        ]
+      },
+      {
+        "seed": 22,
+        "fingerprint": "37cbe53f8c7c66cce8f2b9cd55e42a03dd16041aea2b43b5db272d9d1f4887db",
+        "first": 0,
+        "winner": 1,
+        "day": 106,
+        "byTime": false,
+        "scores": [
+          0,
+          21500
+        ],
+        "assets": [
+          0,
+          3
+        ]
+      },
+      {
+        "seed": 23,
+        "fingerprint": "f846a608685ce3bdd94ee707aa22dfae0b71270a5c2c160817c7484e159a5092",
+        "first": 0,
+        "winner": 0,
+        "day": 28,
+        "byTime": false,
+        "scores": [
+          20000,
+          0
+        ],
+        "assets": [
+          3,
+          0
+        ]
+      },
+      {
+        "seed": 24,
+        "fingerprint": "5727cdf3c5c6832098ff926b9a7a94cb27e308830179c37f16fbb937bc13c9f5",
+        "first": 0,
+        "winner": 1,
+        "day": 16,
+        "byTime": false,
+        "scores": [
+          0,
+          6780
+        ],
+        "assets": [
+          0,
+          3
+        ]
+      },
+      {
+        "seed": 25,
+        "fingerprint": "907777e2546504e211dbc5775086035fdabf8f69e3dd899dd01efc2d7d52e47c",
+        "first": 0,
+        "winner": 1,
+        "day": 13,
+        "byTime": false,
+        "scores": [
+          0,
+          5480
+        ],
+        "assets": [
+          0,
+          3
+        ]
+      },
+      {
+        "seed": 26,
+        "fingerprint": "1b007a25d4f6e744fb1714486fc62aff8cb23700855faf70bdd8472d2d976aff",
+        "first": 0,
+        "winner": 0,
+        "day": 36,
+        "byTime": false,
+        "scores": [
+          11080,
+          0
+        ],
+        "assets": [
+          3,
+          0
+        ]
+      },
+      {
+        "seed": 27,
+        "fingerprint": "d6c28bcc046514b3295d34a9d7786553029f7820fbdc15a14f5952bdf1da6a76",
+        "first": 0,
+        "winner": 1,
+        "day": 13,
+        "byTime": false,
+        "scores": [
+          0,
+          4780
+        ],
+        "assets": [
+          0,
+          3
+        ]
+      },
+      {
+        "seed": 28,
+        "fingerprint": "e7b2202b7f5bc959e07134c210760165c69d7352a0affa25e14be5243415f695",
+        "first": 0,
+        "winner": 0,
+        "day": 33,
+        "byTime": false,
+        "scores": [
+          7720,
+          0
+        ],
+        "assets": [
+          3,
+          0
+        ]
+      },
+      {
+        "seed": 29,
+        "fingerprint": "55c0f6864f628fcd98c9203d8feaef4c2a3959e7e89f57466e4fe025f4bec7cc",
+        "first": 0,
+        "winner": 0,
+        "day": 32,
+        "byTime": false,
+        "scores": [
+          4200,
+          0
+        ],
+        "assets": [
+          3,
+          0
+        ]
+      },
+      {
+        "seed": 30,
+        "fingerprint": "eca02252a0a62ea68cc2cdfad024c7431ea779c7657b6640ac4de7283544202a",
+        "first": 0,
+        "winner": 0,
+        "day": 28,
+        "byTime": false,
+        "scores": [
+          20100,
+          0
+        ],
+        "assets": [
+          3,
+          0
+        ]
+      }
+    ]
+  },
+  "candidate": {
+    "mapId": "test-rivals",
+    "mode": "original",
+    "games": [
+      {
+        "seed": 1,
+        "fingerprint": "bf98884f8be47cf9185abae9a0c883d5b50cfde7a54522c79f1c73bb99648e75",
+        "first": 0,
+        "winner": 1,
+        "day": 16,
+        "byTime": false,
+        "scores": [
+          0,
+          4980
+        ],
+        "assets": [
+          0,
+          3
+        ]
+      },
+      {
+        "seed": 2,
+        "fingerprint": "65479c9e21d95e174ffd9f2bd84ed99e1370ca3b5848ce7901fb2df5d6c47485",
+        "first": 0,
+        "winner": 0,
+        "day": 28,
+        "byTime": false,
+        "scores": [
+          20280,
+          0
+        ],
+        "assets": [
+          3,
+          0
+        ]
+      },
+      {
+        "seed": 3,
+        "fingerprint": "34b2f24450410c2f93a41b1973be96ad6d4ab106ac41fc7faebc9c8326bce8ab",
+        "first": 0,
+        "winner": 0,
+        "day": 28,
+        "byTime": false,
+        "scores": [
+          20160,
+          0
+        ],
+        "assets": [
+          3,
+          0
+        ]
+      },
+      {
+        "seed": 4,
+        "fingerprint": "2946c7e5559921b77ead1d90b66ac44eed1b8ccedd335f7cf6645da3cad88665",
+        "first": 0,
+        "winner": 0,
+        "day": 32,
+        "byTime": false,
+        "scores": [
+          2600,
+          0
+        ],
+        "assets": [
+          3,
+          0
+        ]
+      },
+      {
+        "seed": 5,
+        "fingerprint": "5e8dd971dc9491dccc16dc11c2af42535963e26188dfa377f3d1c70356564f97",
+        "first": 0,
+        "winner": 0,
+        "day": 28,
+        "byTime": false,
+        "scores": [
+          19860,
+          0
+        ],
+        "assets": [
+          3,
+          0
+        ]
+      },
+      {
+        "seed": 6,
+        "fingerprint": "318fe03f28afa1314013e30f5199f1f6100922d41063d5fa688750155ba1e6e0",
+        "first": 0,
+        "winner": 0,
+        "day": 23,
+        "byTime": false,
+        "scores": [
+          8060,
+          0
+        ],
+        "assets": [
+          3,
+          0
+        ]
+      },
+      {
+        "seed": 7,
+        "fingerprint": "1e001023f3ba800b5958148c80c9eefa5ef7a7192be16716c5566c0b3a763f06",
+        "first": 0,
+        "winner": 0,
+        "day": 28,
+        "byTime": false,
+        "scores": [
+          20200,
+          0
+        ],
+        "assets": [
+          3,
+          0
+        ]
+      },
+      {
+        "seed": 8,
+        "fingerprint": "e19c0bb415bb54c287458a95e3412433b482cfd8c0483d8494e48e891148427d",
+        "first": 0,
+        "winner": 0,
+        "day": 28,
+        "byTime": false,
+        "scores": [
+          19720,
+          0
+        ],
+        "assets": [
+          3,
+          0
+        ]
+      },
+      {
+        "seed": 9,
+        "fingerprint": "491d7177b7f54a1a792c5231711db1b00e030f81ef7a3b655c5a9a5c1677200d",
+        "first": 0,
+        "winner": 1,
+        "day": 19,
+        "byTime": false,
+        "scores": [
+          0,
+          7240
+        ],
+        "assets": [
+          0,
+          3
+        ]
+      },
+      {
+        "seed": 10,
+        "fingerprint": "e4f1466bc7c30050a0aa3c65c1279a31272c9c07f6b14e68580b8fb82e2c5929",
+        "first": 0,
+        "winner": 0,
+        "day": 28,
+        "byTime": false,
+        "scores": [
+          20000,
+          0
+        ],
+        "assets": [
+          3,
+          0
+        ]
+      },
+      {
+        "seed": 11,
+        "fingerprint": "4ac14417066184cf2bfd896b2bc7a7945f1e039b3437b18387e28fdb8e176527",
+        "first": 0,
+        "winner": 0,
+        "day": 22,
+        "byTime": false,
+        "scores": [
+          5660,
+          0
+        ],
+        "assets": [
+          3,
+          0
+        ]
+      },
+      {
+        "seed": 12,
+        "fingerprint": "5d0b3cb56fdab454bd716c555653d4e5f48f52f294dea366f7f687050ad45f01",
+        "first": 0,
+        "winner": 1,
+        "day": 13,
+        "byTime": false,
+        "scores": [
+          0,
+          4820
+        ],
+        "assets": [
+          0,
+          3
+        ]
+      },
+      {
+        "seed": 13,
+        "fingerprint": "c27b6c04038a220ca1c2b34ff796afdf88927154b18769a7bb10b8cfcc7d4e00",
+        "first": 0,
+        "winner": 1,
+        "day": 16,
+        "byTime": false,
+        "scores": [
+          0,
+          6080
+        ],
+        "assets": [
+          0,
+          3
+        ]
+      },
+      {
+        "seed": 14,
+        "fingerprint": "ae1587eb0bf69bbf73dd293f452b2414024ca9199967889b036214dcb7d4c8d3",
+        "first": 0,
+        "winner": 0,
+        "day": 28,
+        "byTime": false,
+        "scores": [
+          20220,
+          0
+        ],
+        "assets": [
+          3,
+          0
+        ]
+      },
+      {
+        "seed": 15,
+        "fingerprint": "d3ffb5780a4a8d18484819cd166b31f30fc81b27d5ee4e1a64eadc0a769bbd52",
+        "first": 0,
+        "winner": 0,
+        "day": 32,
+        "byTime": false,
+        "scores": [
+          5300,
+          0
+        ],
+        "assets": [
+          3,
+          0
+        ]
+      },
+      {
+        "seed": 16,
+        "fingerprint": "9998a892ee38aa0ae45b7ff1d9f6443c8b20a077ca7b6d998903d2095dec6dd8",
+        "first": 0,
+        "winner": 0,
+        "day": 28,
+        "byTime": false,
+        "scores": [
+          20080,
+          0
+        ],
+        "assets": [
+          3,
+          0
+        ]
+      },
+      {
+        "seed": 17,
+        "fingerprint": "85a290da1ed6ab39da58cebcc4fba3f81248a654354a3698e87ffa22c16fb5fe",
+        "first": 0,
+        "winner": 0,
+        "day": 28,
+        "byTime": false,
+        "scores": [
+          20000,
+          0
+        ],
+        "assets": [
+          3,
+          0
+        ]
+      },
+      {
+        "seed": 18,
+        "fingerprint": "e9fb78b90050729ed28ba6dc6cd9c6c68efef6c44921e1e469a5ba9ddea64950",
+        "first": 0,
+        "winner": 1,
+        "day": 17,
+        "byTime": false,
+        "scores": [
+          0,
+          7120
+        ],
+        "assets": [
+          0,
+          3
+        ]
+      },
+      {
+        "seed": 19,
+        "fingerprint": "59de89e116143bbd4e5284ba973f509d0e8d23a2d883fe3b5d953e32c8786ae5",
+        "first": 0,
+        "winner": 0,
+        "day": 30,
+        "byTime": false,
+        "scores": [
+          7280,
+          0
+        ],
+        "assets": [
+          3,
+          0
+        ]
+      },
+      {
+        "seed": 20,
+        "fingerprint": "fb1534e84b2131399a6a9403030a58531d1e0cf2a5bdecbeb21fc8b5b8a3d393",
+        "first": 0,
+        "winner": 1,
+        "day": 13,
+        "byTime": false,
+        "scores": [
+          0,
+          5320
+        ],
+        "assets": [
+          0,
+          3
+        ]
+      },
+      {
+        "seed": 21,
+        "fingerprint": "92606fddda05d5ab99f960b274b030834b8587eebd635c85e2620847dc0e69cd",
+        "first": 0,
+        "winner": 0,
+        "day": 28,
+        "byTime": false,
+        "scores": [
+          19940,
+          0
+        ],
+        "assets": [
+          3,
+          0
+        ]
+      },
+      {
+        "seed": 22,
+        "fingerprint": "37cbe53f8c7c66cce8f2b9cd55e42a03dd16041aea2b43b5db272d9d1f4887db",
+        "first": 0,
+        "winner": 1,
+        "day": 106,
+        "byTime": false,
+        "scores": [
+          0,
+          21500
+        ],
+        "assets": [
+          0,
+          3
+        ]
+      },
+      {
+        "seed": 23,
+        "fingerprint": "f846a608685ce3bdd94ee707aa22dfae0b71270a5c2c160817c7484e159a5092",
+        "first": 0,
+        "winner": 0,
+        "day": 28,
+        "byTime": false,
+        "scores": [
+          20000,
+          0
+        ],
+        "assets": [
+          3,
+          0
+        ]
+      },
+      {
+        "seed": 24,
+        "fingerprint": "5727cdf3c5c6832098ff926b9a7a94cb27e308830179c37f16fbb937bc13c9f5",
+        "first": 0,
+        "winner": 1,
+        "day": 16,
+        "byTime": false,
+        "scores": [
+          0,
+          6780
+        ],
+        "assets": [
+          0,
+          3
+        ]
+      },
+      {
+        "seed": 25,
+        "fingerprint": "907777e2546504e211dbc5775086035fdabf8f69e3dd899dd01efc2d7d52e47c",
+        "first": 0,
+        "winner": 1,
+        "day": 13,
+        "byTime": false,
+        "scores": [
+          0,
+          5480
+        ],
+        "assets": [
+          0,
+          3
+        ]
+      },
+      {
+        "seed": 26,
+        "fingerprint": "1b007a25d4f6e744fb1714486fc62aff8cb23700855faf70bdd8472d2d976aff",
+        "first": 0,
+        "winner": 0,
+        "day": 36,
+        "byTime": false,
+        "scores": [
+          11080,
+          0
+        ],
+        "assets": [
+          3,
+          0
+        ]
+      },
+      {
+        "seed": 27,
+        "fingerprint": "d6c28bcc046514b3295d34a9d7786553029f7820fbdc15a14f5952bdf1da6a76",
+        "first": 0,
+        "winner": 1,
+        "day": 13,
+        "byTime": false,
+        "scores": [
+          0,
+          4780
+        ],
+        "assets": [
+          0,
+          3
+        ]
+      },
+      {
+        "seed": 28,
+        "fingerprint": "e7b2202b7f5bc959e07134c210760165c69d7352a0affa25e14be5243415f695",
+        "first": 0,
+        "winner": 0,
+        "day": 33,
+        "byTime": false,
+        "scores": [
+          7720,
+          0
+        ],
+        "assets": [
+          3,
+          0
+        ]
+      },
+      {
+        "seed": 29,
+        "fingerprint": "55c0f6864f628fcd98c9203d8feaef4c2a3959e7e89f57466e4fe025f4bec7cc",
+        "first": 0,
+        "winner": 0,
+        "day": 32,
+        "byTime": false,
+        "scores": [
+          4200,
+          0
+        ],
+        "assets": [
+          3,
+          0
+        ]
+      },
+      {
+        "seed": 30,
+        "fingerprint": "eca02252a0a62ea68cc2cdfad024c7431ea779c7657b6640ac4de7283544202a",
+        "first": 0,
+        "winner": 0,
+        "day": 28,
+        "byTime": false,
+        "scores": [
+          20100,
+          0
+        ],
+        "assets": [
+          3,
+          0
+        ]
+      }
+    ]
+  },
+  "comparison": {
+    "mapId": "test-rivals",
+    "mode": "original",
+    "count": 30,
+    "first": 0,
+    "deadline": {
+      "introduced": [],
+      "resolved": [],
+      "unchangedByTime": [],
+      "unchangedBeforeTime": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ]
+    },
+    "winnerChanged": []
+  }
+}

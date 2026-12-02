@@ -1,0 +1,61 @@
+--- a/packages/core/src/opponent.ts
++++ b/packages/core/src/opponent.ts
+@@ -27,8 +27,13 @@
+   readonly strength: number;
+ }
+ 
++function rotateTieBreak(state: GameState, hero: HeroState): boolean {
++  const start = state.map.starts[hero.owner];
++  return start !== undefined && start.x * 2 >= state.map.width;
++}
++
+ function pathTo(state: GameState, hero: HeroState, cell: Position): FoundPath | undefined {
+-  const path = findPath(state, hero.id, cell);
++  const path = findPath(state, hero.id, cell, rotateTieBreak(state, hero));
+   return path.found && path.steps.length > 0 ? path : undefined;
+ }
+ 
+@@ -66,7 +71,7 @@
+   const enemies = state.heroes.filter((other) => other.owner !== hero.owner);
+   for (const town of townsOf(state, hero.owner)) {
+     const threat = enemies.find((enemy) => {
+-      const path = findPath(state, enemy.id, town);
++      const path = findPath(state, enemy.id, town, rotateTieBreak(state, enemy));
+       const near = path.found && path.days <= THREAT_DAYS;
+       return near && mine + armyValue(state, town.garrison) > armyValue(state, enemy.army);
+     });
+@@ -95,7 +100,7 @@
+     if (enemy.owner === hero.owner || armyValue(state, enemy.army) <= mine) {
+       return false;
+     }
+-    const path = findPath(state, enemy.id, town);
++    const path = findPath(state, enemy.id, town, rotateTieBreak(state, enemy));
+     return path.found && path.days <= THREAT_DAYS;
+   });
+ }
+--- a/packages/core/src/pathfinding.ts
++++ b/packages/core/src/pathfinding.ts
+@@ -183,7 +183,7 @@
+  * Самый дешёвый путь героя до клетки. При равной стоимости выбирается путь,
+  * у которого раньше встречается направление, стоящее раньше в списке DIRECTIONS.
+  */
+-export function findPath(state: GameState, heroId: string, target: Position): PathResult {
++export function findPath(state: GameState, heroId: string, target: Position, rotateTieBreak = false): PathResult {
+   const hero = state.heroes.find((candidate) => candidate.id === heroId);
+   const { map } = state;
+   if (hero === undefined || !isLand(map, target.x, target.y)) {
+@@ -201,12 +201,13 @@
+     return NOT_FOUND;
+   }
+ 
++  const orderedSteps = rotateTieBreak ? [...STEPS.slice(4), ...STEPS.slice(0, 4)] : STEPS;
+   const steps: Direction[] = [];
+   let x = hero.x;
+   let y = hero.y;
+   let left = cost;
+   while (left > 0) {
+-    const next = STEPS.find((step) => {
++    const next = orderedSteps.find((step) => {
+       const cell = (y + step.delta.dy) * map.width + (x + step.delta.dx);
+       return (
+         terrainAllowsStep(map, x, y, step.delta) &&

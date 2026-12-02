@@ -1,0 +1,26 @@
+--- a/packages/core/src/opponent.ts
++++ b/packages/core/src/opponent.ts
+@@ -176,7 +176,7 @@
+ function pathsTo(state: GameState, hero: HeroState, cells: readonly Position[]): Target[] {
+   return cells.flatMap((cell) => {
+     const path = pathTo(state, hero, cell);
+-    return path === undefined ? [] : [{ path, strength: 0 }];
++    return path === undefined ? [] : [{ path, strength: 0, cell }];
+   });
+ }
+ 
+@@ -219,7 +219,13 @@
+     hero,
+     state.objects.filter((object) => isFree(state, hero, object)),
+   );
+-  const attack = nearest(free)?.path ?? attackPath(state, hero);
++  const tie = (t: any): number => {
++    let h = (state.rng.s ^ Math.imul(t.cell.x, 0x9e3779b1) ^ Math.imul(t.cell.y, 0x85ebca6b)) | 0;
++    h = Math.imul(h ^ (h >>> 16), 0x7feb352d);
++    h = Math.imul(h ^ (h >>> 15), 0x846ca68b);
++    return (h ^ (h >>> 16)) >>> 0;
++  };
++  const attack = free.toSorted((a, b) => a.path.cost - b.path.cost || tie(a) - tie(b))[0]?.path ?? attackPath(state, hero);
+   if (attack !== undefined) {
+     return attack;
+   }

@@ -1,0 +1,1780 @@
+{
+  "firstSeed": 71001,
+  "seedCount": 60,
+  "baseline": {
+    "games": 60,
+    "withBattle": 60,
+    "withoutBattle": 0,
+    "firstBattleDay": {
+      "min": 5,
+      "max": 5
+    },
+    "capturedBeforeBattle": 0,
+    "firstTownLostBeforeBattle": 0,
+    "rotationBeforeBattle": 0,
+    "winners": {
+      "attacker": 28,
+      "defender": 10,
+      "others": 22
+    }
+  },
+  "candidate": {
+    "games": 60,
+    "withBattle": 60,
+    "withoutBattle": 0,
+    "firstBattleDay": {
+      "min": 5,
+      "max": 5
+    },
+    "capturedBeforeBattle": 0,
+    "firstTownLostBeforeBattle": 0,
+    "rotationBeforeBattle": 0,
+    "winners": {
+      "attacker": 1,
+      "defender": 33,
+      "others": 26
+    }
+  },
+  "rows": [
+    {
+      "seed": 71001,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "others"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "defender"
+      }
+    },
+    {
+      "seed": 71002,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "others"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "others"
+      }
+    },
+    {
+      "seed": 71003,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "defender"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "defender"
+      }
+    },
+    {
+      "seed": 71004,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "others"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "defender"
+      }
+    },
+    {
+      "seed": 71005,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "attacker"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "others"
+      }
+    },
+    {
+      "seed": 71006,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "defender"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "defender"
+      }
+    },
+    {
+      "seed": 71007,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "attacker"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "others"
+      }
+    },
+    {
+      "seed": 71008,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "others"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "defender"
+      }
+    },
+    {
+      "seed": 71009,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "attacker"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "others"
+      }
+    },
+    {
+      "seed": 71010,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "others"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "defender"
+      }
+    },
+    {
+      "seed": 71011,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "attacker"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "attacker"
+      }
+    },
+    {
+      "seed": 71012,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "attacker"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "defender"
+      }
+    },
+    {
+      "seed": 71013,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "others"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "others"
+      }
+    },
+    {
+      "seed": 71014,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "attacker"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "defender"
+      }
+    },
+    {
+      "seed": 71015,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "others"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "defender"
+      }
+    },
+    {
+      "seed": 71016,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "others"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "others"
+      }
+    },
+    {
+      "seed": 71017,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "others"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "defender"
+      }
+    },
+    {
+      "seed": 71018,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "attacker"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "others"
+      }
+    },
+    {
+      "seed": 71019,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "attacker"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "defender"
+      }
+    },
+    {
+      "seed": 71020,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "others"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "others"
+      }
+    },
+    {
+      "seed": 71021,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "defender"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "others"
+      }
+    },
+    {
+      "seed": 71022,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "attacker"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "others"
+      }
+    },
+    {
+      "seed": 71023,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "attacker"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "others"
+      }
+    },
+    {
+      "seed": 71024,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "others"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "defender"
+      }
+    },
+    {
+      "seed": 71025,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "others"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "defender"
+      }
+    },
+    {
+      "seed": 71026,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "attacker"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "others"
+      }
+    },
+    {
+      "seed": 71027,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "attacker"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "defender"
+      }
+    },
+    {
+      "seed": 71028,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "others"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "defender"
+      }
+    },
+    {
+      "seed": 71029,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "attacker"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "defender"
+      }
+    },
+    {
+      "seed": 71030,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "attacker"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "others"
+      }
+    },
+    {
+      "seed": 71031,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "attacker"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "defender"
+      }
+    },
+    {
+      "seed": 71032,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "defender"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "others"
+      }
+    },
+    {
+      "seed": 71033,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "others"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "defender"
+      }
+    },
+    {
+      "seed": 71034,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "others"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "others"
+      }
+    },
+    {
+      "seed": 71035,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "others"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "defender"
+      }
+    },
+    {
+      "seed": 71036,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "attacker"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "defender"
+      }
+    },
+    {
+      "seed": 71037,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "attacker"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "defender"
+      }
+    },
+    {
+      "seed": 71038,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "attacker"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "others"
+      }
+    },
+    {
+      "seed": 71039,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "defender"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "defender"
+      }
+    },
+    {
+      "seed": 71040,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "defender"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "defender"
+      }
+    },
+    {
+      "seed": 71041,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "others"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "others"
+      }
+    },
+    {
+      "seed": 71042,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "attacker"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "others"
+      }
+    },
+    {
+      "seed": 71043,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "others"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "others"
+      }
+    },
+    {
+      "seed": 71044,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "others"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "others"
+      }
+    },
+    {
+      "seed": 71045,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "defender"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "others"
+      }
+    },
+    {
+      "seed": 71046,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "others"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "others"
+      }
+    },
+    {
+      "seed": 71047,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "attacker"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "defender"
+      }
+    },
+    {
+      "seed": 71048,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "attacker"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "defender"
+      }
+    },
+    {
+      "seed": 71049,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "attacker"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "defender"
+      }
+    },
+    {
+      "seed": 71050,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "attacker"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "defender"
+      }
+    },
+    {
+      "seed": 71051,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "attacker"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "defender"
+      }
+    },
+    {
+      "seed": 71052,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "attacker"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "defender"
+      }
+    },
+    {
+      "seed": 71053,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "attacker"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "others"
+      }
+    },
+    {
+      "seed": 71054,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "attacker"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "others"
+      }
+    },
+    {
+      "seed": 71055,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "attacker"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "defender"
+      }
+    },
+    {
+      "seed": 71056,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "others"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "others"
+      }
+    },
+    {
+      "seed": 71057,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "others"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "defender"
+      }
+    },
+    {
+      "seed": 71058,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "defender"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "defender"
+      }
+    },
+    {
+      "seed": 71059,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "defender"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "others"
+      }
+    },
+    {
+      "seed": 71060,
+      "baseline": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "defender"
+      },
+      "candidate": {
+        "firstBattle": {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        "preBattleCaptures": 0,
+        "firstTownLost": false,
+        "rotationDay": null,
+        "winnerRole": "defender"
+      }
+    }
+  ]
+}

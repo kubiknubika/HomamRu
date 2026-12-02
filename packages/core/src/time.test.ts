@@ -114,6 +114,24 @@ describe("команда «закончить ход»", () => {
     ]);
   });
 
+  it("человек ходит перед компьютером каждый день, порядок не чередуется", () => {
+    let state = fromPicture(["S..", "...", "..B"]).state;
+    state = {
+      ...state,
+      players: state.players.map((player) =>
+        player.id === 1 ? { ...player, kind: "computer" } : player,
+      ),
+    };
+    expect(state.players.map((player) => player.kind)).toEqual(["human", "computer"]);
+    for (let day = 1; day <= 10; day += 1) {
+      expect(state).toMatchObject({ day, currentPlayer: 0 });
+      state = endTurn(state).state;
+      expect(state).toMatchObject({ day, currentPlayer: 1 });
+      state = endTurn(state).state;
+    }
+    expect(state).toMatchObject({ day: 11, currentPlayer: 0 });
+  });
+
   it("номер дня либо не меняется, либо растёт ровно на 1", () => {
     let state = fromPicture(["S..", "...", "..B"]).state;
     for (let i = 0; i < 20; i += 1) {

@@ -13,7 +13,7 @@ export const TERRAIN_OBSTACLE = "#";
 
 const MIN_MAP_SIZE = 8;
 const MAX_MAP_SIZE = 144;
-export const MAX_PLAYERS = 2;
+export const MAX_PLAYERS = 4;
 
 const STRAIGHT_STEP_COST = 100;
 const DIAGONAL_STEP_COST = 141;

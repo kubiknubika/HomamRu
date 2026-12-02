@@ -1,6 +1,6 @@
 /**
  * Карты, которые можно открыть на экране.
- * Первая — карта первой версии (docs/mechanics/25-first-map.md); остальные — проверочные.
+ * Первая — карта первой версии; новые карты помечены как пробные, остальные — проверочные.
  */
 import { createGame } from "@homamru/core";
 import type { GameState } from "@homamru/core";
@@ -8,6 +8,11 @@ import { parseMapFile } from "@homamru/data";
 import { loadDefaults } from "./content.ts";
 import duelMapText from "../../../../data/maps/test-opponent.yaml?raw";
 import firstMapText from "../../../../data/maps/four-corners.yaml?raw";
+import twoPassesText from "../../../../data/maps/two-passes.yaml?raw";
+import openValleyText from "../../../../data/maps/open-valley.yaml?raw";
+import longDetourText from "../../../../data/maps/long-detour.yaml?raw";
+import threeFrontiersText from "../../../../data/maps/three-frontiers.yaml?raw";
+import fourOutpostsText from "../../../../data/maps/four-outposts.yaml?raw";
 import guardsMapText from "../../../../data/maps/test-guards.yaml?raw";
 import largeMapText from "../../../../data/maps/test-large.yaml?raw";
 import mapSpellsMapText from "../../../../data/maps/test-map-spells.yaml?raw";
@@ -21,6 +26,19 @@ const SEED = 1;
 
 const MAP_FILES = [
   { file: "data/maps/four-corners.yaml", text: firstMapText, label: "Четыре края" },
+  { file: "data/maps/two-passes.yaml", text: twoPassesText, label: "Два прохода (пробная)" },
+  { file: "data/maps/open-valley.yaml", text: openValleyText, label: "Открытая долина (пробная)" },
+  { file: "data/maps/long-detour.yaml", text: longDetourText, label: "Длинный обход (пробная)" },
+  {
+    file: "data/maps/three-frontiers.yaml",
+    text: threeFrontiersText,
+    label: "Три рубежа (пробная)",
+  },
+  {
+    file: "data/maps/four-outposts.yaml",
+    text: fourOutpostsText,
+    label: "Четыре заставы (пробная)",
+  },
   { file: "data/maps/test-opponent.yaml", text: duelMapText, label: "с противником" },
   { file: "data/maps/test-town.yaml", text: townMapText, label: "с городом" },
   { file: "data/maps/test-glade.yaml", text: gladeMapText, label: "с Чащей" },

@@ -1,0 +1,115 @@
+{
+  "firstSeed": 61001,
+  "seedCount": 60,
+  "baseline": {
+    "games": 60,
+    "wins": [
+      15,
+      15,
+      18,
+      12
+    ],
+    "byTime": 14,
+    "meanDay": 69.26666666666667,
+    "medianDay": 53.5,
+    "eliminatedFirst": 38,
+    "medianEliminationDay": 33,
+    "firstBattle": {
+      "attacker": 60,
+      "defender": 0,
+      "none": 0
+    },
+    "snapshots": [
+      {
+        "day": 8,
+        "games": 60,
+        "alive": 60,
+        "meanMines": 2.1,
+        "meanArmy": 4290
+      },
+      {
+        "day": 15,
+        "games": 60,
+        "alive": 56,
+        "meanMines": 2.15,
+        "meanArmy": 6340.666666666667
+      },
+      {
+        "day": 29,
+        "games": 58,
+        "alive": 46,
+        "meanMines": 1.603448275862069,
+        "meanArmy": 13436.896551724138
+      }
+    ]
+  },
+  "candidate": {
+    "games": 60,
+    "wins": [
+      16,
+      18,
+      11,
+      15
+    ],
+    "byTime": 6,
+    "meanDay": 67.18333333333334,
+    "medianDay": 60.5,
+    "eliminatedFirst": 41,
+    "medianEliminationDay": 35,
+    "firstBattle": {
+      "attacker": 60,
+      "defender": 0,
+      "none": 0
+    },
+    "snapshots": [
+      {
+        "day": 8,
+        "games": 60,
+        "alive": 60,
+        "meanMines": 1.7333333333333334,
+        "meanArmy": 4593.333333333333
+      },
+      {
+        "day": 15,
+        "games": 60,
+        "alive": 58,
+        "meanMines": 1.95,
+        "meanArmy": 7524
+      },
+      {
+        "day": 29,
+        "games": 60,
+        "alive": 43,
+        "meanMines": 1.4333333333333333,
+        "meanArmy": 9929.333333333334
+      }
+    ]
+  },
+  "newDeadlines": [
+    61015,
+    61019,
+    61023,
+    61051,
+    61056
+  ],
+  "removedDeadlines": [
+    61013,
+    61014,
+    61016,
+    61018,
+    61021,
+    61026,
+    61034,
+    61042,
+    61045,
+    61046,
+    61052,
+    61054,
+    61057
+  ],
+  "firstWinFlips": {
+    "gained": 11,
+    "lost": 10
+  },
+  "changedWinners": 40
+}

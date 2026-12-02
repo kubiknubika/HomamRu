@@ -1,0 +1,157 @@
+{
+  "mapId": "four-outposts",
+  "firstSeed": 1,
+  "seedCount": 6,
+  "baseline": {
+    "games": 144,
+    "winsByOrder": [
+      26,
+      35,
+      48,
+      35
+    ],
+    "winsBySide": [
+      38,
+      43,
+      33,
+      30
+    ],
+    "winsByOrderAndSide": [
+      [
+        6,
+        8,
+        7,
+        5
+      ],
+      [
+        9,
+        10,
+        9,
+        7
+      ],
+      [
+        12,
+        16,
+        11,
+        9
+      ],
+      [
+        11,
+        9,
+        6,
+        9
+      ]
+    ],
+    "byTime": 20,
+    "meanDay": 61.451388888888886,
+    "medianDay": 47.5,
+    "p95Day": 121,
+    "orderSpreadPercentagePoints": 15.277777777777779
+  },
+  "candidate": {
+    "games": 144,
+    "winsByOrder": [
+      23,
+      40,
+      47,
+      34
+    ],
+    "winsBySide": [
+      38,
+      41,
+      33,
+      32
+    ],
+    "winsByOrderAndSide": [
+      [
+        4,
+        6,
+        8,
+        5
+      ],
+      [
+        10,
+        12,
+        9,
+        9
+      ],
+      [
+        12,
+        15,
+        11,
+        9
+      ],
+      [
+        12,
+        8,
+        5,
+        9
+      ]
+    ],
+    "byTime": 23,
+    "meanDay": 64.23611111111111,
+    "medianDay": 52,
+    "p95Day": 121,
+    "orderSpreadPercentagePoints": 16.666666666666668
+  },
+  "newDeadlines": [
+    {
+      "seed": 1,
+      "order": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "baseDay": 46,
+      "candidateDay": 121
+    },
+    {
+      "seed": 4,
+      "order": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "baseDay": 29,
+      "candidateDay": 121
+    },
+    {
+      "seed": 5,
+      "order": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "baseDay": 58,
+      "candidateDay": 121
+    },
+    {
+      "seed": 6,
+      "order": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "baseDay": 71,
+      "candidateDay": 121
+    }
+  ],
+  "removedDeadlines": [
+    {
+      "seed": 1,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "baseDay": 121,
+      "candidateDay": 85
+    }
+  ],
+  "changedWinners": 18
+}

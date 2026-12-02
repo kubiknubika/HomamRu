@@ -1,0 +1,88 @@
+# Пробная карта: docs/mechanics/26-trial-maps.md.
+id: three-frontiers
+name: Три рубежа
+daysLimit: 120
+terrain:
+  - "..............................."
+  - "..............................."
+  - "..............................."
+  - "..............................."
+  - "..............................."
+  - "..............................."
+  - "..............................."
+  - "..............................."
+  - "..............................."
+  - "..............................."
+  - "..............................."
+  - "..............................."
+  - "..............................."
+  - "..............................."
+  - "..............................."
+  - "..............................."
+  - "..............................."
+  - "..............................."
+  - "..............................."
+  - "..............................."
+  - "..............................."
+  - "..............................."
+  - "..............................."
+  - "..............................."
+  - "..............................."
+  - "..............................."
+  - "..............................."
+  - "..............................."
+  - "..............................."
+  - "..............................."
+  - "..............................."
+players:
+  - hero:
+      x: 15
+      y: 2
+      attack: 1
+      defense: 1
+      army:
+        - { creature: militia, count: 20 }
+        - { creature: slinger, count: 8 }
+    resources: { gold: 12000, wood: 15, ore: 15 }
+  - kind: computer
+    hero:
+      x: 3
+      y: 25
+      attack: 1
+      defense: 1
+      army:
+        - { creature: militia, count: 20 }
+        - { creature: slinger, count: 8 }
+    resources: { gold: 12000, wood: 15, ore: 15 }
+  - kind: computer
+    hero:
+      x: 27
+      y: 25
+      attack: 1
+      defense: 1
+      army:
+        - { creature: militia, count: 20 }
+        - { creature: slinger, count: 8 }
+    resources: { gold: 12000, wood: 15, ore: 15 }
+objects:
+  - { type: town, x: 15, y: 4, buildings: [tavern, fort, militia-yard], owner: 0 }
+  - { type: town, x: 4, y: 23, buildings: [tavern, fort, militia-yard], owner: 1 }
+  - { type: town, x: 26, y: 23, buildings: [tavern, fort, militia-yard], owner: 2 }
+  - { type: pile, x: 13, y: 2, resource: gold, amount: 800 }
+  - { type: pile, x: 17, y: 4, resource: wood, amount: 6 }
+  - { type: pile, x: 13, y: 6, resource: ore, amount: 6 }
+  - { type: mine, x: 15, y: 7, kind: gold-mine }
+  - { type: mine, x: 11, y: 4, kind: sawmill }
+  - { type: mine, x: 19, y: 4, kind: ore-pit }
+  - { type: pile, x: 1, y: 25, resource: gold, amount: 800 }
+  - { type: pile, x: 6, y: 23, resource: wood, amount: 6 }
+  - { type: pile, x: 4, y: 21, resource: ore, amount: 6 }
+  - { type: mine, x: 4, y: 20, kind: gold-mine }
+  - { type: mine, x: 7, y: 26, kind: sawmill }
+  - { type: mine, x: 7, y: 22, kind: ore-pit }
+  - { type: pile, x: 29, y: 25, resource: gold, amount: 800 }
+  - { type: pile, x: 24, y: 23, resource: wood, amount: 6 }
+  - { type: pile, x: 26, y: 21, resource: ore, amount: 6 }
+  - { type: mine, x: 26, y: 20, kind: gold-mine }
+  - { type: mine, x: 23, y: 26, kind: sawmill }
+  - { type: mine, x: 23, y: 22, kind: ore-pit }

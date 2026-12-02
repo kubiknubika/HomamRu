@@ -1,0 +1,106 @@
+--- a/packages/core/src/opponent.ts
++++ b/packages/core/src/opponent.ts
+@@ -5,6 +5,8 @@
+  */
+ import { guardBattleCommand } from "./battleAuto.ts";
+ import { guardWatching } from "./guards.ts";
++import { applyCommand } from "./commands.ts";
++import { nextPlayerAfter } from "./players.ts";
+ import { movementFor } from "./heroIds.ts";
+ import { heroChoosingSkill } from "./hero.ts";
+ import { BOOK_PRICE, learnableSpells } from "./magic.ts";
+@@ -68,6 +70,19 @@
+   return heroes + garrisons;
+ }
+ 
++/** Пробно: герой вне города, откуда ни до одного своего города не дойти за один день. */
++function exposedInField(state: GameState, hero: HeroState): boolean {
++  if (townUnder(state, hero) !== undefined) return false;
++  const towns = townsOf(state, hero.owner);
++  if (towns.length === 0) return false;
++  const future = { ...state, heroes: state.heroes.map(h =>
++    h.id === hero.id ? { ...h, movement: movementFor(h.skills) } : h) };
++  return towns.every(town => {
++    const path = findOpponentPath(future, hero.id, town);
++    return !path.found || path.days > 1;
++  });
++}
++
+ /** Перед сроком отстающий может напасть равной, а на последней неделе почти равной армией. */
+ function canRisk(state: GameState, hero: HeroState, enemy: HeroState): boolean {
+   const limit = state.map.daysLimit;
+@@ -76,7 +91,8 @@
+     limit - state.day <= LATE_RISK_DAYS &&
+     totalArmy(state, hero.owner) < totalArmy(state, enemy.owner) &&
+     (armyValue(state, hero.army) >= heroStrength(state, enemy) ||
+-      (limit - state.day < FINAL_RISK_DAYS &&
++      ((limit - state.day < FINAL_RISK_DAYS ||
++        (limit - state.day < 21 && exposedInField(state, enemy))) &&
+         armyValue(state, hero.army) * PERCENT >= heroStrength(state, enemy) * FINAL_RISK_PERCENT))
+   );
+ }
+@@ -137,7 +153,9 @@
+       return false;
+     }
+     const days = enemyDaysToTown(state, enemy, town);
+-    return days !== undefined && days <= THREAT_DAYS;
++    const strike = canRisk(state, hero, enemy) ? pathTo(state, hero, enemy) : undefined;
++    const immediate = strike !== undefined && strike.stepsToday === strike.steps.length;
++    return days !== undefined && days <= THREAT_DAYS && !immediate;
+   });
+ }
+ 
+@@ -261,6 +279,44 @@
+   return path !== undefined && path.days <= 3 ? path : undefined;
+ }
+ 
++
++/** Пробный выход на дистанцию, с которой город врага пока не под угрозой. */
++function ambushPath(state: GameState, hero: HeroState): FoundPath | undefined | null {
++  const limit = state.map.daysLimit;
++  if (limit === undefined || limit - state.day >= 21) return null;
++  const enemy = state.heroes.find((other) => other.owner !== hero.owner &&
++    townUnder(state, other) === undefined && totalArmy(state, hero.owner) < totalArmy(state, other.owner) &&
++    armyValue(state, hero.army) * PERCENT >= heroStrength(state, other) * FINAL_RISK_PERCENT &&
++    !canBeat(state, hero, heroStrength(state, other)));
++  if (enemy === undefined) return null;
++  const path = pathTo(state, hero, enemy);
++  if (path === undefined || path.days <= 1 || path.days > 3) return null;
++  const towns = townsOf(state, enemy.owner);
++  if (towns.length === 0) return null;
++  // Если ответ противника будет завтра, он увидит героя с полным ходом;
++  // иначе он видит угрозу только на следующий день.
++  const dangerDays = nextPlayerAfter(state, hero.owner) === null ? 2 : 1;
++  const safe = (position: GameState): boolean => {
++    const moved = position.heroes.find((h) => h.id === hero.id);
++    if (moved === undefined) return false;
++    const future = { ...position, heroes: position.heroes.map((h) =>
++      h.id === hero.id ? { ...h, movement: movementFor(h.skills) } : h) };
++    return towns.every((town) => {
++      const threat = findOpponentPath(future, hero.id, town);
++      return !threat.found || threat.days > dangerDays;
++    });
++  };
++  if (!safe(state)) return null;
++  let best: FoundPath | undefined;
++  for (let i = 1; i <= path.stepsToday; i += 1) {
++    const steps = path.steps.slice(0, i);
++    const moved = applyCommand(state, { type: "moveHero", player: hero.owner, heroId: hero.id, path: steps });
++    if (!moved.ok || moved.state.battle !== null || !safe(moved.state)) break;
++    best = { ...path, steps, stepsToday: steps.length };
++  }
++  return best;
++}
++
+ /** Свой город, где накопился большой гарнизон: ближайший. Стоя в своём городе, герой никуда не идёт. */
+ function refillPath(state: GameState, hero: HeroState): FoundPath | undefined {
+   if (townUnder(state, hero) !== undefined) {
+@@ -282,6 +338,8 @@
+   if (defence !== null) {
+     return defence;
+   }
++  const ambush = ambushPath(state, hero);
++  if (ambush !== null) return ambush;
+   const urgent = huntPath(state, hero) ?? refillPath(state, hero);
+   if (urgent !== undefined) {
+     return urgent;

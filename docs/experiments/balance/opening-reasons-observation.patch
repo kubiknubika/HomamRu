@@ -1,0 +1,35 @@
+diff --git a/packages/core/src/opponent.ts b/packages/core/src/opponent.ts
+--- a/packages/core/src/opponent.ts
++++ b/packages/core/src/opponent.ts
+@@ -363,3 +363,14 @@
+   const current = state.players.find((player) => player.id === state.currentPlayer);
+   return current?.kind === "computer" ? chooseMapCommand(state) : undefined;
+ }
++
++// Исследовательский снимок текущего приоритета перед завершением хода.
++export function explainOpening(state: GameState): string {
++  const hero = state.heroes.find((item) => item.owner === state.currentPlayer);
++  if (hero === undefined) return "no-hero";
++  if (doomedAtHome(state, hero)) return "doomed";
++  const defence = defencePath(state, hero);
++  if (defence === undefined) return "defence-stay";
++  if (defence !== null) return defence.stepsToday === 0 ? "defence-no-steps" : "defence-path";
++  return "no-defence";
++}
+diff --git a/scripts/multiplayer-opening-lib.mjs b/scripts/multiplayer-opening-lib.mjs
+--- a/scripts/multiplayer-opening-lib.mjs
++++ b/scripts/multiplayer-opening-lib.mjs
+@@ -1,3 +1,4 @@
++import { explainOpening } from "../packages/core/src/opponent.ts";
+ // Наблюдение начала партии без изменения состояния и решений ИИ.
+ import {
+   applyCommand,
+@@ -48,7 +49,7 @@
+     const onMap = state.battle === null;
+     if (command.type === "endTurn") {
+       const owner = state.currentPlayer;
+-      turns.push({ day: state.day, owner, player: openingPlayerSnapshot(state, owner) });
++      turns.push({ day: state.day, owner, reason: explainOpening(state), player: openingPlayerSnapshot(state, owner) });
+       if (!state.players.some((player) => player.id > owner && !player.eliminated)) {
+         days.push({
+           day: state.day,

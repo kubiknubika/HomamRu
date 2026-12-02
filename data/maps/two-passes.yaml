@@ -1,0 +1,72 @@
+# Новая карта: docs/mechanics/26-trial-maps.md.
+id: two-passes
+name: Два прохода
+daysLimit: 120
+terrain:
+  - "...........##..........."
+  - "...........##..........."
+  - "...........##..........."
+  - "...........##..........."
+  - "........................"
+  - "........................"
+  - "........................"
+  - "...........##..........."
+  - "...........##..........."
+  - "...........##..........."
+  - ".......#...##..........."
+  - ".......#...##...#......."
+  - ".......#...##...#......."
+  - "...........##...#......."
+  - "...........##..........."
+  - "...........##..........."
+  - "...........##..........."
+  - "........................"
+  - "........................"
+  - "........................"
+  - "...........##..........."
+  - "...........##..........."
+  - "...........##..........."
+  - "...........##..........."
+players:
+  - hero:
+      x: 2
+      y: 11
+      attack: 1
+      defense: 1
+      army:
+        - { creature: militia, count: 20 }
+        - { creature: slinger, count: 8 }
+    resources: { gold: 12000, wood: 15, ore: 15 }
+  - kind: computer
+    hero:
+      x: 21
+      y: 12
+      attack: 1
+      defense: 1
+      army:
+        - { creature: militia, count: 20 }
+        - { creature: slinger, count: 8 }
+    resources: { gold: 12000, wood: 15, ore: 15 }
+objects:
+  - { type: town, x: 3, y: 11, buildings: [tavern, fort, militia-yard], owner: 0 }
+  - { type: town, x: 20, y: 12, buildings: [tavern, fort, militia-yard], owner: 1 }
+  - { type: pile, x: 2, y: 8, resource: gold, amount: 800 }
+  - { type: pile, x: 21, y: 15, resource: gold, amount: 800 }
+  - { type: pile, x: 4, y: 13, resource: wood, amount: 6 }
+  - { type: pile, x: 19, y: 10, resource: wood, amount: 6 }
+  - { type: pile, x: 7, y: 15, resource: ore, amount: 6 }
+  - { type: pile, x: 16, y: 8, resource: ore, amount: 6 }
+  - { type: mine, x: 2, y: 14, kind: gold-mine }
+  - { type: mine, x: 21, y: 9, kind: gold-mine }
+  - { type: mine, x: 5, y: 7, kind: sawmill }
+  - { type: mine, x: 18, y: 16, kind: sawmill }
+  - { type: mine, x: 5, y: 16, kind: ore-pit }
+  - { type: mine, x: 18, y: 7, kind: ore-pit }
+  - { type: mine, x: 8, y: 3, kind: crystal-cavern }
+  - { type: mine, x: 15, y: 20, kind: crystal-cavern }
+  - { type: guard, x: 9, y: 3, creature: halfling, count: 8 }
+  - { type: guard, x: 14, y: 20, creature: halfling, count: 8 }
+  - { type: guard, x: 10, y: 5, creature: militia, count: 16 }
+  - { type: guard, x: 13, y: 18, creature: militia, count: 16 }
+  - { type: pile, x: 9, y: 6, resource: gold, amount: 1000 }
+  - { type: pile, x: 14, y: 17, resource: gold, amount: 1000 }

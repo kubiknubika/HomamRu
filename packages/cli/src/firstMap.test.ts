@@ -104,10 +104,12 @@ describe("карта первой версии «Четыре края»", () =>
   );
 
   it(
-    "с северо-запада первый игрок побеждает",
+    "на исходной карте выигрывают обе стороны без подавляющего перекоса",
     () => {
       const northWestFirst = statsOf(runComputerGames(GAMES, map, content).lines);
-      expect(northWestFirst.wins[0]).toBeGreaterThan(GAMES / 2);
+      // Для 20 сидов допускаем шум, но не ситуацию, где одна сторона почти не выигрывает.
+      expect(northWestFirst.wins[0]).toBeGreaterThanOrEqual(4);
+      expect(northWestFirst.wins[1]).toBeGreaterThanOrEqual(4);
     },
     SLOW,
   );

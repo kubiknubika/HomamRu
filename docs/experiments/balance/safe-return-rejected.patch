@@ -1,0 +1,74 @@
+--- a/packages/core/src/opponent.ts
++++ b/packages/core/src/opponent.ts
+@@ -3,6 +3,7 @@
+  * Случайных чисел не тратит: при одном состоянии команда одна и та же.
+  * Спецификация: docs/mechanics/42-opponent.md.
+  */
++import { applyCommand } from "./commands.ts";
+ import { guardBattleCommand } from "./battleAuto.ts";
+ import { guardWatching } from "./guards.ts";
+ import { movementFor } from "./heroIds.ts";
+@@ -273,11 +274,41 @@
+   return nearest(pathsTo(state, hero, rich))?.path;
+ }
+ 
++/** Опыт: вернуться в город, если сейчас доступный врагу герой может уйти из-под удара. */
++function escapeToTown(state: GameState, hero: HeroState): FoundPath | undefined {
++  if (townUnder(state, hero) !== undefined) return undefined;
++  const threats = state.heroes.filter((enemy) => {
++    if (enemy.owner === hero.owner || !canBeat(state, enemy, armyValue(state, hero.army))) return false;
++    const future = enemy.owner < hero.owner
++      ? { ...state, heroes: state.heroes.map((candidate) => candidate.id === enemy.id ? { ...candidate, movement: movementFor(candidate.skills) } : candidate) }
++      : state;
++    const route = findOpponentPath(future, enemy.id, hero);
++    return route.found && route.days === 1;
++  });
++  if (threats.length === 0) return undefined;
++  const home = nearest(pathsTo(state, hero, townsOf(state, hero.owner)))?.path;
++  if (home === undefined || home.stepsToday === 0) return undefined;
++  const move = applyCommand(state, {type: "moveHero", player: hero.owner, heroId: hero.id, path: home.steps.slice(0,home.stepsToday)});
++  if (!move.ok || move.state.battle !== null) return undefined;
++  const moved = move.state.heroes.find((candidate) => candidate.id === hero.id);
++  if (moved === undefined) return undefined;
++  const safe = threats.every((enemy) => {
++    const future = enemy.owner < hero.owner
++      ? { ...move.state, heroes: move.state.heroes.map((candidate) => candidate.id === enemy.id ? { ...candidate, movement: movementFor(candidate.skills) } : candidate) }
++      : move.state;
++    const route = findOpponentPath(future, enemy.id, moved);
++    return !route.found || route.days > 1;
++  });
++  return safe ? home : undefined;
++}
++
+ /** Куда идти герою; `undefined` — стоять. Порядок — из 42-opponent.md. */
+ function goalPath(state: GameState, hero: HeroState): FoundPath | undefined {
+   if (doomedAtHome(state, hero)) {
+     return undefined;
+   }
++  const escape = escapeToTown(state, hero);
++  if (escape !== undefined) return escape;
+   const defence = defencePath(state, hero);
+   if (defence !== null) {
+     return defence;
+--- a/docs/experiments/balance/reversed-turn-order.patch
++++ b/docs/experiments/balance/reversed-turn-order.patch
+@@ -58,3 +58,19 @@
+    );
+    if (calendarOf(state.day).weekday !== 7 || enemies.length === 0) {
+      return true;
++--- a/packages/core/src/opponent.ts
+++++ b/packages/core/src/opponent.ts
++@@ -300,5 +300,5 @@
++-    const future = enemy.owner < hero.owner
+++    const future = enemy.owner > hero.owner
++       ? { ...state, heroes: state.heroes.map((candidate) => candidate.id === enemy.id ? { ...candidate, movement: movementFor(candidate.skills) } : candidate) }
++       : state;
++     const route = findOpponentPath(future, enemy.id, hero);
++     return route.found && route.days === 1;
++@@ -310,5 +310,5 @@
++-    const future = enemy.owner < hero.owner
+++    const future = enemy.owner > hero.owner
++       ? { ...move.state, heroes: move.state.heroes.map((candidate) => candidate.id === enemy.id ? { ...candidate, movement: movementFor(candidate.skills) } : candidate) }
++       : move.state;
++     const route = findOpponentPath(future, enemy.id, moved);
++     return !route.found || route.days > 1;

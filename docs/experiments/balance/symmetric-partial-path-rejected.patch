@@ -1,0 +1,59 @@
+--- a/packages/core/src/pathfinding.ts
++++ b/packages/core/src/pathfinding.ts
+@@ -183,7 +183,7 @@
+  * Самый дешёвый путь героя до клетки. При равной стоимости выбирается путь,
+  * у которого раньше встречается направление, стоящее раньше в списке DIRECTIONS.
+  */
+-export function findPath(state: GameState, heroId: string, target: Position): PathResult {
++export function findPath(state: GameState, heroId: string, target: Position, preferTarget = false): PathResult {
+   const hero = state.heroes.find((candidate) => candidate.id === heroId);
+   const { map } = state;
+   if (hero === undefined || !isLand(map, target.x, target.y)) {
+@@ -206,7 +206,15 @@
+   let y = hero.y;
+   let left = cost;
+   while (left > 0) {
+-    const next = STEPS.find((step) => {
++    const dx = target.x - x;
++    const dy = target.y - y;
++    const ax = Math.abs(dx), ay = Math.abs(dy);
++    const sx = ax >= ay ? Math.sign(dx) : 0;
++    const sy = ay >= ax ? Math.sign(dy) : 0;
++    const anchor = STEPS.findIndex((step) => step.delta.dx === sx && step.delta.dy === sy);
++    const rank = (i: number) => (i - anchor + 8) % 8;
++    const directions = preferTarget && cost > hero.movement ? STEPS.toSorted((a, b) => rank(STEPS.indexOf(a)) - rank(STEPS.indexOf(b))) : STEPS;
++    const next = directions.find((step) => {
+       const cell = (y + step.delta.dy) * map.width + (x + step.delta.dx);
+       return (
+         terrainAllowsStep(map, x, y, step.delta) &&
+--- a/packages/core/src/opponent.ts
++++ b/packages/core/src/opponent.ts
+@@ -36,7 +36,7 @@
+ }
+ 
+ function pathTo(state: GameState, hero: HeroState, cell: Position): FoundPath | undefined {
+-  const path = findPath(state, hero.id, cell);
++  const path = findPath(state, hero.id, cell, true);
+   return path.found && path.steps.length > 0 ? path : undefined;
+ }
+ 
+@@ -87,7 +87,7 @@
+         ),
+       }
+     : state;
+-  const path = findPath(future, enemy.id, town);
++  const path = findPath(future, enemy.id, town, true);
+   return path.found ? path.days + (alreadyMoved ? 1 : 0) : undefined;
+ }
+ 
+--- a/packages/core/src/opponentRisk.ts
++++ b/packages/core/src/opponentRisk.ts
+@@ -83,7 +83,7 @@
+           : candidate,
+       ),
+     };
+-    const enemyPath = findPath(projected, enemy.id, moved);
++    const enemyPath = findPath(projected, enemy.id, moved, true);
+     return enemyPath.found && enemyPath.days === 1;
+   });
+ }

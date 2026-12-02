@@ -1,0 +1,11 @@
+--- a/packages/core/src/battle/aiMoves.ts
++++ b/packages/core/src/battle/aiMoves.ts
+@@ -77,7 +77,7 @@
+   let best: StackState | undefined;
+   let bestDamage = -1;
+   for (const enemy of enemies) {
+-    const damage = damageTo(state, me, enemy, "shot");
++    const damage = damageTo(state, me, enemy, "shot") * (enemy.creature.damageMin + enemy.creature.damageMax) / enemy.creature.health;
+     if (damage > bestDamage) {
+       best = enemy;
+       bestDamage = damage;

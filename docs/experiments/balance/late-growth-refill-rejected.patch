@@ -1,0 +1,163 @@
+--- a/packages/core/src/opponent.ts
++++ b/packages/core/src/opponent.ts
+@@ -5,7 +5,11 @@
+  */
+ import { guardBattleCommand } from "./battleAuto.ts";
+ import { guardWatching } from "./guards.ts";
++import { applyCommand } from "./commands.ts";
++import { nextPlayerAfter } from "./players.ts";
+ import { movementFor } from "./heroIds.ts";
++import { calendarOf } from "./time.ts";
++import { startTownDay } from "./town.ts";
+ import { heroChoosingSkill } from "./hero.ts";
+ import { BOOK_PRICE, learnableSpells } from "./magic.ts";
+ import { armyValue } from "./army.ts";
+@@ -68,6 +72,26 @@
+   return heroes + garrisons;
+ }
+ 
++/** Пробно: герой вне города, откуда ни до одного своего города не дойти за один день. */
++function exposedInField(state: GameState, hero: HeroState): boolean {
++  if (townUnder(state, hero) !== undefined) return false;
++  const towns = townsOf(state, hero.owner);
++  if (towns.length === 0) return false;
++  const future = { ...state, heroes: state.heroes.map(h =>
++    h.id === hero.id ? { ...h, movement: movementFor(h.skills) } : h) };
++  return towns.every(town => {
++    const path = findOpponentPath(future, hero.id, town);
++    return !path.found || path.days > 1;
++  });
++}
++
++/** Пробная оценка укреплений только для обычного порога нападения, без изменения риска по сроку. */
++function siegeStrength(state: GameState, hero: HeroState): number {
++  const town = townUnder(state, hero);
++  const fortified = state.map.daysLimit !== undefined && state.map.daysLimit - state.day <= 28 && town !== undefined && ["fort", "citadel", "castle"].some((id) => town.buildings.includes(id));
++  return heroStrength(state, hero) * (fortified ? 2 : 1);
++}
++
+ /** Перед сроком отстающий может напасть равной, а на последней неделе почти равной армией. */
+ function canRisk(state: GameState, hero: HeroState, enemy: HeroState): boolean {
+   const limit = state.map.daysLimit;
+@@ -76,7 +100,8 @@
+     limit - state.day <= LATE_RISK_DAYS &&
+     totalArmy(state, hero.owner) < totalArmy(state, enemy.owner) &&
+     (armyValue(state, hero.army) >= heroStrength(state, enemy) ||
+-      (limit - state.day < FINAL_RISK_DAYS &&
++      ((limit - state.day < FINAL_RISK_DAYS ||
++        (limit - state.day < 21 && exposedInField(state, enemy))) &&
+         armyValue(state, hero.army) * PERCENT >= heroStrength(state, enemy) * FINAL_RISK_PERCENT))
+   );
+ }
+@@ -112,7 +137,7 @@
+     });
+     if (threat !== undefined) {
+       const strike =
+-        canBeat(state, hero, heroStrength(state, threat)) || canRisk(state, hero, threat)
++        canBeat(state, hero, siegeStrength(state, threat)) || canRisk(state, hero, threat)
+           ? pathTo(state, hero, threat)
+           : undefined;
+       return strike ?? pathTo(state, hero, town);
+@@ -182,7 +207,7 @@
+   }
+   // Герой в городе обороняется вместе с гарнизоном: он считается как герой.
+   const defended = object.garrison.length > 0 && heroAt(state, object) === undefined;
+-  return defended ? armyValue(state, object.garrison) : undefined;
++  return defended ? armyValue(state, object.garrison) * (state.map.daysLimit !== undefined && state.map.daysLimit - state.day <= 28 && ["fort", "citadel", "castle"].some((id) => object.buildings.includes(id)) ? 2 : 1) : undefined;
+ }
+ 
+ /** Всё, на что можно напасть: охранники, чужие герои, чужие города с гарнизоном. */
+@@ -201,7 +226,7 @@
+     }
+   }
+   for (const enemy of state.heroes.filter((other) => other.owner !== hero.owner)) {
+-    add(enemy, heroStrength(state, enemy));
++    add(enemy, siegeStrength(state, enemy));
+   }
+   return targets;
+ }
+@@ -255,12 +280,68 @@
+   const foes = state.heroes.filter(
+     (other) =>
+       other.owner !== hero.owner &&
+-      (canBeat(state, hero, heroStrength(state, other)) || canRisk(state, hero, other)),
++      (canBeat(state, hero, siegeStrength(state, other)) || canRisk(state, hero, other)),
+   );
+   const path = nearest(pathsTo(state, hero, foes))?.path;
+   return path !== undefined && path.days <= 3 ? path : undefined;
+ }
+ 
++
++/** Пробный выход на дистанцию, с которой город врага пока не под угрозой. */
++function ambushPath(state: GameState, hero: HeroState): FoundPath | undefined | null {
++  const limit = state.map.daysLimit;
++  if (limit === undefined || limit - state.day >= 21) return null;
++  const enemy = state.heroes.find((other) => other.owner !== hero.owner &&
++    townUnder(state, other) === undefined && totalArmy(state, hero.owner) < totalArmy(state, other.owner) &&
++    armyValue(state, hero.army) * PERCENT >= heroStrength(state, other) * FINAL_RISK_PERCENT &&
++    !canBeat(state, hero, siegeStrength(state, other)));
++  if (enemy === undefined) return null;
++  const path = pathTo(state, hero, enemy);
++  if (path === undefined || path.days <= 1 || path.days > 3) return null;
++  const towns = townsOf(state, enemy.owner);
++  if (towns.length === 0) return null;
++  // Если ответ противника будет завтра, он увидит героя с полным ходом;
++  // иначе он видит угрозу только на следующий день.
++  const dangerDays = nextPlayerAfter(state, hero.owner) === null ? 2 : 1;
++  const safe = (position: GameState): boolean => {
++    const moved = position.heroes.find((h) => h.id === hero.id);
++    if (moved === undefined) return false;
++    const future = { ...position, heroes: position.heroes.map((h) =>
++      h.id === hero.id ? { ...h, movement: movementFor(h.skills) } : h) };
++    return towns.every((town) => {
++      const threat = findOpponentPath(future, hero.id, town);
++      return !threat.found || threat.days > dangerDays;
++    });
++  };
++  if (!safe(state)) return null;
++  let best: FoundPath | undefined;
++  for (let i = 1; i <= path.stepsToday; i += 1) {
++    const steps = path.steps.slice(0, i);
++    const moved = applyCommand(state, { type: "moveHero", player: hero.owner, heroId: hero.id, path: steps });
++    if (!moved.ok || moved.state.battle !== null || !safe(moved.state)) break;
++    best = { ...path, steps, stepsToday: steps.length };
++  }
++  return best;
++}
++
++/** Пробно: отстающий встречает последний недельный прирост у города. */
++function lateWeekRefill(state: GameState, hero: HeroState): FoundPath | undefined | null {
++  const limit = state.map.daysLimit;
++  const days = 8 - calendarOf(state.day).weekday;
++  if (limit === undefined || limit - state.day >= 7 || days > 2 || state.day + days > limit) return null;
++  const enemy = state.heroes.find(other => other.owner !== hero.owner && totalArmy(state, hero.owner) < totalArmy(state, other.owner));
++  if (enemy === undefined || armyValue(state, hero.army) * 100 >= heroStrength(state, enemy) * 99) return null;
++  const grown = startTownDay(state, true, []);
++  const towns = townsOf(grown, hero.owner).filter(town => {
++    const gold = state.players[hero.owner]?.resources.gold ?? 0;
++    const reinforce = armyValue(state, town.garrison) + Math.min(armyValue(state, town.available), gold);
++    return reinforce * 100 >= armyValue(state, hero.army) * 40;
++  });
++  if (towns.some(town => at(hero, town))) return undefined;
++  const path = nearest(pathsTo(state, hero, towns))?.path;
++  return path !== undefined && path.days <= days ? path : null;
++}
++
+ /** Свой город, где накопился большой гарнизон: ближайший. Стоя в своём городе, герой никуда не идёт. */
+ function refillPath(state: GameState, hero: HeroState): FoundPath | undefined {
+   if (townUnder(state, hero) !== undefined) {
+@@ -282,7 +363,13 @@
+   if (defence !== null) {
+     return defence;
+   }
+-  const urgent = huntPath(state, hero) ?? refillPath(state, hero);
++  const ambush = ambushPath(state, hero);
++  if (ambush !== null) return ambush;
++  const hunt = huntPath(state, hero);
++  if (hunt !== undefined) return hunt;
++  const lateRefill = lateWeekRefill(state, hero);
++  if (lateRefill !== null) return lateRefill;
++  const urgent = refillPath(state, hero);
+   if (urgent !== undefined) {
+     return urgent;
+   }

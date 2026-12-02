@@ -343,7 +343,7 @@ export interface GameState {
   readonly battle: MapBattle | null;
   /**
    * Итог партии; `null` — партия идёт. «Поражение» — единственный игрок выбыл;
-   * «победа» — на карте для двоих остался один, он записан в `winner` (41-victory.md).
+   * «победа» — остался один игрок или вышел срок карты; победитель записан в `winner` (41-victory.md).
    */
   readonly outcome: "defeat" | "victory" | null;
   /** Победитель; `null` — партия идёт или победителя нет. */

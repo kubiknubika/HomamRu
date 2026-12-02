@@ -106,19 +106,32 @@ export function select(state: GameState, target: Position): Selection | null {
 
 /** Чем кончилась партия для игрока за экраном. */
 export type Ending =
-  | { readonly kind: "victory"; readonly days: number }
-  | { readonly kind: "defeat"; readonly reason: "nothing" | "townless" };
+  | { readonly kind: "victory"; readonly days: number; readonly reason?: "time" }
+  | {
+      readonly kind: "defeat";
+      readonly reason: "nothing" | "townless" | "time";
+      readonly winner?: number;
+    };
 
 export function endingOf(state: GameState): Ending | null {
   if (state.outcome === null) {
     return null;
   }
   const me = humanOf(state);
+  const limit = state.map.daysLimit;
+  // Причина не записывается в состояние; для победы её восстанавливаем по дню и сроку.
+  const byTime = state.outcome === "victory" && limit !== undefined && state.day > limit;
   if (state.outcome === "victory" && state.winner === me) {
-    return { kind: "victory", days: state.day };
+    return byTime
+      ? { kind: "victory", days: state.day, reason: "time" }
+      : { kind: "victory", days: state.day };
+  }
+  const winner = state.players.length > 2 && state.winner !== null ? { winner: state.winner } : {};
+  if (byTime && state.players[me]?.eliminated !== true) {
+    return { kind: "defeat", reason: "time", ...winner };
   }
   const townless = state.players[me]?.townlessDays === TOWNLESS_DAYS;
-  return { kind: "defeat", reason: townless ? "townless" : "nothing" };
+  return { kind: "defeat", reason: townless ? "townless" : "nothing", ...winner };
 }
 
 /** Сколько дней осталось игроку без города; `null` — отсчёта нет. */

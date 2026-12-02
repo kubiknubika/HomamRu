@@ -1,0 +1,49 @@
+diff --git a/packages/core/src/opponent.ts b/packages/core/src/opponent.ts
+--- a/packages/core/src/opponent.ts
++++ b/packages/core/src/opponent.ts
+@@ -363,3 +363,30 @@
+   const current = state.players.find((player) => player.id === state.currentPlayer);
+   return current?.kind === "computer" ? chooseMapCommand(state) : undefined;
+ }
++
++// Исследовательский запрос: действующие варианты обороны без изменения состояния.
++export function inspectMultipleThreats(state: GameState) {
++  const hero = state.heroes.find((candidate) => candidate.owner === state.currentPlayer);
++  if (!hero || state.battle !== null || doomedAtHome(state, hero)) return null;
++  const enemies = state.heroes.filter((other) => other.owner !== hero.owner);
++  const mine = armyValue(state, hero.army);
++  for (const town of townsOf(state, hero.owner)) {
++    const threats = enemies.flatMap((enemy) => {
++      const days = enemyDaysToTown(state, enemy, town);
++      return days !== undefined && days <= THREAT_DAYS && mine + armyValue(state, town.garrison) > armyValue(state, enemy.army) ? [{ enemy, days }] : [];
++    });
++    if (!threats.length) continue;
++    const first = threats[0];
++    if (first === undefined) return null;
++    const nearest = threats.toSorted((a,b) => a.days-b.days)[0];
++    if (nearest === undefined) return null;
++    const plan = (enemy: HeroState) => {
++      const strike = canBeat(state, hero, heroStrength(state, enemy)) || canRisk(state, hero, enemy) ? pathTo(state, hero, enemy) : undefined;
++      const path = strike ?? pathTo(state, hero, town);
++      const steps = path?.steps.slice(0, path.stepsToday) ?? [];
++      return steps.length ? {type:'moveHero',player:hero.owner,heroId:hero.id,path:steps} : {type:'endTurn',player:hero.owner};
++    };
++    return {town:town.id, threats: threats.map(({enemy,days}) => ({owner:enemy.owner, id:enemy.id, x:enemy.x,y:enemy.y,days})),first: first.enemy.owner, nearest:nearest.enemy.owner, firstCommand:plan(first.enemy),nearestCommand:plan(nearest.enemy)};
++  }
++  return null;
++}
+diff --git a/scripts/inspect-multiple-threats.mjs b/scripts/inspect-multiple-threats.mjs
+new file mode 100644
+--- /dev/null
++++ b/scripts/inspect-multiple-threats.mjs
+@@ -0,0 +1,10 @@
++import {createHash} from 'node:crypto';import {createGame,chooseMapCommand,chooseBattleCommand,applyCommand,TURN_COMMAND_LIMIT} from '../packages/core/src/index.ts';import {inspectMultipleThreats} from '../packages/core/src/opponent.ts';import {loadDefaults,loadRivalsMap} from '../packages/cli/src/files.ts';import {assignSides,permutations} from './multiplayer-balance-lib.mjs';
++const [id,firstText,countText,limitText='14']=process.argv.slice(2),first=Number(firstText),count=Number(countText),limit=Number(limitText),map=loadRivalsMap(id),content=loadDefaults(),games=[];
++for(let order of permutations(map.players.map((_,i)=>i)))for(let seed=first;seed<first+count;seed++){
++ const created=createGame(assignSides(map,order),seed,content);if(!created.ok)throw Error('create');let state=created.state,turns=0,num=0,countMulti=0,earlier=0,changed=0,sample=null,firstChanged=null;
++ while(state.outcome===null&&state.day<=limit){if(++num>100000)throw Error('commands');let cmd=state.battle===null?chooseMapCommand(state):chooseBattleCommand(state.battle.state);if(!cmd)throw Error('no command');
++ if(state.battle===null&&(cmd.type==='moveHero'||cmd.type==='endTurn')){let o=inspectMultipleThreats(state);if(o&&o.threats.length>1){countMulti++;if(o.first!==o.nearest){earlier++;if(JSON.stringify(cmd)===JSON.stringify(o.firstCommand)&&JSON.stringify(o.firstCommand)!==JSON.stringify(o.nearestCommand)){changed++;firstChanged??={day:state.day,owner:state.currentPlayer,...o};sample??=state}}}}
++ const r=applyCommand(state,cmd);if(!r.ok)throw Error(r.message);if(cmd.type==='endTurn')turns=0;else if(state.battle===null&&++turns>TURN_COMMAND_LIMIT)throw Error('turn');state=r.state; }
++ games.push({seed,order,countMulti,earlier,changed,firstChanged,sample,stopFingerprint:createHash('sha256').update(JSON.stringify(state)).digest('hex')});
++}
++console.log(JSON.stringify({id,first,count,limit,games}));

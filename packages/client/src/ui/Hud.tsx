@@ -3,12 +3,11 @@ import {
   DAILY_MOVEMENT,
   heroChoosingSkill,
   mapSpellsOf,
-  RESOURCES,
   townIncome,
   townsOf,
 } from "@homamru/core";
 import { useState, useSyncExternalStore } from "react";
-import { describeCell, fightWarning, RESOURCE_NAMES, townlessText } from "../game/captions.ts";
+import { describeCell, fightWarning, townlessText } from "../game/captions.ts";
 import { dayEffects } from "../game/mapSpellTexts.ts";
 import {
   activeHero,
@@ -26,6 +25,7 @@ import { LevelWindow } from "./LevelWindow.tsx";
 import { Legend } from "./Legend.tsx";
 import { MapBook } from "./MapBook.tsx";
 import { Messages } from "./Messages.tsx";
+import { ResourceBar } from "./Resources.tsx";
 import { TownScreen } from "./TownScreen.tsx";
 
 interface HudProps {
@@ -59,15 +59,7 @@ export function Hud({ session }: HudProps) {
   return (
     <>
       <div className="hud hud-info">
-        {resources !== undefined && (
-          <div className="hud-resources">
-            {RESOURCES.map((resource) => (
-              <span key={resource} className={`hud-resource hud-resource-${resource}`}>
-                {RESOURCE_NAMES[resource]} {resources[resource]}
-              </span>
-            ))}
-          </div>
-        )}
+        {resources !== undefined && <ResourceBar resources={resources} />}
         <div className="hud-date">
           Месяц {month}, неделя {week}, день {weekday}
         </div>
@@ -87,7 +79,8 @@ export function Hud({ session }: HudProps) {
       </div>
       {opponentTurn && (
         <div className="hud hud-opponent">
-          Ход противника
+          {state.players[me]?.eliminated === true && "Вы выбыли — наблюдение. "}
+          {state.players.length > 2 ? `Ход игрока ${state.currentPlayer + 1}` : "Ход противника"}
           <button type="button" className="hud-button" onClick={session.skipOpponent}>
             Пропустить
           </button>

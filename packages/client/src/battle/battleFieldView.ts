@@ -1,11 +1,13 @@
 /** Рисование поля боя: клетки, стена, ров, ворота, башни. Вынесено из сцены. */
-import { BATTLE_HEIGHT, BATTLE_WIDTH } from "@homamru/core";
-import type { BattleState } from "@homamru/core";
+import { BATTLE_HEIGHT, BATTLE_WIDTH, GATE_INNER } from "@homamru/core";
+import type { BattleState, Cell } from "@homamru/core";
 import type * as Phaser from "phaser";
+import { battleAssetKey } from "./battleAssets.ts";
 import { tracePath } from "./battleEffects.ts";
 import { cellCenter, cellCorners } from "./battleGeometry.ts";
 import type { BattleLayout } from "./battleGeometry.ts";
 import { cellLook, towerMarks } from "./battleSiege.ts";
+import type { CellLook } from "./battleSiege.ts";
 import {
   CELL_LOOK_COLORS,
   FIELD_LINE_COLOR,
@@ -13,28 +15,87 @@ import {
   TOWER_FLAG_COLOR,
 } from "./battleStubs.ts";
 
+/** Целая и вечная стена используют один рисунок; треснувшая — только свой. */
+export function wallArtKey(look: CellLook): string | undefined {
+  if (look === "wall" || look === "segment") return battleAssetKey("field", "wall");
+  if (look === "cracked") return battleAssetKey("field", "wall-cracked");
+  return undefined;
+}
+
+/** У ворот две клетки, но рисунок только один — на створе. */
+export function gateArtKey(look: CellLook, cell: Cell): string | undefined {
+  if (cell.col !== GATE_INNER.col || cell.row !== GATE_INNER.row) return undefined;
+  if (look === "gate") return battleAssetKey("field", "gate");
+  if (look === "gateOpen") return battleAssetKey("field", "gate-open");
+  return undefined;
+}
+
 export function drawBattleField(
   graphics: Phaser.GameObjects.Graphics,
   layout: BattleLayout,
   state: BattleState,
   playerSide: 0 | 1 = 0,
+  textured = false,
+  siegeArtLayer?: Phaser.GameObjects.Container,
 ): void {
   graphics.clear();
+  siegeArtLayer?.removeAll(true);
+  const scene = graphics.scene;
+  const towers = towerMarks(state);
+  const size = Math.min(layout.cellWidth, layout.radius * 1.9) * 0.55;
+  const available = new Set(
+    ["wall", "wall-cracked", "gate", "gate-open", "moat"]
+      .map((id) => battleAssetKey("field", id))
+      .filter((key) => siegeArtLayer !== undefined && scene.textures.exists(key)),
+  );
   graphics.lineStyle(1.5, FIELD_LINE_COLOR, 0.9);
   for (let row = 0; row < BATTLE_HEIGHT; row += 1) {
     for (let col = 0; col < BATTLE_WIDTH; col += 1) {
-      graphics.fillStyle(CELL_LOOK_COLORS[cellLook(state, { col, row }, playerSide)], 1);
+      const look = cellLook(state, { col, row }, playerSide);
+      graphics.fillStyle(CELL_LOOK_COLORS[look], textured && look === "field" ? 0.16 : 1);
       tracePath(graphics, cellCorners(layout, { col, row }));
       graphics.fillPath();
       graphics.strokePath();
+      const cell = { col, row };
+      const artKey =
+        wallArtKey(look) ??
+        gateArtKey(look, cell) ??
+        (look === "moat" ? battleAssetKey("field", "moat") : undefined);
+      const hasTower = towers.some((tower) => tower.cell.col === col && tower.cell.row === row);
+      if (
+        !hasTower &&
+        artKey !== undefined &&
+        available.has(artKey) &&
+        siegeArtLayer !== undefined
+      ) {
+        const { x, y } = cellCenter(layout, cell);
+        siegeArtLayer.add(scene.add.image(x, y, artKey).setDisplaySize(size * 1.45, size * 1.45));
+      }
     }
   }
-  const size = Math.min(layout.cellWidth, layout.radius * 1.9) * 0.55;
-  for (const { cell } of towerMarks(state)) {
+  const towerKey = battleAssetKey("field", "tower");
+  const hasTowerArt = siegeArtLayer !== undefined && scene.textures.exists(towerKey);
+  for (const { cell } of towers) {
     const { x, y } = cellCenter(layout, cell);
-    graphics.fillStyle(TOWER_COLOR, 1);
-    graphics.fillRect(x - size / 2, y - size / 2, size, size);
-    graphics.fillStyle(TOWER_FLAG_COLOR, 1);
-    graphics.fillTriangle(x, y - size, x, y - size / 2, x + size / 2, y - size * 0.75);
+    if (hasTowerArt) {
+      const image = scene.add.image(x, y, towerKey).setDisplaySize(size * 1.35, size * 1.35);
+      const flag = scene.add.triangle(
+        x + size * 0.3,
+        y - size * 0.55,
+        0,
+        0,
+        0,
+        size * 0.35,
+        size * 0.35,
+        size * 0.17,
+        TOWER_FLAG_COLOR,
+      );
+      siegeArtLayer.add([image, flag]);
+    } else {
+      graphics.fillStyle(TOWER_COLOR, 1);
+      graphics.fillRect(x - size / 2, y - size / 2, size, size);
+      graphics.fillStyle(TOWER_FLAG_COLOR, 1);
+      graphics.fillTriangle(x, y - size, x, y - size / 2, x + size / 2, y - size * 0.75);
+    }
   }
 }

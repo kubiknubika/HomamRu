@@ -24,11 +24,12 @@ interface GameDialogsProps {
   readonly onNew: (mapIndex: number) => void;
   readonly onTrial: (kind: TrialKind) => void;
   readonly onDump: () => void;
+  readonly onUpdates: () => void;
 }
 
 /** Окна поверх карты: меню, подтверждение новой игры, сообщение, «Победа» и «Поражение». */
 export function GameDialogs(props: GameDialogsProps) {
-  const { overlay, ending, mapIndex, setOverlay, onNew, onTrial, onDump } = props;
+  const { overlay, ending, mapIndex, setOverlay, onNew, onTrial, onDump, onUpdates } = props;
   function close(): void {
     setOverlay(NO_OVERLAY);
   }
@@ -54,6 +55,7 @@ export function GameDialogs(props: GameDialogsProps) {
             onTrial("siege");
           }}
         />
+        <DialogButton label="Обновления игры" onClick={onUpdates} />
         <DialogButton
           label="Сохранить дамп"
           onClick={() => {
@@ -93,17 +95,21 @@ export function GameDialogs(props: GameDialogsProps) {
     return null;
   }
   // Единственный выход из оконченной партии (43-opponent-screen.md, «Конец партии»).
-  const reason = ending.kind === "defeat" && ending.reason === "townless";
+  const reason =
+    ending.reason === "time"
+      ? TEXT.timeLimit
+      : ending.kind === "victory"
+        ? TEXT.victory
+        : ending.reason === "townless"
+          ? TEXT.defeatTownless
+          : TEXT.defeatNothing;
   return (
     <Dialog title={ending.kind === "victory" ? "Победа" : "Поражение"}>
-      {ending.kind === "victory" ? (
-        <>
-          <div className="dialog-text">{TEXT.victory}</div>
-          <div className="dialog-text">Дней в партии: {ending.days}</div>
-        </>
-      ) : (
-        <div className="dialog-text">{reason ? TEXT.defeatTownless : TEXT.defeatNothing}</div>
+      <div className="dialog-text">{reason}</div>
+      {ending.kind === "defeat" && ending.winner !== undefined && (
+        <div className="dialog-text">Победил игрок {ending.winner + 1}</div>
       )}
+      {ending.kind === "victory" && <div className="dialog-text">Дней в партии: {ending.days}</div>}
       <DialogButton
         label="Новая игра"
         onClick={() => {

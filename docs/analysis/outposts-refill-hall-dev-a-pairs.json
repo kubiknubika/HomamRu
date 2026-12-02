@@ -1,0 +1,6349 @@
+{
+  "mapId": "four-outposts",
+  "firstSeed": 1,
+  "seedCount": 6,
+  "baseline": [
+    {
+      "seed": 1,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "winner": 1,
+      "day": 98,
+      "byTime": false
+    },
+    {
+      "seed": 2,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "winner": 3,
+      "day": 94,
+      "byTime": false
+    },
+    {
+      "seed": 3,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "winner": 2,
+      "day": 58,
+      "byTime": false
+    },
+    {
+      "seed": 4,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "winner": 3,
+      "day": 57,
+      "byTime": false
+    },
+    {
+      "seed": 5,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "winner": 3,
+      "day": 121,
+      "byTime": true
+    },
+    {
+      "seed": 6,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "winner": 0,
+      "day": 36,
+      "byTime": false
+    },
+    {
+      "seed": 1,
+      "order": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "winner": 2,
+      "day": 18,
+      "byTime": false
+    },
+    {
+      "seed": 2,
+      "order": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "winner": 0,
+      "day": 46,
+      "byTime": false
+    },
+    {
+      "seed": 3,
+      "order": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "winner": 3,
+      "day": 50,
+      "byTime": false
+    },
+    {
+      "seed": 4,
+      "order": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "winner": 0,
+      "day": 46,
+      "byTime": false
+    },
+    {
+      "seed": 5,
+      "order": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "winner": 0,
+      "day": 22,
+      "byTime": false
+    },
+    {
+      "seed": 6,
+      "order": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "winner": 3,
+      "day": 47,
+      "byTime": false
+    },
+    {
+      "seed": 1,
+      "order": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "winner": 3,
+      "day": 18,
+      "byTime": false
+    },
+    {
+      "seed": 2,
+      "order": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "winner": 1,
+      "day": 121,
+      "byTime": true
+    },
+    {
+      "seed": 3,
+      "order": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "winner": 3,
+      "day": 94,
+      "byTime": false
+    },
+    {
+      "seed": 4,
+      "order": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "winner": 2,
+      "day": 60,
+      "byTime": false
+    },
+    {
+      "seed": 5,
+      "order": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "winner": 2,
+      "day": 45,
+      "byTime": false
+    },
+    {
+      "seed": 6,
+      "order": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "winner": 2,
+      "day": 121,
+      "byTime": true
+    },
+    {
+      "seed": 1,
+      "order": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "winner": 3,
+      "day": 58,
+      "byTime": false
+    },
+    {
+      "seed": 2,
+      "order": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "winner": 2,
+      "day": 26,
+      "byTime": false
+    },
+    {
+      "seed": 3,
+      "order": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "winner": 2,
+      "day": 103,
+      "byTime": false
+    },
+    {
+      "seed": 4,
+      "order": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "winner": 2,
+      "day": 49,
+      "byTime": false
+    },
+    {
+      "seed": 5,
+      "order": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "winner": 1,
+      "day": 61,
+      "byTime": false
+    },
+    {
+      "seed": 6,
+      "order": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "winner": 2,
+      "day": 36,
+      "byTime": false
+    },
+    {
+      "seed": 1,
+      "order": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "winner": 1,
+      "day": 28,
+      "byTime": false
+    },
+    {
+      "seed": 2,
+      "order": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "winner": 0,
+      "day": 35,
+      "byTime": false
+    },
+    {
+      "seed": 3,
+      "order": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "winner": 1,
+      "day": 63,
+      "byTime": false
+    },
+    {
+      "seed": 4,
+      "order": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "winner": 1,
+      "day": 28,
+      "byTime": false
+    },
+    {
+      "seed": 5,
+      "order": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "winner": 0,
+      "day": 26,
+      "byTime": false
+    },
+    {
+      "seed": 6,
+      "order": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "winner": 3,
+      "day": 101,
+      "byTime": false
+    },
+    {
+      "seed": 1,
+      "order": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "winner": 3,
+      "day": 40,
+      "byTime": false
+    },
+    {
+      "seed": 2,
+      "order": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "winner": 3,
+      "day": 23,
+      "byTime": false
+    },
+    {
+      "seed": 3,
+      "order": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "winner": 0,
+      "day": 45,
+      "byTime": false
+    },
+    {
+      "seed": 4,
+      "order": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "winner": 1,
+      "day": 47,
+      "byTime": false
+    },
+    {
+      "seed": 5,
+      "order": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "winner": 0,
+      "day": 121,
+      "byTime": true
+    },
+    {
+      "seed": 6,
+      "order": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "winner": 1,
+      "day": 88,
+      "byTime": false
+    },
+    {
+      "seed": 1,
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "winner": 0,
+      "day": 47,
+      "byTime": false
+    },
+    {
+      "seed": 2,
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "winner": 1,
+      "day": 58,
+      "byTime": false
+    },
+    {
+      "seed": 3,
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "winner": 1,
+      "day": 121,
+      "byTime": true
+    },
+    {
+      "seed": 4,
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "winner": 3,
+      "day": 46,
+      "byTime": false
+    },
+    {
+      "seed": 5,
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "winner": 2,
+      "day": 40,
+      "byTime": false
+    },
+    {
+      "seed": 6,
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "winner": 0,
+      "day": 29,
+      "byTime": false
+    },
+    {
+      "seed": 1,
+      "order": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "winner": 2,
+      "day": 101,
+      "byTime": false
+    },
+    {
+      "seed": 2,
+      "order": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "winner": 1,
+      "day": 32,
+      "byTime": false
+    },
+    {
+      "seed": 3,
+      "order": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "winner": 3,
+      "day": 121,
+      "byTime": true
+    },
+    {
+      "seed": 4,
+      "order": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "winner": 0,
+      "day": 38,
+      "byTime": false
+    },
+    {
+      "seed": 5,
+      "order": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "winner": 2,
+      "day": 56,
+      "byTime": false
+    },
+    {
+      "seed": 6,
+      "order": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "winner": 3,
+      "day": 59,
+      "byTime": false
+    },
+    {
+      "seed": 1,
+      "order": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "winner": 0,
+      "day": 66,
+      "byTime": false
+    },
+    {
+      "seed": 2,
+      "order": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "winner": 2,
+      "day": 27,
+      "byTime": false
+    },
+    {
+      "seed": 3,
+      "order": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "winner": 2,
+      "day": 45,
+      "byTime": false
+    },
+    {
+      "seed": 4,
+      "order": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "winner": 1,
+      "day": 47,
+      "byTime": false
+    },
+    {
+      "seed": 5,
+      "order": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "winner": 0,
+      "day": 73,
+      "byTime": false
+    },
+    {
+      "seed": 6,
+      "order": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "winner": 1,
+      "day": 98,
+      "byTime": false
+    },
+    {
+      "seed": 1,
+      "order": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "winner": 0,
+      "day": 59,
+      "byTime": false
+    },
+    {
+      "seed": 2,
+      "order": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "winner": 0,
+      "day": 33,
+      "byTime": false
+    },
+    {
+      "seed": 3,
+      "order": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "winner": 0,
+      "day": 66,
+      "byTime": false
+    },
+    {
+      "seed": 4,
+      "order": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "winner": 0,
+      "day": 121,
+      "byTime": true
+    },
+    {
+      "seed": 5,
+      "order": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "winner": 0,
+      "day": 85,
+      "byTime": false
+    },
+    {
+      "seed": 6,
+      "order": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "winner": 0,
+      "day": 34,
+      "byTime": false
+    },
+    {
+      "seed": 1,
+      "order": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "winner": 3,
+      "day": 55,
+      "byTime": false
+    },
+    {
+      "seed": 2,
+      "order": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "winner": 3,
+      "day": 38,
+      "byTime": false
+    },
+    {
+      "seed": 3,
+      "order": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "winner": 2,
+      "day": 42,
+      "byTime": false
+    },
+    {
+      "seed": 4,
+      "order": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "winner": 1,
+      "day": 97,
+      "byTime": false
+    },
+    {
+      "seed": 5,
+      "order": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "winner": 3,
+      "day": 53,
+      "byTime": false
+    },
+    {
+      "seed": 6,
+      "order": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "winner": 2,
+      "day": 79,
+      "byTime": false
+    },
+    {
+      "seed": 1,
+      "order": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "winner": 2,
+      "day": 94,
+      "byTime": false
+    },
+    {
+      "seed": 2,
+      "order": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "winner": 2,
+      "day": 101,
+      "byTime": false
+    },
+    {
+      "seed": 3,
+      "order": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "winner": 3,
+      "day": 58,
+      "byTime": false
+    },
+    {
+      "seed": 4,
+      "order": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "winner": 2,
+      "day": 40,
+      "byTime": false
+    },
+    {
+      "seed": 5,
+      "order": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "winner": 3,
+      "day": 121,
+      "byTime": true
+    },
+    {
+      "seed": 6,
+      "order": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "winner": 3,
+      "day": 25,
+      "byTime": false
+    },
+    {
+      "seed": 1,
+      "order": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "winner": 1,
+      "day": 72,
+      "byTime": false
+    },
+    {
+      "seed": 2,
+      "order": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "winner": 3,
+      "day": 121,
+      "byTime": true
+    },
+    {
+      "seed": 3,
+      "order": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "winner": 2,
+      "day": 34,
+      "byTime": false
+    },
+    {
+      "seed": 4,
+      "order": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "winner": 0,
+      "day": 59,
+      "byTime": false
+    },
+    {
+      "seed": 5,
+      "order": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "winner": 1,
+      "day": 62,
+      "byTime": false
+    },
+    {
+      "seed": 6,
+      "order": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "winner": 3,
+      "day": 56,
+      "byTime": false
+    },
+    {
+      "seed": 1,
+      "order": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "winner": 3,
+      "day": 31,
+      "byTime": false
+    },
+    {
+      "seed": 2,
+      "order": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "winner": 3,
+      "day": 37,
+      "byTime": false
+    },
+    {
+      "seed": 3,
+      "order": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "winner": 3,
+      "day": 103,
+      "byTime": false
+    },
+    {
+      "seed": 4,
+      "order": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "winner": 3,
+      "day": 19,
+      "byTime": false
+    },
+    {
+      "seed": 5,
+      "order": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "winner": 3,
+      "day": 56,
+      "byTime": false
+    },
+    {
+      "seed": 6,
+      "order": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "winner": 3,
+      "day": 121,
+      "byTime": true
+    },
+    {
+      "seed": 1,
+      "order": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "winner": 1,
+      "day": 55,
+      "byTime": false
+    },
+    {
+      "seed": 2,
+      "order": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "winner": 1,
+      "day": 84,
+      "byTime": false
+    },
+    {
+      "seed": 3,
+      "order": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "winner": 3,
+      "day": 26,
+      "byTime": false
+    },
+    {
+      "seed": 4,
+      "order": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "winner": 1,
+      "day": 58,
+      "byTime": false
+    },
+    {
+      "seed": 5,
+      "order": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "winner": 1,
+      "day": 121,
+      "byTime": true
+    },
+    {
+      "seed": 6,
+      "order": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "winner": 1,
+      "day": 80,
+      "byTime": false
+    },
+    {
+      "seed": 1,
+      "order": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "winner": 0,
+      "day": 46,
+      "byTime": false
+    },
+    {
+      "seed": 2,
+      "order": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "winner": 1,
+      "day": 17,
+      "byTime": false
+    },
+    {
+      "seed": 3,
+      "order": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "winner": 0,
+      "day": 121,
+      "byTime": true
+    },
+    {
+      "seed": 4,
+      "order": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "winner": 0,
+      "day": 71,
+      "byTime": false
+    },
+    {
+      "seed": 5,
+      "order": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "winner": 2,
+      "day": 94,
+      "byTime": false
+    },
+    {
+      "seed": 6,
+      "order": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "winner": 1,
+      "day": 33,
+      "byTime": false
+    },
+    {
+      "seed": 1,
+      "order": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "winner": 1,
+      "day": 69,
+      "byTime": false
+    },
+    {
+      "seed": 2,
+      "order": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "winner": 3,
+      "day": 40,
+      "byTime": false
+    },
+    {
+      "seed": 3,
+      "order": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "winner": 2,
+      "day": 55,
+      "byTime": false
+    },
+    {
+      "seed": 4,
+      "order": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "winner": 3,
+      "day": 49,
+      "byTime": false
+    },
+    {
+      "seed": 5,
+      "order": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "winner": 1,
+      "day": 121,
+      "byTime": true
+    },
+    {
+      "seed": 6,
+      "order": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "winner": 0,
+      "day": 94,
+      "byTime": false
+    },
+    {
+      "seed": 1,
+      "order": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "winner": 2,
+      "day": 47,
+      "byTime": false
+    },
+    {
+      "seed": 2,
+      "order": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "winner": 2,
+      "day": 27,
+      "byTime": false
+    },
+    {
+      "seed": 3,
+      "order": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "winner": 0,
+      "day": 42,
+      "byTime": false
+    },
+    {
+      "seed": 4,
+      "order": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "winner": 0,
+      "day": 32,
+      "byTime": false
+    },
+    {
+      "seed": 5,
+      "order": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "winner": 1,
+      "day": 43,
+      "byTime": false
+    },
+    {
+      "seed": 6,
+      "order": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "winner": 2,
+      "day": 20,
+      "byTime": false
+    },
+    {
+      "seed": 1,
+      "order": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "winner": 2,
+      "day": 32,
+      "byTime": false
+    },
+    {
+      "seed": 2,
+      "order": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "winner": 2,
+      "day": 94,
+      "byTime": false
+    },
+    {
+      "seed": 3,
+      "order": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "winner": 2,
+      "day": 76,
+      "byTime": false
+    },
+    {
+      "seed": 4,
+      "order": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "winner": 0,
+      "day": 121,
+      "byTime": true
+    },
+    {
+      "seed": 5,
+      "order": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "winner": 1,
+      "day": 80,
+      "byTime": false
+    },
+    {
+      "seed": 6,
+      "order": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "winner": 1,
+      "day": 33,
+      "byTime": false
+    },
+    {
+      "seed": 1,
+      "order": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "winner": 1,
+      "day": 49,
+      "byTime": false
+    },
+    {
+      "seed": 2,
+      "order": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "winner": 3,
+      "day": 32,
+      "byTime": false
+    },
+    {
+      "seed": 3,
+      "order": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "winner": 0,
+      "day": 121,
+      "byTime": true
+    },
+    {
+      "seed": 4,
+      "order": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "winner": 0,
+      "day": 54,
+      "byTime": false
+    },
+    {
+      "seed": 5,
+      "order": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "winner": 0,
+      "day": 64,
+      "byTime": false
+    },
+    {
+      "seed": 6,
+      "order": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "winner": 0,
+      "day": 121,
+      "byTime": true
+    },
+    {
+      "seed": 1,
+      "order": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "winner": 3,
+      "day": 45,
+      "byTime": false
+    },
+    {
+      "seed": 2,
+      "order": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "winner": 2,
+      "day": 52,
+      "byTime": false
+    },
+    {
+      "seed": 3,
+      "order": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "winner": 3,
+      "day": 38,
+      "byTime": false
+    },
+    {
+      "seed": 4,
+      "order": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "winner": 3,
+      "day": 94,
+      "byTime": false
+    },
+    {
+      "seed": 5,
+      "order": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "winner": 0,
+      "day": 87,
+      "byTime": false
+    },
+    {
+      "seed": 6,
+      "order": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "winner": 3,
+      "day": 97,
+      "byTime": false
+    },
+    {
+      "seed": 1,
+      "order": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "winner": 0,
+      "day": 121,
+      "byTime": true
+    },
+    {
+      "seed": 2,
+      "order": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "winner": 2,
+      "day": 39,
+      "byTime": false
+    },
+    {
+      "seed": 3,
+      "order": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "winner": 2,
+      "day": 48,
+      "byTime": false
+    },
+    {
+      "seed": 4,
+      "order": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "winner": 2,
+      "day": 39,
+      "byTime": false
+    },
+    {
+      "seed": 5,
+      "order": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "winner": 2,
+      "day": 121,
+      "byTime": true
+    },
+    {
+      "seed": 6,
+      "order": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "winner": 0,
+      "day": 121,
+      "byTime": true
+    },
+    {
+      "seed": 1,
+      "order": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "winner": 2,
+      "day": 55,
+      "byTime": false
+    },
+    {
+      "seed": 2,
+      "order": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "winner": 3,
+      "day": 27,
+      "byTime": false
+    },
+    {
+      "seed": 3,
+      "order": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "winner": 0,
+      "day": 121,
+      "byTime": true
+    },
+    {
+      "seed": 4,
+      "order": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "winner": 1,
+      "day": 73,
+      "byTime": false
+    },
+    {
+      "seed": 5,
+      "order": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "winner": 3,
+      "day": 121,
+      "byTime": true
+    },
+    {
+      "seed": 6,
+      "order": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "winner": 1,
+      "day": 67,
+      "byTime": false
+    },
+    {
+      "seed": 1,
+      "order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "winner": 1,
+      "day": 121,
+      "byTime": true
+    },
+    {
+      "seed": 2,
+      "order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "winner": 2,
+      "day": 47,
+      "byTime": false
+    },
+    {
+      "seed": 3,
+      "order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "winner": 3,
+      "day": 26,
+      "byTime": false
+    },
+    {
+      "seed": 4,
+      "order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "winner": 1,
+      "day": 32,
+      "byTime": false
+    },
+    {
+      "seed": 5,
+      "order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "winner": 3,
+      "day": 32,
+      "byTime": false
+    },
+    {
+      "seed": 6,
+      "order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "winner": 2,
+      "day": 40,
+      "byTime": false
+    }
+  ],
+  "candidate": [
+    {
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "seed": 1,
+      "winner": 1,
+      "day": 86,
+      "byTime": false
+    },
+    {
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "seed": 2,
+      "winner": 3,
+      "day": 82,
+      "byTime": false
+    },
+    {
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "seed": 3,
+      "winner": 0,
+      "day": 81,
+      "byTime": false
+    },
+    {
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "seed": 4,
+      "winner": 1,
+      "day": 105,
+      "byTime": false
+    },
+    {
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "seed": 5,
+      "winner": 3,
+      "day": 49,
+      "byTime": false
+    },
+    {
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "seed": 6,
+      "winner": 0,
+      "day": 74,
+      "byTime": false
+    },
+    {
+      "order": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "seed": 1,
+      "winner": 2,
+      "day": 18,
+      "byTime": false
+    },
+    {
+      "order": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "seed": 2,
+      "winner": 0,
+      "day": 46,
+      "byTime": false
+    },
+    {
+      "order": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "seed": 3,
+      "winner": 3,
+      "day": 121,
+      "byTime": true
+    },
+    {
+      "order": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "seed": 4,
+      "winner": 0,
+      "day": 121,
+      "byTime": true
+    },
+    {
+      "order": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "seed": 5,
+      "winner": 0,
+      "day": 22,
+      "byTime": false
+    },
+    {
+      "order": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "seed": 6,
+      "winner": 3,
+      "day": 47,
+      "byTime": false
+    },
+    {
+      "order": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "seed": 1,
+      "winner": 3,
+      "day": 18,
+      "byTime": false
+    },
+    {
+      "order": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "seed": 2,
+      "winner": 1,
+      "day": 45,
+      "byTime": false
+    },
+    {
+      "order": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "seed": 3,
+      "winner": 3,
+      "day": 64,
+      "byTime": false
+    },
+    {
+      "order": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "seed": 4,
+      "winner": 2,
+      "day": 88,
+      "byTime": false
+    },
+    {
+      "order": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "seed": 5,
+      "winner": 2,
+      "day": 45,
+      "byTime": false
+    },
+    {
+      "order": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "seed": 6,
+      "winner": 2,
+      "day": 121,
+      "byTime": true
+    },
+    {
+      "order": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "seed": 1,
+      "winner": 3,
+      "day": 121,
+      "byTime": true
+    },
+    {
+      "order": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "seed": 2,
+      "winner": 2,
+      "day": 26,
+      "byTime": false
+    },
+    {
+      "order": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "seed": 3,
+      "winner": 2,
+      "day": 34,
+      "byTime": false
+    },
+    {
+      "order": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "seed": 4,
+      "winner": 2,
+      "day": 49,
+      "byTime": false
+    },
+    {
+      "order": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "seed": 5,
+      "winner": 3,
+      "day": 75,
+      "byTime": false
+    },
+    {
+      "order": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "seed": 6,
+      "winner": 1,
+      "day": 121,
+      "byTime": true
+    },
+    {
+      "order": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "seed": 1,
+      "winner": 1,
+      "day": 28,
+      "byTime": false
+    },
+    {
+      "order": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "seed": 2,
+      "winner": 0,
+      "day": 35,
+      "byTime": false
+    },
+    {
+      "order": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "seed": 3,
+      "winner": 1,
+      "day": 63,
+      "byTime": false
+    },
+    {
+      "order": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "seed": 4,
+      "winner": 1,
+      "day": 28,
+      "byTime": false
+    },
+    {
+      "order": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "seed": 5,
+      "winner": 0,
+      "day": 121,
+      "byTime": true
+    },
+    {
+      "order": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "seed": 6,
+      "winner": 3,
+      "day": 98,
+      "byTime": false
+    },
+    {
+      "order": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "seed": 1,
+      "winner": 3,
+      "day": 40,
+      "byTime": false
+    },
+    {
+      "order": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "seed": 2,
+      "winner": 3,
+      "day": 23,
+      "byTime": false
+    },
+    {
+      "order": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "seed": 3,
+      "winner": 0,
+      "day": 52,
+      "byTime": false
+    },
+    {
+      "order": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "seed": 4,
+      "winner": 1,
+      "day": 47,
+      "byTime": false
+    },
+    {
+      "order": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "seed": 5,
+      "winner": 0,
+      "day": 42,
+      "byTime": false
+    },
+    {
+      "order": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "seed": 6,
+      "winner": 1,
+      "day": 108,
+      "byTime": false
+    },
+    {
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "seed": 1,
+      "winner": 0,
+      "day": 45,
+      "byTime": false
+    },
+    {
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "seed": 2,
+      "winner": 1,
+      "day": 61,
+      "byTime": false
+    },
+    {
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "seed": 3,
+      "winner": 0,
+      "day": 35,
+      "byTime": false
+    },
+    {
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "seed": 4,
+      "winner": 3,
+      "day": 46,
+      "byTime": false
+    },
+    {
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "seed": 5,
+      "winner": 2,
+      "day": 41,
+      "byTime": false
+    },
+    {
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "seed": 6,
+      "winner": 0,
+      "day": 29,
+      "byTime": false
+    },
+    {
+      "order": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "seed": 1,
+      "winner": 1,
+      "day": 110,
+      "byTime": false
+    },
+    {
+      "order": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "seed": 2,
+      "winner": 1,
+      "day": 49,
+      "byTime": false
+    },
+    {
+      "order": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "seed": 3,
+      "winner": 3,
+      "day": 52,
+      "byTime": false
+    },
+    {
+      "order": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "seed": 4,
+      "winner": 0,
+      "day": 38,
+      "byTime": false
+    },
+    {
+      "order": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "seed": 5,
+      "winner": 2,
+      "day": 60,
+      "byTime": false
+    },
+    {
+      "order": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "seed": 6,
+      "winner": 1,
+      "day": 74,
+      "byTime": false
+    },
+    {
+      "order": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "seed": 1,
+      "winner": 3,
+      "day": 71,
+      "byTime": false
+    },
+    {
+      "order": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "seed": 2,
+      "winner": 2,
+      "day": 27,
+      "byTime": false
+    },
+    {
+      "order": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "seed": 3,
+      "winner": 2,
+      "day": 60,
+      "byTime": false
+    },
+    {
+      "order": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "seed": 4,
+      "winner": 1,
+      "day": 46,
+      "byTime": false
+    },
+    {
+      "order": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "seed": 5,
+      "winner": 0,
+      "day": 52,
+      "byTime": false
+    },
+    {
+      "order": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "seed": 6,
+      "winner": 1,
+      "day": 84,
+      "byTime": false
+    },
+    {
+      "order": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "seed": 1,
+      "winner": 0,
+      "day": 58,
+      "byTime": false
+    },
+    {
+      "order": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "seed": 2,
+      "winner": 0,
+      "day": 40,
+      "byTime": false
+    },
+    {
+      "order": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "seed": 3,
+      "winner": 0,
+      "day": 66,
+      "byTime": false
+    },
+    {
+      "order": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "seed": 4,
+      "winner": 1,
+      "day": 81,
+      "byTime": false
+    },
+    {
+      "order": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "seed": 5,
+      "winner": 2,
+      "day": 59,
+      "byTime": false
+    },
+    {
+      "order": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "seed": 6,
+      "winner": 0,
+      "day": 45,
+      "byTime": false
+    },
+    {
+      "order": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "seed": 1,
+      "winner": 3,
+      "day": 45,
+      "byTime": false
+    },
+    {
+      "order": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "seed": 2,
+      "winner": 3,
+      "day": 38,
+      "byTime": false
+    },
+    {
+      "order": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "seed": 3,
+      "winner": 2,
+      "day": 41,
+      "byTime": false
+    },
+    {
+      "order": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "seed": 4,
+      "winner": 1,
+      "day": 92,
+      "byTime": false
+    },
+    {
+      "order": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "seed": 5,
+      "winner": 3,
+      "day": 47,
+      "byTime": false
+    },
+    {
+      "order": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "seed": 6,
+      "winner": 3,
+      "day": 68,
+      "byTime": false
+    },
+    {
+      "order": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "seed": 1,
+      "winner": 2,
+      "day": 82,
+      "byTime": false
+    },
+    {
+      "order": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "seed": 2,
+      "winner": 2,
+      "day": 49,
+      "byTime": false
+    },
+    {
+      "order": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "seed": 3,
+      "winner": 3,
+      "day": 47,
+      "byTime": false
+    },
+    {
+      "order": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "seed": 4,
+      "winner": 2,
+      "day": 38,
+      "byTime": false
+    },
+    {
+      "order": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "seed": 5,
+      "winner": 3,
+      "day": 45,
+      "byTime": false
+    },
+    {
+      "order": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "seed": 6,
+      "winner": 3,
+      "day": 20,
+      "byTime": false
+    },
+    {
+      "order": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "seed": 1,
+      "winner": 3,
+      "day": 121,
+      "byTime": true
+    },
+    {
+      "order": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "seed": 2,
+      "winner": 3,
+      "day": 121,
+      "byTime": true
+    },
+    {
+      "order": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "seed": 3,
+      "winner": 2,
+      "day": 34,
+      "byTime": false
+    },
+    {
+      "order": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "seed": 4,
+      "winner": 3,
+      "day": 101,
+      "byTime": false
+    },
+    {
+      "order": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "seed": 5,
+      "winner": 2,
+      "day": 119,
+      "byTime": false
+    },
+    {
+      "order": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "seed": 6,
+      "winner": 3,
+      "day": 56,
+      "byTime": false
+    },
+    {
+      "order": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "seed": 1,
+      "winner": 3,
+      "day": 105,
+      "byTime": false
+    },
+    {
+      "order": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "seed": 2,
+      "winner": 3,
+      "day": 31,
+      "byTime": false
+    },
+    {
+      "order": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "seed": 3,
+      "winner": 2,
+      "day": 83,
+      "byTime": false
+    },
+    {
+      "order": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "seed": 4,
+      "winner": 3,
+      "day": 19,
+      "byTime": false
+    },
+    {
+      "order": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "seed": 5,
+      "winner": 3,
+      "day": 56,
+      "byTime": false
+    },
+    {
+      "order": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "seed": 6,
+      "winner": 3,
+      "day": 121,
+      "byTime": true
+    },
+    {
+      "order": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "seed": 1,
+      "winner": 1,
+      "day": 59,
+      "byTime": false
+    },
+    {
+      "order": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "seed": 2,
+      "winner": 1,
+      "day": 121,
+      "byTime": true
+    },
+    {
+      "order": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "seed": 3,
+      "winner": 3,
+      "day": 26,
+      "byTime": false
+    },
+    {
+      "order": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "seed": 4,
+      "winner": 1,
+      "day": 41,
+      "byTime": false
+    },
+    {
+      "order": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "seed": 5,
+      "winner": 1,
+      "day": 121,
+      "byTime": true
+    },
+    {
+      "order": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "seed": 6,
+      "winner": 1,
+      "day": 34,
+      "byTime": false
+    },
+    {
+      "order": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "seed": 1,
+      "winner": 0,
+      "day": 75,
+      "byTime": false
+    },
+    {
+      "order": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "seed": 2,
+      "winner": 1,
+      "day": 17,
+      "byTime": false
+    },
+    {
+      "order": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "seed": 3,
+      "winner": 2,
+      "day": 59,
+      "byTime": false
+    },
+    {
+      "order": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "seed": 4,
+      "winner": 0,
+      "day": 73,
+      "byTime": false
+    },
+    {
+      "order": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "seed": 5,
+      "winner": 2,
+      "day": 70,
+      "byTime": false
+    },
+    {
+      "order": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "seed": 6,
+      "winner": 1,
+      "day": 25,
+      "byTime": false
+    },
+    {
+      "order": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "seed": 1,
+      "winner": 1,
+      "day": 69,
+      "byTime": false
+    },
+    {
+      "order": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "seed": 2,
+      "winner": 3,
+      "day": 25,
+      "byTime": false
+    },
+    {
+      "order": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "seed": 3,
+      "winner": 2,
+      "day": 56,
+      "byTime": false
+    },
+    {
+      "order": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "seed": 4,
+      "winner": 1,
+      "day": 108,
+      "byTime": false
+    },
+    {
+      "order": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "seed": 5,
+      "winner": 3,
+      "day": 41,
+      "byTime": false
+    },
+    {
+      "order": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "seed": 6,
+      "winner": 2,
+      "day": 110,
+      "byTime": false
+    },
+    {
+      "order": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "seed": 1,
+      "winner": 2,
+      "day": 57,
+      "byTime": false
+    },
+    {
+      "order": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "seed": 2,
+      "winner": 2,
+      "day": 26,
+      "byTime": false
+    },
+    {
+      "order": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "seed": 3,
+      "winner": 0,
+      "day": 37,
+      "byTime": false
+    },
+    {
+      "order": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "seed": 4,
+      "winner": 0,
+      "day": 32,
+      "byTime": false
+    },
+    {
+      "order": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "seed": 5,
+      "winner": 1,
+      "day": 43,
+      "byTime": false
+    },
+    {
+      "order": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "seed": 6,
+      "winner": 2,
+      "day": 25,
+      "byTime": false
+    },
+    {
+      "order": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "seed": 1,
+      "winner": 2,
+      "day": 32,
+      "byTime": false
+    },
+    {
+      "order": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "seed": 2,
+      "winner": 2,
+      "day": 87,
+      "byTime": false
+    },
+    {
+      "order": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "seed": 3,
+      "winner": 2,
+      "day": 115,
+      "byTime": false
+    },
+    {
+      "order": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "seed": 4,
+      "winner": 0,
+      "day": 70,
+      "byTime": false
+    },
+    {
+      "order": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "seed": 5,
+      "winner": 1,
+      "day": 121,
+      "byTime": true
+    },
+    {
+      "order": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "seed": 6,
+      "winner": 1,
+      "day": 20,
+      "byTime": false
+    },
+    {
+      "order": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "seed": 1,
+      "winner": 1,
+      "day": 105,
+      "byTime": false
+    },
+    {
+      "order": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "seed": 2,
+      "winner": 3,
+      "day": 32,
+      "byTime": false
+    },
+    {
+      "order": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "seed": 3,
+      "winner": 0,
+      "day": 115,
+      "byTime": false
+    },
+    {
+      "order": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "seed": 4,
+      "winner": 1,
+      "day": 63,
+      "byTime": false
+    },
+    {
+      "order": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "seed": 5,
+      "winner": 3,
+      "day": 63,
+      "byTime": false
+    },
+    {
+      "order": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "seed": 6,
+      "winner": 2,
+      "day": 56,
+      "byTime": false
+    },
+    {
+      "order": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "seed": 1,
+      "winner": 2,
+      "day": 39,
+      "byTime": false
+    },
+    {
+      "order": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "seed": 2,
+      "winner": 3,
+      "day": 49,
+      "byTime": false
+    },
+    {
+      "order": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "seed": 3,
+      "winner": 3,
+      "day": 67,
+      "byTime": false
+    },
+    {
+      "order": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "seed": 4,
+      "winner": 0,
+      "day": 92,
+      "byTime": false
+    },
+    {
+      "order": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "seed": 5,
+      "winner": 0,
+      "day": 74,
+      "byTime": false
+    },
+    {
+      "order": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "seed": 6,
+      "winner": 3,
+      "day": 121,
+      "byTime": true
+    },
+    {
+      "order": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "seed": 1,
+      "winner": 0,
+      "day": 53,
+      "byTime": false
+    },
+    {
+      "order": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "seed": 2,
+      "winner": 1,
+      "day": 72,
+      "byTime": false
+    },
+    {
+      "order": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "seed": 3,
+      "winner": 2,
+      "day": 48,
+      "byTime": false
+    },
+    {
+      "order": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "seed": 4,
+      "winner": 2,
+      "day": 32,
+      "byTime": false
+    },
+    {
+      "order": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "seed": 5,
+      "winner": 2,
+      "day": 121,
+      "byTime": true
+    },
+    {
+      "order": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "seed": 6,
+      "winner": 2,
+      "day": 76,
+      "byTime": false
+    },
+    {
+      "order": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "seed": 1,
+      "winner": 2,
+      "day": 34,
+      "byTime": false
+    },
+    {
+      "order": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "seed": 2,
+      "winner": 3,
+      "day": 27,
+      "byTime": false
+    },
+    {
+      "order": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "seed": 3,
+      "winner": 0,
+      "day": 121,
+      "byTime": true
+    },
+    {
+      "order": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "seed": 4,
+      "winner": 0,
+      "day": 89,
+      "byTime": false
+    },
+    {
+      "order": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "seed": 5,
+      "winner": 0,
+      "day": 55,
+      "byTime": false
+    },
+    {
+      "order": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "seed": 6,
+      "winner": 2,
+      "day": 68,
+      "byTime": false
+    },
+    {
+      "order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "seed": 1,
+      "winner": 1,
+      "day": 75,
+      "byTime": false
+    },
+    {
+      "order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "seed": 2,
+      "winner": 1,
+      "day": 88,
+      "byTime": false
+    },
+    {
+      "order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "seed": 3,
+      "winner": 3,
+      "day": 26,
+      "byTime": false
+    },
+    {
+      "order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "seed": 4,
+      "winner": 1,
+      "day": 32,
+      "byTime": false
+    },
+    {
+      "order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "seed": 5,
+      "winner": 3,
+      "day": 32,
+      "byTime": false
+    },
+    {
+      "order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "seed": 6,
+      "winner": 2,
+      "day": 37,
+      "byTime": false
+    }
+  ],
+  "baselineFingerprints": [
+    {
+      "seed": 1,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fingerprint": "3304a5ef9b413c09f35f5af2645f33207f9b5b83b51b3971ccea690af49017a9"
+    },
+    {
+      "seed": 2,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fingerprint": "70688eed0e8ea6afe3fa7be44892cb02e6705d05ef7b4a5db00330e7dde97544"
+    },
+    {
+      "seed": 3,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fingerprint": "ad32ffbb2e25567bb2fc59dd07382e5a398c36c69c627d59ef38e5ff30e249c6"
+    },
+    {
+      "seed": 4,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fingerprint": "1f5f46226aef8bf6c861966acf99a8a6e749e76032d63a81f9adaa5c35a2baed"
+    },
+    {
+      "seed": 5,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fingerprint": "cc2cd6a6513d6094fbbd82a9482656b49be2a8f97443329ad13f90668a08038f"
+    },
+    {
+      "seed": 6,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fingerprint": "c227f97654d94fc88536f7b5c180437a20d92ced1ccf0b20b0b99683d9b4cd06"
+    },
+    {
+      "seed": 1,
+      "order": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "fingerprint": "21a3b4e42e3715b982ebae494c207f9a32f2130ff339c355bf5d58f1f814e1ce"
+    },
+    {
+      "seed": 2,
+      "order": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "fingerprint": "5d2b545ab620117b0315631f48c76a6b1294b899a91117ee18e231894a7ad8c5"
+    },
+    {
+      "seed": 3,
+      "order": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "fingerprint": "cab7646482417d927bd7f31642c74ab9cb1beb262d536e171c53caefbc9d2b34"
+    },
+    {
+      "seed": 4,
+      "order": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "fingerprint": "337bfa2615b6d083c1ffc89c91f048ae409ed3118a7ff24b93ebc9436d9566e3"
+    },
+    {
+      "seed": 5,
+      "order": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "fingerprint": "ffb5995e51925c227ae911e44e62a586c54f872ba716c9da6b126f9ca4830e6d"
+    },
+    {
+      "seed": 6,
+      "order": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "fingerprint": "0b280d1ee0494c76d4378b81b3e9dc8093c18549a4bfdf40b6e9a27aa0114be4"
+    },
+    {
+      "seed": 1,
+      "order": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "fingerprint": "6df510e45daca9ae5d8b57c9a6ba9a7f9c841798e300bcb93c2d673c32795e96"
+    },
+    {
+      "seed": 2,
+      "order": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "fingerprint": "e4858beba0b2cf27b2158c141c52c4184d748567bdc73f47668a1f5748b8f271"
+    },
+    {
+      "seed": 3,
+      "order": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "fingerprint": "0e7fa9c22a9dbd8a7c2f7aeeb06e1e375b93948b19176579d5a05a7c9a71a4b5"
+    },
+    {
+      "seed": 4,
+      "order": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "fingerprint": "dd9ac56db8041f621b5957622ec625b602425eac6a4502c2d5de887a60f294ff"
+    },
+    {
+      "seed": 5,
+      "order": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "fingerprint": "9c748a98b390c8f870c1ea9529f0ae20bf562f859ccc3fc940f2f780d44ecb1e"
+    },
+    {
+      "seed": 6,
+      "order": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "fingerprint": "4330c7add411fec59a0f42cd9733e9bca49a79efe21c066194973cd1ea727274"
+    },
+    {
+      "seed": 1,
+      "order": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "fingerprint": "f9f9c871407611daf4da12da6eaf505e2b4b91171d7ef7ca99d6c997904ea805"
+    },
+    {
+      "seed": 2,
+      "order": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "fingerprint": "b40d4dd34c130fb98b72b58b57725f973e0ba4fe28d1ce86ef3435e73d65ad38"
+    },
+    {
+      "seed": 3,
+      "order": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "fingerprint": "1f15141fd375608ad876910a0d6285a0261fe67b553677ed8be3cfd9f1a60480"
+    },
+    {
+      "seed": 4,
+      "order": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "fingerprint": "d1fc08f3d0891bfc122c039dc4ad5347334547f2142584612fa385d1ad12bc38"
+    },
+    {
+      "seed": 5,
+      "order": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "fingerprint": "571df6b89b93c487c4c4a763104cc7712e0f5afb21e0b54b09cb8bd489a64ffc"
+    },
+    {
+      "seed": 6,
+      "order": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "fingerprint": "873f629aa3c2fb681b727c9f073187a34af2eb1fbd521278ad77b703e096a253"
+    },
+    {
+      "seed": 1,
+      "order": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "fingerprint": "7a3451afe78387329d44bac332b1105fd409aa98b07ffaed569c87df4dfe613a"
+    },
+    {
+      "seed": 2,
+      "order": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "fingerprint": "6daa298a386319e12930aaaa2d561193287e8fea2bc6c40f089cbf42c9e7f6ab"
+    },
+    {
+      "seed": 3,
+      "order": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "fingerprint": "5cf3013542ff30db1c8bc91117dbbc5e99bc620ee79a8d6dc68692be740995aa"
+    },
+    {
+      "seed": 4,
+      "order": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "fingerprint": "431f06dedbcbdbdc170add5661da44dacbe2a836a9e5318aea884d69e5e88f5e"
+    },
+    {
+      "seed": 5,
+      "order": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "fingerprint": "22f14a0c882f32b59f24f1133db68831509d7f8cfe5fbcc0d7c8ca31b8fc3d56"
+    },
+    {
+      "seed": 6,
+      "order": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "fingerprint": "28f3199d08491dab610ba1115c804187b0620b5e956a51b4db5985cddd4cd24c"
+    },
+    {
+      "seed": 1,
+      "order": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "fingerprint": "e8ebf1dc386f41aaca2544306bc49e88c1cf14da761553f9297f04277c170c19"
+    },
+    {
+      "seed": 2,
+      "order": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "fingerprint": "261aefe9a9e2b00b5d5d47fecdff0d369cab9fdcba8ee0ab9e4890976d24a06b"
+    },
+    {
+      "seed": 3,
+      "order": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "fingerprint": "1a78e01ec2b8a7f6e028c7dbf81bd5d669cad4b518c4d75c2d293b3ee2c34386"
+    },
+    {
+      "seed": 4,
+      "order": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "fingerprint": "31823d9229f613ac1b34e8b16198bb380b350c0c3ebb0b2319ae32e15d67f074"
+    },
+    {
+      "seed": 5,
+      "order": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "fingerprint": "6ff2857b2d1fc1dd8b79f0eaf454cfde5fb9429589258ddfcf15a0301dc861fa"
+    },
+    {
+      "seed": 6,
+      "order": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "fingerprint": "ca92d222671b4f84867ae09e9d7926a932a874eea79c228962c34e5585cda979"
+    },
+    {
+      "seed": 1,
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "fingerprint": "10974fb4d601608db2f447ac19d8ff1f765922bcc9e60633c042f657c79aa514"
+    },
+    {
+      "seed": 2,
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "fingerprint": "52a2a37a4316274ac46f3d5e04ad896720754b8941cd391892bf779d711c0b9d"
+    },
+    {
+      "seed": 3,
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "fingerprint": "c0ebbde8751da5c565dee64a98ecb3f925a3ea24a45b89ef868bafeb85e93e2b"
+    },
+    {
+      "seed": 4,
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "fingerprint": "4f6777fe3ac1125c695dbbf13348aac45bedc804008d00f30369407227c84a04"
+    },
+    {
+      "seed": 5,
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "fingerprint": "1959a57ac899de62d17c2d3b737311bea794474fbbdc06b99a61919fa9e70f5a"
+    },
+    {
+      "seed": 6,
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "fingerprint": "26da7f8e9ed64619762cf2f448ff87ff1c2a5ce8c77f462d889403053727a1aa"
+    },
+    {
+      "seed": 1,
+      "order": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "fingerprint": "5d8e650d1c00d5a14a37ce2f79c3b008f2aa75eccb807d685225de52d9e1f9f3"
+    },
+    {
+      "seed": 2,
+      "order": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "fingerprint": "5c81bc034173dd71b408c06d28b348a19a8586e1118fe532473fcc8c3c7a2555"
+    },
+    {
+      "seed": 3,
+      "order": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "fingerprint": "bc220ca84984eb80e76791cfd01fb1cc340080929f9652d65a618e9e62dfc2ee"
+    },
+    {
+      "seed": 4,
+      "order": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "fingerprint": "dd7f4eddb91a71d29cab02064a6ce3a674b9c505a265eca5d383d9b5bbb68605"
+    },
+    {
+      "seed": 5,
+      "order": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "fingerprint": "71ad272c162aee06ac6fee3fd629a4c91adf86c7aafc795fc032c5ad64ccb1bd"
+    },
+    {
+      "seed": 6,
+      "order": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "fingerprint": "5cf86091feb93b9c7910bc802506d11f117432da52eb41e02d3b8853d67e3ece"
+    },
+    {
+      "seed": 1,
+      "order": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "fingerprint": "428f804657f8dc3e4163fea66c513a09f0b2e46a24a3c80fc110901e613647f1"
+    },
+    {
+      "seed": 2,
+      "order": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "fingerprint": "a15c1d92f1bf9ce31fe56bcb06fe8e09d5b317c32f11964e63fba6ab53d7864a"
+    },
+    {
+      "seed": 3,
+      "order": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "fingerprint": "ab851595ad868f44665e1c9f29d48a0651808711283d733c3c39acbe8ea4ef2e"
+    },
+    {
+      "seed": 4,
+      "order": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "fingerprint": "6a3358f7d462e77430ad4783cfa42e6f66044aaa2f6fac02407d19d58987b62a"
+    },
+    {
+      "seed": 5,
+      "order": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "fingerprint": "d8a7da1fcdcff2b10bf3047b76c9245f45ee4afeacdd39bd00c77139407bf579"
+    },
+    {
+      "seed": 6,
+      "order": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "fingerprint": "a5f25f082a396e43e041d29634e276072d12e06379aca59513047d9324e015ef"
+    },
+    {
+      "seed": 1,
+      "order": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "fingerprint": "adec4483049f41f7ba6c320bdde8b07731a0f95c0864d6ccb54b3c37133c1e45"
+    },
+    {
+      "seed": 2,
+      "order": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "fingerprint": "0685db4597c47038effaae6f1e5c7b6e5e10a95a30fdae06c8b27001c7d6b2fe"
+    },
+    {
+      "seed": 3,
+      "order": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "fingerprint": "a9a41176e517bbf77c448d3375ee6436d9fd6d8d4cff2ddfafd9f57c9f80865d"
+    },
+    {
+      "seed": 4,
+      "order": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "fingerprint": "7094753fd818bdb09b691fc6b2ab0ec26ce905ec3e5b5e2c1705c9cd4cfdb8a6"
+    },
+    {
+      "seed": 5,
+      "order": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "fingerprint": "8600e10e07cc8a9e6de707aaec42c0fcde5bdbfb837d7f25a27717d0e129c927"
+    },
+    {
+      "seed": 6,
+      "order": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "fingerprint": "72a047b89ce8d1da1b9bbdd309a671064ef099f1433ce94937b1c0740a805f1e"
+    },
+    {
+      "seed": 1,
+      "order": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "fingerprint": "60f153569ae3fbb1d40445c52bc30d5ade4af3576d58bfa3973ef690488d394f"
+    },
+    {
+      "seed": 2,
+      "order": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "fingerprint": "90378bb808e6c71abb26e3caabc4a6da2995a502f96957be92987ff9f629b3a4"
+    },
+    {
+      "seed": 3,
+      "order": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "fingerprint": "b49441f3b3946a5cd867524318b8c26a3f4ea063c09faa2f083a1293242d2651"
+    },
+    {
+      "seed": 4,
+      "order": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "fingerprint": "c0e21aa79cc0d37af341c549bf81b95aac052f2a16d237fe76ee653cabda56c3"
+    },
+    {
+      "seed": 5,
+      "order": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "fingerprint": "b61024816e8a473d90d3cb5b277977c0f9b1b965e94fdc56f209c1e895f8389b"
+    },
+    {
+      "seed": 6,
+      "order": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "fingerprint": "481cf49b5025792ac8e555bea81780865f04d3ef8751d269ca8bc2002fb21dc4"
+    },
+    {
+      "seed": 1,
+      "order": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "fingerprint": "ee9f5e91a12ac2595300bfaadd2a6b75f111ba862453670dee0c13622ed54226"
+    },
+    {
+      "seed": 2,
+      "order": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "fingerprint": "df678a85baa1981b6c509a3abf12aba2e76aa6eeb1334571b4782de3de7bb5e3"
+    },
+    {
+      "seed": 3,
+      "order": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "fingerprint": "4f220cfa4bb4aa6719de5f9a498f749209d1b63f803f2e94a59b1f654fc5e1e6"
+    },
+    {
+      "seed": 4,
+      "order": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "fingerprint": "5cf5912d7c6a0ea7a32770eadb5dd9a19d3d992a699f4a0b280a2341bd8188f0"
+    },
+    {
+      "seed": 5,
+      "order": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "fingerprint": "b856e3a99396be57ef0def188db3de0ed30b78c9d2d5ba52427b7ebe8f68666c"
+    },
+    {
+      "seed": 6,
+      "order": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "fingerprint": "82ad746b59bf7a34b23cce0a4d2f1e629723ae4368e53b0c9f7007ed84774495"
+    },
+    {
+      "seed": 1,
+      "order": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "fingerprint": "5cceba229a8bc7d9d62e0d8163ba10ab2f2fb294f085ec06d7cb42eb8072747d"
+    },
+    {
+      "seed": 2,
+      "order": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "fingerprint": "081f416732fb840f8535401706f708c4710df8bdbffccff96caf83d4878ca7b7"
+    },
+    {
+      "seed": 3,
+      "order": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "fingerprint": "81d6a12fdedf6e4d62e90fee52f94ffe22883c7b9a4cb8af8ecb373567581ac5"
+    },
+    {
+      "seed": 4,
+      "order": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "fingerprint": "75c484c2f6d2327f49abc682431388bbd7279ce295b12df106888fe113edff40"
+    },
+    {
+      "seed": 5,
+      "order": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "fingerprint": "24807706c669b106acf401f875593c12f2280a454f94ba3161478b7437c90765"
+    },
+    {
+      "seed": 6,
+      "order": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "fingerprint": "44d7d73fb803e5c699938795fe7df0da22077442954a49198dd8dbb47a088672"
+    },
+    {
+      "seed": 1,
+      "order": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "fingerprint": "e87f98f56ab087c98ea626496b1f6004c0d066ceed1de26bc23dd160537d84a2"
+    },
+    {
+      "seed": 2,
+      "order": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "fingerprint": "2261db9338cc95dacd98bb82be23f3f98cb88d433fc7170273c7b294ec783c87"
+    },
+    {
+      "seed": 3,
+      "order": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "fingerprint": "17cbae4e5030dfafd481272521233b3d900973c33a501a69895493000b71a28a"
+    },
+    {
+      "seed": 4,
+      "order": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "fingerprint": "a851d64ecd109a74923d9b6bb914acb7df9dadfba3b2ef92cc3743b7d2b19938"
+    },
+    {
+      "seed": 5,
+      "order": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "fingerprint": "eaf19d34ecfd98341b62b80e5ed00bdc1b0d75009e9c590fdcc46f03e8d8eae5"
+    },
+    {
+      "seed": 6,
+      "order": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "fingerprint": "0ef067ae0b77c0e586314e0b1948cd5f7b43cca429e09308817d777f31f2b48d"
+    },
+    {
+      "seed": 1,
+      "order": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "fingerprint": "ba1003f742b504966efabaac4db1d46cd06ea08d08e764379348874b364130f1"
+    },
+    {
+      "seed": 2,
+      "order": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "fingerprint": "2256c75cb86c88a4d86b88765bde7e651c31e596acffb251182e3305a7b5d608"
+    },
+    {
+      "seed": 3,
+      "order": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "fingerprint": "f40726821e86acdbcb48b164938c5eb0629178c5abafde5c0bd11e95a817e7ca"
+    },
+    {
+      "seed": 4,
+      "order": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "fingerprint": "22130d52ccf690ec8ac5ef8bb7037a1b8adbe6390ef98e6bdcd3154fb619eb25"
+    },
+    {
+      "seed": 5,
+      "order": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "fingerprint": "83a5883a83b575e4d1ec39f10b7845461da66a9987d22589cf146b008cb34f3c"
+    },
+    {
+      "seed": 6,
+      "order": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "fingerprint": "f7758df1789b8080114cff4f04330cdbb31a535fdc99fef237633e8cd025d8a4"
+    },
+    {
+      "seed": 1,
+      "order": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "fingerprint": "9e79e943460836101f5f9cfaa5d197112371db28ccc143cbf1bda20197e6bed1"
+    },
+    {
+      "seed": 2,
+      "order": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "fingerprint": "c03a56063d525ec71a91fb4573b013c38aa179295ca4865679ac7bc9fdcf4b8c"
+    },
+    {
+      "seed": 3,
+      "order": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "fingerprint": "1ac9fa60db53ecbefdb004faa0a0ff3d99632108d633b99d6febff85e9a5c6bb"
+    },
+    {
+      "seed": 4,
+      "order": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "fingerprint": "eef415d55ccd0bd98295eb8e8e551a0b149d731ff4d7212ff33678fdcb1f7c6e"
+    },
+    {
+      "seed": 5,
+      "order": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "fingerprint": "49b96d55bed24bf38973c0add2269c24b0bc6e3d7920542a082d7d4d132278ed"
+    },
+    {
+      "seed": 6,
+      "order": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "fingerprint": "d635cb88b601f9545f4938ed984435a4273aa62bdbc74980d95a3c74c66cc12e"
+    },
+    {
+      "seed": 1,
+      "order": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "fingerprint": "5b936ed3b2183ded1d39200d3c657a8134d1abe6d2aa8851b531363da148839c"
+    },
+    {
+      "seed": 2,
+      "order": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "fingerprint": "193ca47c1979be661fd95d925825d55cda382675dbd7f102ee6f00171d40cdc1"
+    },
+    {
+      "seed": 3,
+      "order": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "fingerprint": "9ed66193e6ea1de3786f4d9090c3b5d9b97863c5df4abb30d9535060fca1b3df"
+    },
+    {
+      "seed": 4,
+      "order": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "fingerprint": "2ccf57376121adb4dfb0abd87a4e6f531fcecb922e765c6518a47a650eb48823"
+    },
+    {
+      "seed": 5,
+      "order": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "fingerprint": "dbfcc7cab5871b695e4ce6d6157c08335c3f03cf766b7218758d5d98e8396bd6"
+    },
+    {
+      "seed": 6,
+      "order": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "fingerprint": "98b8d97b656283a8337a167b2995bc54bb215d07fc2907b36f18ef5521311d1b"
+    },
+    {
+      "seed": 1,
+      "order": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "fingerprint": "2ee438c70ee4e7b8dfb657c1418c0765a378d68254cc76bcdb85467457b52156"
+    },
+    {
+      "seed": 2,
+      "order": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "fingerprint": "64debbb3a719f8e98c1d97929c30cd5c9dc8bcd99f10a08c0ab918cff1324111"
+    },
+    {
+      "seed": 3,
+      "order": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "fingerprint": "997ef55ce8b0d6f78ba635a9b469006b25c1ad968a060765e834ad3a79664b78"
+    },
+    {
+      "seed": 4,
+      "order": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "fingerprint": "d0cc79943a90ebde193de9e54dfbb64092c0c717fd54ece1c937a66ac46516cf"
+    },
+    {
+      "seed": 5,
+      "order": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "fingerprint": "a2d9751a57fa05ef72dbaf3dcdecfd78a3db01a2427f0ae45a0ff7ebc6f70132"
+    },
+    {
+      "seed": 6,
+      "order": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "fingerprint": "06ad3659c5cfb81e4ed3a47e8028bc1e7df40bc575883e7d4ea5c837637019b4"
+    },
+    {
+      "seed": 1,
+      "order": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "fingerprint": "0d299da94415babbaf29eb2f20be7afae2bf1e842cc5f7ef2e10dd992e5740bb"
+    },
+    {
+      "seed": 2,
+      "order": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "fingerprint": "3c2405cec7d9405562490c18ae08d86a071738dbb9d9e655f3e7b811a18fe6b2"
+    },
+    {
+      "seed": 3,
+      "order": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "fingerprint": "5c8459f3822c82078b502c07227d6aae455b436a167c8c9f23bab3f464196839"
+    },
+    {
+      "seed": 4,
+      "order": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "fingerprint": "d8eb8ab6218477ac70c1eedc59cd1b877b93cd369d9d318d07766d55679770f1"
+    },
+    {
+      "seed": 5,
+      "order": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "fingerprint": "9ed8503635aa4d65b93c6e25a04f9ff594c6c369bb1346cedc8a60314f5d0fc1"
+    },
+    {
+      "seed": 6,
+      "order": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "fingerprint": "5272ad061ecbb8858811cde19207c08bee3bbd04be998c13f47f1b04bf8e7239"
+    },
+    {
+      "seed": 1,
+      "order": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "fingerprint": "b7e3290df5d0cd15fd430cbc1d824aac9fd360c44c89b5750d9b8ee999abcf01"
+    },
+    {
+      "seed": 2,
+      "order": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "fingerprint": "c6eb0f63989f4bbc2706b6d3ba23aa13dbfb9e53015df1928b45f1ff60db3457"
+    },
+    {
+      "seed": 3,
+      "order": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "fingerprint": "6d739350594343fa59e69dec17bf183b0d5e6b9b53409050787b386052468251"
+    },
+    {
+      "seed": 4,
+      "order": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "fingerprint": "d0d1d9b6a615208d2f7e917a16ad4d8c3f4772af90f8e1dffd33c09a10749a4d"
+    },
+    {
+      "seed": 5,
+      "order": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "fingerprint": "21ac2a6d279c28df3e513b32282ef86cbfda474f64010daddf5869d2ac2cac8f"
+    },
+    {
+      "seed": 6,
+      "order": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "fingerprint": "0a2744ddc824f7119c1a7091f24813598c83754e6fc0f760a62af197f633c6f9"
+    },
+    {
+      "seed": 1,
+      "order": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "fingerprint": "91c1a25074e635f658df41f12fd241865c86603e3728241b995502c1bd94936f"
+    },
+    {
+      "seed": 2,
+      "order": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "fingerprint": "d015c215e875cc41bf7991c00a0d44aef6c6720a6e81ad663b84a60f394530b1"
+    },
+    {
+      "seed": 3,
+      "order": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "fingerprint": "36dcdf2d2612fd395adf33381f440cb4a9a97524d846044f4c05109cce2a5bc5"
+    },
+    {
+      "seed": 4,
+      "order": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "fingerprint": "95076b19d6aa6e716c92129a4efb373c05d373e4db788928b4a3d347f87d0ff9"
+    },
+    {
+      "seed": 5,
+      "order": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "fingerprint": "196bebda78e4763c4787b76c11676c78caa3bce5cc59d6585db0ab446e5d760f"
+    },
+    {
+      "seed": 6,
+      "order": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "fingerprint": "78a20d1b8a428df47cfa9bc7e268fd45fd8fffc86f5f61727a551d735d5e3f44"
+    },
+    {
+      "seed": 1,
+      "order": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "fingerprint": "c0f72add295190e31cd28e633ac6ab938b6af098e2904535b84938e778ca069d"
+    },
+    {
+      "seed": 2,
+      "order": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "fingerprint": "5aaba740ad4bb5bec0ea7d6bba2b75a0baaf544e7e9c71b6cf7baa48ff143f1d"
+    },
+    {
+      "seed": 3,
+      "order": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "fingerprint": "f988faddf66744f302cc9cb2184abe3c46926705d45e231834c09e59b7ba3541"
+    },
+    {
+      "seed": 4,
+      "order": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "fingerprint": "254cea4f42924fc865d69c81f7976ad6990ae5feda68d21d511394c7608f8da9"
+    },
+    {
+      "seed": 5,
+      "order": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "fingerprint": "9cbf580241e4ea2bc2840b7d866b22f4d7ef3cb2ddf8f39ea5195fd930d42aaa"
+    },
+    {
+      "seed": 6,
+      "order": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "fingerprint": "781f65cc6529a492facf197597eb236e94b91b4e548fc5f633fc1afc39f92a27"
+    },
+    {
+      "seed": 1,
+      "order": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "fingerprint": "8a51b8e2d0f298cd07fc35c2623cfed81152eea424b78f30dc0ee4c6022bb5bb"
+    },
+    {
+      "seed": 2,
+      "order": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "fingerprint": "daa2e2cacfc1b2d3d8270884f74d194d3b9316a79ff5877ba794f23aba4f80f0"
+    },
+    {
+      "seed": 3,
+      "order": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "fingerprint": "58b1e289c4bb7b60a48cc3cd48686e535c461b03d66e6281dcb0b3080d29fa2a"
+    },
+    {
+      "seed": 4,
+      "order": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "fingerprint": "695517290297c8a97fc8498d0451cbc16436854c265e3b7d54cd7fdf304cc6f9"
+    },
+    {
+      "seed": 5,
+      "order": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "fingerprint": "dbe738dd24490115d789b6714d9bd36137b98bec20708779b991f5f5ca472f48"
+    },
+    {
+      "seed": 6,
+      "order": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "fingerprint": "60110e8b4a9a7686d2ef572f45acbdbf3bb06bca688c6f6c14a64ec8ff0afc18"
+    },
+    {
+      "seed": 1,
+      "order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "fingerprint": "d502e2c2b91f7e31b30fb40cb49225cd67edad30b678a919a15f51472a7b7c61"
+    },
+    {
+      "seed": 2,
+      "order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "fingerprint": "d2c24fe8785c1276b1c43efa1fd35d56949f44bef935549603521466aa97db96"
+    },
+    {
+      "seed": 3,
+      "order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "fingerprint": "a1033676a72ec3ffd8898301471008b751a1705e62c5bbf8ddadd8727c6f20db"
+    },
+    {
+      "seed": 4,
+      "order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "fingerprint": "c2d87fb7af966ad760997ba376820ed5c7215735e79615a5f1f9d1148d8412b4"
+    },
+    {
+      "seed": 5,
+      "order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "fingerprint": "5c8be14d81bd93bf8d868775c6bff3294ebf4ba45ad9f4b637e14bdfd20736b3"
+    },
+    {
+      "seed": 6,
+      "order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "fingerprint": "ed95540574873139d5ac0978318b25efa5130aef2769e0b9467a3bdcff686367"
+    }
+  ],
+  "candidateNormalized": [
+    {
+      "seed": 1,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fingerprint": "3304a5ef9b413c09f35f5af2645f33207f9b5b83b51b3971ccea690af49017a9"
+    },
+    {
+      "seed": 2,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fingerprint": "70688eed0e8ea6afe3fa7be44892cb02e6705d05ef7b4a5db00330e7dde97544"
+    },
+    {
+      "seed": 3,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fingerprint": "ad32ffbb2e25567bb2fc59dd07382e5a398c36c69c627d59ef38e5ff30e249c6"
+    },
+    {
+      "seed": 4,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fingerprint": "1f5f46226aef8bf6c861966acf99a8a6e749e76032d63a81f9adaa5c35a2baed"
+    },
+    {
+      "seed": 5,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fingerprint": "cc2cd6a6513d6094fbbd82a9482656b49be2a8f97443329ad13f90668a08038f"
+    },
+    {
+      "seed": 6,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fingerprint": "c227f97654d94fc88536f7b5c180437a20d92ced1ccf0b20b0b99683d9b4cd06"
+    },
+    {
+      "seed": 1,
+      "order": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "fingerprint": "21a3b4e42e3715b982ebae494c207f9a32f2130ff339c355bf5d58f1f814e1ce"
+    },
+    {
+      "seed": 2,
+      "order": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "fingerprint": "5d2b545ab620117b0315631f48c76a6b1294b899a91117ee18e231894a7ad8c5"
+    },
+    {
+      "seed": 3,
+      "order": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "fingerprint": "cab7646482417d927bd7f31642c74ab9cb1beb262d536e171c53caefbc9d2b34"
+    },
+    {
+      "seed": 4,
+      "order": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "fingerprint": "337bfa2615b6d083c1ffc89c91f048ae409ed3118a7ff24b93ebc9436d9566e3"
+    },
+    {
+      "seed": 5,
+      "order": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "fingerprint": "ffb5995e51925c227ae911e44e62a586c54f872ba716c9da6b126f9ca4830e6d"
+    },
+    {
+      "seed": 6,
+      "order": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "fingerprint": "0b280d1ee0494c76d4378b81b3e9dc8093c18549a4bfdf40b6e9a27aa0114be4"
+    },
+    {
+      "seed": 1,
+      "order": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "fingerprint": "6df510e45daca9ae5d8b57c9a6ba9a7f9c841798e300bcb93c2d673c32795e96"
+    },
+    {
+      "seed": 2,
+      "order": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "fingerprint": "e4858beba0b2cf27b2158c141c52c4184d748567bdc73f47668a1f5748b8f271"
+    },
+    {
+      "seed": 3,
+      "order": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "fingerprint": "0e7fa9c22a9dbd8a7c2f7aeeb06e1e375b93948b19176579d5a05a7c9a71a4b5"
+    },
+    {
+      "seed": 4,
+      "order": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "fingerprint": "dd9ac56db8041f621b5957622ec625b602425eac6a4502c2d5de887a60f294ff"
+    },
+    {
+      "seed": 5,
+      "order": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "fingerprint": "9c748a98b390c8f870c1ea9529f0ae20bf562f859ccc3fc940f2f780d44ecb1e"
+    },
+    {
+      "seed": 6,
+      "order": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "fingerprint": "4330c7add411fec59a0f42cd9733e9bca49a79efe21c066194973cd1ea727274"
+    },
+    {
+      "seed": 1,
+      "order": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "fingerprint": "f9f9c871407611daf4da12da6eaf505e2b4b91171d7ef7ca99d6c997904ea805"
+    },
+    {
+      "seed": 2,
+      "order": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "fingerprint": "b40d4dd34c130fb98b72b58b57725f973e0ba4fe28d1ce86ef3435e73d65ad38"
+    },
+    {
+      "seed": 3,
+      "order": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "fingerprint": "1f15141fd375608ad876910a0d6285a0261fe67b553677ed8be3cfd9f1a60480"
+    },
+    {
+      "seed": 4,
+      "order": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "fingerprint": "d1fc08f3d0891bfc122c039dc4ad5347334547f2142584612fa385d1ad12bc38"
+    },
+    {
+      "seed": 5,
+      "order": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "fingerprint": "571df6b89b93c487c4c4a763104cc7712e0f5afb21e0b54b09cb8bd489a64ffc"
+    },
+    {
+      "seed": 6,
+      "order": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "fingerprint": "873f629aa3c2fb681b727c9f073187a34af2eb1fbd521278ad77b703e096a253"
+    },
+    {
+      "seed": 1,
+      "order": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "fingerprint": "7a3451afe78387329d44bac332b1105fd409aa98b07ffaed569c87df4dfe613a"
+    },
+    {
+      "seed": 2,
+      "order": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "fingerprint": "6daa298a386319e12930aaaa2d561193287e8fea2bc6c40f089cbf42c9e7f6ab"
+    },
+    {
+      "seed": 3,
+      "order": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "fingerprint": "5cf3013542ff30db1c8bc91117dbbc5e99bc620ee79a8d6dc68692be740995aa"
+    },
+    {
+      "seed": 4,
+      "order": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "fingerprint": "431f06dedbcbdbdc170add5661da44dacbe2a836a9e5318aea884d69e5e88f5e"
+    },
+    {
+      "seed": 5,
+      "order": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "fingerprint": "22f14a0c882f32b59f24f1133db68831509d7f8cfe5fbcc0d7c8ca31b8fc3d56"
+    },
+    {
+      "seed": 6,
+      "order": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "fingerprint": "28f3199d08491dab610ba1115c804187b0620b5e956a51b4db5985cddd4cd24c"
+    },
+    {
+      "seed": 1,
+      "order": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "fingerprint": "e8ebf1dc386f41aaca2544306bc49e88c1cf14da761553f9297f04277c170c19"
+    },
+    {
+      "seed": 2,
+      "order": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "fingerprint": "261aefe9a9e2b00b5d5d47fecdff0d369cab9fdcba8ee0ab9e4890976d24a06b"
+    },
+    {
+      "seed": 3,
+      "order": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "fingerprint": "1a78e01ec2b8a7f6e028c7dbf81bd5d669cad4b518c4d75c2d293b3ee2c34386"
+    },
+    {
+      "seed": 4,
+      "order": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "fingerprint": "31823d9229f613ac1b34e8b16198bb380b350c0c3ebb0b2319ae32e15d67f074"
+    },
+    {
+      "seed": 5,
+      "order": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "fingerprint": "6ff2857b2d1fc1dd8b79f0eaf454cfde5fb9429589258ddfcf15a0301dc861fa"
+    },
+    {
+      "seed": 6,
+      "order": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "fingerprint": "ca92d222671b4f84867ae09e9d7926a932a874eea79c228962c34e5585cda979"
+    },
+    {
+      "seed": 1,
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "fingerprint": "10974fb4d601608db2f447ac19d8ff1f765922bcc9e60633c042f657c79aa514"
+    },
+    {
+      "seed": 2,
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "fingerprint": "52a2a37a4316274ac46f3d5e04ad896720754b8941cd391892bf779d711c0b9d"
+    },
+    {
+      "seed": 3,
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "fingerprint": "c0ebbde8751da5c565dee64a98ecb3f925a3ea24a45b89ef868bafeb85e93e2b"
+    },
+    {
+      "seed": 4,
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "fingerprint": "4f6777fe3ac1125c695dbbf13348aac45bedc804008d00f30369407227c84a04"
+    },
+    {
+      "seed": 5,
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "fingerprint": "1959a57ac899de62d17c2d3b737311bea794474fbbdc06b99a61919fa9e70f5a"
+    },
+    {
+      "seed": 6,
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "fingerprint": "26da7f8e9ed64619762cf2f448ff87ff1c2a5ce8c77f462d889403053727a1aa"
+    },
+    {
+      "seed": 1,
+      "order": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "fingerprint": "5d8e650d1c00d5a14a37ce2f79c3b008f2aa75eccb807d685225de52d9e1f9f3"
+    },
+    {
+      "seed": 2,
+      "order": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "fingerprint": "5c81bc034173dd71b408c06d28b348a19a8586e1118fe532473fcc8c3c7a2555"
+    },
+    {
+      "seed": 3,
+      "order": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "fingerprint": "bc220ca84984eb80e76791cfd01fb1cc340080929f9652d65a618e9e62dfc2ee"
+    },
+    {
+      "seed": 4,
+      "order": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "fingerprint": "dd7f4eddb91a71d29cab02064a6ce3a674b9c505a265eca5d383d9b5bbb68605"
+    },
+    {
+      "seed": 5,
+      "order": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "fingerprint": "71ad272c162aee06ac6fee3fd629a4c91adf86c7aafc795fc032c5ad64ccb1bd"
+    },
+    {
+      "seed": 6,
+      "order": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "fingerprint": "5cf86091feb93b9c7910bc802506d11f117432da52eb41e02d3b8853d67e3ece"
+    },
+    {
+      "seed": 1,
+      "order": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "fingerprint": "428f804657f8dc3e4163fea66c513a09f0b2e46a24a3c80fc110901e613647f1"
+    },
+    {
+      "seed": 2,
+      "order": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "fingerprint": "a15c1d92f1bf9ce31fe56bcb06fe8e09d5b317c32f11964e63fba6ab53d7864a"
+    },
+    {
+      "seed": 3,
+      "order": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "fingerprint": "ab851595ad868f44665e1c9f29d48a0651808711283d733c3c39acbe8ea4ef2e"
+    },
+    {
+      "seed": 4,
+      "order": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "fingerprint": "6a3358f7d462e77430ad4783cfa42e6f66044aaa2f6fac02407d19d58987b62a"
+    },
+    {
+      "seed": 5,
+      "order": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "fingerprint": "d8a7da1fcdcff2b10bf3047b76c9245f45ee4afeacdd39bd00c77139407bf579"
+    },
+    {
+      "seed": 6,
+      "order": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "fingerprint": "a5f25f082a396e43e041d29634e276072d12e06379aca59513047d9324e015ef"
+    },
+    {
+      "seed": 1,
+      "order": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "fingerprint": "adec4483049f41f7ba6c320bdde8b07731a0f95c0864d6ccb54b3c37133c1e45"
+    },
+    {
+      "seed": 2,
+      "order": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "fingerprint": "0685db4597c47038effaae6f1e5c7b6e5e10a95a30fdae06c8b27001c7d6b2fe"
+    },
+    {
+      "seed": 3,
+      "order": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "fingerprint": "a9a41176e517bbf77c448d3375ee6436d9fd6d8d4cff2ddfafd9f57c9f80865d"
+    },
+    {
+      "seed": 4,
+      "order": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "fingerprint": "7094753fd818bdb09b691fc6b2ab0ec26ce905ec3e5b5e2c1705c9cd4cfdb8a6"
+    },
+    {
+      "seed": 5,
+      "order": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "fingerprint": "8600e10e07cc8a9e6de707aaec42c0fcde5bdbfb837d7f25a27717d0e129c927"
+    },
+    {
+      "seed": 6,
+      "order": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "fingerprint": "72a047b89ce8d1da1b9bbdd309a671064ef099f1433ce94937b1c0740a805f1e"
+    },
+    {
+      "seed": 1,
+      "order": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "fingerprint": "60f153569ae3fbb1d40445c52bc30d5ade4af3576d58bfa3973ef690488d394f"
+    },
+    {
+      "seed": 2,
+      "order": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "fingerprint": "90378bb808e6c71abb26e3caabc4a6da2995a502f96957be92987ff9f629b3a4"
+    },
+    {
+      "seed": 3,
+      "order": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "fingerprint": "b49441f3b3946a5cd867524318b8c26a3f4ea063c09faa2f083a1293242d2651"
+    },
+    {
+      "seed": 4,
+      "order": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "fingerprint": "c0e21aa79cc0d37af341c549bf81b95aac052f2a16d237fe76ee653cabda56c3"
+    },
+    {
+      "seed": 5,
+      "order": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "fingerprint": "b61024816e8a473d90d3cb5b277977c0f9b1b965e94fdc56f209c1e895f8389b"
+    },
+    {
+      "seed": 6,
+      "order": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "fingerprint": "481cf49b5025792ac8e555bea81780865f04d3ef8751d269ca8bc2002fb21dc4"
+    },
+    {
+      "seed": 1,
+      "order": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "fingerprint": "ee9f5e91a12ac2595300bfaadd2a6b75f111ba862453670dee0c13622ed54226"
+    },
+    {
+      "seed": 2,
+      "order": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "fingerprint": "df678a85baa1981b6c509a3abf12aba2e76aa6eeb1334571b4782de3de7bb5e3"
+    },
+    {
+      "seed": 3,
+      "order": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "fingerprint": "4f220cfa4bb4aa6719de5f9a498f749209d1b63f803f2e94a59b1f654fc5e1e6"
+    },
+    {
+      "seed": 4,
+      "order": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "fingerprint": "5cf5912d7c6a0ea7a32770eadb5dd9a19d3d992a699f4a0b280a2341bd8188f0"
+    },
+    {
+      "seed": 5,
+      "order": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "fingerprint": "b856e3a99396be57ef0def188db3de0ed30b78c9d2d5ba52427b7ebe8f68666c"
+    },
+    {
+      "seed": 6,
+      "order": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "fingerprint": "82ad746b59bf7a34b23cce0a4d2f1e629723ae4368e53b0c9f7007ed84774495"
+    },
+    {
+      "seed": 1,
+      "order": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "fingerprint": "5cceba229a8bc7d9d62e0d8163ba10ab2f2fb294f085ec06d7cb42eb8072747d"
+    },
+    {
+      "seed": 2,
+      "order": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "fingerprint": "081f416732fb840f8535401706f708c4710df8bdbffccff96caf83d4878ca7b7"
+    },
+    {
+      "seed": 3,
+      "order": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "fingerprint": "81d6a12fdedf6e4d62e90fee52f94ffe22883c7b9a4cb8af8ecb373567581ac5"
+    },
+    {
+      "seed": 4,
+      "order": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "fingerprint": "75c484c2f6d2327f49abc682431388bbd7279ce295b12df106888fe113edff40"
+    },
+    {
+      "seed": 5,
+      "order": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "fingerprint": "24807706c669b106acf401f875593c12f2280a454f94ba3161478b7437c90765"
+    },
+    {
+      "seed": 6,
+      "order": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "fingerprint": "44d7d73fb803e5c699938795fe7df0da22077442954a49198dd8dbb47a088672"
+    },
+    {
+      "seed": 1,
+      "order": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "fingerprint": "e87f98f56ab087c98ea626496b1f6004c0d066ceed1de26bc23dd160537d84a2"
+    },
+    {
+      "seed": 2,
+      "order": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "fingerprint": "2261db9338cc95dacd98bb82be23f3f98cb88d433fc7170273c7b294ec783c87"
+    },
+    {
+      "seed": 3,
+      "order": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "fingerprint": "17cbae4e5030dfafd481272521233b3d900973c33a501a69895493000b71a28a"
+    },
+    {
+      "seed": 4,
+      "order": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "fingerprint": "a851d64ecd109a74923d9b6bb914acb7df9dadfba3b2ef92cc3743b7d2b19938"
+    },
+    {
+      "seed": 5,
+      "order": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "fingerprint": "eaf19d34ecfd98341b62b80e5ed00bdc1b0d75009e9c590fdcc46f03e8d8eae5"
+    },
+    {
+      "seed": 6,
+      "order": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "fingerprint": "0ef067ae0b77c0e586314e0b1948cd5f7b43cca429e09308817d777f31f2b48d"
+    },
+    {
+      "seed": 1,
+      "order": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "fingerprint": "ba1003f742b504966efabaac4db1d46cd06ea08d08e764379348874b364130f1"
+    },
+    {
+      "seed": 2,
+      "order": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "fingerprint": "2256c75cb86c88a4d86b88765bde7e651c31e596acffb251182e3305a7b5d608"
+    },
+    {
+      "seed": 3,
+      "order": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "fingerprint": "f40726821e86acdbcb48b164938c5eb0629178c5abafde5c0bd11e95a817e7ca"
+    },
+    {
+      "seed": 4,
+      "order": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "fingerprint": "22130d52ccf690ec8ac5ef8bb7037a1b8adbe6390ef98e6bdcd3154fb619eb25"
+    },
+    {
+      "seed": 5,
+      "order": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "fingerprint": "83a5883a83b575e4d1ec39f10b7845461da66a9987d22589cf146b008cb34f3c"
+    },
+    {
+      "seed": 6,
+      "order": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "fingerprint": "f7758df1789b8080114cff4f04330cdbb31a535fdc99fef237633e8cd025d8a4"
+    },
+    {
+      "seed": 1,
+      "order": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "fingerprint": "9e79e943460836101f5f9cfaa5d197112371db28ccc143cbf1bda20197e6bed1"
+    },
+    {
+      "seed": 2,
+      "order": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "fingerprint": "c03a56063d525ec71a91fb4573b013c38aa179295ca4865679ac7bc9fdcf4b8c"
+    },
+    {
+      "seed": 3,
+      "order": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "fingerprint": "1ac9fa60db53ecbefdb004faa0a0ff3d99632108d633b99d6febff85e9a5c6bb"
+    },
+    {
+      "seed": 4,
+      "order": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "fingerprint": "eef415d55ccd0bd98295eb8e8e551a0b149d731ff4d7212ff33678fdcb1f7c6e"
+    },
+    {
+      "seed": 5,
+      "order": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "fingerprint": "49b96d55bed24bf38973c0add2269c24b0bc6e3d7920542a082d7d4d132278ed"
+    },
+    {
+      "seed": 6,
+      "order": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "fingerprint": "d635cb88b601f9545f4938ed984435a4273aa62bdbc74980d95a3c74c66cc12e"
+    },
+    {
+      "seed": 1,
+      "order": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "fingerprint": "5b936ed3b2183ded1d39200d3c657a8134d1abe6d2aa8851b531363da148839c"
+    },
+    {
+      "seed": 2,
+      "order": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "fingerprint": "193ca47c1979be661fd95d925825d55cda382675dbd7f102ee6f00171d40cdc1"
+    },
+    {
+      "seed": 3,
+      "order": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "fingerprint": "9ed66193e6ea1de3786f4d9090c3b5d9b97863c5df4abb30d9535060fca1b3df"
+    },
+    {
+      "seed": 4,
+      "order": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "fingerprint": "2ccf57376121adb4dfb0abd87a4e6f531fcecb922e765c6518a47a650eb48823"
+    },
+    {
+      "seed": 5,
+      "order": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "fingerprint": "dbfcc7cab5871b695e4ce6d6157c08335c3f03cf766b7218758d5d98e8396bd6"
+    },
+    {
+      "seed": 6,
+      "order": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "fingerprint": "98b8d97b656283a8337a167b2995bc54bb215d07fc2907b36f18ef5521311d1b"
+    },
+    {
+      "seed": 1,
+      "order": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "fingerprint": "2ee438c70ee4e7b8dfb657c1418c0765a378d68254cc76bcdb85467457b52156"
+    },
+    {
+      "seed": 2,
+      "order": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "fingerprint": "64debbb3a719f8e98c1d97929c30cd5c9dc8bcd99f10a08c0ab918cff1324111"
+    },
+    {
+      "seed": 3,
+      "order": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "fingerprint": "997ef55ce8b0d6f78ba635a9b469006b25c1ad968a060765e834ad3a79664b78"
+    },
+    {
+      "seed": 4,
+      "order": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "fingerprint": "d0cc79943a90ebde193de9e54dfbb64092c0c717fd54ece1c937a66ac46516cf"
+    },
+    {
+      "seed": 5,
+      "order": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "fingerprint": "a2d9751a57fa05ef72dbaf3dcdecfd78a3db01a2427f0ae45a0ff7ebc6f70132"
+    },
+    {
+      "seed": 6,
+      "order": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "fingerprint": "06ad3659c5cfb81e4ed3a47e8028bc1e7df40bc575883e7d4ea5c837637019b4"
+    },
+    {
+      "seed": 1,
+      "order": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "fingerprint": "0d299da94415babbaf29eb2f20be7afae2bf1e842cc5f7ef2e10dd992e5740bb"
+    },
+    {
+      "seed": 2,
+      "order": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "fingerprint": "3c2405cec7d9405562490c18ae08d86a071738dbb9d9e655f3e7b811a18fe6b2"
+    },
+    {
+      "seed": 3,
+      "order": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "fingerprint": "5c8459f3822c82078b502c07227d6aae455b436a167c8c9f23bab3f464196839"
+    },
+    {
+      "seed": 4,
+      "order": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "fingerprint": "d8eb8ab6218477ac70c1eedc59cd1b877b93cd369d9d318d07766d55679770f1"
+    },
+    {
+      "seed": 5,
+      "order": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "fingerprint": "9ed8503635aa4d65b93c6e25a04f9ff594c6c369bb1346cedc8a60314f5d0fc1"
+    },
+    {
+      "seed": 6,
+      "order": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "fingerprint": "5272ad061ecbb8858811cde19207c08bee3bbd04be998c13f47f1b04bf8e7239"
+    },
+    {
+      "seed": 1,
+      "order": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "fingerprint": "b7e3290df5d0cd15fd430cbc1d824aac9fd360c44c89b5750d9b8ee999abcf01"
+    },
+    {
+      "seed": 2,
+      "order": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "fingerprint": "c6eb0f63989f4bbc2706b6d3ba23aa13dbfb9e53015df1928b45f1ff60db3457"
+    },
+    {
+      "seed": 3,
+      "order": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "fingerprint": "6d739350594343fa59e69dec17bf183b0d5e6b9b53409050787b386052468251"
+    },
+    {
+      "seed": 4,
+      "order": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "fingerprint": "d0d1d9b6a615208d2f7e917a16ad4d8c3f4772af90f8e1dffd33c09a10749a4d"
+    },
+    {
+      "seed": 5,
+      "order": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "fingerprint": "21ac2a6d279c28df3e513b32282ef86cbfda474f64010daddf5869d2ac2cac8f"
+    },
+    {
+      "seed": 6,
+      "order": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "fingerprint": "0a2744ddc824f7119c1a7091f24813598c83754e6fc0f760a62af197f633c6f9"
+    },
+    {
+      "seed": 1,
+      "order": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "fingerprint": "91c1a25074e635f658df41f12fd241865c86603e3728241b995502c1bd94936f"
+    },
+    {
+      "seed": 2,
+      "order": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "fingerprint": "d015c215e875cc41bf7991c00a0d44aef6c6720a6e81ad663b84a60f394530b1"
+    },
+    {
+      "seed": 3,
+      "order": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "fingerprint": "36dcdf2d2612fd395adf33381f440cb4a9a97524d846044f4c05109cce2a5bc5"
+    },
+    {
+      "seed": 4,
+      "order": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "fingerprint": "95076b19d6aa6e716c92129a4efb373c05d373e4db788928b4a3d347f87d0ff9"
+    },
+    {
+      "seed": 5,
+      "order": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "fingerprint": "196bebda78e4763c4787b76c11676c78caa3bce5cc59d6585db0ab446e5d760f"
+    },
+    {
+      "seed": 6,
+      "order": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "fingerprint": "78a20d1b8a428df47cfa9bc7e268fd45fd8fffc86f5f61727a551d735d5e3f44"
+    },
+    {
+      "seed": 1,
+      "order": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "fingerprint": "c0f72add295190e31cd28e633ac6ab938b6af098e2904535b84938e778ca069d"
+    },
+    {
+      "seed": 2,
+      "order": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "fingerprint": "5aaba740ad4bb5bec0ea7d6bba2b75a0baaf544e7e9c71b6cf7baa48ff143f1d"
+    },
+    {
+      "seed": 3,
+      "order": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "fingerprint": "f988faddf66744f302cc9cb2184abe3c46926705d45e231834c09e59b7ba3541"
+    },
+    {
+      "seed": 4,
+      "order": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "fingerprint": "254cea4f42924fc865d69c81f7976ad6990ae5feda68d21d511394c7608f8da9"
+    },
+    {
+      "seed": 5,
+      "order": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "fingerprint": "9cbf580241e4ea2bc2840b7d866b22f4d7ef3cb2ddf8f39ea5195fd930d42aaa"
+    },
+    {
+      "seed": 6,
+      "order": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "fingerprint": "781f65cc6529a492facf197597eb236e94b91b4e548fc5f633fc1afc39f92a27"
+    },
+    {
+      "seed": 1,
+      "order": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "fingerprint": "8a51b8e2d0f298cd07fc35c2623cfed81152eea424b78f30dc0ee4c6022bb5bb"
+    },
+    {
+      "seed": 2,
+      "order": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "fingerprint": "daa2e2cacfc1b2d3d8270884f74d194d3b9316a79ff5877ba794f23aba4f80f0"
+    },
+    {
+      "seed": 3,
+      "order": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "fingerprint": "58b1e289c4bb7b60a48cc3cd48686e535c461b03d66e6281dcb0b3080d29fa2a"
+    },
+    {
+      "seed": 4,
+      "order": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "fingerprint": "695517290297c8a97fc8498d0451cbc16436854c265e3b7d54cd7fdf304cc6f9"
+    },
+    {
+      "seed": 5,
+      "order": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "fingerprint": "dbe738dd24490115d789b6714d9bd36137b98bec20708779b991f5f5ca472f48"
+    },
+    {
+      "seed": 6,
+      "order": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "fingerprint": "60110e8b4a9a7686d2ef572f45acbdbf3bb06bca688c6f6c14a64ec8ff0afc18"
+    },
+    {
+      "seed": 1,
+      "order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "fingerprint": "d502e2c2b91f7e31b30fb40cb49225cd67edad30b678a919a15f51472a7b7c61"
+    },
+    {
+      "seed": 2,
+      "order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "fingerprint": "d2c24fe8785c1276b1c43efa1fd35d56949f44bef935549603521466aa97db96"
+    },
+    {
+      "seed": 3,
+      "order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "fingerprint": "a1033676a72ec3ffd8898301471008b751a1705e62c5bbf8ddadd8727c6f20db"
+    },
+    {
+      "seed": 4,
+      "order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "fingerprint": "c2d87fb7af966ad760997ba376820ed5c7215735e79615a5f1f9d1148d8412b4"
+    },
+    {
+      "seed": 5,
+      "order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "fingerprint": "5c8be14d81bd93bf8d868775c6bff3294ebf4ba45ad9f4b637e14bdfd20736b3"
+    },
+    {
+      "seed": 6,
+      "order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "fingerprint": "ed95540574873139d5ac0978318b25efa5130aef2769e0b9467a3bdcff686367"
+    }
+  ]
+}

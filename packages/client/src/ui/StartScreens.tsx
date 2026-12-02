@@ -6,6 +6,7 @@ interface StartScreenProps {
   readonly adapted: boolean;
   /** Игрок выбрал «Новая игра» и ещё не подтвердил. */
   readonly confirming: boolean;
+  readonly onUpdates: () => void;
   readonly onContinue: () => void;
   readonly onAskNew: () => void;
   readonly onNew: () => void;
@@ -25,6 +26,7 @@ export function StartScreen(props: StartScreenProps) {
       {props.adapted && <div className="dialog-text">{TEXT.adapted}</div>}
       <DialogButton label="Продолжить" onClick={props.onContinue} />
       <DialogButton label="Новая игра" onClick={props.onAskNew} />
+      <DialogButton label="Обновления игры" onClick={props.onUpdates} />
     </Dialog>
   );
 }

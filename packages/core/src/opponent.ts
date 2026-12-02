@@ -5,11 +5,13 @@
  */
 import { guardBattleCommand } from "./battleAuto.ts";
 import { guardWatching } from "./guards.ts";
+import { movementFor } from "./heroIds.ts";
 import { heroChoosingSkill } from "./hero.ts";
 import { BOOK_PRICE, learnableSpells } from "./magic.ts";
 import { armyValue } from "./army.ts";
+import { heroStrength, recruitSafeGuard, townUnder, weeklySafe } from "./opponentRisk.ts";
 import { accepted, townCommand, townsOf } from "./opponentTown.ts";
-import { findPath } from "./pathfinding.ts";
+import { findOpponentPath } from "./pathfinding.ts";
 import type { PathResult } from "./pathfinding.ts";
 import type { Command, GameState, HeroState, ObjectState, Position, TownState } from "./types.ts";
 
@@ -17,6 +19,11 @@ import type { Command, GameState, HeroState, ObjectState, Position, TownState } 
 const THREAT_DAYS = 2;
 /** Гарнизон не меньше стольких процентов армии героя — герой идёт за ним в город. */
 const REFILL_PERCENT = 60;
+/** За столько дней до срока отстающий компьютер может рискнуть равной армией. */
+const LATE_RISK_DAYS = 28;
+/** В последнюю неделю допускается небольшой недобор относительно армии защитника. */
+const FINAL_RISK_DAYS = 7;
+const FINAL_RISK_PERCENT = 99;
 const PERCENT = 100;
 
 type FoundPath = Extract<PathResult, { found: true }>;
@@ -27,8 +34,12 @@ interface Target {
   readonly strength: number;
 }
 
+interface CellTarget extends Target {
+  readonly cell: Position;
+}
+
 function pathTo(state: GameState, hero: HeroState, cell: Position): FoundPath | undefined {
-  const path = findPath(state, hero.id, cell);
+  const path = findOpponentPath(state, hero.id, cell);
   return path.found && path.steps.length > 0 ? path : undefined;
 }
 
@@ -40,20 +51,49 @@ function heroAt(state: GameState, cell: Position): HeroState | undefined {
   return state.heroes.find((hero) => at(hero, cell));
 }
 
-/** Город, в котором стоит герой, если это город его владельца. */
-function townUnder(state: GameState, hero: HeroState): TownState | undefined {
-  return townsOf(state, hero.owner).find((town) => at(hero, town));
-}
-
-/** Сила героя как цели: в своём городе он обороняется вместе с гарнизоном. */
-function heroStrength(state: GameState, enemy: HeroState): number {
-  const garrison = townUnder(state, enemy)?.garrison ?? [];
-  return armyValue(state, [...enemy.army, ...garrison]);
-}
-
 /** Хватает ли перевеса, чтобы напасть на цель такой силы. */
 function canBeat(state: GameState, hero: HeroState, strength: number): boolean {
   return armyValue(state, hero.army) * PERCENT >= strength * state.opponent.advantagePercent;
+}
+
+/** Сила всех армий игрока по тому же критерию, что и победа по сроку. */
+function totalArmy(state: GameState, owner: number): number {
+  const heroes = state.heroes
+    .filter((hero) => hero.owner === owner)
+    .reduce((total, hero) => total + armyValue(state, hero.army), 0);
+  const garrisons = townsOf(state, owner).reduce(
+    (total, town) => total + armyValue(state, town.garrison),
+    0,
+  );
+  return heroes + garrisons;
+}
+
+/** Перед сроком отстающий может напасть равной, а на последней неделе почти равной армией. */
+function canRisk(state: GameState, hero: HeroState, enemy: HeroState): boolean {
+  const limit = state.map.daysLimit;
+  return (
+    limit !== undefined &&
+    limit - state.day <= LATE_RISK_DAYS &&
+    totalArmy(state, hero.owner) < totalArmy(state, enemy.owner) &&
+    (armyValue(state, hero.army) >= heroStrength(state, enemy) ||
+      (limit - state.day < FINAL_RISK_DAYS &&
+        armyValue(state, hero.army) * PERCENT >= heroStrength(state, enemy) * FINAL_RISK_PERCENT))
+  );
+}
+
+/** Сколько календарных дней до города с учётом того, ходил ли враг сегодня. */
+function enemyDaysToTown(state: GameState, enemy: HeroState, town: TownState): number | undefined {
+  const alreadyMoved = enemy.owner < state.currentPlayer;
+  const future = alreadyMoved
+    ? {
+        ...state,
+        heroes: state.heroes.map((hero) =>
+          hero.id === enemy.id ? { ...hero, movement: movementFor(hero.skills) } : hero,
+        ),
+      }
+    : state;
+  const path = findOpponentPath(future, enemy.id, town);
+  return path.found ? path.days + (alreadyMoved ? 1 : 0) : undefined;
 }
 
 /**
@@ -66,14 +106,15 @@ function defencePath(state: GameState, hero: HeroState): FoundPath | undefined |
   const enemies = state.heroes.filter((other) => other.owner !== hero.owner);
   for (const town of townsOf(state, hero.owner)) {
     const threat = enemies.find((enemy) => {
-      const path = findPath(state, enemy.id, town);
-      const near = path.found && path.days <= THREAT_DAYS;
+      const days = enemyDaysToTown(state, enemy, town);
+      const near = days !== undefined && days <= THREAT_DAYS;
       return near && mine + armyValue(state, town.garrison) > armyValue(state, enemy.army);
     });
     if (threat !== undefined) {
-      const strike = canBeat(state, hero, heroStrength(state, threat))
-        ? pathTo(state, hero, threat)
-        : undefined;
+      const strike =
+        canBeat(state, hero, heroStrength(state, threat)) || canRisk(state, hero, threat)
+          ? pathTo(state, hero, threat)
+          : undefined;
       return strike ?? pathTo(state, hero, town);
     }
   }
@@ -95,8 +136,8 @@ function doomedAtHome(state: GameState, hero: HeroState): boolean {
     if (enemy.owner === hero.owner || armyValue(state, enemy.army) <= mine) {
       return false;
     }
-    const path = findPath(state, enemy.id, town);
-    return path.found && path.days <= THREAT_DAYS;
+    const days = enemyDaysToTown(state, enemy, town);
+    return days !== undefined && days <= THREAT_DAYS;
   });
 }
 
@@ -167,26 +208,57 @@ function attackTargets(state: GameState, hero: HeroState): Target[] {
 
 /** Самая слабая цель, которую можно победить; при равной силе — ближайшая. */
 function attackPath(state: GameState, hero: HeroState): FoundPath | undefined {
-  const beatable = attackTargets(state, hero).filter((target) =>
-    canBeat(state, hero, target.strength),
+  const beatable = attackTargets(state, hero).filter(
+    (target) => canBeat(state, hero, target.strength) && recruitSafeGuard(state, hero, target.path),
   );
   return beatable.toSorted((a, b) => a.strength - b.strength || a.path.cost - b.path.cost)[0]?.path;
 }
 
-function pathsTo(state: GameState, hero: HeroState, cells: readonly Position[]): Target[] {
+function pathsTo(state: GameState, hero: HeroState, cells: readonly Position[]): CellTarget[] {
   return cells.flatMap((cell) => {
     const path = pathTo(state, hero, cell);
-    return path === undefined ? [] : [{ path, strength: 0 }];
+    return path === undefined ? [] : [{ path, strength: 0, cell }];
   });
 }
 
-/** Чужой герой, которого можно победить и достать сегодня: ближайший. */
+/** Хеш состояния жребия и клетки; генератор не продвигается и состояние не меняется. */
+function targetHash(state: GameState, cell: Position): number {
+  let hash = (state.rng.s ^ Math.imul(cell.x, 0x9e3779b1) ^ Math.imul(cell.y, 0x85ebca6b)) | 0;
+  hash = Math.imul(hash ^ (hash >>> 16), 0x7feb352d);
+  hash = Math.imul(hash ^ (hash >>> 15), 0x846ca68b);
+  return (hash ^ (hash >>> 16)) >>> 0;
+}
+
+/** Ближайшая безопасная от нового прироста бесплатная цель без зависимости от порядка объектов. */
+function freePath(
+  state: GameState,
+  hero: HeroState,
+  targets: readonly CellTarget[],
+): FoundPath | undefined {
+  const scored = targets
+    .filter((target) => weeklySafe(state, hero, target.path))
+    .map((target) => {
+      const hash = targetHash(state, target.cell);
+      return { target, hash };
+    });
+  return scored.toSorted(
+    (a, b) =>
+      a.target.path.cost - b.target.path.cost ||
+      a.hash - b.hash ||
+      a.target.cell.x - b.target.cell.x ||
+      a.target.cell.y - b.target.cell.y,
+  )[0]?.target.path;
+}
+
+/** Чужой герой, которого можно победить и достать за три дня: ближайший. */
 function huntPath(state: GameState, hero: HeroState): FoundPath | undefined {
   const foes = state.heroes.filter(
-    (other) => other.owner !== hero.owner && canBeat(state, hero, heroStrength(state, other)),
+    (other) =>
+      other.owner !== hero.owner &&
+      (canBeat(state, hero, heroStrength(state, other)) || canRisk(state, hero, other)),
   );
   const path = nearest(pathsTo(state, hero, foes))?.path;
-  return path !== undefined && path.days <= 1 ? path : undefined;
+  return path !== undefined && path.days <= 3 ? path : undefined;
 }
 
 /** Свой город, где накопился большой гарнизон: ближайший. Стоя в своём городе, герой никуда не идёт. */
@@ -219,7 +291,8 @@ function goalPath(state: GameState, hero: HeroState): FoundPath | undefined {
     hero,
     state.objects.filter((object) => isFree(state, hero, object)),
   );
-  const attack = nearest(free)?.path ?? attackPath(state, hero);
+  const attack =
+    freePath(state, hero, free) ?? (free.length === 0 ? attackPath(state, hero) : undefined);
   if (attack !== undefined) {
     return attack;
   }
@@ -227,7 +300,8 @@ function goalPath(state: GameState, hero: HeroState): FoundPath | undefined {
   if (townUnder(state, hero) !== undefined) {
     return undefined;
   }
-  return nearest(pathsTo(state, hero, townsOf(state, hero.owner)))?.path;
+  const home = nearest(pathsTo(state, hero, townsOf(state, hero.owner)))?.path;
+  return home !== undefined && weeklySafe(state, hero, home) ? home : undefined;
 }
 
 /** Команда герою: пройти сегодняшнюю часть пути к цели. */

@@ -1,0 +1,5198 @@
+{
+  "firstSeed": 1,
+  "seedCount": 6,
+  "baseline": [
+    {
+      "seed": 1,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "winner": 3,
+      "day": 121,
+      "byTime": true,
+      "initialFingerprint": "c898bfde9ef83a321ff4e62fe010d3f10351f1ab70729a217688273ee66ceedd",
+      "finalFingerprint": "2fefe5739a1cf2345cbe23f2b2c2e569d3e952a29ca5a9f925579e5cccd9231d",
+      "eliminated": [
+        {
+          "day": 21,
+          "type": "playerEliminated",
+          "player": 1,
+          "reason": "nothing"
+        },
+        {
+          "day": 24,
+          "type": "playerEliminated",
+          "player": 0,
+          "reason": "nothing"
+        }
+      ],
+      "captures": [
+        {
+          "day": 21,
+          "type": "townCaptured",
+          "townId": "o2",
+          "owner": 2,
+          "previousOwner": 1,
+          "fought": true
+        },
+        {
+          "day": 24,
+          "type": "townCaptured",
+          "townId": "o1",
+          "owner": 2,
+          "previousOwner": 0,
+          "fought": true
+        },
+        {
+          "day": 24,
+          "type": "townCaptured",
+          "townId": "o1",
+          "owner": 3,
+          "previousOwner": 2,
+          "fought": true
+        },
+        {
+          "day": 42,
+          "type": "townCaptured",
+          "townId": "o3",
+          "owner": 3,
+          "previousOwner": 2,
+          "fought": true
+        }
+      ],
+      "hires": [
+        {
+          "day": 5,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 6,
+          "owner": 2,
+          "heroId": "H2",
+          "cost": 2500
+        },
+        {
+          "day": 15,
+          "owner": 1,
+          "heroId": "B",
+          "cost": 2500
+        },
+        {
+          "day": 18,
+          "owner": 1,
+          "heroId": "B",
+          "cost": 2500
+        },
+        {
+          "day": 20,
+          "owner": 1,
+          "heroId": "B",
+          "cost": 2500
+        },
+        {
+          "day": 21,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 23,
+          "owner": 0,
+          "heroId": "A",
+          "cost": 2500
+        },
+        {
+          "day": 26,
+          "owner": 2,
+          "heroId": "H2",
+          "cost": 2500
+        }
+      ],
+      "battles": [
+        {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 6,
+          "attacker": 1,
+          "defender": 2,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 15,
+          "attacker": 0,
+          "defender": 1,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 17,
+          "attacker": 2,
+          "defender": 1,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 19,
+          "attacker": 3,
+          "defender": 1,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 21,
+          "attacker": 2,
+          "defender": 1,
+          "siege": true,
+          "outcome": "won"
+        },
+        {
+          "day": 21,
+          "attacker": 3,
+          "defender": 2,
+          "siege": true,
+          "outcome": "lost"
+        },
+        {
+          "day": 23,
+          "attacker": 0,
+          "defender": 2,
+          "siege": true,
+          "outcome": "lost"
+        },
+        {
+          "day": 24,
+          "attacker": 2,
+          "defender": 0,
+          "siege": true,
+          "outcome": "won"
+        },
+        {
+          "day": 24,
+          "attacker": 3,
+          "defender": 2,
+          "siege": true,
+          "outcome": "won"
+        },
+        {
+          "day": 42,
+          "attacker": 3,
+          "defender": 2,
+          "siege": true,
+          "outcome": "won"
+        }
+      ],
+      "snapshots": [
+        {
+          "day": 8,
+          "players": [
+            {
+              "id": 0,
+              "eliminated": false,
+              "gold": 8960,
+              "mines": 2,
+              "towns": 1,
+              "heroes": 1,
+              "army": 4840
+            },
+            {
+              "id": 1,
+              "eliminated": false,
+              "gold": 10460,
+              "mines": 3,
+              "towns": 1,
+              "heroes": 1,
+              "army": 3380
+            },
+            {
+              "id": 2,
+              "eliminated": false,
+              "gold": 4960,
+              "mines": 5,
+              "towns": 1,
+              "heroes": 1,
+              "army": 4500
+            },
+            {
+              "id": 3,
+              "eliminated": false,
+              "gold": 3960,
+              "mines": 1,
+              "towns": 1,
+              "heroes": 1,
+              "army": 5260
+            }
+          ]
+        },
+        {
+          "day": 15,
+          "players": [
+            {
+              "id": 0,
+              "eliminated": false,
+              "gold": 15600,
+              "mines": 0,
+              "towns": 1,
+              "heroes": 1,
+              "army": 11200
+            },
+            {
+              "id": 1,
+              "eliminated": false,
+              "gold": 16620,
+              "mines": 8,
+              "towns": 1,
+              "heroes": 1,
+              "army": 7720
+            },
+            {
+              "id": 2,
+              "eliminated": false,
+              "gold": 5600,
+              "mines": 3,
+              "towns": 1,
+              "heroes": 1,
+              "army": 10860
+            },
+            {
+              "id": 3,
+              "eliminated": false,
+              "gold": 2600,
+              "mines": 0,
+              "towns": 1,
+              "heroes": 1,
+              "army": 11620
+            }
+          ]
+        },
+        {
+          "day": 29,
+          "players": [
+            {
+              "id": 0,
+              "eliminated": true,
+              "gold": 17880,
+              "mines": 0,
+              "towns": 0,
+              "heroes": 0,
+              "army": 0
+            },
+            {
+              "id": 1,
+              "eliminated": true,
+              "gold": 18940,
+              "mines": 3,
+              "towns": 0,
+              "heroes": 0,
+              "army": 0
+            },
+            {
+              "id": 2,
+              "eliminated": false,
+              "gold": 3560,
+              "mines": 2,
+              "towns": 2,
+              "heroes": 1,
+              "army": 9860
+            },
+            {
+              "id": 3,
+              "eliminated": false,
+              "gold": 11240,
+              "mines": 7,
+              "towns": 2,
+              "heroes": 1,
+              "army": 14180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 2,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "winner": 2,
+      "day": 42,
+      "byTime": false,
+      "initialFingerprint": "a62254f247aace064a30fce856d6ab5204c8853eed058e2e2d4ab6aa9c346933",
+      "finalFingerprint": "cb6fc537b4a61f59e0343c79fe2f6409830a6b835aecdc894577820fdeb06112",
+      "eliminated": [
+        {
+          "day": 14,
+          "type": "playerEliminated",
+          "player": 3,
+          "reason": "nothing"
+        },
+        {
+          "day": 25,
+          "type": "playerEliminated",
+          "player": 1,
+          "reason": "nothing"
+        },
+        {
+          "day": 42,
+          "type": "playerEliminated",
+          "player": 0,
+          "reason": "nothing"
+        }
+      ],
+      "captures": [
+        {
+          "day": 14,
+          "type": "townCaptured",
+          "townId": "o4",
+          "owner": 2,
+          "previousOwner": 3,
+          "fought": true
+        },
+        {
+          "day": 25,
+          "type": "townCaptured",
+          "townId": "o2",
+          "owner": 2,
+          "previousOwner": 1,
+          "fought": true
+        },
+        {
+          "day": 28,
+          "type": "townCaptured",
+          "townId": "o2",
+          "owner": 0,
+          "previousOwner": 2,
+          "fought": false
+        },
+        {
+          "day": 36,
+          "type": "townCaptured",
+          "townId": "o1",
+          "owner": 2,
+          "previousOwner": 0,
+          "fought": true
+        },
+        {
+          "day": 40,
+          "type": "townCaptured",
+          "townId": "o3",
+          "owner": 0,
+          "previousOwner": 2,
+          "fought": false
+        },
+        {
+          "day": 40,
+          "type": "townCaptured",
+          "townId": "o3",
+          "owner": 2,
+          "previousOwner": 0,
+          "fought": true
+        },
+        {
+          "day": 42,
+          "type": "townCaptured",
+          "townId": "o2",
+          "owner": 2,
+          "previousOwner": 0,
+          "fought": true
+        }
+      ],
+      "hires": [
+        {
+          "day": 5,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 6,
+          "owner": 2,
+          "heroId": "H2",
+          "cost": 2500
+        },
+        {
+          "day": 10,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 12,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 13,
+          "owner": 1,
+          "heroId": "B",
+          "cost": 2500
+        },
+        {
+          "day": 14,
+          "owner": 0,
+          "heroId": "A",
+          "cost": 2500
+        },
+        {
+          "day": 22,
+          "owner": 1,
+          "heroId": "B",
+          "cost": 2500
+        },
+        {
+          "day": 24,
+          "owner": 1,
+          "heroId": "B",
+          "cost": 2500
+        },
+        {
+          "day": 26,
+          "owner": 0,
+          "heroId": "A",
+          "cost": 2500
+        },
+        {
+          "day": 35,
+          "owner": 0,
+          "heroId": "A",
+          "cost": 2500
+        },
+        {
+          "day": 37,
+          "owner": 0,
+          "heroId": "A",
+          "cost": 2500
+        },
+        {
+          "day": 41,
+          "owner": 0,
+          "heroId": "A",
+          "cost": 2500
+        }
+      ],
+      "battles": [
+        {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 6,
+          "attacker": 1,
+          "defender": 2,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 10,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 12,
+          "attacker": 1,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 12,
+          "attacker": 2,
+          "defender": 1,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 14,
+          "attacker": 0,
+          "defender": 3,
+          "siege": true,
+          "outcome": "lost"
+        },
+        {
+          "day": 14,
+          "attacker": 2,
+          "defender": 3,
+          "siege": true,
+          "outcome": "won"
+        },
+        {
+          "day": 21,
+          "attacker": 2,
+          "defender": 1,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 23,
+          "attacker": 2,
+          "defender": 1,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 25,
+          "attacker": 2,
+          "defender": 1,
+          "siege": true,
+          "outcome": "won"
+        },
+        {
+          "day": 26,
+          "attacker": 0,
+          "defender": 2,
+          "siege": true,
+          "outcome": "lost"
+        },
+        {
+          "day": 34,
+          "attacker": 2,
+          "defender": 0,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 36,
+          "attacker": 2,
+          "defender": 0,
+          "siege": true,
+          "outcome": "won"
+        },
+        {
+          "day": 40,
+          "attacker": 2,
+          "defender": 0,
+          "siege": true,
+          "outcome": "won"
+        },
+        {
+          "day": 42,
+          "attacker": 2,
+          "defender": 0,
+          "siege": true,
+          "outcome": "won"
+        }
+      ],
+      "snapshots": [
+        {
+          "day": 8,
+          "players": [
+            {
+              "id": 0,
+              "eliminated": false,
+              "gold": 8960,
+              "mines": 3,
+              "towns": 1,
+              "heroes": 1,
+              "army": 4360
+            },
+            {
+              "id": 1,
+              "eliminated": false,
+              "gold": 10460,
+              "mines": 3,
+              "towns": 1,
+              "heroes": 1,
+              "army": 3200
+            },
+            {
+              "id": 2,
+              "eliminated": false,
+              "gold": 4960,
+              "mines": 5,
+              "towns": 1,
+              "heroes": 1,
+              "army": 3860
+            },
+            {
+              "id": 3,
+              "eliminated": false,
+              "gold": 3960,
+              "mines": 1,
+              "towns": 1,
+              "heroes": 1,
+              "army": 5160
+            }
+          ]
+        },
+        {
+          "day": 15,
+          "players": [
+            {
+              "id": 0,
+              "eliminated": false,
+              "gold": 7600,
+              "mines": 3,
+              "towns": 1,
+              "heroes": 1,
+              "army": 1660
+            },
+            {
+              "id": 1,
+              "eliminated": false,
+              "gold": 13620,
+              "mines": 5,
+              "towns": 1,
+              "heroes": 1,
+              "army": 1120
+            },
+            {
+              "id": 2,
+              "eliminated": false,
+              "gold": 1200,
+              "mines": 1,
+              "towns": 2,
+              "heroes": 1,
+              "army": 9000
+            },
+            {
+              "id": 3,
+              "eliminated": true,
+              "gold": 0,
+              "mines": 3,
+              "towns": 0,
+              "heroes": 0,
+              "army": 0
+            }
+          ]
+        },
+        {
+          "day": 29,
+          "players": [
+            {
+              "id": 0,
+              "eliminated": false,
+              "gold": 15240,
+              "mines": 6,
+              "towns": 2,
+              "heroes": 1,
+              "army": 1260
+            },
+            {
+              "id": 1,
+              "eliminated": true,
+              "gold": 29260,
+              "mines": 4,
+              "towns": 0,
+              "heroes": 0,
+              "army": 0
+            },
+            {
+              "id": 2,
+              "eliminated": false,
+              "gold": 480,
+              "mines": 1,
+              "towns": 2,
+              "heroes": 1,
+              "army": 19460
+            },
+            {
+              "id": 3,
+              "eliminated": true,
+              "gold": 0,
+              "mines": 1,
+              "towns": 0,
+              "heroes": 0,
+              "army": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 3,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "winner": 3,
+      "day": 45,
+      "byTime": false,
+      "initialFingerprint": "24135c32a4355592fbd12c2dd632bd44042fbc71ee9491f9aa9735e2743b1d2f",
+      "finalFingerprint": "0bb615d077fbf23c3ccfb47f94ddb21a47fe43fe33038beb8b08eb126b822d53",
+      "eliminated": [
+        {
+          "day": 17,
+          "type": "playerEliminated",
+          "player": 0,
+          "reason": "nothing"
+        },
+        {
+          "day": 33,
+          "type": "playerEliminated",
+          "player": 2,
+          "reason": "nothing"
+        },
+        {
+          "day": 45,
+          "type": "playerEliminated",
+          "player": 1,
+          "reason": "nothing"
+        }
+      ],
+      "captures": [
+        {
+          "day": 17,
+          "type": "townCaptured",
+          "townId": "o1",
+          "owner": 3,
+          "previousOwner": 0,
+          "fought": true
+        },
+        {
+          "day": 18,
+          "type": "townCaptured",
+          "townId": "o1",
+          "owner": 1,
+          "previousOwner": 3,
+          "fought": true
+        },
+        {
+          "day": 20,
+          "type": "townCaptured",
+          "townId": "o1",
+          "owner": 2,
+          "previousOwner": 1,
+          "fought": true
+        },
+        {
+          "day": 26,
+          "type": "townCaptured",
+          "townId": "o1",
+          "owner": 3,
+          "previousOwner": 2,
+          "fought": true
+        },
+        {
+          "day": 33,
+          "type": "townCaptured",
+          "townId": "o3",
+          "owner": 3,
+          "previousOwner": 2,
+          "fought": true
+        },
+        {
+          "day": 45,
+          "type": "townCaptured",
+          "townId": "o2",
+          "owner": 3,
+          "previousOwner": 1,
+          "fought": true
+        }
+      ],
+      "hires": [
+        {
+          "day": 5,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 6,
+          "owner": 2,
+          "heroId": "H2",
+          "cost": 2500
+        },
+        {
+          "day": 13,
+          "owner": 1,
+          "heroId": "B",
+          "cost": 2500
+        },
+        {
+          "day": 14,
+          "owner": 0,
+          "heroId": "A",
+          "cost": 2500
+        },
+        {
+          "day": 18,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 20,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 21,
+          "owner": 1,
+          "heroId": "B",
+          "cost": 2500
+        },
+        {
+          "day": 21,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 23,
+          "owner": 2,
+          "heroId": "H2",
+          "cost": 2500
+        },
+        {
+          "day": 24,
+          "owner": 2,
+          "heroId": "H2",
+          "cost": 2500
+        },
+        {
+          "day": 26,
+          "owner": 1,
+          "heroId": "B",
+          "cost": 2500
+        },
+        {
+          "day": 27,
+          "owner": 2,
+          "heroId": "H2",
+          "cost": 2500
+        },
+        {
+          "day": 28,
+          "owner": 1,
+          "heroId": "B",
+          "cost": 2500
+        },
+        {
+          "day": 33,
+          "owner": 2,
+          "heroId": "H2",
+          "cost": 2500
+        },
+        {
+          "day": 35,
+          "owner": 1,
+          "heroId": "B",
+          "cost": 2500
+        },
+        {
+          "day": 45,
+          "owner": 1,
+          "heroId": "B",
+          "cost": 2500
+        }
+      ],
+      "battles": [
+        {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 6,
+          "attacker": 1,
+          "defender": 2,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 13,
+          "attacker": 0,
+          "defender": 1,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 13,
+          "attacker": 3,
+          "defender": 0,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 17,
+          "attacker": 3,
+          "defender": 0,
+          "siege": true,
+          "outcome": "won"
+        },
+        {
+          "day": 18,
+          "attacker": 1,
+          "defender": 3,
+          "siege": true,
+          "outcome": "won"
+        },
+        {
+          "day": 19,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 20,
+          "attacker": 2,
+          "defender": 1,
+          "siege": true,
+          "outcome": "won"
+        },
+        {
+          "day": 21,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 23,
+          "attacker": 2,
+          "defender": 3,
+          "siege": true,
+          "outcome": "lost"
+        },
+        {
+          "day": 24,
+          "attacker": 2,
+          "defender": 3,
+          "siege": true,
+          "outcome": "lost"
+        },
+        {
+          "day": 26,
+          "attacker": 1,
+          "defender": 2,
+          "siege": true,
+          "outcome": "lost"
+        },
+        {
+          "day": 26,
+          "attacker": 3,
+          "defender": 2,
+          "siege": true,
+          "outcome": "won"
+        },
+        {
+          "day": 27,
+          "attacker": 3,
+          "defender": 1,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 32,
+          "attacker": 1,
+          "defender": 2,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 33,
+          "attacker": 3,
+          "defender": 2,
+          "siege": true,
+          "outcome": "won"
+        },
+        {
+          "day": 34,
+          "attacker": 3,
+          "defender": 1,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 44,
+          "attacker": 3,
+          "defender": 1,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 45,
+          "attacker": 3,
+          "defender": 1,
+          "siege": true,
+          "outcome": "won"
+        }
+      ],
+      "snapshots": [
+        {
+          "day": 8,
+          "players": [
+            {
+              "id": 0,
+              "eliminated": false,
+              "gold": 8960,
+              "mines": 2,
+              "towns": 1,
+              "heroes": 1,
+              "army": 4120
+            },
+            {
+              "id": 1,
+              "eliminated": false,
+              "gold": 10460,
+              "mines": 3,
+              "towns": 1,
+              "heroes": 1,
+              "army": 2600
+            },
+            {
+              "id": 2,
+              "eliminated": false,
+              "gold": 4960,
+              "mines": 5,
+              "towns": 1,
+              "heroes": 1,
+              "army": 3780
+            },
+            {
+              "id": 3,
+              "eliminated": false,
+              "gold": 3960,
+              "mines": 1,
+              "towns": 1,
+              "heroes": 1,
+              "army": 5040
+            }
+          ]
+        },
+        {
+          "day": 15,
+          "players": [
+            {
+              "id": 0,
+              "eliminated": false,
+              "gold": 13600,
+              "mines": 2,
+              "towns": 1,
+              "heroes": 1,
+              "army": 1580
+            },
+            {
+              "id": 1,
+              "eliminated": false,
+              "gold": 13620,
+              "mines": 6,
+              "towns": 1,
+              "heroes": 1,
+              "army": 1300
+            },
+            {
+              "id": 2,
+              "eliminated": false,
+              "gold": 8600,
+              "mines": 0,
+              "towns": 1,
+              "heroes": 1,
+              "army": 10140
+            },
+            {
+              "id": 3,
+              "eliminated": false,
+              "gold": 3600,
+              "mines": 3,
+              "towns": 1,
+              "heroes": 1,
+              "army": 7040
+            }
+          ]
+        },
+        {
+          "day": 29,
+          "players": [
+            {
+              "id": 0,
+              "eliminated": true,
+              "gold": 11240,
+              "mines": 0,
+              "towns": 0,
+              "heroes": 0,
+              "army": 0
+            },
+            {
+              "id": 1,
+              "eliminated": false,
+              "gold": 27260,
+              "mines": 4,
+              "towns": 1,
+              "heroes": 1,
+              "army": 1460
+            },
+            {
+              "id": 2,
+              "eliminated": false,
+              "gold": 0,
+              "mines": 3,
+              "towns": 1,
+              "heroes": 1,
+              "army": 1760
+            },
+            {
+              "id": 3,
+              "eliminated": false,
+              "gold": 8865,
+              "mines": 5,
+              "towns": 2,
+              "heroes": 1,
+              "army": 3780
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 4,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "winner": 1,
+      "day": 59,
+      "byTime": false,
+      "initialFingerprint": "1039956f483fc09983dc8c7d8248c1bb0f5675fbd32c832018f7964f1c48b097",
+      "finalFingerprint": "22d6f36e56e98c7618b6f98f6a812d867bfd987fa9023c75a9b62ac07d9d482f",
+      "eliminated": [
+        {
+          "day": 16,
+          "type": "playerEliminated",
+          "player": 2,
+          "reason": "nothing"
+        },
+        {
+          "day": 37,
+          "type": "playerEliminated",
+          "player": 3,
+          "reason": "nothing"
+        },
+        {
+          "day": 59,
+          "type": "playerEliminated",
+          "player": 0,
+          "reason": "nothing"
+        }
+      ],
+      "captures": [
+        {
+          "day": 15,
+          "type": "townCaptured",
+          "townId": "o3",
+          "owner": 1,
+          "previousOwner": 2,
+          "fought": false
+        },
+        {
+          "day": 32,
+          "type": "townCaptured",
+          "townId": "o3",
+          "owner": 3,
+          "previousOwner": 1,
+          "fought": false
+        },
+        {
+          "day": 33,
+          "type": "townCaptured",
+          "townId": "o3",
+          "owner": 1,
+          "previousOwner": 3,
+          "fought": true
+        },
+        {
+          "day": 34,
+          "type": "townCaptured",
+          "townId": "o1",
+          "owner": 3,
+          "previousOwner": 0,
+          "fought": false
+        },
+        {
+          "day": 36,
+          "type": "townCaptured",
+          "townId": "o1",
+          "owner": 0,
+          "previousOwner": 3,
+          "fought": true
+        },
+        {
+          "day": 37,
+          "type": "townCaptured",
+          "townId": "o4",
+          "owner": 1,
+          "previousOwner": 3,
+          "fought": true
+        },
+        {
+          "day": 59,
+          "type": "townCaptured",
+          "townId": "o1",
+          "owner": 1,
+          "previousOwner": 0,
+          "fought": true
+        }
+      ],
+      "hires": [
+        {
+          "day": 5,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 8,
+          "owner": 2,
+          "heroId": "H2",
+          "cost": 2500
+        },
+        {
+          "day": 9,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 26,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 30,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 31,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 33,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 36,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 58,
+          "owner": 0,
+          "heroId": "A",
+          "cost": 2500
+        }
+      ],
+      "battles": [
+        {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 8,
+          "attacker": 1,
+          "defender": 2,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 9,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 16,
+          "attacker": 0,
+          "defender": 2,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 26,
+          "attacker": 1,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 30,
+          "attacker": 1,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 31,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 33,
+          "attacker": 1,
+          "defender": 3,
+          "siege": true,
+          "outcome": "won"
+        },
+        {
+          "day": 36,
+          "attacker": 0,
+          "defender": 3,
+          "siege": true,
+          "outcome": "won"
+        },
+        {
+          "day": 37,
+          "attacker": 1,
+          "defender": 3,
+          "siege": true,
+          "outcome": "won"
+        },
+        {
+          "day": 57,
+          "attacker": 1,
+          "defender": 0,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 59,
+          "attacker": 1,
+          "defender": 0,
+          "siege": true,
+          "outcome": "won"
+        }
+      ],
+      "snapshots": [
+        {
+          "day": 8,
+          "players": [
+            {
+              "id": 0,
+              "eliminated": false,
+              "gold": 8960,
+              "mines": 2,
+              "towns": 1,
+              "heroes": 1,
+              "army": 3880
+            },
+            {
+              "id": 1,
+              "eliminated": false,
+              "gold": 10460,
+              "mines": 2,
+              "towns": 1,
+              "heroes": 1,
+              "army": 6340
+            },
+            {
+              "id": 2,
+              "eliminated": false,
+              "gold": 7960,
+              "mines": 3,
+              "towns": 1,
+              "heroes": 1,
+              "army": 6340
+            },
+            {
+              "id": 3,
+              "eliminated": false,
+              "gold": 4960,
+              "mines": 3,
+              "towns": 1,
+              "heroes": 1,
+              "army": 5400
+            }
+          ]
+        },
+        {
+          "day": 15,
+          "players": [
+            {
+              "id": 0,
+              "eliminated": false,
+              "gold": 16600,
+              "mines": 2,
+              "towns": 1,
+              "heroes": 1,
+              "army": 10240
+            },
+            {
+              "id": 1,
+              "eliminated": false,
+              "gold": 20120,
+              "mines": 4,
+              "towns": 1,
+              "heroes": 1,
+              "army": 8200
+            },
+            {
+              "id": 2,
+              "eliminated": false,
+              "gold": 7600,
+              "mines": 4,
+              "towns": 1,
+              "heroes": 1,
+              "army": 7260
+            },
+            {
+              "id": 3,
+              "eliminated": false,
+              "gold": 2600,
+              "mines": 0,
+              "towns": 1,
+              "heroes": 1,
+              "army": 9060
+            }
+          ]
+        },
+        {
+          "day": 29,
+          "players": [
+            {
+              "id": 0,
+              "eliminated": false,
+              "gold": 26880,
+              "mines": 0,
+              "towns": 1,
+              "heroes": 1,
+              "army": 20580
+            },
+            {
+              "id": 1,
+              "eliminated": false,
+              "gold": 39240,
+              "mines": 3,
+              "towns": 2,
+              "heroes": 1,
+              "army": 27300
+            },
+            {
+              "id": 2,
+              "eliminated": true,
+              "gold": 8600,
+              "mines": 0,
+              "towns": 0,
+              "heroes": 0,
+              "army": 0
+            },
+            {
+              "id": 3,
+              "eliminated": false,
+              "gold": 9240,
+              "mines": 8,
+              "towns": 1,
+              "heroes": 1,
+              "army": 10100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 5,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "winner": 1,
+      "day": 53,
+      "byTime": false,
+      "initialFingerprint": "8979507fdad78f54db2e19b1384f236cadc3a4dd50c7ff1c8a1e8aeb8291850e",
+      "finalFingerprint": "9cfbe07f80ab9464f8365b4ef12043619373167bf106c26e0fcc21192e09c77e",
+      "eliminated": [
+        {
+          "day": 26,
+          "type": "playerEliminated",
+          "player": 3,
+          "reason": "nothing"
+        },
+        {
+          "day": 31,
+          "type": "playerEliminated",
+          "player": 2,
+          "reason": "nothing"
+        },
+        {
+          "day": 53,
+          "type": "playerEliminated",
+          "player": 0,
+          "reason": "nothing"
+        }
+      ],
+      "captures": [
+        {
+          "day": 26,
+          "type": "townCaptured",
+          "townId": "o4",
+          "owner": 1,
+          "previousOwner": 3,
+          "fought": true
+        },
+        {
+          "day": 31,
+          "type": "townCaptured",
+          "townId": "o3",
+          "owner": 1,
+          "previousOwner": 2,
+          "fought": true
+        },
+        {
+          "day": 53,
+          "type": "townCaptured",
+          "townId": "o1",
+          "owner": 1,
+          "previousOwner": 0,
+          "fought": true
+        }
+      ],
+      "hires": [
+        {
+          "day": 5,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 6,
+          "owner": 2,
+          "heroId": "H2",
+          "cost": 2500
+        },
+        {
+          "day": 10,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 12,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 13,
+          "owner": 1,
+          "heroId": "B",
+          "cost": 2500
+        },
+        {
+          "day": 15,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 18,
+          "owner": 2,
+          "heroId": "H2",
+          "cost": 2500
+        },
+        {
+          "day": 21,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 25,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 26,
+          "owner": 2,
+          "heroId": "H2",
+          "cost": 2500
+        },
+        {
+          "day": 52,
+          "owner": 0,
+          "heroId": "A",
+          "cost": 2500
+        }
+      ],
+      "battles": [
+        {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 6,
+          "attacker": 1,
+          "defender": 2,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 10,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 12,
+          "attacker": 1,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 12,
+          "attacker": 2,
+          "defender": 1,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 15,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 16,
+          "attacker": 0,
+          "defender": 2,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 21,
+          "attacker": 3,
+          "defender": 2,
+          "siege": true,
+          "outcome": "lost"
+        },
+        {
+          "day": 23,
+          "attacker": 3,
+          "defender": 2,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 25,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 26,
+          "attacker": 1,
+          "defender": 3,
+          "siege": true,
+          "outcome": "won"
+        },
+        {
+          "day": 31,
+          "attacker": 1,
+          "defender": 2,
+          "siege": true,
+          "outcome": "won"
+        },
+        {
+          "day": 51,
+          "attacker": 1,
+          "defender": 0,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 53,
+          "attacker": 1,
+          "defender": 0,
+          "siege": true,
+          "outcome": "won"
+        }
+      ],
+      "snapshots": [
+        {
+          "day": 8,
+          "players": [
+            {
+              "id": 0,
+              "eliminated": false,
+              "gold": 8960,
+              "mines": 3,
+              "towns": 1,
+              "heroes": 1,
+              "army": 4740
+            },
+            {
+              "id": 1,
+              "eliminated": false,
+              "gold": 10460,
+              "mines": 3,
+              "towns": 1,
+              "heroes": 1,
+              "army": 3020
+            },
+            {
+              "id": 2,
+              "eliminated": false,
+              "gold": 4960,
+              "mines": 5,
+              "towns": 1,
+              "heroes": 1,
+              "army": 4320
+            },
+            {
+              "id": 3,
+              "eliminated": false,
+              "gold": 3960,
+              "mines": 1,
+              "towns": 1,
+              "heroes": 1,
+              "army": 5040
+            }
+          ]
+        },
+        {
+          "day": 15,
+          "players": [
+            {
+              "id": 0,
+              "eliminated": false,
+              "gold": 8600,
+              "mines": 0,
+              "towns": 1,
+              "heroes": 1,
+              "army": 8380
+            },
+            {
+              "id": 1,
+              "eliminated": false,
+              "gold": 13620,
+              "mines": 6,
+              "towns": 1,
+              "heroes": 1,
+              "army": 2060
+            },
+            {
+              "id": 2,
+              "eliminated": false,
+              "gold": 5600,
+              "mines": 1,
+              "towns": 1,
+              "heroes": 1,
+              "army": 7220
+            },
+            {
+              "id": 3,
+              "eliminated": false,
+              "gold": 0,
+              "mines": 5,
+              "towns": 1,
+              "heroes": 1,
+              "army": 6180
+            }
+          ]
+        },
+        {
+          "day": 29,
+          "players": [
+            {
+              "id": 0,
+              "eliminated": false,
+              "gold": 5240,
+              "mines": 0,
+              "towns": 1,
+              "heroes": 1,
+              "army": 20500
+            },
+            {
+              "id": 1,
+              "eliminated": false,
+              "gold": 38260,
+              "mines": 4,
+              "towns": 2,
+              "heroes": 1,
+              "army": 17320
+            },
+            {
+              "id": 2,
+              "eliminated": false,
+              "gold": 20,
+              "mines": 3,
+              "towns": 1,
+              "heroes": 1,
+              "army": 7080
+            },
+            {
+              "id": 3,
+              "eliminated": true,
+              "gold": 4240,
+              "mines": 5,
+              "towns": 0,
+              "heroes": 0,
+              "army": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 6,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "winner": 2,
+      "day": 112,
+      "byTime": false,
+      "initialFingerprint": "ece77e9fb581ea92b27ea5f65a2f0357fe3d327c66ef88b4aa35feaafc2e5c17",
+      "finalFingerprint": "dbba3f6d02b83205772c1df2a0f854eebcdc0735d216a89c85acf203052ad34f",
+      "eliminated": [
+        {
+          "day": 14,
+          "type": "playerEliminated",
+          "player": 3,
+          "reason": "nothing"
+        },
+        {
+          "day": 28,
+          "type": "playerEliminated",
+          "player": 1,
+          "reason": "nothing"
+        },
+        {
+          "day": 112,
+          "type": "playerEliminated",
+          "player": 0,
+          "reason": "nothing"
+        }
+      ],
+      "captures": [
+        {
+          "day": 14,
+          "type": "townCaptured",
+          "townId": "o4",
+          "owner": 0,
+          "previousOwner": 3,
+          "fought": true
+        },
+        {
+          "day": 28,
+          "type": "townCaptured",
+          "townId": "o2",
+          "owner": 0,
+          "previousOwner": 1,
+          "fought": true
+        },
+        {
+          "day": 30,
+          "type": "townCaptured",
+          "townId": "o2",
+          "owner": 2,
+          "previousOwner": 0,
+          "fought": false
+        },
+        {
+          "day": 99,
+          "type": "townCaptured",
+          "townId": "o1",
+          "owner": 2,
+          "previousOwner": 0,
+          "fought": true
+        },
+        {
+          "day": 103,
+          "type": "townCaptured",
+          "townId": "o1",
+          "owner": 0,
+          "previousOwner": 2,
+          "fought": true
+        },
+        {
+          "day": 106,
+          "type": "townCaptured",
+          "townId": "o2",
+          "owner": 0,
+          "previousOwner": 2,
+          "fought": false
+        },
+        {
+          "day": 106,
+          "type": "townCaptured",
+          "townId": "o2",
+          "owner": 2,
+          "previousOwner": 0,
+          "fought": true
+        },
+        {
+          "day": 108,
+          "type": "townCaptured",
+          "townId": "o1",
+          "owner": 2,
+          "previousOwner": 0,
+          "fought": true
+        },
+        {
+          "day": 112,
+          "type": "townCaptured",
+          "townId": "o4",
+          "owner": 2,
+          "previousOwner": 0,
+          "fought": true
+        }
+      ],
+      "hires": [
+        {
+          "day": 5,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 6,
+          "owner": 2,
+          "heroId": "H2",
+          "cost": 2500
+        },
+        {
+          "day": 10,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 12,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 14,
+          "owner": 1,
+          "heroId": "B",
+          "cost": 2500
+        },
+        {
+          "day": 18,
+          "owner": 2,
+          "heroId": "H2",
+          "cost": 2500
+        },
+        {
+          "day": 23,
+          "owner": 1,
+          "heroId": "B",
+          "cost": 2500
+        },
+        {
+          "day": 26,
+          "owner": 2,
+          "heroId": "H2",
+          "cost": 2500
+        },
+        {
+          "day": 29,
+          "owner": 2,
+          "heroId": "H2",
+          "cost": 2500
+        },
+        {
+          "day": 98,
+          "owner": 0,
+          "heroId": "A",
+          "cost": 2500
+        },
+        {
+          "day": 102,
+          "owner": 0,
+          "heroId": "A",
+          "cost": 2500
+        },
+        {
+          "day": 103,
+          "owner": 2,
+          "heroId": "H2",
+          "cost": 2500
+        },
+        {
+          "day": 107,
+          "owner": 0,
+          "heroId": "A",
+          "cost": 2500
+        },
+        {
+          "day": 110,
+          "owner": 0,
+          "heroId": "A",
+          "cost": 2500
+        }
+      ],
+      "battles": [
+        {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 6,
+          "attacker": 1,
+          "defender": 2,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 10,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 12,
+          "attacker": 1,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 14,
+          "attacker": 0,
+          "defender": 3,
+          "siege": true,
+          "outcome": "won"
+        },
+        {
+          "day": 14,
+          "attacker": 1,
+          "defender": 0,
+          "siege": true,
+          "outcome": "lost"
+        },
+        {
+          "day": 15,
+          "attacker": 2,
+          "defender": 0,
+          "siege": true,
+          "outcome": "lost"
+        },
+        {
+          "day": 23,
+          "attacker": 0,
+          "defender": 1,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 26,
+          "attacker": 2,
+          "defender": 1,
+          "siege": true,
+          "outcome": "lost"
+        },
+        {
+          "day": 28,
+          "attacker": 0,
+          "defender": 1,
+          "siege": true,
+          "outcome": "won"
+        },
+        {
+          "day": 29,
+          "attacker": 0,
+          "defender": 2,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 96,
+          "attacker": 0,
+          "defender": 2,
+          "siege": true,
+          "outcome": "lost"
+        },
+        {
+          "day": 99,
+          "attacker": 2,
+          "defender": 0,
+          "siege": true,
+          "outcome": "won"
+        },
+        {
+          "day": 103,
+          "attacker": 0,
+          "defender": 2,
+          "siege": true,
+          "outcome": "won"
+        },
+        {
+          "day": 106,
+          "attacker": 2,
+          "defender": 0,
+          "siege": true,
+          "outcome": "won"
+        },
+        {
+          "day": 108,
+          "attacker": 2,
+          "defender": 0,
+          "siege": true,
+          "outcome": "won"
+        },
+        {
+          "day": 112,
+          "attacker": 2,
+          "defender": 0,
+          "siege": true,
+          "outcome": "won"
+        }
+      ],
+      "snapshots": [
+        {
+          "day": 8,
+          "players": [
+            {
+              "id": 0,
+              "eliminated": false,
+              "gold": 8960,
+              "mines": 3,
+              "towns": 1,
+              "heroes": 1,
+              "army": 4600
+            },
+            {
+              "id": 1,
+              "eliminated": false,
+              "gold": 10460,
+              "mines": 3,
+              "towns": 1,
+              "heroes": 1,
+              "army": 4700
+            },
+            {
+              "id": 2,
+              "eliminated": false,
+              "gold": 4960,
+              "mines": 5,
+              "towns": 1,
+              "heroes": 1,
+              "army": 4220
+            },
+            {
+              "id": 3,
+              "eliminated": false,
+              "gold": 3960,
+              "mines": 1,
+              "towns": 1,
+              "heroes": 1,
+              "army": 5160
+            }
+          ]
+        },
+        {
+          "day": 15,
+          "players": [
+            {
+              "id": 0,
+              "eliminated": false,
+              "gold": 7200,
+              "mines": 3,
+              "towns": 2,
+              "heroes": 1,
+              "army": 2060
+            },
+            {
+              "id": 1,
+              "eliminated": false,
+              "gold": 13620,
+              "mines": 6,
+              "towns": 1,
+              "heroes": 1,
+              "army": 1020
+            },
+            {
+              "id": 2,
+              "eliminated": false,
+              "gold": 5600,
+              "mines": 0,
+              "towns": 1,
+              "heroes": 1,
+              "army": 10580
+            },
+            {
+              "id": 3,
+              "eliminated": true,
+              "gold": 0,
+              "mines": 3,
+              "towns": 0,
+              "heroes": 0,
+              "army": 0
+            }
+          ]
+        },
+        {
+          "day": 29,
+          "players": [
+            {
+              "id": 0,
+              "eliminated": false,
+              "gold": 4480,
+              "mines": 0,
+              "towns": 3,
+              "heroes": 1,
+              "army": 27940
+            },
+            {
+              "id": 1,
+              "eliminated": true,
+              "gold": 32260,
+              "mines": 4,
+              "towns": 0,
+              "heroes": 0,
+              "army": 0
+            },
+            {
+              "id": 2,
+              "eliminated": false,
+              "gold": 13240,
+              "mines": 8,
+              "towns": 1,
+              "heroes": 1,
+              "army": 1400
+            },
+            {
+              "id": 3,
+              "eliminated": true,
+              "gold": 0,
+              "mines": 0,
+              "towns": 0,
+              "heroes": 0,
+              "army": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "candidate": [
+    {
+      "seed": 1,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "winner": 0,
+      "day": 38,
+      "byTime": false,
+      "initialFingerprint": "7a2b029780e90c886c88f116334f47618913ef42fa4a56b1c1e43e51bf31811c",
+      "finalFingerprint": "97804be1ec2802f49b4cd0f58d610f933384b8bd15cc9d6d8189eaa9c90d2b35",
+      "eliminated": [
+        {
+          "day": 20,
+          "type": "playerEliminated",
+          "player": 3,
+          "reason": "nothing"
+        },
+        {
+          "day": 21,
+          "type": "playerEliminated",
+          "player": 2,
+          "reason": "nothing"
+        },
+        {
+          "day": 38,
+          "type": "playerEliminated",
+          "player": 1,
+          "reason": "nothing"
+        }
+      ],
+      "captures": [
+        {
+          "day": 20,
+          "type": "townCaptured",
+          "townId": "o4",
+          "owner": 0,
+          "previousOwner": 3,
+          "fought": true
+        },
+        {
+          "day": 21,
+          "type": "townCaptured",
+          "townId": "o3",
+          "owner": 1,
+          "previousOwner": 2,
+          "fought": false
+        },
+        {
+          "day": 22,
+          "type": "townCaptured",
+          "townId": "o3",
+          "owner": 0,
+          "previousOwner": 1,
+          "fought": true
+        },
+        {
+          "day": 34,
+          "type": "townCaptured",
+          "townId": "o3",
+          "owner": 1,
+          "previousOwner": 0,
+          "fought": false
+        },
+        {
+          "day": 35,
+          "type": "townCaptured",
+          "townId": "o3",
+          "owner": 0,
+          "previousOwner": 1,
+          "fought": true
+        },
+        {
+          "day": 38,
+          "type": "townCaptured",
+          "townId": "o2",
+          "owner": 0,
+          "previousOwner": 1,
+          "fought": true
+        }
+      ],
+      "hires": [
+        {
+          "day": 5,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 6,
+          "owner": 1,
+          "heroId": "B",
+          "cost": 2500
+        },
+        {
+          "day": 8,
+          "owner": 0,
+          "heroId": "A",
+          "cost": 2500
+        },
+        {
+          "day": 8,
+          "owner": 2,
+          "heroId": "H2",
+          "cost": 2500
+        },
+        {
+          "day": 11,
+          "owner": 2,
+          "heroId": "H2",
+          "cost": 2500
+        },
+        {
+          "day": 15,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 18,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 19,
+          "owner": 1,
+          "heroId": "B",
+          "cost": 2500
+        },
+        {
+          "day": 19,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 22,
+          "owner": 1,
+          "heroId": "B",
+          "cost": 2500
+        },
+        {
+          "day": 28,
+          "owner": 1,
+          "heroId": "B",
+          "cost": 2500
+        },
+        {
+          "day": 33,
+          "owner": 1,
+          "heroId": "B",
+          "cost": 2500
+        },
+        {
+          "day": 35,
+          "owner": 1,
+          "heroId": "B",
+          "cost": 2500
+        }
+      ],
+      "battles": [
+        {
+          "day": 5,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 6,
+          "attacker": 0,
+          "defender": 1,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 7,
+          "attacker": 1,
+          "defender": 0,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 7,
+          "attacker": 3,
+          "defender": 2,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 9,
+          "attacker": 2,
+          "defender": 3,
+          "siege": true,
+          "outcome": "lost"
+        },
+        {
+          "day": 15,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 18,
+          "attacker": 1,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 18,
+          "attacker": 2,
+          "defender": 1,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 19,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 20,
+          "attacker": 0,
+          "defender": 3,
+          "siege": true,
+          "outcome": "won"
+        },
+        {
+          "day": 21,
+          "attacker": 2,
+          "defender": 1,
+          "siege": true,
+          "outcome": "lost"
+        },
+        {
+          "day": 22,
+          "attacker": 0,
+          "defender": 1,
+          "siege": true,
+          "outcome": "won"
+        },
+        {
+          "day": 28,
+          "attacker": 0,
+          "defender": 1,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 33,
+          "attacker": 0,
+          "defender": 1,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 35,
+          "attacker": 0,
+          "defender": 1,
+          "siege": true,
+          "outcome": "won"
+        },
+        {
+          "day": 38,
+          "attacker": 0,
+          "defender": 1,
+          "siege": true,
+          "outcome": "won"
+        }
+      ],
+      "snapshots": [
+        {
+          "day": 8,
+          "players": [
+            {
+              "id": 0,
+              "eliminated": false,
+              "gold": 9960,
+              "mines": 4,
+              "towns": 1,
+              "heroes": 0,
+              "army": 0
+            },
+            {
+              "id": 1,
+              "eliminated": false,
+              "gold": 4960,
+              "mines": 2,
+              "towns": 1,
+              "heroes": 1,
+              "army": 1620
+            },
+            {
+              "id": 2,
+              "eliminated": false,
+              "gold": 7960,
+              "mines": 4,
+              "towns": 1,
+              "heroes": 0,
+              "army": 1400
+            },
+            {
+              "id": 3,
+              "eliminated": false,
+              "gold": 3960,
+              "mines": 2,
+              "towns": 1,
+              "heroes": 1,
+              "army": 1200
+            }
+          ]
+        },
+        {
+          "day": 15,
+          "players": [
+            {
+              "id": 0,
+              "eliminated": false,
+              "gold": 7600,
+              "mines": 1,
+              "towns": 1,
+              "heroes": 1,
+              "army": 8760
+            },
+            {
+              "id": 1,
+              "eliminated": false,
+              "gold": 12600,
+              "mines": 2,
+              "towns": 1,
+              "heroes": 1,
+              "army": 7980
+            },
+            {
+              "id": 2,
+              "eliminated": false,
+              "gold": 4600,
+              "mines": 4,
+              "towns": 1,
+              "heroes": 1,
+              "army": 6220
+            },
+            {
+              "id": 3,
+              "eliminated": false,
+              "gold": 7600,
+              "mines": 5,
+              "towns": 1,
+              "heroes": 1,
+              "army": 6460
+            }
+          ]
+        },
+        {
+          "day": 29,
+          "players": [
+            {
+              "id": 0,
+              "eliminated": false,
+              "gold": 9005,
+              "mines": 0,
+              "towns": 3,
+              "heroes": 1,
+              "army": 32140
+            },
+            {
+              "id": 1,
+              "eliminated": false,
+              "gold": 23560,
+              "mines": 11,
+              "towns": 1,
+              "heroes": 1,
+              "army": 2000
+            },
+            {
+              "id": 2,
+              "eliminated": true,
+              "gold": 7920,
+              "mines": 1,
+              "towns": 0,
+              "heroes": 0,
+              "army": 0
+            },
+            {
+              "id": 3,
+              "eliminated": true,
+              "gold": 2920,
+              "mines": 0,
+              "towns": 0,
+              "heroes": 0,
+              "army": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 2,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "winner": 3,
+      "day": 46,
+      "byTime": false,
+      "initialFingerprint": "1940fb3ca02ecf1b7eac3f0791abcc2f2ad7a0e467b3ba5924d0387e36bef422",
+      "finalFingerprint": "3321fad9ddc523ca7b51ed5f0b30c4cfb1274dfb505934a7d713a01f2ab109ff",
+      "eliminated": [
+        {
+          "day": 32,
+          "type": "playerEliminated",
+          "player": 2,
+          "reason": "nothing"
+        },
+        {
+          "day": 37,
+          "type": "playerEliminated",
+          "player": 0,
+          "reason": "nothing"
+        },
+        {
+          "day": 46,
+          "type": "playerEliminated",
+          "player": 1,
+          "reason": "nothing"
+        }
+      ],
+      "captures": [
+        {
+          "day": 9,
+          "type": "townCaptured",
+          "townId": "o1",
+          "owner": 3,
+          "previousOwner": 0,
+          "fought": false
+        },
+        {
+          "day": 10,
+          "type": "townCaptured",
+          "townId": "o1",
+          "owner": 0,
+          "previousOwner": 3,
+          "fought": true
+        },
+        {
+          "day": 26,
+          "type": "townCaptured",
+          "townId": "o3",
+          "owner": 3,
+          "previousOwner": 2,
+          "fought": false
+        },
+        {
+          "day": 37,
+          "type": "townCaptured",
+          "townId": "o1",
+          "owner": 3,
+          "previousOwner": 0,
+          "fought": true
+        },
+        {
+          "day": 46,
+          "type": "townCaptured",
+          "townId": "o2",
+          "owner": 3,
+          "previousOwner": 1,
+          "fought": true
+        }
+      ],
+      "hires": [
+        {
+          "day": 5,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 7,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 10,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 14,
+          "owner": 1,
+          "heroId": "B",
+          "cost": 2500
+        },
+        {
+          "day": 20,
+          "owner": 0,
+          "heroId": "A",
+          "cost": 2500
+        },
+        {
+          "day": 24,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 35,
+          "owner": 0,
+          "heroId": "A",
+          "cost": 2500
+        },
+        {
+          "day": 36,
+          "owner": 1,
+          "heroId": "B",
+          "cost": 2500
+        },
+        {
+          "day": 45,
+          "owner": 1,
+          "heroId": "B",
+          "cost": 2500
+        }
+      ],
+      "battles": [
+        {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 7,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 10,
+          "attacker": 0,
+          "defender": 3,
+          "siege": true,
+          "outcome": "won"
+        },
+        {
+          "day": 14,
+          "attacker": 1,
+          "defender": 0,
+          "siege": true,
+          "outcome": "lost"
+        },
+        {
+          "day": 19,
+          "attacker": 3,
+          "defender": 0,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 24,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 32,
+          "attacker": 0,
+          "defender": 2,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 34,
+          "attacker": 1,
+          "defender": 0,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 35,
+          "attacker": 3,
+          "defender": 1,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 37,
+          "attacker": 3,
+          "defender": 0,
+          "siege": true,
+          "outcome": "won"
+        },
+        {
+          "day": 43,
+          "attacker": 3,
+          "defender": 1,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 46,
+          "attacker": 3,
+          "defender": 1,
+          "siege": true,
+          "outcome": "won"
+        }
+      ],
+      "snapshots": [
+        {
+          "day": 8,
+          "players": [
+            {
+              "id": 0,
+              "eliminated": false,
+              "gold": 9960,
+              "mines": 3,
+              "towns": 1,
+              "heroes": 1,
+              "army": 4360
+            },
+            {
+              "id": 1,
+              "eliminated": false,
+              "gold": 7960,
+              "mines": 4,
+              "towns": 1,
+              "heroes": 1,
+              "army": 6340
+            },
+            {
+              "id": 2,
+              "eliminated": false,
+              "gold": 7960,
+              "mines": 2,
+              "towns": 1,
+              "heroes": 1,
+              "army": 4360
+            },
+            {
+              "id": 3,
+              "eliminated": false,
+              "gold": 1960,
+              "mines": 3,
+              "towns": 1,
+              "heroes": 1,
+              "army": 2000
+            }
+          ]
+        },
+        {
+          "day": 15,
+          "players": [
+            {
+              "id": 0,
+              "eliminated": false,
+              "gold": 10600,
+              "mines": 1,
+              "towns": 1,
+              "heroes": 1,
+              "army": 1900
+            },
+            {
+              "id": 1,
+              "eliminated": false,
+              "gold": 7600,
+              "mines": 4,
+              "towns": 1,
+              "heroes": 1,
+              "army": 1480
+            },
+            {
+              "id": 2,
+              "eliminated": false,
+              "gold": 15600,
+              "mines": 2,
+              "towns": 1,
+              "heroes": 1,
+              "army": 10720
+            },
+            {
+              "id": 3,
+              "eliminated": false,
+              "gold": 6600,
+              "mines": 5,
+              "towns": 1,
+              "heroes": 1,
+              "army": 8660
+            }
+          ]
+        },
+        {
+          "day": 29,
+          "players": [
+            {
+              "id": 0,
+              "eliminated": false,
+              "gold": 22560,
+              "mines": 3,
+              "towns": 1,
+              "heroes": 1,
+              "army": 11160
+            },
+            {
+              "id": 1,
+              "eliminated": false,
+              "gold": 6240,
+              "mines": 0,
+              "towns": 1,
+              "heroes": 1,
+              "army": 18840
+            },
+            {
+              "id": 2,
+              "eliminated": false,
+              "gold": 18880,
+              "mines": 2,
+              "towns": 0,
+              "heroes": 1,
+              "army": 12820
+            },
+            {
+              "id": 3,
+              "eliminated": false,
+              "gold": 25240,
+              "mines": 7,
+              "towns": 2,
+              "heroes": 1,
+              "army": 10080
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 3,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "winner": 2,
+      "day": 121,
+      "byTime": true,
+      "initialFingerprint": "4731d982e711cbca48990f77c8a4da993d3e788cd716584d1f5b07d50821226c",
+      "finalFingerprint": "e9d3f8b42c50be6916863b9cf962a96dff7aa7f84f657ac587f2f10b45c3f4a0",
+      "eliminated": [
+        {
+          "day": 27,
+          "type": "playerEliminated",
+          "player": 0,
+          "reason": "nothing"
+        },
+        {
+          "day": 52,
+          "type": "playerEliminated",
+          "player": 1,
+          "reason": "nothing"
+        }
+      ],
+      "captures": [
+        {
+          "day": 27,
+          "type": "townCaptured",
+          "townId": "o1",
+          "owner": 3,
+          "previousOwner": 0,
+          "fought": true
+        },
+        {
+          "day": 48,
+          "type": "townCaptured",
+          "townId": "o4",
+          "owner": 1,
+          "previousOwner": 3,
+          "fought": false
+        },
+        {
+          "day": 48,
+          "type": "townCaptured",
+          "townId": "o4",
+          "owner": 3,
+          "previousOwner": 1,
+          "fought": true
+        },
+        {
+          "day": 52,
+          "type": "townCaptured",
+          "townId": "o2",
+          "owner": 3,
+          "previousOwner": 1,
+          "fought": true
+        },
+        {
+          "day": 55,
+          "type": "townCaptured",
+          "townId": "o2",
+          "owner": 2,
+          "previousOwner": 3,
+          "fought": false
+        },
+        {
+          "day": 60,
+          "type": "townCaptured",
+          "townId": "o3",
+          "owner": 3,
+          "previousOwner": 2,
+          "fought": false
+        },
+        {
+          "day": 95,
+          "type": "townCaptured",
+          "townId": "o2",
+          "owner": 3,
+          "previousOwner": 2,
+          "fought": false
+        },
+        {
+          "day": 99,
+          "type": "townCaptured",
+          "townId": "o1",
+          "owner": 2,
+          "previousOwner": 3,
+          "fought": false
+        },
+        {
+          "day": 103,
+          "type": "townCaptured",
+          "townId": "o2",
+          "owner": 2,
+          "previousOwner": 3,
+          "fought": false
+        },
+        {
+          "day": 106,
+          "type": "townCaptured",
+          "townId": "o3",
+          "owner": 2,
+          "previousOwner": 3,
+          "fought": false
+        }
+      ],
+      "hires": [
+        {
+          "day": 5,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 6,
+          "owner": 2,
+          "heroId": "H2",
+          "cost": 2500
+        },
+        {
+          "day": 10,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 11,
+          "owner": 2,
+          "heroId": "H2",
+          "cost": 2500
+        },
+        {
+          "day": 12,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 18,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 20,
+          "owner": 1,
+          "heroId": "B",
+          "cost": 2500
+        },
+        {
+          "day": 22,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 23,
+          "owner": 0,
+          "heroId": "A",
+          "cost": 2500
+        },
+        {
+          "day": 27,
+          "owner": 1,
+          "heroId": "B",
+          "cost": 2500
+        },
+        {
+          "day": 28,
+          "owner": 2,
+          "heroId": "H2",
+          "cost": 2500
+        },
+        {
+          "day": 29,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 49,
+          "owner": 1,
+          "heroId": "B",
+          "cost": 2500
+        },
+        {
+          "day": 55,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 99,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 103,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 106,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 107,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 108,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 109,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 110,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 111,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 112,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 113,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 115,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 116,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 117,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 118,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 119,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 120,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        }
+      ],
+      "battles": [
+        {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 6,
+          "attacker": 1,
+          "defender": 2,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 9,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 11,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 11,
+          "attacker": 1,
+          "defender": 2,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 17,
+          "attacker": 1,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 20,
+          "attacker": 0,
+          "defender": 1,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 22,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 22,
+          "attacker": 2,
+          "defender": 0,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 26,
+          "attacker": 2,
+          "defender": 1,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 27,
+          "attacker": 3,
+          "defender": 0,
+          "siege": true,
+          "outcome": "won"
+        },
+        {
+          "day": 28,
+          "attacker": 2,
+          "defender": 1,
+          "siege": true,
+          "outcome": "lost"
+        },
+        {
+          "day": 29,
+          "attacker": 1,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 48,
+          "attacker": 3,
+          "defender": 1,
+          "siege": true,
+          "outcome": "won"
+        },
+        {
+          "day": 52,
+          "attacker": 3,
+          "defender": 1,
+          "siege": true,
+          "outcome": "won"
+        },
+        {
+          "day": 55,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 99,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 103,
+          "attacker": 3,
+          "defender": 2,
+          "siege": true,
+          "outcome": "lost"
+        },
+        {
+          "day": 106,
+          "attacker": 3,
+          "defender": 2,
+          "siege": true,
+          "outcome": "lost"
+        },
+        {
+          "day": 107,
+          "attacker": 3,
+          "defender": 2,
+          "siege": true,
+          "outcome": "lost"
+        },
+        {
+          "day": 108,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 109,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 110,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 111,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 112,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 113,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 115,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 116,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 117,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 118,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 119,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 120,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        }
+      ],
+      "snapshots": [
+        {
+          "day": 8,
+          "players": [
+            {
+              "id": 0,
+              "eliminated": false,
+              "gold": 9960,
+              "mines": 2,
+              "towns": 1,
+              "heroes": 1,
+              "army": 4120
+            },
+            {
+              "id": 1,
+              "eliminated": false,
+              "gold": 7960,
+              "mines": 4,
+              "towns": 1,
+              "heroes": 1,
+              "army": 2600
+            },
+            {
+              "id": 2,
+              "eliminated": false,
+              "gold": 4960,
+              "mines": 2,
+              "towns": 1,
+              "heroes": 1,
+              "army": 3780
+            },
+            {
+              "id": 3,
+              "eliminated": false,
+              "gold": 4960,
+              "mines": 3,
+              "towns": 1,
+              "heroes": 1,
+              "army": 5040
+            }
+          ]
+        },
+        {
+          "day": 15,
+          "players": [
+            {
+              "id": 0,
+              "eliminated": false,
+              "gold": 17600,
+              "mines": 2,
+              "towns": 1,
+              "heroes": 1,
+              "army": 8900
+            },
+            {
+              "id": 1,
+              "eliminated": false,
+              "gold": 10600,
+              "mines": 3,
+              "towns": 1,
+              "heroes": 1,
+              "army": 5600
+            },
+            {
+              "id": 2,
+              "eliminated": false,
+              "gold": 9600,
+              "mines": 3,
+              "towns": 1,
+              "heroes": 1,
+              "army": 4240
+            },
+            {
+              "id": 3,
+              "eliminated": false,
+              "gold": 1600,
+              "mines": 3,
+              "towns": 1,
+              "heroes": 1,
+              "army": 5040
+            }
+          ]
+        },
+        {
+          "day": 29,
+          "players": [
+            {
+              "id": 0,
+              "eliminated": true,
+              "gold": 25880,
+              "mines": 1,
+              "towns": 0,
+              "heroes": 0,
+              "army": 0
+            },
+            {
+              "id": 1,
+              "eliminated": false,
+              "gold": 28240,
+              "mines": 4,
+              "towns": 1,
+              "heroes": 1,
+              "army": 840
+            },
+            {
+              "id": 2,
+              "eliminated": false,
+              "gold": 3560,
+              "mines": 1,
+              "towns": 1,
+              "heroes": 1,
+              "army": 1660
+            },
+            {
+              "id": 3,
+              "eliminated": false,
+              "gold": 2240,
+              "mines": 5,
+              "towns": 2,
+              "heroes": 1,
+              "army": 2760
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 4,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "winner": 2,
+      "day": 33,
+      "byTime": false,
+      "initialFingerprint": "4ca2152023176c73d845b88117812c230debb23c40fa7c89bdfcfb10869bc7ac",
+      "finalFingerprint": "ca3897f74caf73d20cd03732d8c852eaa6e3f2530833f07ac5e6b434e7ef7e89",
+      "eliminated": [
+        {
+          "day": 10,
+          "type": "playerEliminated",
+          "player": 3,
+          "reason": "nothing"
+        },
+        {
+          "day": 12,
+          "type": "playerEliminated",
+          "player": 0,
+          "reason": "nothing"
+        },
+        {
+          "day": 33,
+          "type": "playerEliminated",
+          "player": 1,
+          "reason": "nothing"
+        }
+      ],
+      "captures": [
+        {
+          "day": 10,
+          "type": "townCaptured",
+          "townId": "o4",
+          "owner": 2,
+          "previousOwner": 3,
+          "fought": true
+        },
+        {
+          "day": 12,
+          "type": "townCaptured",
+          "townId": "o1",
+          "owner": 1,
+          "previousOwner": 0,
+          "fought": true
+        },
+        {
+          "day": 29,
+          "type": "townCaptured",
+          "townId": "o1",
+          "owner": 2,
+          "previousOwner": 1,
+          "fought": true
+        },
+        {
+          "day": 33,
+          "type": "townCaptured",
+          "townId": "o2",
+          "owner": 2,
+          "previousOwner": 1,
+          "fought": true
+        }
+      ],
+      "hires": [
+        {
+          "day": 5,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 9,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 12,
+          "owner": 0,
+          "heroId": "A",
+          "cost": 2500
+        },
+        {
+          "day": 13,
+          "owner": 2,
+          "heroId": "H2",
+          "cost": 2500
+        },
+        {
+          "day": 15,
+          "owner": 2,
+          "heroId": "H2",
+          "cost": 2500
+        },
+        {
+          "day": 17,
+          "owner": 1,
+          "heroId": "B",
+          "cost": 2500
+        },
+        {
+          "day": 19,
+          "owner": 2,
+          "heroId": "H2",
+          "cost": 2500
+        },
+        {
+          "day": 30,
+          "owner": 1,
+          "heroId": "B",
+          "cost": 2500
+        },
+        {
+          "day": 32,
+          "owner": 1,
+          "heroId": "B",
+          "cost": 2500
+        }
+      ],
+      "battles": [
+        {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 9,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 10,
+          "attacker": 2,
+          "defender": 3,
+          "siege": true,
+          "outcome": "won"
+        },
+        {
+          "day": 11,
+          "attacker": 1,
+          "defender": 0,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 12,
+          "attacker": 1,
+          "defender": 0,
+          "siege": true,
+          "outcome": "won"
+        },
+        {
+          "day": 13,
+          "attacker": 2,
+          "defender": 1,
+          "siege": true,
+          "outcome": "lost"
+        },
+        {
+          "day": 15,
+          "attacker": 1,
+          "defender": 2,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 16,
+          "attacker": 2,
+          "defender": 1,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 18,
+          "attacker": 2,
+          "defender": 1,
+          "siege": true,
+          "outcome": "lost"
+        },
+        {
+          "day": 29,
+          "attacker": 2,
+          "defender": 1,
+          "siege": true,
+          "outcome": "won"
+        },
+        {
+          "day": 31,
+          "attacker": 2,
+          "defender": 1,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 33,
+          "attacker": 2,
+          "defender": 1,
+          "siege": true,
+          "outcome": "won"
+        }
+      ],
+      "snapshots": [
+        {
+          "day": 8,
+          "players": [
+            {
+              "id": 0,
+              "eliminated": false,
+              "gold": 9960,
+              "mines": 2,
+              "towns": 1,
+              "heroes": 1,
+              "army": 3880
+            },
+            {
+              "id": 1,
+              "eliminated": false,
+              "gold": 10460,
+              "mines": 2,
+              "towns": 1,
+              "heroes": 1,
+              "army": 6340
+            },
+            {
+              "id": 2,
+              "eliminated": false,
+              "gold": 7960,
+              "mines": 3,
+              "towns": 1,
+              "heroes": 1,
+              "army": 6340
+            },
+            {
+              "id": 3,
+              "eliminated": false,
+              "gold": 4960,
+              "mines": 3,
+              "towns": 1,
+              "heroes": 1,
+              "army": 5400
+            }
+          ]
+        },
+        {
+          "day": 15,
+          "players": [
+            {
+              "id": 0,
+              "eliminated": true,
+              "gold": 8600,
+              "mines": 2,
+              "towns": 0,
+              "heroes": 0,
+              "army": 0
+            },
+            {
+              "id": 1,
+              "eliminated": false,
+              "gold": 25120,
+              "mines": 3,
+              "towns": 2,
+              "heroes": 1,
+              "army": 1360
+            },
+            {
+              "id": 2,
+              "eliminated": false,
+              "gold": 6200,
+              "mines": 5,
+              "towns": 2,
+              "heroes": 1,
+              "army": 7460
+            },
+            {
+              "id": 3,
+              "eliminated": true,
+              "gold": 4000,
+              "mines": 1,
+              "towns": 0,
+              "heroes": 0,
+              "army": 0
+            }
+          ]
+        },
+        {
+          "day": 29,
+          "players": [
+            {
+              "id": 0,
+              "eliminated": true,
+              "gold": 8600,
+              "mines": 1,
+              "towns": 0,
+              "heroes": 0,
+              "army": 0
+            },
+            {
+              "id": 1,
+              "eliminated": false,
+              "gold": 52720,
+              "mines": 4,
+              "towns": 2,
+              "heroes": 1,
+              "army": 16340
+            },
+            {
+              "id": 2,
+              "eliminated": false,
+              "gold": 21480,
+              "mines": 5,
+              "towns": 2,
+              "heroes": 1,
+              "army": 33540
+            },
+            {
+              "id": 3,
+              "eliminated": true,
+              "gold": 4000,
+              "mines": 1,
+              "towns": 0,
+              "heroes": 0,
+              "army": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 5,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "winner": 3,
+      "day": 54,
+      "byTime": false,
+      "initialFingerprint": "5b3ff67ead05fa49c6d20a018584ba0401f4885fccafe76491973d66a3a4a2dd",
+      "finalFingerprint": "e0f3f0969ae2a2ceca14d9c5e72971d92f86633651c0eec914b8bbe2b8e86ee4",
+      "eliminated": [
+        {
+          "day": 14,
+          "type": "playerEliminated",
+          "player": 2,
+          "reason": "nothing"
+        },
+        {
+          "day": 44,
+          "type": "playerEliminated",
+          "player": 0,
+          "reason": "nothing"
+        },
+        {
+          "day": 54,
+          "type": "playerEliminated",
+          "player": 1,
+          "reason": "nothing"
+        }
+      ],
+      "captures": [
+        {
+          "day": 9,
+          "type": "townCaptured",
+          "townId": "o1",
+          "owner": 3,
+          "previousOwner": 0,
+          "fought": false
+        },
+        {
+          "day": 10,
+          "type": "townCaptured",
+          "townId": "o1",
+          "owner": 0,
+          "previousOwner": 3,
+          "fought": true
+        },
+        {
+          "day": 14,
+          "type": "townCaptured",
+          "townId": "o3",
+          "owner": 3,
+          "previousOwner": 2,
+          "fought": true
+        },
+        {
+          "day": 44,
+          "type": "townCaptured",
+          "townId": "o1",
+          "owner": 3,
+          "previousOwner": 0,
+          "fought": true
+        },
+        {
+          "day": 54,
+          "type": "townCaptured",
+          "townId": "o2",
+          "owner": 3,
+          "previousOwner": 1,
+          "fought": true
+        }
+      ],
+      "hires": [
+        {
+          "day": 5,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 7,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 10,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 11,
+          "owner": 2,
+          "heroId": "H2",
+          "cost": 2500
+        },
+        {
+          "day": 12,
+          "owner": 2,
+          "heroId": "H2",
+          "cost": 2500
+        },
+        {
+          "day": 14,
+          "owner": 1,
+          "heroId": "B",
+          "cost": 2500
+        },
+        {
+          "day": 16,
+          "owner": 1,
+          "heroId": "B",
+          "cost": 2500
+        },
+        {
+          "day": 42,
+          "owner": 0,
+          "heroId": "A",
+          "cost": 2500
+        },
+        {
+          "day": 53,
+          "owner": 1,
+          "heroId": "B",
+          "cost": 2500
+        }
+      ],
+      "battles": [
+        {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 7,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 10,
+          "attacker": 0,
+          "defender": 3,
+          "siege": true,
+          "outcome": "won"
+        },
+        {
+          "day": 11,
+          "attacker": 2,
+          "defender": 3,
+          "siege": true,
+          "outcome": "lost"
+        },
+        {
+          "day": 12,
+          "attacker": 1,
+          "defender": 2,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 14,
+          "attacker": 1,
+          "defender": 2,
+          "siege": true,
+          "outcome": "lost"
+        },
+        {
+          "day": 14,
+          "attacker": 3,
+          "defender": 2,
+          "siege": true,
+          "outcome": "won"
+        },
+        {
+          "day": 15,
+          "attacker": 1,
+          "defender": 3,
+          "siege": true,
+          "outcome": "lost"
+        },
+        {
+          "day": 41,
+          "attacker": 3,
+          "defender": 0,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 44,
+          "attacker": 3,
+          "defender": 0,
+          "siege": true,
+          "outcome": "won"
+        },
+        {
+          "day": 52,
+          "attacker": 3,
+          "defender": 1,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 54,
+          "attacker": 3,
+          "defender": 1,
+          "siege": true,
+          "outcome": "won"
+        }
+      ],
+      "snapshots": [
+        {
+          "day": 8,
+          "players": [
+            {
+              "id": 0,
+              "eliminated": false,
+              "gold": 9960,
+              "mines": 3,
+              "towns": 1,
+              "heroes": 1,
+              "army": 4740
+            },
+            {
+              "id": 1,
+              "eliminated": false,
+              "gold": 7960,
+              "mines": 4,
+              "towns": 1,
+              "heroes": 1,
+              "army": 6340
+            },
+            {
+              "id": 2,
+              "eliminated": false,
+              "gold": 7960,
+              "mines": 2,
+              "towns": 1,
+              "heroes": 1,
+              "army": 4460
+            },
+            {
+              "id": 3,
+              "eliminated": false,
+              "gold": 1960,
+              "mines": 3,
+              "towns": 1,
+              "heroes": 1,
+              "army": 3260
+            }
+          ]
+        },
+        {
+          "day": 15,
+          "players": [
+            {
+              "id": 0,
+              "eliminated": false,
+              "gold": 10600,
+              "mines": 1,
+              "towns": 1,
+              "heroes": 1,
+              "army": 6540
+            },
+            {
+              "id": 1,
+              "eliminated": false,
+              "gold": 7600,
+              "mines": 4,
+              "towns": 1,
+              "heroes": 1,
+              "army": 8420
+            },
+            {
+              "id": 2,
+              "eliminated": true,
+              "gold": 9600,
+              "mines": 2,
+              "towns": 0,
+              "heroes": 0,
+              "army": 0
+            },
+            {
+              "id": 3,
+              "eliminated": false,
+              "gold": 1600,
+              "mines": 5,
+              "towns": 2,
+              "heroes": 1,
+              "army": 3640
+            }
+          ]
+        },
+        {
+          "day": 29,
+          "players": [
+            {
+              "id": 0,
+              "eliminated": false,
+              "gold": 11880,
+              "mines": 0,
+              "towns": 1,
+              "heroes": 1,
+              "army": 19260
+            },
+            {
+              "id": 1,
+              "eliminated": false,
+              "gold": 12240,
+              "mines": 2,
+              "towns": 1,
+              "heroes": 1,
+              "army": 18860
+            },
+            {
+              "id": 2,
+              "eliminated": true,
+              "gold": 9600,
+              "mines": 0,
+              "towns": 0,
+              "heroes": 0,
+              "army": 0
+            },
+            {
+              "id": 3,
+              "eliminated": false,
+              "gold": 25880,
+              "mines": 10,
+              "towns": 2,
+              "heroes": 1,
+              "army": 36180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 6,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "winner": 1,
+      "day": 61,
+      "byTime": false,
+      "initialFingerprint": "88af27985e48c66348e3bd5997c9716a5e04449bf3748d3749a711b9f847e03e",
+      "finalFingerprint": "506182884d4446acadcfc151c10020a4c0948ad2b2d53087b5dbb6a4a3d2b748",
+      "eliminated": [
+        {
+          "day": 33,
+          "type": "playerEliminated",
+          "player": 2,
+          "reason": "nothing"
+        },
+        {
+          "day": 50,
+          "type": "playerEliminated",
+          "player": 0,
+          "reason": "nothing"
+        },
+        {
+          "day": 61,
+          "type": "playerEliminated",
+          "player": 3,
+          "reason": "nothing"
+        }
+      ],
+      "captures": [
+        {
+          "day": 33,
+          "type": "townCaptured",
+          "townId": "o3",
+          "owner": 1,
+          "previousOwner": 2,
+          "fought": true
+        },
+        {
+          "day": 50,
+          "type": "townCaptured",
+          "townId": "o1",
+          "owner": 1,
+          "previousOwner": 0,
+          "fought": true
+        },
+        {
+          "day": 55,
+          "type": "townCaptured",
+          "townId": "o1",
+          "owner": 3,
+          "previousOwner": 1,
+          "fought": false
+        },
+        {
+          "day": 56,
+          "type": "townCaptured",
+          "townId": "o1",
+          "owner": 1,
+          "previousOwner": 3,
+          "fought": true
+        },
+        {
+          "day": 61,
+          "type": "townCaptured",
+          "townId": "o4",
+          "owner": 1,
+          "previousOwner": 3,
+          "fought": true
+        }
+      ],
+      "hires": [
+        {
+          "day": 5,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 8,
+          "owner": 2,
+          "heroId": "H2",
+          "cost": 2500
+        },
+        {
+          "day": 9,
+          "owner": 1,
+          "heroId": "B",
+          "cost": 2500
+        },
+        {
+          "day": 9,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 13,
+          "owner": 2,
+          "heroId": "H2",
+          "cost": 2500
+        },
+        {
+          "day": 13,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 14,
+          "owner": 1,
+          "heroId": "B",
+          "cost": 2500
+        },
+        {
+          "day": 16,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 18,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 19,
+          "owner": 2,
+          "heroId": "H2",
+          "cost": 2500
+        },
+        {
+          "day": 21,
+          "owner": 2,
+          "heroId": "H2",
+          "cost": 2500
+        },
+        {
+          "day": 21,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 22,
+          "owner": 0,
+          "heroId": "A",
+          "cost": 2500
+        },
+        {
+          "day": 23,
+          "owner": 0,
+          "heroId": "A",
+          "cost": 2500
+        },
+        {
+          "day": 24,
+          "owner": 2,
+          "heroId": "H2",
+          "cost": 2500
+        },
+        {
+          "day": 26,
+          "owner": 2,
+          "heroId": "H2",
+          "cost": 2500
+        },
+        {
+          "day": 27,
+          "owner": 2,
+          "heroId": "H2",
+          "cost": 2500
+        },
+        {
+          "day": 27,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 28,
+          "owner": 2,
+          "heroId": "H2",
+          "cost": 2500
+        },
+        {
+          "day": 29,
+          "owner": 0,
+          "heroId": "A",
+          "cost": 2500
+        },
+        {
+          "day": 30,
+          "owner": 1,
+          "heroId": "B",
+          "cost": 2500
+        },
+        {
+          "day": 30,
+          "owner": 2,
+          "heroId": "H2",
+          "cost": 2500
+        },
+        {
+          "day": 32,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 37,
+          "owner": 0,
+          "heroId": "A",
+          "cost": 2500
+        },
+        {
+          "day": 44,
+          "owner": 0,
+          "heroId": "A",
+          "cost": 2500
+        },
+        {
+          "day": 46,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 47,
+          "owner": 0,
+          "heroId": "A",
+          "cost": 2500
+        },
+        {
+          "day": 50,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 56,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 57,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        },
+        {
+          "day": 59,
+          "owner": 3,
+          "heroId": "H3",
+          "cost": 2500
+        }
+      ],
+      "battles": [
+        {
+          "day": 5,
+          "attacker": 0,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 8,
+          "attacker": 1,
+          "defender": 2,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 8,
+          "attacker": 2,
+          "defender": 1,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 9,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 12,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 13,
+          "attacker": 0,
+          "defender": 2,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 14,
+          "attacker": 1,
+          "defender": 2,
+          "siege": true,
+          "outcome": "lost"
+        },
+        {
+          "day": 14,
+          "attacker": 3,
+          "defender": 2,
+          "siege": true,
+          "outcome": "lost"
+        },
+        {
+          "day": 17,
+          "attacker": 2,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 19,
+          "attacker": 0,
+          "defender": 2,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 20,
+          "attacker": 1,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 21,
+          "attacker": 1,
+          "defender": 2,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 22,
+          "attacker": 0,
+          "defender": 3,
+          "siege": true,
+          "outcome": "lost"
+        },
+        {
+          "day": 23,
+          "attacker": 0,
+          "defender": 3,
+          "siege": true,
+          "outcome": "lost"
+        },
+        {
+          "day": 24,
+          "attacker": 2,
+          "defender": 3,
+          "siege": true,
+          "outcome": "lost"
+        },
+        {
+          "day": 25,
+          "attacker": 3,
+          "defender": 0,
+          "siege": true,
+          "outcome": "lost"
+        },
+        {
+          "day": 26,
+          "attacker": 1,
+          "defender": 2,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 27,
+          "attacker": 1,
+          "defender": 2,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 28,
+          "attacker": 1,
+          "defender": 2,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 28,
+          "attacker": 3,
+          "defender": 0,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 29,
+          "attacker": 1,
+          "defender": 2,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 30,
+          "attacker": 0,
+          "defender": 1,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 31,
+          "attacker": 1,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 33,
+          "attacker": 1,
+          "defender": 2,
+          "siege": true,
+          "outcome": "won"
+        },
+        {
+          "day": 36,
+          "attacker": 1,
+          "defender": 0,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 43,
+          "attacker": 3,
+          "defender": 0,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 44,
+          "attacker": 1,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 46,
+          "attacker": 1,
+          "defender": 0,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 49,
+          "attacker": 1,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 50,
+          "attacker": 1,
+          "defender": 0,
+          "siege": true,
+          "outcome": "won"
+        },
+        {
+          "day": 56,
+          "attacker": 1,
+          "defender": 3,
+          "siege": true,
+          "outcome": "won"
+        },
+        {
+          "day": 57,
+          "attacker": 1,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 58,
+          "attacker": 1,
+          "defender": 3,
+          "siege": false,
+          "outcome": "won"
+        },
+        {
+          "day": 61,
+          "attacker": 1,
+          "defender": 3,
+          "siege": true,
+          "outcome": "won"
+        }
+      ],
+      "snapshots": [
+        {
+          "day": 8,
+          "players": [
+            {
+              "id": 0,
+              "eliminated": false,
+              "gold": 9960,
+              "mines": 3,
+              "towns": 1,
+              "heroes": 1,
+              "army": 4600
+            },
+            {
+              "id": 1,
+              "eliminated": false,
+              "gold": 7960,
+              "mines": 3,
+              "towns": 1,
+              "heroes": 1,
+              "army": 6340
+            },
+            {
+              "id": 2,
+              "eliminated": false,
+              "gold": 9960,
+              "mines": 3,
+              "towns": 1,
+              "heroes": 1,
+              "army": 6340
+            },
+            {
+              "id": 3,
+              "eliminated": false,
+              "gold": 1960,
+              "mines": 3,
+              "towns": 1,
+              "heroes": 1,
+              "army": 5160
+            }
+          ]
+        },
+        {
+          "day": 15,
+          "players": [
+            {
+              "id": 0,
+              "eliminated": false,
+              "gold": 17600,
+              "mines": 3,
+              "towns": 1,
+              "heroes": 1,
+              "army": 7100
+            },
+            {
+              "id": 1,
+              "eliminated": false,
+              "gold": 4600,
+              "mines": 3,
+              "towns": 1,
+              "heroes": 1,
+              "army": 1200
+            },
+            {
+              "id": 2,
+              "eliminated": false,
+              "gold": 6600,
+              "mines": 3,
+              "towns": 1,
+              "heroes": 1,
+              "army": 780
+            },
+            {
+              "id": 3,
+              "eliminated": false,
+              "gold": 0,
+              "mines": 3,
+              "towns": 1,
+              "heroes": 0,
+              "army": 2000
+            }
+          ]
+        },
+        {
+          "day": 29,
+          "players": [
+            {
+              "id": 0,
+              "eliminated": false,
+              "gold": 19560,
+              "mines": 3,
+              "towns": 1,
+              "heroes": 0,
+              "army": 0
+            },
+            {
+              "id": 1,
+              "eliminated": false,
+              "gold": 15240,
+              "mines": 3,
+              "towns": 1,
+              "heroes": 1,
+              "army": 14560
+            },
+            {
+              "id": 2,
+              "eliminated": false,
+              "gold": 365,
+              "mines": 4,
+              "towns": 1,
+              "heroes": 1,
+              "army": 1400
+            },
+            {
+              "id": 3,
+              "eliminated": false,
+              "gold": 0,
+              "mines": 2,
+              "towns": 1,
+              "heroes": 1,
+              "army": 5900
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "baselineHashes": [
+    {
+      "seed": 1,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fingerprint": "c898bfde9ef83a321ff4e62fe010d3f10351f1ab70729a217688273ee66ceedd"
+    },
+    {
+      "seed": 2,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fingerprint": "a62254f247aace064a30fce856d6ab5204c8853eed058e2e2d4ab6aa9c346933"
+    },
+    {
+      "seed": 3,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fingerprint": "24135c32a4355592fbd12c2dd632bd44042fbc71ee9491f9aa9735e2743b1d2f"
+    },
+    {
+      "seed": 4,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fingerprint": "1039956f483fc09983dc8c7d8248c1bb0f5675fbd32c832018f7964f1c48b097"
+    },
+    {
+      "seed": 5,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fingerprint": "8979507fdad78f54db2e19b1384f236cadc3a4dd50c7ff1c8a1e8aeb8291850e"
+    },
+    {
+      "seed": 6,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fingerprint": "ece77e9fb581ea92b27ea5f65a2f0357fe3d327c66ef88b4aa35feaafc2e5c17"
+    }
+  ],
+  "candidateHashes": [
+    {
+      "seed": 1,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fingerprint": "7a2b029780e90c886c88f116334f47618913ef42fa4a56b1c1e43e51bf31811c"
+    },
+    {
+      "seed": 2,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fingerprint": "1940fb3ca02ecf1b7eac3f0791abcc2f2ad7a0e467b3ba5924d0387e36bef422"
+    },
+    {
+      "seed": 3,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fingerprint": "4731d982e711cbca48990f77c8a4da993d3e788cd716584d1f5b07d50821226c"
+    },
+    {
+      "seed": 4,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fingerprint": "4ca2152023176c73d845b88117812c230debb23c40fa7c89bdfcfb10869bc7ac"
+    },
+    {
+      "seed": 5,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fingerprint": "5b3ff67ead05fa49c6d20a018584ba0401f4885fccafe76491973d66a3a4a2dd"
+    },
+    {
+      "seed": 6,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fingerprint": "88af27985e48c66348e3bd5997c9716a5e04449bf3748d3749a711b9f847e03e"
+    }
+  ],
+  "candidateNormalized": [
+    {
+      "seed": 1,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fingerprint": "c898bfde9ef83a321ff4e62fe010d3f10351f1ab70729a217688273ee66ceedd"
+    },
+    {
+      "seed": 2,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fingerprint": "a62254f247aace064a30fce856d6ab5204c8853eed058e2e2d4ab6aa9c346933"
+    },
+    {
+      "seed": 3,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fingerprint": "24135c32a4355592fbd12c2dd632bd44042fbc71ee9491f9aa9735e2743b1d2f"
+    },
+    {
+      "seed": 4,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fingerprint": "1039956f483fc09983dc8c7d8248c1bb0f5675fbd32c832018f7964f1c48b097"
+    },
+    {
+      "seed": 5,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fingerprint": "8979507fdad78f54db2e19b1384f236cadc3a4dd50c7ff1c8a1e8aeb8291850e"
+    },
+    {
+      "seed": 6,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fingerprint": "ece77e9fb581ea92b27ea5f65a2f0357fe3d327c66ef88b4aa35feaafc2e5c17"
+    }
+  ]
+}

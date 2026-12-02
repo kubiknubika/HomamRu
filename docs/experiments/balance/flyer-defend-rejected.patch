@@ -1,0 +1,23 @@
+--- a/packages/core/src/battle/ai.ts
++++ b/packages/core/src/battle/ai.ts
+@@ -7,7 +7,7 @@
+ import { bestCell, chooseApproach, chooseAttack, chooseShot, nearestEnemy } from "./aiMoves.ts";
+ import type { Allowed } from "./aiMoves.ts";
+ import { distance, sameCell } from "./hex.ts";
+-import { activeStackOf, isAlive, reachableCells } from "./queries.ts";
++import { activeStackOf, canShoot, isAlive, reachableCells } from "./queries.ts";
+ import { GATE_BRIDGE, GATE_INNER, isInside, isMachine, isMoat, TOWERS } from "./siege.ts";
+ import type { BattleCommand, BattleState, StackState } from "./types.ts";
+ 
+@@ -152,7 +152,10 @@
+     return (
+       shot ??
+       chooseAttack(state, me, enemies, () => true) ??
+-      chooseApproach(state, me, enemies, () => true, false) ??
++      (me.creature.flying && enemies.some((enemy) => canShoot(state, enemy)) &&
++      state.stacks.some((friend) => friend.side === me.side && isAlive(friend) && canShoot(state, friend))
++        ? undefined
++        : chooseApproach(state, me, enemies, () => true, false)) ??
+       defend
+     );
+   }

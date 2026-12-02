@@ -283,6 +283,7 @@ function finishState(loose: LooseState, defaults: SaveDefaults): GameState | nul
       height: terrain.length,
       terrain,
       starts,
+      ...(loose.map.daysLimit === undefined ? {} : { daysLimit: loose.map.daysLimit }),
     },
     players: Array.from({ length: playerCount }, (_, id) => ({
       id,
