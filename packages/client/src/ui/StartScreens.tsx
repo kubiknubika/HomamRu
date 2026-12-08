@@ -14,14 +14,27 @@ interface StartScreenProps {
   readonly onCancel: () => void;
 }
 
+/** Одинаковое подтверждение для прочитанной и недоступной партии. */
+export function ConfirmNewScreen({
+  onNew,
+  onCancel,
+}: {
+  readonly onNew: () => void;
+  readonly onCancel: () => void;
+}) {
+  return (
+    <Dialog title="Новая игра">
+      <div className="dialog-text">{TEXT.confirm}</div>
+      <DialogButton label="Начать заново" onClick={onNew} />
+      <DialogButton label="Отмена" onClick={onCancel} />
+    </Dialog>
+  );
+}
+
 /** Окно запуска, когда есть сохранение: продолжить или начать заново. */
 export function StartScreen(props: StartScreenProps) {
   return props.confirming ? (
-    <Dialog title="Новая игра">
-      <div className="dialog-text">{TEXT.confirm}</div>
-      <DialogButton label="Начать заново" onClick={props.onNew} />
-      <DialogButton label="Отмена" onClick={props.onCancel} />
-    </Dialog>
+    <ConfirmNewScreen onNew={props.onNew} onCancel={props.onCancel} />
   ) : (
     <Dialog title="Герои Ру">
       <SceneBanner kind="menu" />

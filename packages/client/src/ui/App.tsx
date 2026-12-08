@@ -21,7 +21,7 @@ import { FrameCounter } from "./FrameCounter.tsx";
 import { GameDialogs, NO_OVERLAY } from "./GameDialogs.tsx";
 import type { Overlay } from "./GameDialogs.tsx";
 import { Hud } from "./Hud.tsx";
-import { ProblemScreen, StartScreen, UnreadableScreen } from "./StartScreens.tsx";
+import { ConfirmNewScreen, ProblemScreen, StartScreen, UnreadableScreen } from "./StartScreens.tsx";
 import { TEXT } from "./texts.ts";
 import { useUpdateSettings } from "./UpdateProvider.tsx";
 
@@ -210,10 +210,30 @@ export function App({ gameParent, storage }: AppProps) {
   }
 
   if (phase.kind === "unreadable") {
+    if (overlay.kind === "confirmNew") {
+      return (
+        <ConfirmNewScreen
+          onNew={() => {
+            // Номера обеих копий неизвестны: после подтверждения заменить обе.
+            const replacement = createSaver(
+              storage,
+              { seq: -1, slot: null, resetUnknown: true },
+              () => {
+                notice(TEXT.storage, false);
+              },
+            );
+            setSaver(replacement);
+            setOverlay(NO_OVERLAY);
+            setPhase(beginNew(replacement, 0));
+          }}
+          onCancel={() => setOverlay(NO_OVERLAY)}
+        />
+      );
+    }
     return (
       <UnreadableScreen
         onNew={() => {
-          newGame(0);
+          setOverlay({ kind: "confirmNew", mapIndex: 0 });
         }}
         onDump={exportDump}
         onRetry={() => {

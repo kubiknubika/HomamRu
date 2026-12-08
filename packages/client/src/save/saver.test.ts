@@ -1,6 +1,6 @@
 import { TEST_ARMY, CONTENT } from "@homamru/core/testkit";
 import { createGame } from "@homamru/core";
-import { chooseSave } from "@homamru/data";
+import { chooseSave, encodeSave } from "@homamru/data";
 import type { SaveBody, SaveSlot } from "@homamru/data";
 import { describe, expect, it } from "vitest";
 import { createSaver } from "./saver.ts";
@@ -124,6 +124,105 @@ describe("запись сохранения", () => {
       kind: "ok",
       slot: 1,
       record: { state: { day: 4 } },
+    });
+  });
+
+  it("после подтверждения новой игры при неизвестных копиях заменяет обе и дальше чередует", async () => {
+    const storage = fakeStorage();
+    storage.copies[0] = encodeSave(bodyOnDay(8), 50);
+    storage.copies[1] = encodeSave(bodyOnDay(9), 51);
+    const saver = createSaver(storage, { seq: -1, slot: null, resetUnknown: true }, () => {});
+    saver.save(bodyOnDay(1));
+    await saver.idle();
+    expect(storage.writes).toEqual([0, 1]);
+    expect(chooseSave(storage.copies, DEFAULTS)).toMatchObject({
+      kind: "ok",
+      slot: 1,
+      record: { seq: 1, state: { day: 1 } },
+    });
+    saver.save(bodyOnDay(2));
+    await saver.idle();
+    expect(storage.writes).toEqual([0, 1, 0]);
+    expect(chooseSave(storage.copies, DEFAULTS)).toMatchObject({
+      kind: "ok",
+      slot: 0,
+      record: { seq: 2, state: { day: 2 } },
+    });
+  });
+
+  it("при отказе первой записи не трогает вторую, а после восстановления доводит замену до конца", async () => {
+    const storage = fakeStorage();
+    const old = encodeSave(bodyOnDay(9), 51);
+    storage.copies[1] = old;
+    storage.failing = true;
+    let warnings = 0;
+    const saver = createSaver(storage, { seq: -1, slot: null, resetUnknown: true }, () => {
+      warnings += 1;
+    });
+    saver.save(bodyOnDay(1));
+    await saver.idle();
+    expect(storage.writes).toEqual([0]);
+    expect(storage.copies[1]).toEqual(old);
+    expect(warnings).toBe(1);
+    storage.failing = false;
+    saver.save(bodyOnDay(2));
+    await saver.idle();
+    expect(storage.writes).toEqual([0, 0, 1]);
+    expect(chooseSave(storage.copies, DEFAULTS)).toMatchObject({
+      kind: "ok",
+      slot: 1,
+      record: { state: { day: 2 } },
+    });
+    expect(warnings).toBe(1);
+  });
+
+  it("при отказе второй записи не трогает новую первую и повторяет незавершённую замену", async () => {
+    const old = encodeSave(bodyOnDay(9), 51);
+    const storage = fakeStorage();
+    storage.copies[1] = old;
+    let refuseSecond = true;
+    const write = storage.write;
+    storage.write = async (slot, text) => {
+      if (slot === 1 && refuseSecond) throw new Error("нет прав");
+      await write(slot, text);
+    };
+    let warnings = 0;
+    const saver = createSaver(storage, { seq: -1, slot: null, resetUnknown: true }, () => {
+      warnings += 1;
+    });
+    saver.save(bodyOnDay(1));
+    await saver.idle();
+    expect(storage.writes).toEqual([0]);
+    expect(storage.copies[1]).toEqual(old);
+    expect(chooseSave(storage.copies, DEFAULTS)).toMatchObject({
+      kind: "ok",
+      slot: 1,
+      record: { state: { day: 9 } },
+    });
+    expect(warnings).toBe(1);
+    refuseSecond = false;
+    saver.save(bodyOnDay(2));
+    await saver.idle();
+    expect(storage.writes).toEqual([0, 1]);
+    expect(chooseSave(storage.copies, DEFAULTS)).toMatchObject({
+      kind: "ok",
+      slot: 1,
+      record: { state: { day: 2 } },
+    });
+  });
+
+  it("во время двойной записи сохраняет последнюю команду из очереди", async () => {
+    const storage = fakeStorage();
+    const saver = createSaver(storage, { seq: -1, slot: null, resetUnknown: true }, () => {});
+    saver.save(bodyOnDay(1));
+    saver.save(bodyOnDay(2));
+    saver.save(bodyOnDay(3));
+    await saver.idle();
+    expect(storage.writes).toEqual([0, 1, 0]);
+    expect(chooseSave(storage.copies, DEFAULTS)).toMatchObject({
+      kind: "ok",
+      slot: 0,
+      record: { state: { day: 3 } },
     });
   });
 });

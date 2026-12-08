@@ -18,10 +18,14 @@ export interface SaverStart {
   readonly seq: number;
   /** Копия, в которой лежит последняя целая запись; `null`, если её нет. */
   readonly slot: SaveSlot | null;
+  /** Только после подтверждения новой игры, когда старые копии прочитать нельзя. */
+  readonly resetUnknown?: boolean;
 }
 
 export function createSaver(storage: SaveStorage, start: SaverStart, onError: () => void): Saver {
   let { seq } = start;
+  // Номера старых копий неизвестны: после подтверждения надо заменить обе.
+  let remainingReset = start.resetUnknown === true ? 2 : 0;
   /** Копия с последней целой записью: её не трогаем, пишем в другую. */
   let good: SaveSlot | null = start.slot;
   let pending: SaveBody | null = null;
@@ -33,16 +37,21 @@ export function createSaver(storage: SaveStorage, start: SaverStart, onError: ()
     while (pending !== null) {
       const body = pending;
       pending = null;
-      const slot: SaveSlot = good === 0 ? 1 : 0;
-      seq += 1;
-      try {
-        await storage.write(slot, encodeSave(body, seq));
-        good = slot;
-      } catch {
-        // Игра продолжается без сохранения; предупреждение показывается один раз.
-        if (!reported) {
-          reported = true;
-          onError();
+      const writes = remainingReset > 0 ? remainingReset : 1;
+      for (let index = 0; index < writes; index += 1) {
+        const slot: SaveSlot = good === 0 ? 1 : 0;
+        seq += 1;
+        try {
+          await storage.write(slot, encodeSave(body, seq));
+          good = slot;
+          if (remainingReset > 0) remainingReset -= 1;
+        } catch {
+          // Не трогаем другую копию после ошибки; предупреждение показывается один раз.
+          if (!reported) {
+            reported = true;
+            onError();
+          }
+          break;
         }
       }
     }
