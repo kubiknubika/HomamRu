@@ -2,7 +2,7 @@
 
 Сюда записывается всё стороннее, что лежит в репозитории: ассеты, библиотеки, документация (догма 1).
 
-Проверить нынешнее состояние можно командой `pnpm licenses ls --recursive`: на 2026-11-17 она показывает **166 пакетов**: MIT 124, ISC 17, Blue Oak 1.0.0 — 12, Apache-2.0 — 6, Unlicense — 2, MPL-2.0 — 2, BSD-3-Clause — 2, 0BSD — 1. Без `--recursive` та же команда считает только корень рабочего пространства (61 пакет) и потому врёт о целом: Blue Oak и Unlicense она тогда не показывает вовсе. В сборку клиента из этого попадают только рабочие зависимости — 12 пакетов (MIT 9, ISC 2, 0BSD 1); остальное — инструменты проверки и сборки, в игру не входят.
+Проверить нынешнее состояние можно командой `pnpm licenses ls --recursive`: после добавления Playwright она показывает **169 пакетов**: MIT 124, ISC 17, Blue Oak 1.0.0 — 12, Apache-2.0 — 9, Unlicense — 2, MPL-2.0 — 2, BSD-3-Clause — 2, 0BSD — 1. Без `--recursive` та же команда считает только корень рабочего пространства (61 пакет) и потому врёт о целом: Blue Oak и Unlicense она тогда не показывает вовсе. В сборку клиента из этого попадают только рабочие зависимости — 12 пакетов (MIT 9, ISC 2, 0BSD 1); остальное — инструменты проверки и сборки, в игру не входят.
 
 ## Ассеты
 
@@ -134,6 +134,7 @@
 | yaml | ISC | данные |
 | vite, @vitejs/plugin-react | MIT | сборка |
 | vitest | MIT | тесты |
+| @playwright/test 1.65.2 | Apache-2.0 | браузерные тесты; Microsoft, https://github.com/microsoft/playwright |
 | typescript | Apache-2.0 | проверка типов |
 | oxlint, oxfmt | MIT | линтер и форматтер |
 | knip | ISC | поиск мёртвого кода |
@@ -143,14 +144,14 @@
 
 ### Что приходит вместе с ними (транзитивные)
 
-Прямых внешних зависимостей 20, а с ними приезжает 166 пакетов. Раньше в решении 0004 было записано «все зависимости под MIT, ISC или Apache-2.0» — это уже неверно, и вот что есть на самом деле:
+Прямых внешних зависимостей 21, а с ними приезжает 169 пакетов. Раньше в решении 0004 было записано «все зависимости под MIT, ISC или Apache-2.0» — это уже неверно, и вот что есть на самом деле:
 
 | Лицензия | Сколько | Кто | Совместимость с GPL-3.0 |
 |---|---|---|---|
 | MIT | 124 | большинство | да |
 | ISC | 17 | `yaml`, `picocolors`, `knip` и другие | да |
 | Blue Oak 1.0.0 | 12 | `glob`, `rimraf`, `tar`, `minimatch`, `sax`, `minipass`, `lru-cache`, `path-scurry`, `chownr`, `yallist`, `package-json-from-dist`, `@isaacs/nonrecursive-glob-match` | да: разрешительная, без патентных ограничений (так её заявляет сам Blue Oak Council) |
-| Apache-2.0 | 6 | `typescript`, `detect-libc`, `expect-type`, `elementtree`, `xcode`, `@typescript/typescript-linux-x64` | да, для этого и выбрана GPL-3 (а не GPL-2) |
+| Apache-2.0 | 9 | `typescript`, `detect-libc`, `expect-type`, `elementtree`, `xcode`, `@typescript/typescript-linux-x64`, `@playwright/test`, `playwright`, `playwright-core` | да, для этого и выбрана GPL-3 (а не GPL-2) |
 | Unlicense | 2 | `big-integer`, `stream-buffers` (оба — через `@capacitor/cli` и `xcode`) | да: общественное достояние |
 | MPL-2.0 | 2 | `lightningcss`, `lightningcss-linux-x64-gnu` (через `vite`) | да: файловый копилефт, совместим по разделу 3.3, отметки «Incompatible With Secondary Licenses» в тексте лицензии нет |
 | BSD-3-Clause | 2 | `smol-toml`, `source-map-js` | да |

@@ -18,9 +18,11 @@
     "knip": "KNIP_DISABLE_RAW_TRANSFER=1 knip",
     "build": "pnpm --filter @homamru/client run build",
     "dev": "pnpm --filter @homamru/client run dev",
-    "play": "pnpm --filter @homamru/cli run play"
+    "play": "pnpm --filter @homamru/cli run play",
+    "test:browser": "pnpm --filter @homamru/client exec vite build --base /demo/ && playwright test"
   },
   "devDependencies": {
+    "@playwright/test": "1.65.2",
     "knip": "6.44.2",
     "oxfmt": "0.78.0",
     "oxlint": "1.93.0",
