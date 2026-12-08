@@ -108,6 +108,7 @@ export function App({ gameParent, storage }: AppProps) {
       } else if (loaded.kind === "ok") {
         dumpSource.rawSaves = [];
         const { adapted, ...save } = loaded.record;
+        dumpSource.save = save;
         setPhase({ kind: "start", save, adapted });
       } else if (loaded.kind === "none") {
         setPhase(beginNew(nextSaver, 0));

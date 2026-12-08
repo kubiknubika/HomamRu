@@ -28,8 +28,12 @@ export function runDump(text: string, defaults: SaveDefaults): ScenarioRun {
     lines.push(`Ошибка: ${dump.error.message}`, dump.error.stack ?? "(места ошибки нет)");
   }
   if (dump.game === null || dump.state === null) {
-    lines.push("Партии в дампе нет: ошибка случилась до её создания.");
-    return { ok: true, lines, failures: [] };
+    const raw = dump["rawSaves"];
+    const copies = Array.isArray(raw)
+      ? raw.filter((value: unknown) => typeof value === "string").length
+      : 0;
+    if (copies > 0) lines.push(`Текстов копий сохранения в дампе: ${copies}.`);
+    return { ok: false, lines, failures: ["Нет партии или её состояния: повтор невозможен."] };
   }
   const replayed = replay(dump.game.initial, dump.game.commands);
   if (!replayed.ok) {

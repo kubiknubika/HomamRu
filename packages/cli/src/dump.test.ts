@@ -98,6 +98,32 @@ describe("проигрывание дампа", () => {
     ]);
   });
 
+  it("не объявляет воспроизведённым дамп без партии и не печатает тексты копий", () => {
+    const text = dumpText((raw) => {
+      raw["game"] = null;
+      raw["state"] = null;
+      raw["rawSaves"] = ["private save content", null];
+    });
+    const run = runDump(text, DEFAULTS);
+    expect(run.ok).toBe(false);
+    expect(run.failures.join(" ")).toContain("повтор невозможен");
+    expect(run.lines.join(" ")).toContain("Текстов копий сохранения в дампе: 1");
+    expect([...run.lines, ...run.failures].join(" ")).not.toContain("private save content");
+  });
+
+  it("не объявляет повтором дамп без состояния и не ломается на старых и чужих полях", () => {
+    for (const copies of [undefined, [], [null, null], "unexpected"]) {
+      const text = dumpText((raw) => {
+        raw["state"] = null;
+        raw["rawSaves"] = copies;
+      });
+      const run = runDump(text, DEFAULTS);
+      expect(run.ok).toBe(false);
+      expect(run.failures.join(" ")).toContain("повтор невозможен");
+      expect(run.lines.join(" ")).not.toContain("Текстов копий");
+    }
+  });
+
   it("не дамп — отказ с объяснением", () => {
     expect(runDump("{", DEFAULTS).ok).toBe(false);
     expect(runDump('{"kind":"other"}', DEFAULTS).failures[0]).toContain("Это не дамп игры");

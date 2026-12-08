@@ -18,6 +18,9 @@ interface DumpSource {
 
 export const dumpSource: DumpSource = { save: null, rawSaves: [] };
 
+// Два экспорта в одну миллисекунду не должны использовать один и тот же файл.
+let dumpNumber = 0;
+
 export function toDumpError(reason: unknown): DumpError {
   if (reason instanceof Error) {
     return { message: `${reason.name}: ${reason.message}`, stack: reason.stack ?? null };
@@ -44,11 +47,14 @@ function makeDump(error: DumpError | null): string {
 
 function download(name: string, text: string): void {
   const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = name;
-  link.click();
-  URL.revokeObjectURL(url);
+  try {
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = name;
+    link.click();
+  } finally {
+    URL.revokeObjectURL(url);
+  }
 }
 
 /**
@@ -59,7 +65,7 @@ export async function saveDump(error: DumpError | null): Promise<string | null> 
   try {
     const text = makeDump(error);
     const stamp = new Date().toISOString().replaceAll(/[:.]/g, "-");
-    const name = `geroi-ru-dump-${stamp}.json`;
+    const name = `geroi-ru-dump-${stamp}-${++dumpNumber}.json`;
     if (!Capacitor.isNativePlatform()) {
       download(name, text);
       return null;
@@ -70,11 +76,15 @@ export async function saveDump(error: DumpError | null): Promise<string | null> 
       directory: Directory.Cache,
       encoding: Encoding.UTF8,
     });
-    await Share.share({ title: "Дамп «Герои Ру»", files: [file.uri] });
+    try {
+      await Share.share({ title: "Дамп «Герои Ру»", files: [file.uri] });
+    } catch (reason) {
+      // Точный ответ Share 8 на отмену пользователем, не отказ файлов или браузера.
+      const message = reason instanceof Error ? reason.message : String(reason);
+      if (message !== "Share canceled") throw reason;
+    }
     return null;
   } catch (reason) {
-    const message = reason instanceof Error ? reason.message : String(reason);
-    // Игрок закрыл окно «Поделиться» — это не ошибка.
-    return /cancel/i.test(message) ? null : message;
+    return reason instanceof Error ? reason.message : String(reason);
   }
 }
