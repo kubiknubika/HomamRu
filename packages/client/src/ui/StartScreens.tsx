@@ -61,10 +61,12 @@ interface ProblemScreenProps {
  * Поэтому не «Продолжить» (читать нечего), а честный выбор: новая партия или дамп.
  */
 export function UnreadableScreen({
+  note,
   onNew,
   onDump,
   onRetry,
 }: {
+  readonly note: string | null;
   readonly onNew: () => void;
   readonly onDump: () => void;
   readonly onRetry: () => void;
@@ -75,6 +77,11 @@ export function UnreadableScreen({
       <DialogButton label="Прочитать ещё раз" onClick={onRetry} />
       <DialogButton label="Новая игра" onClick={onNew} />
       <DialogButton label="Сохранить дамп" onClick={onDump} />
+      {note !== null && (
+        <div className="dialog-text" role="alert">
+          {note}
+        </div>
+      )}
     </Dialog>
   );
 }
@@ -86,7 +93,11 @@ export function ProblemScreen({ note, onNew, onDump }: ProblemScreenProps) {
       <div className="dialog-text">{TEXT.corrupt}</div>
       <DialogButton label="Новая игра" onClick={onNew} />
       <DialogButton label="Сохранить дамп" onClick={onDump} />
-      {note !== null && <div className="dialog-text">{note}</div>}
+      {note !== null && (
+        <div className="dialog-text" role="alert">
+          {note}
+        </div>
+      )}
     </Dialog>
   );
 }

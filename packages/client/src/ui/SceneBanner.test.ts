@@ -76,13 +76,26 @@ describe("декоративные сцены меню и исходов", () =>
       createElement(ProblemScreen, { note: null, onNew: noop, onDump: noop }),
     );
     const unreadable = renderToStaticMarkup(
-      createElement(UnreadableScreen, { onNew: noop, onDump: noop, onRetry: noop }),
+      createElement(UnreadableScreen, { note: null, onNew: noop, onDump: noop, onRetry: noop }),
     );
     for (const html of [confirm, corrupt, unreadable]) expect(html).not.toContain("scene-menu.jpg");
     expect(confirm).toContain("Текущая партия будет потеряна");
     expect(corrupt).toContain("Сохранение повреждено");
     expect(unreadable).toContain("прочитать его не удалось");
     expect(unreadable).toContain("новая игра может перезаписать старую партию");
+  });
+
+  it("сообщает об ошибке дампа на обоих экранах сохранения", () => {
+    const actions = { note: "Ошибка дампа", onNew: noop, onDump: noop };
+    const unreadable = renderToStaticMarkup(
+      createElement(UnreadableScreen, { ...actions, onRetry: noop }),
+    );
+    const corrupt = renderToStaticMarkup(createElement(ProblemScreen, actions));
+    for (const html of [unreadable, corrupt]) {
+      expect(html).toContain('role="alert"');
+      expect(html).toContain("Ошибка дампа");
+      expect(html).toContain("Сохранить дамп");
+    }
   });
 
   it("показывает только соответствующий исходу рисунок и сохраняет причины, победителя и действия", () => {

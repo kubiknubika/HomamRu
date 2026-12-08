@@ -1,6 +1,6 @@
 import { chooseSave, verifySave } from "@homamru/data";
 import type { SaveBody } from "@homamru/data";
-import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { dumpSource, saveDump } from "../diagnostics/dump.ts";
 import { GAME_VERSION } from "../diagnostics/version.ts";
 import { createBattleSession } from "../battle/battleSession.ts";
@@ -13,6 +13,7 @@ import { MAP_COUNT, mapIndexOf, mapLabel, startGame } from "../game/maps.ts";
 import { createSession } from "../game/session.ts";
 import { endingOf } from "../game/view.ts";
 import type { Session } from "../game/session.ts";
+import { readSaveCopies } from "../save/readSaveCopies.ts";
 import { createSaver } from "../save/saver.ts";
 import type { Saver } from "../save/saver.ts";
 import type { SaveStorage } from "../save/saveStorage.ts";
@@ -73,6 +74,8 @@ export function App({ gameParent, storage }: AppProps) {
   /** Проверочный бой поверх карты; партия на карте при этом не меняется. */
   const [trial, setTrial] = useState<BattleSession | null>(null);
   const frameMeter = useMemo(() => createFrameMeter(), []);
+  // Отложенный ответ экспорта не должен отменять более новый выбор игрока.
+  const dumpAttempt = useRef(0);
 
   const notice = useCallback((text: string, offerDump: boolean) => {
     setOverlay({ kind: "notice", text, offerDump });
@@ -84,37 +87,32 @@ export function App({ gameParent, storage }: AppProps) {
     async function load(round: number): Promise<void> {
       // Номер попытки нужен только чтобы эффект сработал заново: «Прочитать ещё раз».
       void round;
-      let copies: [string | null, string | null] = [null, null];
-      let readable = true;
-      try {
-        copies = [await storage.read(0), await storage.read(1)];
-      } catch {
-        // Отказ хранилища — не «сохранения нет»: что там лежит, неизвестно.
-        readable = false;
-      }
+      const { copies, readable } = await readSaveCopies(storage);
       if (cancelled) {
         return;
       }
       const loaded = chooseSave(copies, loadDefaults());
       const start =
-        loaded.kind === "ok"
+        readable && loaded.kind === "ok"
           ? { seq: loaded.record.seq, slot: loaded.slot }
           : { seq: -1, slot: null };
       const nextSaver = createSaver(storage, start, () => {
         notice(TEXT.storage, false);
       });
       setSaver(nextSaver);
-      if (loaded.kind === "ok") {
+      if (!readable) {
+        // Для дампа оставляем то, что удалось прочитать, но не выбираем партию наугад.
+        dumpSource.save = null;
+        dumpSource.rawSaves = copies;
+        setPhase({ kind: "unreadable", raw: copies });
+      } else if (loaded.kind === "ok") {
+        dumpSource.rawSaves = [];
         const { adapted, ...save } = loaded.record;
         setPhase({ kind: "start", save, adapted });
       } else if (loaded.kind === "none") {
-        if (!readable) {
-          // Читать не смогли — начинать новую партию молча нельзя: старая цела.
-          setPhase({ kind: "unreadable", raw: copies });
-        } else {
-          setPhase(beginNew(nextSaver, 0));
-        }
+        setPhase(beginNew(nextSaver, 0));
       } else {
+        dumpSource.save = null;
         dumpSource.rawSaves = copies;
         setPhase({ kind: "problem" });
       }
@@ -146,8 +144,13 @@ export function App({ gameParent, storage }: AppProps) {
   }, [gameParent, session, battle, frameMeter, phase.kind]);
 
   function exportDump(): void {
+    // На экране ошибки старое сообщение не должно оставаться после нового запроса.
+    if ((phase.kind === "unreadable" || phase.kind === "problem") && overlay.kind === "notice") {
+      setOverlay(NO_OVERLAY);
+    }
+    const current = ++dumpAttempt.current;
     void saveDump(null).then((failure) => {
-      if (failure !== null) {
+      if (current === dumpAttempt.current && failure !== null) {
         notice(`Не удалось сохранить дамп: ${failure}`, false);
       }
     });
@@ -155,6 +158,7 @@ export function App({ gameParent, storage }: AppProps) {
 
   function newGame(mapIndex: number): void {
     if (saver !== null) {
+      dumpAttempt.current += 1;
       setOverlay(NO_OVERLAY);
       setPhase(beginNew(saver, mapIndex));
     }
@@ -232,12 +236,16 @@ export function App({ gameParent, storage }: AppProps) {
     }
     return (
       <UnreadableScreen
+        note={overlay.kind === "notice" ? overlay.text : null}
         onNew={() => {
+          dumpAttempt.current += 1;
           setOverlay({ kind: "confirmNew", mapIndex: 0 });
         }}
         onDump={exportDump}
         onRetry={() => {
           // Ещё одна попытка прочитать то же хранилище: отказ мог быть случайным.
+          dumpAttempt.current += 1;
+          setOverlay(NO_OVERLAY);
           setPhase({ kind: "loading" });
           setAttempt((value) => value + 1);
         }}

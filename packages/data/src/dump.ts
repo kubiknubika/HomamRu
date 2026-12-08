@@ -40,7 +40,7 @@ export interface DumpInput {
   readonly device: DumpDevice;
   /** Дата и время создания в формате ISO 8601. */
   readonly createdAt: string;
-  /** Нечитаемые копии сохранения как есть — когда сохранение повреждено. */
+  /** Доступные тексты копий при повреждении или отказе чтения; null — нет текста. */
   readonly rawSaves?: readonly (string | null)[];
 }
 
