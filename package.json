@@ -19,7 +19,8 @@
     "build": "pnpm --filter @homamru/client run build",
     "dev": "pnpm --filter @homamru/client run dev",
     "play": "pnpm --filter @homamru/cli run play",
-    "test:browser": "pnpm --filter @homamru/client exec vite build --base /demo/ && playwright test"
+    "test:browser": "pnpm --filter @homamru/client exec vite build --base /demo/ && playwright test",
+    "test:browser:empty": "node scripts/test-browser-empty.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.65.2",

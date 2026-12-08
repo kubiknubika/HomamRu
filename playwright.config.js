@@ -1,7 +1,8 @@
 import { defineConfig } from "@playwright/test";
 
 export default defineConfig({
-  testDir: "./tests/browser",
+  testDir: "./tests",
+  testIgnore: process.env.HOMAMRU_EMPTY_ASSETS ? "**/browser/**" : "**/browser-empty/**",
   fullyParallel: true,
   timeout: 60_000,
   forbidOnly: !!process.env.CI,
@@ -18,7 +19,7 @@ export default defineConfig({
   },
   webServer: {
     command:
-      "pnpm --filter @homamru/client exec vite preview --host 127.0.0.1 --port 5279 --strictPort --base /demo/",
+      "node packages/client/node_modules/vite/bin/vite.js preview packages/client --host 127.0.0.1 --port 5279 --strictPort --base /demo/",
     url: "http://127.0.0.1:5279/demo/",
     reuseExistingServer: false,
     timeout: 60_000,
