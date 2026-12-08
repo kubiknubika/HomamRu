@@ -1,5 +1,5 @@
 import { Capacitor } from "@capacitor/core";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
   getResourceStyle,
   setResourceStyle,
@@ -19,6 +19,13 @@ export function UpdatePrompt() {
   const { channel, settingsOpen, setSettingsOpen, setChannel, storageError } = useUpdateSettings();
   const [available, setAvailable] = useState<Result>(null);
   const [busy, setBusy] = useState(false);
+  const installing = useRef(false);
+  const [settled, setSettled] = useState<{
+    channel: UpdateChannel;
+    round: number;
+    ok: boolean;
+  } | null>(null);
+  const checkAttempt = useRef(0);
   const [message, setMessage] = useState<string | null>(null);
   const [manualCheck, setManualCheck] = useState(0);
   const style = useSyncExternalStore<ResourceStyle>(
@@ -28,27 +35,35 @@ export function UpdatePrompt() {
   );
   const [styleError, setStyleError] = useState(false);
   const isAndroid = Capacitor.getPlatform() === "android";
+  const checking = settled === null || settled.channel !== channel || settled.round !== manualCheck;
+  const verified = !checking && settled.ok;
 
   useEffect(() => {
-    let cancelled = false;
+    const current = ++checkAttempt.current;
     void checkUpdate(channel)
       .then((build) => {
-        if (!cancelled) {
+        if (current === checkAttempt.current) {
+          setSettled({ channel, round: manualCheck, ok: true });
           setAvailable(build === null ? null : { channel, build });
           if (manualCheck > 0)
             setMessage(build === null ? "Новых обновлений пока нет." : "Найдено обновление.");
         }
       })
       .catch(() => {
-        if (!cancelled && manualCheck > 0)
-          setMessage("Не удалось проверить обновления. Проверьте интернет и попробуйте ещё раз.");
+        if (current === checkAttempt.current) {
+          setSettled({ channel, round: manualCheck, ok: false });
+          if (manualCheck > 0)
+            setMessage("Не удалось проверить обновления. Проверьте интернет и попробуйте ещё раз.");
+        }
       });
     return () => {
-      cancelled = true;
+      if (current === checkAttempt.current) checkAttempt.current += 1;
     };
   }, [channel, manualCheck]);
 
   async function install(update: NonNullable<Result>): Promise<void> {
+    if (installing.current) return;
+    installing.current = true;
     setBusy(true);
     setMessage(null);
     try {
@@ -63,6 +78,7 @@ export function UpdatePrompt() {
         "Не удалось скачать обновление. Возможно, появилась другая версия. Проверьте интернет и попробуйте проверить обновления снова.",
       );
     } finally {
+      installing.current = false;
       setBusy(false);
     }
   }
@@ -79,6 +95,7 @@ export function UpdatePrompt() {
         onChannel={setChannel}
         onStyle={(value) => setStyleError(!setResourceStyle(value))}
         onCheck={() => {
+          checkAttempt.current += 1;
           setMessage("Проверяем обновления…");
           setManualCheck((n) => n + 1);
         }}
@@ -101,22 +118,38 @@ export function UpdatePrompt() {
           Это может быть пробная версия с ошибками или без других недавних изменений.
         </div>
       )}
-      {message !== null && <div className="dialog-text">{message}</div>}
+      {checking ? (
+        <div className="dialog-text" role="status">
+          Проверяем обновления…
+        </div>
+      ) : (
+        message !== null && (
+          <div className="dialog-text" role="status">
+            {message}
+          </div>
+        )
+      )}
       {busy ? (
         <div className="dialog-text">Скачивание обновления…</div>
       ) : (
         <>
-          <DialogButton label="Обновить" onClick={() => void install(available)} />
-          <DialogButton
-            label="Проверить снова"
-            onClick={() => {
-              setMessage(null);
-              setManualCheck((n) => n + 1);
-            }}
-          />
+          {!checking && verified && (
+            <DialogButton label="Обновить" onClick={() => void install(available)} />
+          )}
+          {!checking && (
+            <DialogButton
+              label="Проверить снова"
+              onClick={() => {
+                checkAttempt.current += 1;
+                setMessage(null);
+                setManualCheck((n) => n + 1);
+              }}
+            />
+          )}
           <DialogButton
             label="Позже"
             onClick={() => {
+              checkAttempt.current += 1;
               setAvailable(null);
               setMessage(null);
             }}

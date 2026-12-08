@@ -2,11 +2,12 @@
 export const fileNames = ["save-0.txt", "save-1.txt"];
 const prefix = "mock-native-file:";
 
-export async function installNativeStorage(page) {
+export async function installNativeStorage(page, { deferUpdates = false } = {}) {
   await page.addInitScript(
-    ({ names, prefix: filePrefix }) => {
+    ({ names, prefix: filePrefix, deferUpdates: deferred }) => {
       const missing = "OS-PLUG-FILE-0008";
       window.nativeCalls = [];
+      window.updateRequests = [];
       window.androidBridge = {};
       window.Capacitor = {
         PluginHeaders: [
@@ -18,12 +19,21 @@ export async function installNativeStorage(page) {
             })),
           },
           { name: "Share", methods: [{ name: "share", rtype: "promise" }] },
-          { name: "GameUpdate", methods: [{ name: "check", rtype: "promise" }] },
+          {
+            name: "GameUpdate",
+            methods: ["check", "install"].map((name) => ({ name, rtype: "promise" })),
+          },
         ],
         async nativePromise(plugin, method, options) {
           window.nativeCalls.push({ plugin, method, options });
-          if (plugin === "GameUpdate" && method === "check")
-            return { available: false, buildId: "" };
+          if (plugin === "GameUpdate") {
+            if (deferred)
+              return new Promise((resolve, reject) =>
+                window.updateRequests.push({ method, options, resolve, reject }),
+              );
+            if (method === "check") return { available: false, buildId: "" };
+            throw new Error(`Unexpected update method ${method}`);
+          }
           if (plugin === "Share" && method === "share") return {};
           if (plugin !== "Filesystem") throw new Error(`Unexpected plugin ${plugin}.${method}`);
           if (method === "readdir") {
@@ -56,7 +66,7 @@ export async function installNativeStorage(page) {
         },
       };
     },
-    { names: fileNames, prefix },
+    { names: fileNames, prefix, deferUpdates },
   );
 }
 
