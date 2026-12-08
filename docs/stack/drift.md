@@ -8,6 +8,7 @@
 
 Отдельный файл: `docs/stack/phaser-4-vs-3.md` (таблица сверена с типами `phaser.d.ts` 4.2.1).
 
+- В `src/sound/webaudio/WebAudioSound.js` Phaser планирует беззазорный повтор двумя `AudioBufferSourceNode` с общей громкостью, не выставляя `node.loop`: браузерная проверка группирует узлы по общему gain, а не принимает каждый узел за отдельную дорожку. Сверено с установленным Phaser 4.2.1.
 - В `src/loader/filetypes/AudioFile.js` Web Audio вызывает `decodeAudioData` с callback ошибки, но не обрабатывает возвращённый promise. В Chromium 141 повреждённый файл вызывает и callback, и `unhandledrejection`, который открывал экран ошибки приложения. Клиент временно подписывается на отклонение именно возвращённого promise во время загрузки; сам callback Phaser по-прежнему отмечает ошибку файла. Сверено по исходнику установленного Phaser 4.2.1 и проверено повреждёнными MP3/OGG в браузере.
 
 ## TypeScript 7.0

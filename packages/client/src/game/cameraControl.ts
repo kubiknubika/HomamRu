@@ -26,14 +26,17 @@ export function installCameraControl(scene: Phaser.Scene, options: CameraControl
   // По умолчанию у Phaser мышь и одно касание; для щипка нужно второе.
   input.addPointer(1);
 
+  const started = new Set<Phaser.Input.Pointer>();
   let pinchDistance = 0;
   /** Жест уже двигал или масштабировал карту — отпускание не считается касанием. */
   let gestureMoved = false;
   let hold: Phaser.Time.TimerEvent | undefined;
 
   function onDown(pointer: Phaser.Input.Pointer): void {
+    started.add(pointer);
     hold?.remove();
     if (touches().length > 1) {
+      gestureMoved = true;
       return;
     }
     hold = scene.time.delayedCall(HOLD_MS, () => {
@@ -60,11 +63,13 @@ export function installCameraControl(scene: Phaser.Scene, options: CameraControl
   }
 
   function touches(): Phaser.Input.Pointer[] {
-    return [input.pointer1, input.pointer2].filter((pointer) => pointer.isDown);
+    return [input.pointer1, input.pointer2].filter(
+      (pointer) => pointer.isDown && started.has(pointer),
+    );
   }
 
   function onMove(pointer: Phaser.Input.Pointer): void {
-    if (!pointer.isDown) {
+    if (!pointer.isDown || !started.has(pointer)) {
       return;
     }
     const [first, second] = touches();
@@ -87,17 +92,30 @@ export function installCameraControl(scene: Phaser.Scene, options: CameraControl
     camera.setScroll(camera.clampX(camera.scrollX - dx), camera.clampY(camera.scrollY - dy));
   }
 
-  function onUp(pointer: Phaser.Input.Pointer): void {
+  function finish(pointer: Phaser.Input.Pointer, inside: boolean): void {
+    const wasStarted = started.delete(pointer);
+    if (!wasStarted) return;
     hold?.remove();
     pinchDistance = 0;
     const stillTouching = touches().length > 0;
-    if (!gestureMoved && !stillTouching && pointer.getDistance() < TAP_SLOP) {
+    if (!inside && stillTouching) gestureMoved = true;
+    if (inside && !gestureMoved && !stillTouching && pointer.getDistance() < TAP_SLOP) {
       const point = camera.getWorldPoint(pointer.x, pointer.y);
       options.onTap(point.x, point.y);
     }
     if (!stillTouching) {
       gestureMoved = false;
     }
+  }
+
+  function onUp(pointer: Phaser.Input.Pointer): void {
+    // Phaser передаёт отмену касания через POINTER_UP; это не выбор клетки.
+    finish(pointer, !pointer.wasCanceled);
+  }
+
+  // Отпускание над HTML-интерфейсом или за холстом отменяет жест, а не выбирает клетку.
+  function onUpOutside(pointer: Phaser.Input.Pointer): void {
+    finish(pointer, false);
   }
 
   function onWheel(_pointer: Phaser.Input.Pointer, _over: unknown, _dx: number, dy: number): void {
@@ -107,7 +125,7 @@ export function installCameraControl(scene: Phaser.Scene, options: CameraControl
   input.on(Phaser.Input.Events.POINTER_DOWN, onDown);
   input.on(Phaser.Input.Events.POINTER_MOVE, onMove);
   input.on(Phaser.Input.Events.POINTER_UP, onUp);
-  input.on(Phaser.Input.Events.POINTER_UP_OUTSIDE, onUp);
+  input.on(Phaser.Input.Events.POINTER_UP_OUTSIDE, onUpOutside);
   input.on(Phaser.Input.Events.POINTER_WHEEL, onWheel);
   scene.scale.on(Phaser.Scale.Events.RESIZE, applyBounds);
   scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {

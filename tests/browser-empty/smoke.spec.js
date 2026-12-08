@@ -28,6 +28,15 @@ test("карта, город и бой работают без каталога 
   await expect(town.locator(".town-top .hud-resource-gold")).toContainText("19940");
   await town.getByRole("button", { name: "Закрыть", exact: true }).click();
   await page.getByRole("button", { name: "Меню", exact: true }).click();
+  await page.getByRole("button", { name: "Настройки игры", exact: true }).click();
+  const settings = page.getByRole("dialog", { name: "Настройки игры" });
+  await settings.getByLabel("Музыка:", { exact: false }).fill("25");
+  await settings.getByLabel("Выключить эффекты").check();
+  await settings.getByRole("button", { name: "Готово", exact: true }).click();
+  await page.getByRole("button", { name: "Настройки игры", exact: true }).click();
+  await expect(settings.getByLabel("Музыка:", { exact: false })).toHaveValue("25");
+  await expect(settings.getByLabel("Выключить эффекты")).toBeChecked();
+  await settings.getByRole("button", { name: "Готово", exact: true }).click();
   await page.getByRole("button", { name: "Проверочный бой", exact: true }).click();
   const wait = page.getByRole("button", { name: "Ждать", exact: true });
   await expect(wait).toBeEnabled({ timeout: 30_000 });
