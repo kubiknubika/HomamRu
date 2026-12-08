@@ -3,6 +3,7 @@ import { useState } from "react";
 import { creatureName } from "../game/captions.ts";
 import type { Session } from "../game/session.ts";
 import { useHold } from "./useHold.ts";
+import { CreaturePortrait } from "./CreaturePortrait.tsx";
 
 interface TownArmiesProps {
   readonly session: Session;
@@ -21,17 +22,20 @@ interface Choice {
 
 interface StackButtonProps {
   readonly label: string;
+  readonly creature: string;
+  readonly name: string;
   readonly disabled: boolean;
   readonly onMoveAll: () => void;
   readonly onChoose: () => void;
 }
 
 /** Кнопка отряда: нажатие переносит его целиком, удержание открывает выбор числа. */
-function StackButton({ label, disabled, onMoveAll, onChoose }: StackButtonProps) {
+function StackButton({ label, creature, name, disabled, onMoveAll, onChoose }: StackButtonProps) {
   const hold = useHold(onMoveAll, onChoose);
   return (
     <button type="button" className="town-button town-stack" disabled={disabled} {...hold}>
-      {label}
+      <CreaturePortrait id={creature} name={name} />
+      <span>{label}</span>
     </button>
   );
 }
@@ -60,6 +64,8 @@ function ArmyLine(props: ArmyLineProps) {
           <StackButton
             key={stack.creature}
             label={`${creatureName(state, stack.creature)} ${stack.count} ${arrow}`}
+            creature={stack.creature}
+            name={creatureName(state, stack.creature)}
             disabled={locked || (keepLast && army.length === 1)}
             onMoveAll={() => {
               onMove(stack);
@@ -90,8 +96,11 @@ function Chooser({ name, max, choice, setChoice, onMove }: ChooserProps) {
   };
   return (
     <div className="town-chooser">
-      <div>
-        Перенести {choice.from === "hero" ? "в гарнизон" : "герою"}: {name} — {count} из {max}
+      <div className="town-chooser-title">
+        <CreaturePortrait key={choice.creature} id={choice.creature} name={name} />
+        <span>
+          Перенести {choice.from === "hero" ? "в гарнизон" : "герою"}: {name} — {count} из {max}
+        </span>
       </div>
       <div className="town-controls">
         <button type="button" className="town-button town-step" onClick={step(-10)}>
@@ -161,7 +170,7 @@ export function TownArmies({ session, state, town }: TownArmiesProps) {
     },
   });
   return (
-    <section className="town-section">
+    <section className="town-section" data-town-section="armies">
       <h2 className="town-heading">Армии</h2>
       <ArmyLine title="Гарнизон" arrow="→ герою" keepLast={false} {...line("garrison")} />
       {hero === undefined ? (

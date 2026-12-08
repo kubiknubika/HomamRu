@@ -1,5 +1,5 @@
 import react from "@vitejs/plugin-react";
-import { existsSync, readdirSync } from "node:fs";
+import { readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { defineConfig } from "vite";
 
@@ -11,6 +11,70 @@ const mapAssets = groups.flatMap((group) => {
     return readdirSync(resolve(assetsDir, group), { withFileTypes: true })
       .filter((entry) => entry.isFile() && entry.name.endsWith(".png"))
       .map((entry) => `${group}/${entry.name}`);
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return [];
+    throw error;
+  }
+});
+
+// Список UI-изображений фиксируется при старте и сборке, выбор — по точному ID.
+const uiFiles = (() => {
+  try {
+    return readdirSync(resolve(assetsDir, "ui"), { withFileTypes: true })
+      .filter((entry) => entry.isFile())
+      .map((entry) => entry.name);
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return [];
+    throw error;
+  }
+})();
+const heroPortraits = uiFiles
+  .filter((name) => /^[a-z0-9]+(?:-[a-z0-9]+)*-portrait\.jpg$/.test(name))
+  .map((name) => name.slice(0, -"-portrait.jpg".length));
+const townBackdrops = uiFiles
+  .filter((name) => /^[a-z0-9]+(?:-[a-z0-9]+)*-town\.jpg$/.test(name))
+  .map((name) => name.slice(0, -"-town.jpg".length));
+
+const hudPictures = uiFiles
+  .filter((name) => /^hud-[a-z0-9]+(?:-[a-z0-9]+)*\.png$/.test(name))
+  .map((name) => name.slice("hud-".length, -".png".length));
+
+const scenePictures = uiFiles
+  .filter((name) => /^scene-(menu|victory|defeat)\.jpg$/.test(name))
+  .map((name) => name.slice("scene-".length, -".jpg".length));
+
+const buildingPictures = uiFiles
+  .filter((name) => /^building-[a-z0-9]+(?:-[a-z0-9]+)*\.png$/.test(name))
+  .map((name) => name.slice("building-".length, -".png".length));
+
+const spellPictures = uiFiles
+  .filter((name) => /^spell-[a-z0-9]+(?:-[a-z0-9]+)*\.png$/.test(name))
+  .map((name) => name.slice("spell-".length, -".png".length));
+
+const skillPictures = uiFiles
+  .filter((name) => /^skill-[a-z0-9]+(?:-[a-z0-9]+)*\.png$/.test(name))
+  .map((name) => name.slice("skill-".length, -".png".length));
+
+const statPictures = uiFiles
+  .filter((name) => /^stat-[a-z0-9]+(?:-[a-z0-9]+)*\.png$/.test(name))
+  .map((name) => name.slice("stat-".length, -".png".length));
+
+const resourceAssets = ["saint11", "fivem", "horizons"].flatMap((style) => {
+  try {
+    return readdirSync(resolve(assetsDir, "resources", style), { withFileTypes: true })
+      .filter((entry) => entry.isFile() && entry.name.endsWith(".png"))
+      .map((entry) => `resources/${style}/${entry.name}`);
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return [];
+    throw error;
+  }
+});
+
+const audioAssets = ["music", "effects"].flatMap((group) => {
+  try {
+    return readdirSync(resolve(assetsDir, "audio", group), { withFileTypes: true })
+      .filter((entry) => entry.isFile() && /\.(ogg|mp3|wav)$/.test(entry.name))
+      .map((entry) => `audio/${group}/${entry.name}`);
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === "ENOENT") return [];
     throw error;
@@ -30,14 +94,18 @@ const battleAssets = ["units", "field"].flatMap((group) => {
 
 export default defineConfig({
   define: {
-    MAP_ASSETS: JSON.stringify(mapAssets),
+    MAP_ASSETS: JSON.stringify([...mapAssets, ...resourceAssets]),
+    RESOURCE_ASSETS: JSON.stringify(resourceAssets),
+    AUDIO_ASSETS: JSON.stringify(audioAssets),
     BATTLE_ASSETS: JSON.stringify(battleAssets),
-    HERO_PORTRAITS: JSON.stringify(
-      existsSync(resolve(assetsDir, "ui/ratibor-portrait.jpg")) ? ["ratibor"] : [],
-    ),
-    TOWN_BACKDROPS: JSON.stringify(
-      existsSync(resolve(assetsDir, "ui/castle-town.jpg")) ? ["castle"] : [],
-    ),
+    HERO_PORTRAITS: JSON.stringify(heroPortraits),
+    TOWN_BACKDROPS: JSON.stringify(townBackdrops),
+    BUILDING_PICTURES: JSON.stringify(buildingPictures),
+    SPELL_PICTURES: JSON.stringify(spellPictures),
+    SKILL_PICTURES: JSON.stringify(skillPictures),
+    STAT_PICTURES: JSON.stringify(statPictures),
+    SCENE_PICTURES: JSON.stringify(scenePictures),
+    HUD_PICTURES: JSON.stringify(hudPictures),
   },
   // Относительные пути нужны, чтобы сборка работала внутри приложения Android.
   base: "./",

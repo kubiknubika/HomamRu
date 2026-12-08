@@ -62,10 +62,15 @@ export function levelTitle(hero: HeroState): string {
   return `Новый уровень: ${choiceLevel(hero)}`;
 }
 
+/** Характеристика выбранного уровня из событий текущей сессии, если она известна. */
+export function levelGain(hero: HeroState, levelUps: readonly LevelUp[]): LevelUp | undefined {
+  const level = choiceLevel(hero);
+  return levelUps.findLast((item) => item.heroId === hero.id && item.level === level);
+}
+
 /** Строка под заголовком: «Атака +1. Выберите навык». Что выросло, неизвестно — без первой части. */
 export function levelText(hero: HeroState, levelUps: readonly LevelUp[]): string {
-  const level = choiceLevel(hero);
-  const gained = levelUps.findLast((item) => item.heroId === hero.id && item.level === level);
+  const gained = levelGain(hero, levelUps);
   if (gained === undefined) {
     return "Выберите навык";
   }

@@ -5,11 +5,15 @@
 import { cellsAlong } from "@homamru/core";
 import type { GameEvent, GameState, GuardState } from "@homamru/core";
 import * as Phaser from "phaser";
+import { createAudio, preloadAudio } from "../audio/audio.ts";
+import { gameEffect } from "../audio/cues.ts";
 import { installCameraControl } from "./cameraControl.ts";
 import { creatureName } from "./captions.ts";
 import type { FrameMeter } from "./frameMeter.ts";
 import { cellAt, cellCenter, TILE } from "./geometry.ts";
+import { markerTargets, syncHeroMarker } from "./heroMarker.ts";
 import { preloadMapAssets } from "./mapAssets.ts";
+import { getResourceStyle, subscribeResourceStyle } from "./resourceStyle.ts";
 import { createObjectStub, objectStubKey, ZONE_ALPHA, ZONE_COLOR } from "./objectStubs.ts";
 import { stubActions } from "./stubSync.ts";
 import type { Session } from "./session.ts";
@@ -48,6 +52,9 @@ export class MapScene extends Phaser.Scene {
   private readonly heroes = new Map<string, Phaser.GameObjects.Container>();
   private readonly objects = new Map<string, ObjectStub>();
   private pathGraphics: Phaser.GameObjects.Graphics | undefined;
+  private heroMarker: Phaser.GameObjects.Rectangle | undefined;
+  private markerHeroId: string | undefined;
+  private audio: ReturnType<typeof createAudio> | undefined;
   /** Герой идёт по клеткам: пока идёт, касания карты не принимаются. */
   private walking = false;
   /** Следующее действие противника уже заказано: второй раз не заказывается. */
@@ -65,11 +72,19 @@ export class MapScene extends Phaser.Scene {
 
   preload(): void {
     preloadMapAssets(this);
+    preloadAudio(this, ["map", "town"]);
   }
 
   create(): void {
     const { state } = this.session.getSnapshot();
     this.createTerrain(state);
+    this.heroMarker = this.add
+      .rectangle(0, 0, TILE - 4, TILE - 4, 0xffe083, 0.23)
+      .setStrokeStyle(3, 0xffe083, 0.95)
+      .setDepth(0.5)
+      .setVisible(false);
+    this.audio = createAudio(this);
+    this.audio.setMusic(this.session.getSnapshot().townId === null ? "map" : "town");
     this.pathGraphics = this.add.graphics().setDepth(PATH_DEPTH);
     this.settle();
 
@@ -92,12 +107,29 @@ export class MapScene extends Phaser.Scene {
       this.cameras.main.centerOn(center.x, center.y);
     }
 
-    const unsubscribe = this.session.subscribe((_snapshot, events) => {
+    const unsubscribe = this.session.subscribe((snapshot, events) => {
+      this.audio?.setMusic(snapshot.townId === null ? "map" : "town");
       this.onChange(events);
     });
+    const unsubscribeStyle = subscribeResourceStyle(() => {
+      const { state: current } = this.session.getSnapshot();
+      for (const object of current.objects) {
+        if (object.type === "pile") {
+          this.objects.get(object.id)?.node.destroy();
+          this.objects.delete(object.id);
+        }
+      }
+      this.syncObjects(current);
+    });
     // Phaser, который уничтожают целиком, о закрытии сцены не сообщает — только об уничтожении.
-    this.events.once(Phaser.Scenes.Events.SHUTDOWN, unsubscribe);
-    this.events.once(Phaser.Scenes.Events.DESTROY, unsubscribe);
+    const cleanup = () => {
+      unsubscribe();
+      unsubscribeStyle();
+      this.audio?.destroy();
+      this.audio = undefined;
+    };
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, cleanup);
+    this.events.once(Phaser.Scenes.Events.DESTROY, cleanup);
   }
 
   private createTerrain(state: GameState): void {
@@ -127,6 +159,7 @@ export class MapScene extends Phaser.Scene {
     const { map } = this.session.getSnapshot().state;
     const cell = cellAt(worldX, worldY, map.width, map.height);
     if (cell !== null) {
+      this.audio?.effect("map-select");
       this.session.tapCell(cell);
     }
   }
@@ -135,19 +168,31 @@ export class MapScene extends Phaser.Scene {
     const steps = events.filter((event) => event.type === "heroStepped");
     const stub = this.heroes.get(steps[0]?.heroId ?? "");
     if (stub === undefined) {
+      for (const event of events) this.audio?.effect(gameEffect(event));
       if (!this.walking) {
         this.settle();
       }
       return;
     }
-    // Герой идёт по клеткам; путь перерисовывается, когда он дошёл.
+    // Подсветка движется вместе с героем, только если идёт герой игрока.
+    const targets = markerTargets<Phaser.GameObjects.GameObject>(
+      stub,
+      this.heroMarker,
+      this.markerHeroId,
+      steps[0]?.heroId,
+    );
     this.walking = true;
     this.pathGraphics?.clear();
     this.tweens.chain({
-      targets: stub,
-      tweens: steps.map((step) => ({ ...cellCenter(step.to), duration: STEP_DURATION_MS })),
+      targets,
+      tweens: steps.map((step) => ({
+        ...cellCenter(step.to),
+        duration: STEP_DURATION_MS,
+        onStart: () => this.audio?.effect("hero-step"),
+      })),
       onComplete: () => {
         this.walking = false;
+        for (const event of events) this.audio?.effect(gameEffect(event));
         this.settle();
         const { state } = this.session.getSnapshot();
         const walker = state.heroes.find((hero) => hero.id === steps[0]?.heroId);
@@ -163,6 +208,7 @@ export class MapScene extends Phaser.Scene {
   private settle(): void {
     const { state, selection, battle } = this.session.getSnapshot();
     this.placeHeroes(state);
+    this.markerHeroId = syncHeroMarker(this.heroMarker, activeHero(state));
     this.syncObjects(state);
     this.drawSelection(selection, state);
     if (state.battle !== null && battle === null && battleSideOf(state) !== null) {
@@ -197,7 +243,7 @@ export class MapScene extends Phaser.Scene {
       existing?.node.destroy();
       const name = object.type === "guard" ? creatureName(state, object.creature) : "";
       const center = cellCenter(object);
-      const node = createObjectStub(this, object, name)
+      const node = createObjectStub(this, object, name, getResourceStyle())
         .setPosition(center.x, center.y)
         .setDepth(OBJECT_DEPTH);
       this.objects.set(object.id, { key, node });

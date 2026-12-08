@@ -1,6 +1,9 @@
+import { HudIcon } from "./HudArt.tsx";
+import { SpellIcon } from "./SpellIcon.tsx";
 import type { BattleState } from "@homamru/core";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { bookButton, bookCircles, spellLine } from "../battle/battleSpells.ts";
+import { CircleNavigation } from "./CircleNavigation.tsx";
 import { Dialog, DialogButton } from "./Dialog.tsx";
 
 interface BattleBookProps {
@@ -18,11 +21,13 @@ interface BattleBookProps {
  */
 export function BattleBook({ state, side, myTurn, onChoose }: BattleBookProps) {
   const [open, setOpen] = useState(false);
+  const list = useRef<HTMLDivElement>(null);
   const button = bookButton(state, side, myTurn);
   const hero = state.sides[side].hero;
   if (button === null || hero === null) {
     return null;
   }
+  const circles = bookCircles(hero.spells);
   return (
     <>
       <button
@@ -34,14 +39,36 @@ export function BattleBook({ state, side, myTurn, onChoose }: BattleBookProps) {
           setOpen(true);
         }}
       >
-        Книга {button.mana}
+        <span className="battle-action-label">
+          <HudIcon id="spellbook" />
+          <span>Книга {button.mana}</span>
+        </span>
         {button.reason !== null && <span className="battle-book-reason">{button.reason}</span>}
       </button>
       {open && (
-        <Dialog title={`Книга заклинаний — мана ${hero.mana}`}>
-          <div className="dialog-text battle-journal">
-            {bookCircles(hero.spells).map(({ level, spells }) => (
-              <section key={level}>
+        <Dialog title={`Книга заклинаний — мана ${hero.mana}`} className="magic-book-dialog">
+          <CircleNavigation
+            levels={circles.map(({ level }) => level)}
+            label="Круги заклинаний"
+            onChoose={(level) => {
+              const container = list.current;
+              const circle = container?.querySelector<HTMLElement>(
+                `[data-spell-circle="${level}"]`,
+              );
+              if (
+                container !== null &&
+                container !== undefined &&
+                circle !== null &&
+                circle !== undefined
+              ) {
+                container.scrollTop +=
+                  circle.getBoundingClientRect().top - container.getBoundingClientRect().top;
+              }
+            }}
+          />
+          <div ref={list} className="dialog-text battle-journal battle-book-list">
+            {circles.map(({ level, spells }) => (
+              <section key={level} data-spell-circle={level}>
                 <div className="spell-circle">{level}-й круг</div>
                 {spells.map((spell) => (
                   <button
@@ -54,7 +81,10 @@ export function BattleBook({ state, side, myTurn, onChoose }: BattleBookProps) {
                       onChoose(spell.id);
                     }}
                   >
-                    {spellLine(spell, hero)}
+                    <span className="spell-content">
+                      <SpellIcon id={spell.id} name={spell.name} />
+                      <span>{spellLine(spell, hero)}</span>
+                    </span>
                   </button>
                 ))}
               </section>

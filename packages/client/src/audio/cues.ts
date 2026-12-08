@@ -1,0 +1,125 @@
+import type { BattleEvent, GameEvent } from "@homamru/core";
+
+export const MUSIC = ["menu", "map", "town", "battle"] as const;
+export type Music = (typeof MUSIC)[number];
+
+/** Названия файлов — стабильные точки для будущих звуков, а не игровые правила. */
+export const EFFECTS = [
+  "ui-click",
+  "map-select",
+  "battle-select",
+  "hero-step",
+  "resource-pickup",
+  "mine-capture",
+  "town-capture",
+  "day-start",
+  "turn-end",
+  "battle-start",
+  "battle-end",
+  "game-over",
+  "hero-loss",
+  "building",
+  "recruit",
+  "transfer",
+  "trade",
+  "hero-hire",
+  "level-up",
+  "skill",
+  "map-magic",
+  "book",
+  "learn-spell",
+  "battle-move",
+  "battle-melee",
+  "battle-shot",
+  "battle-death",
+  "battle-magic",
+  "battle-trap",
+  "battle-heal",
+  "battle-wait",
+  "battle-defend",
+  "battle-morale",
+  "battle-flee",
+  "battle-tower",
+  "battle-catapult",
+  "battle-wall",
+] as const;
+export type Effect = (typeof EFFECTS)[number];
+
+/** Каждое событие учтено: null значит, что отдельный звук не нужен или событие служебное. */
+const GAME_EFFECTS = {
+  heroStepped: null,
+  turnEnded: "turn-end",
+  dayStarted: "day-start",
+  pilePicked: "resource-pickup",
+  mineCaptured: "mine-capture",
+  incomeReceived: null,
+  guardGrew: null,
+  battleStarted: "battle-start",
+  battle: null,
+  battleFinished: null,
+  guardDefeated: null,
+  heroDied: "hero-loss",
+  gameOver: "game-over",
+  garrisonJoined: "transfer",
+  townCaptured: "town-capture",
+  townlessCountdown: null,
+  playerEliminated: null,
+  experienceGained: null,
+  buildingBuilt: "building",
+  creaturesGrew: null,
+  creaturesRecruited: "recruit",
+  creaturesTransferred: "transfer",
+  heroHired: "hero-hire",
+  tavernChanged: null,
+  skillsOffered: null,
+  skillLearned: "skill",
+  levelGained: "level-up",
+  resourcesTraded: "trade",
+  bookBought: "book",
+  mapSpellCast: "map-magic",
+  spellsLearned: "learn-spell",
+} satisfies Record<GameEvent["type"], Effect | null>;
+
+const BATTLE_EFFECTS = {
+  roundStarted: null,
+  stackTurn: null,
+  stackFroze: "battle-defend",
+  fieldPlaced: null,
+  fieldRemoved: null,
+  trapDamage: "battle-trap",
+  stackRaised: "battle-heal",
+  cloneCreated: null,
+  cloneGone: null,
+  stackSacrificed: "battle-death",
+  stackStuck: "battle-trap",
+  fieldCast: "battle-magic",
+  obstacleRemoved: null,
+  wallShaken: "battle-wall",
+  stackTeleported: null,
+  berserkTurn: null,
+  spellReflected: null,
+  stackBlind: "battle-defend",
+  fireShield: "battle-trap",
+  stackMoved: "battle-move",
+  strike: "battle-melee",
+  stackDied: "battle-death",
+  towerShot: "battle-tower",
+  catapultShot: "battle-catapult",
+  moatDamage: "battle-trap",
+  spellCast: "battle-magic",
+  spellMissed: "battle-magic",
+  effectEnded: null,
+  stackWaits: "battle-wait",
+  stackDefends: "battle-defend",
+  moraleTurn: "battle-morale",
+  sideFled: "battle-flee",
+  battleEnded: "battle-end",
+} satisfies Record<BattleEvent["type"], Effect | null>;
+
+export function gameEffect(event: GameEvent): Effect | null {
+  return GAME_EFFECTS[event.type];
+}
+export function battleEffect(event: BattleEvent): Effect | null {
+  if (event.type === "strike" && event.kind === "shot") return "battle-shot";
+  return BATTLE_EFFECTS[event.type];
+}

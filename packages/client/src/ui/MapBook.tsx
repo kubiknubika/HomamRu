@@ -1,7 +1,9 @@
+import { SpellIcon } from "./SpellIcon.tsx";
 import { useState } from "react";
 import type { GameState, HeroState } from "@homamru/core";
 import { mapSpellRows } from "../game/mapSpellTexts.ts";
 import type { Session } from "../game/session.ts";
+import { TownChoice } from "./TownPortrait.tsx";
 import { Dialog, DialogButton } from "./Dialog.tsx";
 
 interface MapBookProps {
@@ -25,8 +27,9 @@ export function MapBook({ session, state, hero, onClose }: MapBookProps) {
     return (
       <Dialog title="Городской портал: куда">
         {chosen.towns.map((town) => (
-          <DialogButton
+          <TownChoice
             key={town.id}
+            faction={town.faction}
             label={`Город, клетка ${town.x + 1}:${town.y + 1}`}
             onClick={() => {
               cast(chosen.id, town.id);
@@ -48,7 +51,7 @@ export function MapBook({ session, state, hero, onClose }: MapBookProps) {
         <div key={row.id} className="dialog-text">
           <button
             type="button"
-            className="dialog-button"
+            className="dialog-button map-spell-row"
             disabled={row.reason !== null}
             onClick={() => {
               if (row.towns.length > 0) {
@@ -58,7 +61,10 @@ export function MapBook({ session, state, hero, onClose }: MapBookProps) {
               }
             }}
           >
-            {row.line}
+            <span className="spell-content">
+              <SpellIcon id={row.id} name={row.line} />
+              <span>{row.line}</span>
+            </span>
           </button>
           {row.reason !== null && <div className="town-reason">{row.reason}</div>}
         </div>

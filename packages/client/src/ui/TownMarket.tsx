@@ -2,6 +2,8 @@ import { RESOURCES } from "@homamru/core";
 import type { GameState, Resource, TownState } from "@homamru/core";
 import { useState } from "react";
 import { RESOURCE_NAMES } from "../game/captions.ts";
+import type { ResourceStyle } from "../game/resourceStyle.ts";
+import { ResourceIcon, useResourceStyle } from "./Resources.tsx";
 import { marketOffer } from "../game/marketTexts.ts";
 import type { Session } from "../game/session.ts";
 
@@ -14,11 +16,12 @@ interface TownMarketProps {
 interface PickerProps {
   readonly label: string;
   readonly chosen: Resource;
+  readonly style: ResourceStyle;
   readonly onChoose: (resource: Resource) => void;
 }
 
 /** Ряд из семи кнопок ресурсов; выбранная выделена. */
-function Picker({ label, chosen, onChoose }: PickerProps) {
+function Picker({ label, chosen, onChoose, style }: PickerProps) {
   return (
     <div>
       <div className="town-dim">{label}</div>
@@ -27,13 +30,14 @@ function Picker({ label, chosen, onChoose }: PickerProps) {
           <button
             key={resource}
             type="button"
-            className={`town-button hud-resource-${resource}${resource === chosen ? " town-go" : ""}`}
+            className={`town-button town-resource-button hud-resource-${resource}${resource === chosen ? " town-go" : ""}`}
             aria-pressed={resource === chosen}
             onClick={() => {
               onChoose(resource);
             }}
           >
-            {RESOURCE_NAMES[resource]}
+            <ResourceIcon key={`${style}-${resource}`} resource={resource} style={style} />
+            <span>{RESOURCE_NAMES[resource]}</span>
           </button>
         ))}
       </div>
@@ -43,6 +47,7 @@ function Picker({ label, chosen, onChoose }: PickerProps) {
 
 /** Раздел «Рынок»: что отдаю, что хочу, курс и число сделок (72-market.md). */
 export function TownMarket({ session, state, town }: TownMarketProps) {
+  const style = useResourceStyle();
   const [give, setGive] = useState<Resource>("gold");
   const [want, setWant] = useState<Resource>("wood");
   const [wanted, setWanted] = useState(1);
@@ -51,10 +56,10 @@ export function TownMarket({ session, state, town }: TownMarketProps) {
     setWanted(offer.count + delta);
   };
   return (
-    <section className="town-section">
+    <section className="town-section" data-town-section="market">
       <h2 className="town-heading">Рынок</h2>
-      <Picker label="Отдаю" chosen={give} onChoose={setGive} />
-      <Picker label="Хочу" chosen={want} onChoose={setWant} />
+      <Picker label="Отдаю" style={style} chosen={give} onChoose={setGive} />
+      <Picker label="Хочу" style={style} chosen={want} onChoose={setWant} />
       {offer.reason === null ? (
         <div className="town-chooser">
           <div>Курс: {offer.rate}</div>

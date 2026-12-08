@@ -3,7 +3,14 @@ import { createGame } from "@homamru/core";
 import type { GameState } from "@homamru/core";
 import { CONTENT } from "@homamru/core/testkit";
 import { describe, expect, it } from "vitest";
-import { creatureName, heroName, incomeText, lower } from "./captions.ts";
+import {
+  CREATURE_MANY,
+  CREATURE_PLURAL,
+  creatureName,
+  heroName,
+  incomeText,
+  lower,
+} from "./captions.ts";
 
 function game(): GameState {
   const created = createGame(
@@ -46,6 +53,13 @@ describe("слова карты", () => {
     expect(creatureName(state, "slinger")).toBe("Пращник");
     // Существа нет в файлах игры — показываем идентификатор, но не пустую строку.
     expect(creatureName(state, "dragon")).toBe("dragon");
+  });
+
+  it("глаз и злой глаз имеют правильные формы для количества и сообщений", () => {
+    expect(CREATURE_MANY.eye).toBe("глаз");
+    expect(CREATURE_PLURAL.eye).toBe("глаза");
+    expect(CREATURE_MANY["eye-evil"]).toBe("злых глаз");
+    expect(CREATURE_PLURAL["eye-evil"]).toBe("злые глаза");
   });
 
   it("имя героя берётся из списка, незнакомое — как записано", () => {

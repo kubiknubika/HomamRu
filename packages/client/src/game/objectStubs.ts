@@ -7,6 +7,8 @@ import type { ObjectState } from "@homamru/core";
 import type * as Phaser from "phaser";
 import { TILE } from "./geometry.ts";
 import { objectAsset } from "./mapAssets.ts";
+import { resourceStyleKey } from "./resourceStyle.ts";
+import type { ResourceStyle } from "./resourceStyle.ts";
 import { playerColor } from "./stubs.ts";
 
 /**
@@ -112,8 +114,12 @@ export function createObjectStub(
   scene: Phaser.Scene,
   object: ObjectState,
   creatureName: string,
+  style: ResourceStyle = "classic",
 ): Phaser.GameObjects.Container {
-  const key = objectAsset(object);
+  const styledKey =
+    object.type === "pile" && style !== "classic" ? resourceStyleKey(style, object.resource) : null;
+  const key =
+    styledKey !== null && scene.textures.exists(styledKey) ? styledKey : objectAsset(object);
   if (scene.textures.exists(key)) {
     const image = scene.add.image(0, 0, key).setDisplaySize(TILE, TILE);
     if ((object.type === "town" || object.type === "mine") && object.owner !== null) {

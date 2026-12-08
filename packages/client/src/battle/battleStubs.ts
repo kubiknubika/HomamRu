@@ -100,7 +100,7 @@ export function createStackStub(scene: Phaser.Scene, stack: StackState, size: nu
     .setOrigin(0.5);
   const parts: Phaser.GameObjects.GameObject[] = [circle];
   if (illustrated) {
-    const image = scene.add.image(0, -size * 0.1, key).setDisplaySize(size, size);
+    const image = scene.add.image(0, -size * 0.1, key).setDisplaySize(size * 1.15, size * 1.15);
     image.setFlipX(stack.side === 1);
     parts.push(image);
   } else {

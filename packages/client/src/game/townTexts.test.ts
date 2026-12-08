@@ -63,6 +63,23 @@ describe("слова экрана города", () => {
     expect(blocked.kind === "blocked" ? blocked.reason : "").toMatch(/нужно:|не хватает:/);
   });
 
+  it("чужая фракция объясняется раньше цены и требований, после уже построенного за день", () => {
+    const state = townGame([...START]);
+    const town = townIn(state);
+    const foreign = buildingOf(state, "eye-tower");
+    expect(buildingStatus(state, town, foreign)).toEqual({
+      kind: "blocked",
+      reason: "здание другого замка",
+    });
+    expect(buildingStatus(state, { ...town, builtToday: true }, foreign)).toEqual({
+      kind: "blocked",
+      reason: "сегодня уже строили",
+    });
+    expect(
+      buildingStatus(state, { ...town, buildings: [...town.buildings, foreign.id] }, foreign),
+    ).toEqual({ kind: "built" });
+  });
+
   it("жилище показывает, сколько ждёт, сколько растёт и сколько по карману", () => {
     const state = townGame([...START]);
     const rows = recruitRows(state, townIn(state));

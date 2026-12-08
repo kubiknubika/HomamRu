@@ -1,16 +1,26 @@
-import type { ReactNode } from "react";
+import type { KeyboardEventHandler, ReactNode, Ref } from "react";
 
 interface DialogProps {
   readonly title: string;
   readonly children?: ReactNode;
   readonly className?: string;
+  readonly ref?: Ref<HTMLDivElement>;
+  readonly modal?: boolean;
+  readonly onKeyDown?: KeyboardEventHandler<HTMLDivElement>;
 }
 
 /** Окно посреди экрана. Затемнение под ним не пропускает касания к карте. */
-export function Dialog({ title, children, className }: DialogProps) {
+export function Dialog({ title, children, className, ref, modal, onKeyDown }: DialogProps) {
   return (
     <div className="backdrop">
-      <div className={className === undefined ? "dialog" : `dialog ${className}`}>
+      <div
+        ref={ref}
+        className={className === undefined ? "dialog" : `dialog ${className}`}
+        role={modal === true ? "dialog" : undefined}
+        aria-modal={modal === true ? true : undefined}
+        aria-label={modal === true ? title : undefined}
+        onKeyDown={onKeyDown}
+      >
         <div className="dialog-title">{title}</div>
         {children}
       </div>

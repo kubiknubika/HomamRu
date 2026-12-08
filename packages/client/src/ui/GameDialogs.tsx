@@ -2,6 +2,7 @@ import type { TrialKind } from "../battle/trialBattle.ts";
 import { mapLabel } from "../game/maps.ts";
 import type { Ending } from "../game/view.ts";
 import { Dialog, DialogButton } from "./Dialog.tsx";
+import { SceneBanner } from "./SceneBanner.tsx";
 import { TEXT } from "./texts.ts";
 
 /** Окно поверх карты. */
@@ -36,33 +37,36 @@ export function GameDialogs(props: GameDialogsProps) {
   if (overlay.kind === "menu") {
     return (
       <Dialog title="Меню">
-        <DialogButton label="Вернуться в игру" onClick={close} />
-        <DialogButton
-          label="Новая игра"
-          onClick={() => {
-            setOverlay({ kind: "confirmNew", mapIndex });
-          }}
-        />
-        <DialogButton
-          label="Проверочный бой"
-          onClick={() => {
-            onTrial("field");
-          }}
-        />
-        <DialogButton
-          label="Проверочная осада"
-          onClick={() => {
-            onTrial("siege");
-          }}
-        />
-        <DialogButton label="Обновления игры" onClick={onUpdates} />
-        <DialogButton
-          label="Сохранить дамп"
-          onClick={() => {
-            close();
-            onDump();
-          }}
-        />
+        <SceneBanner kind="menu" />
+        <div className="game-menu-actions">
+          <DialogButton label="Вернуться в игру" onClick={close} />
+          <DialogButton
+            label="Новая игра"
+            onClick={() => {
+              setOverlay({ kind: "confirmNew", mapIndex });
+            }}
+          />
+          <DialogButton
+            label="Проверочный бой"
+            onClick={() => {
+              onTrial("field");
+            }}
+          />
+          <DialogButton
+            label="Проверочная осада"
+            onClick={() => {
+              onTrial("siege");
+            }}
+          />
+          <DialogButton label="Настройки игры" onClick={onUpdates} />
+          <DialogButton
+            label="Сохранить дамп"
+            onClick={() => {
+              close();
+              onDump();
+            }}
+          />
+        </div>
       </Dialog>
     );
   }
@@ -105,6 +109,7 @@ export function GameDialogs(props: GameDialogsProps) {
           : TEXT.defeatNothing;
   return (
     <Dialog title={ending.kind === "victory" ? "Победа" : "Поражение"}>
+      <SceneBanner kind={ending.kind} />
       <div className="dialog-text">{reason}</div>
       {ending.kind === "defeat" && ending.winner !== undefined && (
         <div className="dialog-text">Победил игрок {ending.winner + 1}</div>

@@ -1,5 +1,6 @@
 import * as Phaser from "phaser";
 import { BattleScene } from "../battle/battleScene.ts";
+import { MenuScene } from "../audio/menuScene.ts";
 import type { BattleSession } from "../battle/battleSession.ts";
 import type { FrameMeter } from "./frameMeter.ts";
 import { MapScene } from "./mapScene.ts";
@@ -18,6 +19,11 @@ function startPhaser(parent: HTMLElement, scene: Phaser.Scene): Phaser.Game {
     },
     scene: [scene],
   });
+}
+
+/** Музыка и интерфейсные звуки до открытия партии. */
+export function createMenuGame(parent: HTMLElement): Phaser.Game {
+  return startPhaser(parent, new MenuScene());
 }
 
 /** Запускает Phaser с картой внутри указанного элемента страницы. */

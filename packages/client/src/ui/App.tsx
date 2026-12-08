@@ -6,7 +6,7 @@ import { GAME_VERSION } from "../diagnostics/version.ts";
 import { createBattleSession } from "../battle/battleSession.ts";
 import type { BattleSession } from "../battle/battleSession.ts";
 import { startTrialBattle } from "../battle/trialBattle.ts";
-import { createBattleGame, createGame } from "../game/createGame.ts";
+import { createBattleGame, createGame, createMenuGame } from "../game/createGame.ts";
 import { loadDefaults } from "../game/content.ts";
 import { createFrameMeter } from "../game/frameMeter.ts";
 import { MAP_COUNT, mapIndexOf, mapLabel, startGame } from "../game/maps.ts";
@@ -133,17 +133,17 @@ export function App({ gameParent, storage }: AppProps) {
   // На экране один бой: проверочный или бой партии.
   const battle = trial ?? played?.battle ?? null;
   useEffect(() => {
-    if (session === null) {
-      return undefined;
-    }
+    if (session === null && phase.kind === "loading") return undefined;
     const game =
-      battle === null
-        ? createGame(gameParent, session, frameMeter)
-        : createBattleGame(gameParent, battle, frameMeter);
+      session === null
+        ? createMenuGame(gameParent)
+        : battle === null
+          ? createGame(gameParent, session, frameMeter)
+          : createBattleGame(gameParent, battle, frameMeter);
     return () => {
       game.destroy(true);
     };
-  }, [gameParent, session, battle, frameMeter]);
+  }, [gameParent, session, battle, frameMeter, phase.kind]);
 
   function exportDump(): void {
     void saveDump(null).then((failure) => {
@@ -233,6 +233,7 @@ export function App({ gameParent, storage }: AppProps) {
         </div>
         <BattleHud
           battle={battle}
+          onSettings={() => setSettingsOpen(true)}
           inGame={trial === null}
           summary={trial === null ? played?.summary : null}
           onClose={() => {
@@ -250,7 +251,7 @@ export function App({ gameParent, storage }: AppProps) {
 
   return (
     <>
-      <Hud session={phase.session} />
+      <Hud session={phase.session} onSettings={() => setSettingsOpen(true)} />
       <button
         type="button"
         className="hud hud-menu"

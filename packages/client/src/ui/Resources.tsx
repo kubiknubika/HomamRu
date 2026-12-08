@@ -1,9 +1,47 @@
 import { RESOURCES } from "@homamru/core";
-import type { Resource, Resources } from "@homamru/core";
+import type { Resource, ResourceAmounts, Resources } from "@homamru/core";
+import { Fragment, useState, useSyncExternalStore } from "react";
 import { RESOURCE_NAMES } from "../game/captions.ts";
+import {
+  getResourceStyle,
+  resourceStylePath,
+  subscribeResourceStyle,
+} from "../game/resourceStyle.ts";
+import type { ResourceStyle } from "../game/resourceStyle.ts";
+
+declare const RESOURCE_ASSETS: readonly string[];
+declare const MAP_ASSETS: readonly string[];
 
 /** Собственные условные значки: форма дополняет название и цвет, а не заменяет их. */
-function ResourceIcon({ resource }: { readonly resource: Resource }) {
+export function ResourceIcon({
+  resource,
+  style,
+}: {
+  readonly resource: Resource;
+  readonly style: ResourceStyle;
+}) {
+  const [failed, setFailed] = useState(false);
+  const path = resourceStylePath(style, resource);
+  const assets = typeof RESOURCE_ASSETS === "undefined" ? [] : RESOURCE_ASSETS;
+  const mapAssets = typeof MAP_ASSETS === "undefined" ? [] : MAP_ASSETS;
+  const fallback = `piles/${resource}.png`;
+  const image =
+    path !== null && assets.includes(path)
+      ? path
+      : path !== null && mapAssets.includes(fallback)
+        ? fallback
+        : null;
+  if (image !== null && !failed) {
+    return (
+      <img
+        className="resource-icon"
+        src={`./assets/${image}`}
+        alt=""
+        aria-hidden="true"
+        onError={() => setFailed(true)}
+      />
+    );
+  }
   const shapes = {
     gold: (
       <>
@@ -67,13 +105,50 @@ function ResourceIcon({ resource }: { readonly resource: Resource }) {
   );
 }
 
+/** Тот же выбор стиля на всём экране, в том числе в ценах и на рынке. */
+export function useResourceStyle(): ResourceStyle {
+  return useSyncExternalStore<ResourceStyle>(
+    subscribeResourceStyle,
+    getResourceStyle,
+    () => "classic",
+  );
+}
+
+/** Список цен: значки декоративны, текст и порядок совпадают с amountsText. */
+export function ResourceAmountsView({
+  amounts,
+  style,
+}: {
+  readonly amounts: ResourceAmounts;
+  readonly style: ResourceStyle;
+}) {
+  const resources = RESOURCES.filter((resource) => (amounts[resource] ?? 0) > 0);
+  if (resources.length === 0) return <>бесплатно</>;
+  return (
+    <>
+      {resources.map((resource, index) => (
+        <Fragment key={resource}>
+          {index > 0 && ", "}
+          <span className={`town-resource-amount hud-resource-${resource}`}>
+            <ResourceIcon key={`${style}-${resource}`} resource={resource} style={style} />
+            <span>
+              {RESOURCE_NAMES[resource]} {amounts[resource]}
+            </span>
+          </span>
+        </Fragment>
+      ))}
+    </>
+  );
+}
+
 /** Одинаковые подписи ресурсов в карте и городе; без файлов ассетов не исчезают. */
 export function ResourceBar({ resources }: { readonly resources: Resources }) {
+  const style = useResourceStyle();
   return (
     <div className="hud-resources">
       {RESOURCES.map((resource) => (
         <span key={resource} className={`hud-resource hud-resource-${resource}`}>
-          <ResourceIcon resource={resource} />
+          <ResourceIcon key={`${style}-${resource}`} resource={resource} style={style} />
           <span>
             {RESOURCE_NAMES[resource]} {resources[resource]}
           </span>

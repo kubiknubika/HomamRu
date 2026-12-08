@@ -6,8 +6,8 @@ import {
   townIncome,
   townsOf,
 } from "@homamru/core";
-import { useState, useSyncExternalStore } from "react";
-import { describeCell, fightWarning, townlessText } from "../game/captions.ts";
+import { useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { townlessText } from "../game/captions.ts";
 import { dayEffects } from "../game/mapSpellTexts.ts";
 import {
   activeHero,
@@ -20,27 +20,53 @@ import {
 } from "../game/view.ts";
 import { Dialog, DialogButton } from "./Dialog.tsx";
 import type { Session } from "../game/session.ts";
+import { HudHeroIcon, HudIcon } from "./HudArt.tsx";
 import { HeroWindow } from "./HeroWindow.tsx";
 import { LevelWindow } from "./LevelWindow.tsx";
 import { Legend } from "./Legend.tsx";
 import { MapBook } from "./MapBook.tsx";
 import { Messages } from "./Messages.tsx";
+import { MapCaption } from "./MapCaption.tsx";
 import { ResourceBar } from "./Resources.tsx";
+import { TownChoice } from "./TownPortrait.tsx";
 import { TownScreen } from "./TownScreen.tsx";
 
 interface HudProps {
   readonly session: Session;
+  readonly onSettings: () => void;
 }
 
 /** Интерфейс поверх карты: ресурсы, дата, запас хода, подписи, кнопки героя и конца дня. */
-export function Hud({ session }: HudProps) {
+export function Hud({ session, onSettings }: HudProps) {
   const { state, selection, inspected, notice, townId, townList } = useSyncExternalStore(
     session.subscribe,
     session.getSnapshot,
   );
   const [heroOpen, setHeroOpen] = useState(false);
   const [legendOpen, setLegendOpen] = useState(false);
+  const legendButton = useRef<HTMLButtonElement>(null);
   const [bookOpen, setBookOpen] = useState(false);
+  const [notesOverflow, setNotesOverflow] = useState(false);
+  const notesRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const notes = notesRef.current;
+    if (notes === null) return;
+    const update = () => setNotesOverflow(notes.scrollHeight > notes.clientHeight + 1);
+    const observer = new ResizeObserver(update);
+    const watchChildren = () => {
+      observer.disconnect();
+      observer.observe(notes);
+      for (const child of notes.children) observer.observe(child);
+      update();
+    };
+    const changes = new MutationObserver(watchChildren);
+    changes.observe(notes, { childList: true, characterData: true, subtree: true });
+    watchChildren();
+    return () => {
+      changes.disconnect();
+      observer.disconnect();
+    };
+  }, []);
   const { month, week, weekday } = calendarOf(state.day);
   const hero = activeHero(state);
   const me = humanOf(state);
@@ -51,21 +77,23 @@ export function Hud({ session }: HudProps) {
   const opponentTurn = computerToMove(state);
   const daysLeft = townlessLeft(state);
   const untilLimit = daysUntilLimit(state);
-  // Подпись объекта по удержанию важнее предупреждения о бое: игрок только что её попросил.
-  const caption =
-    (inspected === null ? null : describeCell(state, inspected)) ??
-    (selection !== null && selection.fight !== null ? fightWarning(state, selection.fight) : null);
 
   return (
     <>
       <div className="hud hud-info">
         {resources !== undefined && <ResourceBar resources={resources} />}
         <div className="hud-date">
-          Месяц {month}, неделя {week}, день {weekday}
+          <HudIcon id="calendar" />
+          <span>
+            Месяц {month}, неделя {week}, день {weekday}
+          </span>
         </div>
         {hero !== undefined && (
-          <div className="hud-movement">
-            Запас хода: {hero.movement} из {DAILY_MOVEMENT}
+          <div className="hud-movement hud-movement-main">
+            <HudIcon id="movement" />
+            <span>
+              Запас хода: {hero.movement} из {DAILY_MOVEMENT}
+            </span>
           </div>
         )}
         {hero !== undefined &&
@@ -86,19 +114,27 @@ export function Hud({ session }: HudProps) {
           </button>
         </div>
       )}
-      <div className="hud-notes">
-        {caption !== null && <div className="hud hud-caption">{caption}</div>}
+      <div
+        ref={notesRef}
+        className="hud-notes"
+        data-overflow={notesOverflow}
+        tabIndex={notesOverflow ? 0 : undefined}
+        aria-label={notesOverflow ? "Подписи и сообщения карты" : undefined}
+      >
+        <MapCaption state={state} selection={selection} inspected={inspected} />
         {notice !== null && town === undefined && <Messages notice={notice} />}
       </div>
       <div className="hud-actions">
         <button
           type="button"
           className="hud hud-button"
+          ref={legendButton}
           onClick={() => {
             setLegendOpen(true);
           }}
         >
-          Обозначения
+          <HudIcon id="legend" />
+          <span>Обозначения</span>
         </button>
         {towns.length > 0 && (
           <button
@@ -107,7 +143,8 @@ export function Hud({ session }: HudProps) {
             disabled={opponentTurn}
             onClick={session.openTown}
           >
-            Город
+            <HudIcon id="town" />
+            <span>Город</span>
           </button>
         )}
         {hero === undefined ? (
@@ -122,7 +159,8 @@ export function Hud({ session }: HudProps) {
               setHeroOpen(true);
             }}
           >
-            Герой
+            <HudHeroIcon key={hero.kind} kind={hero.kind} />
+            <span>Герой</span>
           </button>
         )}
         {hero !== undefined && mapSpellsOf(state, hero).length > 0 && (
@@ -134,7 +172,8 @@ export function Hud({ session }: HudProps) {
               setBookOpen(true);
             }}
           >
-            Колдовать
+            <HudIcon id="spellbook" />
+            <span>Колдовать</span>
           </button>
         )}
         <button
@@ -143,7 +182,8 @@ export function Hud({ session }: HudProps) {
           disabled={opponentTurn}
           onClick={session.endTurn}
         >
-          Конец дня
+          <HudIcon id="end-day" />
+          <span>Конец дня</span>
         </button>
       </div>
       {legendOpen && (
@@ -151,18 +191,20 @@ export function Hud({ session }: HudProps) {
           state={state}
           onClose={() => {
             setLegendOpen(false);
+            legendButton.current?.focus();
           }}
         />
       )}
-      {town !== undefined && <TownScreen session={session} town={town} />}
+      {town !== undefined && <TownScreen session={session} town={town} onSettings={onSettings} />}
       {townList && (
         <Dialog title="Ваши города">
           {towns.map((candidate) => {
             const here = hero !== undefined && sameCell(hero, candidate);
             const label = `Клетка (${candidate.x}, ${candidate.y}); золото +${townIncome(state, candidate)} в день; ${here ? "герой здесь" : "героя нет"}`;
             return (
-              <DialogButton
+              <TownChoice
                 key={candidate.id}
+                faction={candidate.faction}
                 label={label}
                 onClick={() => {
                   session.chooseTown(candidate.id);

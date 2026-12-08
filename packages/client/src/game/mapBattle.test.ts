@@ -3,7 +3,7 @@ import { CONTENT } from "@homamru/core/testkit";
 import { createGame } from "@homamru/core";
 import type { Command, GameEvent, GameState, MapObjectDefinition } from "@homamru/core";
 import { describe, expect, it, vi } from "vitest";
-import { describeCell, fightWarning } from "./captions.ts";
+import { describeCell, fightWarning, mapCaption } from "./captions.ts";
 import { messagesOf } from "./messages.ts";
 import { finishBattle, go } from "./screenKit.ts";
 import { createSession, MESSAGE_MS } from "./session.ts";
@@ -54,6 +54,22 @@ describe("подписи и предупреждение о бое", () => {
     expect(session.getSnapshot().selection?.fight).toMatchObject({ guard: { id: "o1" } });
     session.tapCell({ x: 2, y: 3 });
     expect(session.getSnapshot().selection).toMatchObject({ path: { found: true }, fight: null });
+  });
+
+  it("первое касание называет объект, не скрывая предупреждение о бое", () => {
+    const session = createSession(newGame());
+    session.tapCell({ x: 0, y: 2 });
+    let { state, selection, inspected } = session.getSnapshot();
+    expect(mapCaption(state, selection, inspected)).toBe("Кучка: золото 700");
+    session.tapCell({ x: 3, y: 1 });
+    ({ state, selection, inspected } = session.getSnapshot());
+    expect(mapCaption(state, selection, inspected)).toBe("Несколько ополченцев (5–9) — будет бой");
+    session.inspectCell({ x: 3, y: 1 });
+    ({ state, selection, inspected } = session.getSnapshot());
+    expect(mapCaption(state, selection, inspected)).toBe("Лесопилка, ничья. В день: дерево +2");
+    session.tapCell({ x: 2, y: 3 });
+    ({ state, selection, inspected } = session.getSnapshot());
+    expect(mapCaption(state, selection, inspected)).toBeNull();
   });
 
   it("удержание пальца показывает подпись объекта, касание её убирает", () => {

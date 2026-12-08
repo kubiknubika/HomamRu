@@ -1,25 +1,27 @@
+import { HudIcon } from "./HudArt.tsx";
 import type { BattleSummary } from "../game/messages.ts";
-import {
-  activeStackOf,
-  canShoot,
-  commanderOf,
-  findStack,
-  isMachine,
-  turnQueue,
-} from "@homamru/core";
-import type { BattleResult, BattleState } from "@homamru/core";
-import { useEffect, useState, useSyncExternalStore } from "react";
-import { describeStack, lostCount } from "../battle/battleLog.ts";
+import { activeStackOf, canShoot, commanderOf, findStack, turnQueue } from "@homamru/core";
+import type { BattleResult } from "@homamru/core";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { describeStack } from "../battle/battleLog.ts";
 import { shotNote } from "../battle/battleSiege.ts";
 import { playerStack } from "../battle/battleSession.ts";
 import type { BattleSelection, BattleSession } from "../battle/battleSession.ts";
 import { BattleBook } from "./BattleBook.tsx";
+import { BattleQueueChip } from "./BattleQueueChip.tsx";
+import { BattleLosses, BattleRewards } from "./BattleResults.tsx";
+import { BattleLegend } from "./BattleLegend.tsx";
+import { BattleInspect } from "./BattleInspect.tsx";
+import { BattleStatus } from "./BattleStatus.tsx";
+import { SceneBanner } from "./SceneBanner.tsx";
+import { SpellIcon } from "./SpellIcon.tsx";
 import { Dialog, DialogButton } from "./Dialog.tsx";
 
 interface BattleHudProps {
   readonly battle: BattleSession;
   /** Закрывает бой и возвращает на карту. */
   readonly onClose: () => void;
+  readonly onSettings: () => void;
   /**
    * Итог боя внутри партии: опыт и уровни. У такого боя нельзя закрыть экран посреди боя.
    * У проверочного боя итога нет.
@@ -84,44 +86,14 @@ function reasonOf(result: BattleResult, playerSide: 0 | 1): string {
   return won ? "Армия противника уничтожена." : "Ваша армия уничтожена.";
 }
 
-interface LossesProps {
-  readonly state: BattleState;
-  readonly side: 0 | 1;
-  readonly mine: boolean;
-}
-
-function Losses({ state, side, mine }: LossesProps) {
-  return (
-    <div className="dialog-text">
-      <b>{mine ? "Ваши потери" : "Потери противника"}</b>
-      {state.stacks
-        .filter((stack) => stack.side === side && !isMachine(stack))
-        .map((stack) => (
-          <div key={stack.id}>
-            {stack.creature.name}: {lostCount(state, stack)} из {stack.initialCount}
-          </div>
-        ))}
-    </div>
-  );
-}
-
 /** Интерфейс поверх поля боя: очередь ходов, кнопки, журнал, окна. */
-function Rewards({ summary }: { readonly summary: BattleSummary }) {
-  return (
-    <div className="dialog-text">
-      <div>Опыт: +{summary.experience}</div>
-      {summary.levels.map((line) => (
-        <div key={line}>{line}</div>
-      ))}
-    </div>
-  );
-}
-
 export function BattleHud(props: BattleHudProps) {
-  const { battle, onClose, summary, inGame = false } = props;
+  const { battle, onClose, onSettings, summary, inGame = false } = props;
   const snapshot = useSyncExternalStore(battle.subscribe, battle.getSnapshot);
   const [confirmFlee, setConfirmFlee] = useState(false);
   const [journal, setJournal] = useState(false);
+  const [legend, setLegend] = useState(false);
+  const legendButton = useRef<HTMLButtonElement>(null);
   const portrait = usePortrait();
   const { state, selection, locked, log, history, inspected, note, playerSide } = snapshot;
   // Когда обе армии погибли, победителя нет: окно — как при поражении.
@@ -131,6 +103,7 @@ export function BattleHud(props: BattleHudProps) {
     return (
       <Dialog title="Поверните устройство">
         <div className="dialog-text">Бой идёт только в альбомной ориентации.</div>
+        <DialogButton label="Настройки игры" onClick={onSettings} />
         {!inGame && <DialogButton label="Закрыть бой" onClick={onClose} />}
       </Dialog>
     );
@@ -159,13 +132,21 @@ export function BattleHud(props: BattleHudProps) {
 
   return (
     <>
-      <div className="battle-log">{status}</div>
+      {inspectedStack !== undefined && (
+        <BattleInspect key={inspectedStack.id} state={state} stack={inspectedStack} />
+      )}
+      <BattleStatus
+        text={status}
+        selection={selection}
+        inspecting={inspectedStack !== undefined}
+        note={note}
+      />
       <div className="battle-bar">
         <div className="battle-round">
           Раунд {state.round}
           {active !== undefined && (
-            <div className="battle-turn">
-              {commanderOf(active) === playerSide ? "Ваш ход" : "Ход врага"}
+            <div className="battle-turn" title={active.creature.name}>
+              {commanderOf(active) === playerSide ? "Ваш ход" : "Ход врага"}: {active.creature.name}
             </div>
           )}
         </div>
@@ -173,16 +154,25 @@ export function BattleHud(props: BattleHudProps) {
           {queue.map((id, index) => {
             const stack = findStack(state, id);
             return stack === undefined ? null : (
-              <div
-                key={id}
-                className={`battle-chip battle-chip-${stack.side}${index === 0 ? " battle-chip-active" : ""}`}
-              >
-                {stack.creature.name.slice(0, 1)}
-                <span>{stack.count}</span>
-              </div>
+              <BattleQueueChip
+                key={`${id}:${stack.creature.id}`}
+                stack={stack}
+                active={index === 0}
+                onInspect={() => {
+                  battle.inspectCell(stack);
+                }}
+              />
             );
           })}
         </div>
+        <button
+          type="button"
+          className="battle-button battle-settings"
+          onClick={onSettings}
+          aria-label="Настройки игры"
+        >
+          ⚙
+        </button>
         <button
           type="button"
           className="battle-button"
@@ -190,11 +180,29 @@ export function BattleHud(props: BattleHudProps) {
             setJournal(true);
           }}
         >
-          Журнал
+          <span className="battle-action-label">
+            <HudIcon id="battle-journal" />
+            <span>Журнал</span>
+          </span>
+        </button>
+        <button
+          type="button"
+          className="battle-button"
+          ref={legendButton}
+          disabled={locked}
+          onClick={() => setLegend(true)}
+        >
+          <span className="battle-action-label">
+            <HudIcon id="legend" />
+            <span>Обозначения</span>
+          </span>
         </button>
         {selection?.kind === "spell" ? (
           <button type="button" className="battle-button" onClick={battle.cancel}>
-            Отмена
+            <span className="battle-action-label">
+              <HudIcon id="battle-cancel" />
+              <span>Отмена</span>
+            </span>
           </button>
         ) : (
           <BattleBook
@@ -210,7 +218,10 @@ export function BattleHud(props: BattleHudProps) {
           disabled={me === undefined || me.turn !== "ready"}
           onClick={battle.wait}
         >
-          Ждать
+          <span className="battle-action-label">
+            <HudIcon id="battle-wait" />
+            <span>Ждать</span>
+          </span>
         </button>
         <button
           type="button"
@@ -218,7 +229,10 @@ export function BattleHud(props: BattleHudProps) {
           disabled={me === undefined}
           onClick={battle.defend}
         >
-          Защищаться
+          <span className="battle-action-label">
+            <HudIcon id="battle-defend" />
+            <span>Защищаться</span>
+          </span>
         </button>
         <button
           type="button"
@@ -228,13 +242,19 @@ export function BattleHud(props: BattleHudProps) {
             setConfirmFlee(true);
           }}
         >
-          Бежать
+          <span className="battle-action-label">
+            <HudIcon id="battle-flee" />
+            <span>Бежать</span>
+          </span>
         </button>
       </div>
       {selection?.kind === "spell" && selection.confirm === true && (
         <Dialog title={selection.confirmTitle ?? "Заденет ваши отряды"}>
-          <div className="dialog-text">
-            {selection.name}: {selection.preview}. Колдовать?
+          <div className="dialog-text spell-content">
+            <SpellIcon key={selection.spell} id={selection.spell} name={selection.name} />
+            <span>
+              {selection.name}: {selection.preview}. Колдовать?
+            </span>
           </div>
           <DialogButton label="Колдовать" onClick={battle.confirmCast} />
           <DialogButton label="Отмена" onClick={battle.cancel} />
@@ -258,6 +278,14 @@ export function BattleHud(props: BattleHudProps) {
           />
         </Dialog>
       )}
+      {legend && (
+        <BattleLegend
+          onClose={() => {
+            setLegend(false);
+            legendButton.current?.focus();
+          }}
+        />
+      )}
       {journal && (
         <Dialog title="Журнал боя">
           <div className="dialog-text battle-journal">
@@ -277,13 +305,14 @@ export function BattleHud(props: BattleHudProps) {
       )}
       {state.result !== null && !locked && (
         <Dialog title={won ? "Победа" : "Поражение"}>
+          <SceneBanner kind={won ? "victory" : "defeat"} />
           <div className="dialog-text">{reasonOf(state.result, playerSide)}</div>
-          <Losses state={state} side={playerSide} mine />
-          <Losses state={state} side={playerSide === 0 ? 1 : 0} mine={false} />
+          <BattleLosses state={state} side={playerSide} mine />
+          <BattleLosses state={state} side={playerSide === 0 ? 1 : 0} mine={false} />
           {won && summary?.enemyHeroDefeated === true && (
             <div className="dialog-text">Герой противника побеждён</div>
           )}
-          {won && summary !== null && summary !== undefined && <Rewards summary={summary} />}
+          {won && summary !== null && summary !== undefined && <BattleRewards summary={summary} />}
           <DialogButton label="Закрыть" onClick={onClose} />
         </Dialog>
       )}

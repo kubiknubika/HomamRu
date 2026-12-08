@@ -1,4 +1,4 @@
-/** Рисование поля боя: клетки, стена, ров, ворота, башни. Вынесено из сцены. */
+/** Рисование поля боя: клетки, препятствия, магия и укрепления. Вынесено из сцены. */
 import { BATTLE_HEIGHT, BATTLE_WIDTH, GATE_INNER } from "@homamru/core";
 import type { BattleState, Cell } from "@homamru/core";
 import type * as Phaser from "phaser";
@@ -30,6 +30,22 @@ export function gateArtKey(look: CellLook, cell: Cell): string | undefined {
   return undefined;
 }
 
+/** Только уже видимый вид клетки определяет рисунок: скрытые ловушки не раскрываются. */
+export function fieldArtKey(look: CellLook): string | undefined {
+  switch (look) {
+    case "obstacle":
+    case "quicksand":
+    case "mine":
+      return battleAssetKey("field", look);
+    case "forceField":
+      return battleAssetKey("field", "force-field");
+    case "fireWall":
+      return battleAssetKey("field", "fire-wall");
+    default:
+      return undefined;
+  }
+}
+
 export function drawBattleField(
   graphics: Phaser.GameObjects.Graphics,
   layout: BattleLayout,
@@ -44,7 +60,18 @@ export function drawBattleField(
   const towers = towerMarks(state);
   const size = Math.min(layout.cellWidth, layout.radius * 1.9) * 0.55;
   const available = new Set(
-    ["wall", "wall-cracked", "gate", "gate-open", "moat"]
+    [
+      "wall",
+      "wall-cracked",
+      "gate",
+      "gate-open",
+      "moat",
+      "obstacle",
+      "force-field",
+      "fire-wall",
+      "quicksand",
+      "mine",
+    ]
       .map((id) => battleAssetKey("field", id))
       .filter((key) => siegeArtLayer !== undefined && scene.textures.exists(key)),
   );
@@ -58,6 +85,7 @@ export function drawBattleField(
       graphics.strokePath();
       const cell = { col, row };
       const artKey =
+        fieldArtKey(look) ??
         wallArtKey(look) ??
         gateArtKey(look, cell) ??
         (look === "moat" ? battleAssetKey("field", "moat") : undefined);
@@ -69,7 +97,8 @@ export function drawBattleField(
         siegeArtLayer !== undefined
       ) {
         const { x, y } = cellCenter(layout, cell);
-        siegeArtLayer.add(scene.add.image(x, y, artKey).setDisplaySize(size * 1.45, size * 1.45));
+        const artSize = size * (fieldArtKey(look) === undefined ? 1.45 : 1.8);
+        siegeArtLayer.add(scene.add.image(x, y, artKey).setDisplaySize(artSize, artSize));
       }
     }
   }

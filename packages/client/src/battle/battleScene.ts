@@ -4,6 +4,8 @@
  */
 import type { BattleEvent, BattleState, Cell, StackState } from "@homamru/core";
 import * as Phaser from "phaser";
+import { createAudio, preloadAudio } from "../audio/audio.ts";
+import { battleEffect } from "../audio/cues.ts";
 import type { FrameMeter } from "../game/frameMeter.ts";
 import { preloadBattleAssets } from "./battleAssets.ts";
 import { createBattleGround } from "./battleGround.ts";
@@ -43,6 +45,7 @@ export class BattleScene extends Phaser.Scene {
   private readonly stubs = new Map<string, StackStub>();
   private layout: BattleLayout = layoutOf({ x: 0, y: 0, width: 1, height: 1 });
   private field: Phaser.GameObjects.Graphics | undefined;
+  private audio: ReturnType<typeof createAudio> | undefined;
   private siegeArt: Phaser.GameObjects.Container | undefined;
   private grass: Phaser.GameObjects.Image | undefined;
   private highlights: Phaser.GameObjects.Graphics | undefined;
@@ -66,9 +69,12 @@ export class BattleScene extends Phaser.Scene {
 
   preload(): void {
     preloadBattleAssets(this);
+    preloadAudio(this, ["battle"]);
   }
 
   create(): void {
+    this.audio = createAudio(this);
+    this.audio.setMusic("battle");
     this.field = this.add.graphics();
     this.siegeArt = this.add.container(0, 0);
     this.highlights = this.add.graphics().setDepth(HIGHLIGHT_DEPTH);
@@ -82,6 +88,8 @@ export class BattleScene extends Phaser.Scene {
     });
     const release = (): void => {
       unsubscribe();
+      this.audio?.destroy();
+      this.audio = undefined;
       this.scale.off(Phaser.Scale.Events.RESIZE, this.rebuild, this);
     };
     // Phaser, который уничтожают целиком, о закрытии сцены не сообщает — только об уничтожении.
@@ -251,6 +259,7 @@ export class BattleScene extends Phaser.Scene {
       });
       return;
     }
+    this.audio?.effect(battleEffect(event));
     const next = (): void => {
       this.showNext();
     };
@@ -328,6 +337,7 @@ export class BattleScene extends Phaser.Scene {
     }
     const cell = this.cellUnder(pointer);
     if (cell !== null) {
+      this.audio?.effect("battle-select");
       this.session.tapCell(cell);
     }
   }

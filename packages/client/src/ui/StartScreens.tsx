@@ -1,4 +1,5 @@
 import { Dialog, DialogButton } from "./Dialog.tsx";
+import { SceneBanner } from "./SceneBanner.tsx";
 import { TEXT } from "./texts.ts";
 
 interface StartScreenProps {
@@ -23,10 +24,13 @@ export function StartScreen(props: StartScreenProps) {
     </Dialog>
   ) : (
     <Dialog title="Герои Ру">
+      <SceneBanner kind="menu" />
       {props.adapted && <div className="dialog-text">{TEXT.adapted}</div>}
-      <DialogButton label="Продолжить" onClick={props.onContinue} />
-      <DialogButton label="Новая игра" onClick={props.onAskNew} />
-      <DialogButton label="Обновления игры" onClick={props.onUpdates} />
+      <div className="game-menu-actions">
+        <DialogButton label="Продолжить" onClick={props.onContinue} />
+        <DialogButton label="Новая игра" onClick={props.onAskNew} />
+        <DialogButton label="Настройки игры" onClick={props.onUpdates} />
+      </div>
     </Dialog>
   );
 }

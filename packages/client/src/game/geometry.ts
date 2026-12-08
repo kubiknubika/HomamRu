@@ -5,7 +5,7 @@ import type { Position } from "@homamru/core";
 export const TILE = 64;
 
 /** Сторона клетки на экране при обычном масштабе; не меньше 44 (stage-1.md). */
-const NORMAL_CELL_PX = 48;
+const NORMAL_CELL_PX = 64;
 const MIN_CELL_PX = 24;
 const MAX_CELL_PX = 96;
 

@@ -1,9 +1,16 @@
 import { Capacitor } from "@capacitor/core";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import {
+  getResourceStyle,
+  setResourceStyle,
+  subscribeResourceStyle,
+} from "../game/resourceStyle.ts";
+import type { ResourceStyle } from "../game/resourceStyle.ts";
 import { checkUpdate, installUpdate } from "../update/update.ts";
 import type { UpdateChannel } from "../update/update.ts";
 import { Dialog, DialogButton } from "./Dialog.tsx";
 import { useUpdateSettings } from "./UpdateProvider.tsx";
+import { SettingsWindow } from "./SettingsWindow.tsx";
 
 type Result = { channel: UpdateChannel; build: string } | null;
 
@@ -14,6 +21,12 @@ export function UpdatePrompt() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [manualCheck, setManualCheck] = useState(0);
+  const style = useSyncExternalStore<ResourceStyle>(
+    subscribeResourceStyle,
+    getResourceStyle,
+    () => "classic",
+  );
+  const [styleError, setStyleError] = useState(false);
   const isAndroid = Capacitor.getPlatform() === "android";
 
   useEffect(() => {
@@ -56,56 +69,24 @@ export function UpdatePrompt() {
 
   if (settingsOpen) {
     return (
-      <Dialog title="Обновления игры">
-        <div className="dialog-text">Выберите, какие обновления получать на этом телефоне:</div>
-        <label className="update-choice">
-          <input
-            type="radio"
-            name="update-channel"
-            checked={channel === "stable"}
-            onChange={() => setChannel("stable")}
-          />
-          <span>
-            <strong>Обычные</strong> — основные версии игры.
-          </span>
-        </label>
-        <label className="update-choice">
-          <input
-            type="radio"
-            name="update-channel"
-            checked={channel === "preview"}
-            onChange={() => setChannel("preview")}
-          />
-          <span>
-            <strong>Все новые, включая пробные</strong> — приходят раньше, но могут работать
-            нестабильно, не содержать другие недавние изменения или повредить сохранение.
-          </span>
-        </label>
-        <div className="dialog-text">
-          После пробной версии возврат к обычной возможен только когда выйдет более новая обычная
-          версия.
-        </div>
-        {storageError && (
-          <div className="dialog-text">Не удалось сохранить выбор. Попробуйте ещё раз.</div>
-        )}
-        {message !== null && <div className="dialog-text">{message}</div>}
-        {isAndroid && (
-          <DialogButton
-            label="Проверить сейчас"
-            onClick={() => {
-              setMessage("Проверяем обновления…");
-              setManualCheck((n) => n + 1);
-            }}
-          />
-        )}
-        <DialogButton
-          label="Готово"
-          onClick={() => {
-            setSettingsOpen(false);
-            setMessage(null);
-          }}
-        />
-      </Dialog>
+      <SettingsWindow
+        channel={channel}
+        style={style}
+        styleError={styleError}
+        storageError={storageError}
+        message={message}
+        isAndroid={isAndroid}
+        onChannel={setChannel}
+        onStyle={(value) => setStyleError(!setResourceStyle(value))}
+        onCheck={() => {
+          setMessage("Проверяем обновления…");
+          setManualCheck((n) => n + 1);
+        }}
+        onDone={() => {
+          setSettingsOpen(false);
+          setMessage(null);
+        }}
+      />
     );
   }
 

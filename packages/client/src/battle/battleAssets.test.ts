@@ -1,7 +1,12 @@
 import type { StackState } from "@homamru/core";
 import type * as Phaser from "phaser";
 import { describe, expect, it, vi } from "vitest";
-import { battleAssetEntries, battleAssetKey, preloadBattleAssets } from "./battleAssets.ts";
+import {
+  battleAssetEntries,
+  battleAssetKey,
+  battleUnitImage,
+  preloadBattleAssets,
+} from "./battleAssets.ts";
 import { createStackStub } from "./battleStubs.ts";
 import { startTrialBattle } from "./trialBattle.ts";
 
@@ -10,7 +15,10 @@ function fakeScene(keys: string[]) {
   const node = {
     setStrokeStyle: () => node,
     setOrigin: () => node,
-    setDisplaySize: () => node,
+    setDisplaySize: (width: number, height: number) => {
+      parts.push(`size:${width}x${height}`);
+      return node;
+    },
     setFlipX: (flip: boolean) => {
       parts.push(`flip:${String(flip)}`);
       return node;
@@ -66,6 +74,13 @@ describe("необязательные изображения боя", () => {
     ]);
     expect(battleAssetEntries([])).toEqual([]);
   });
+  it("портрет очереди использует только имеющийся файл конкретного существа", () => {
+    expect(battleUnitImage("slinger", ["units/slinger.png"])).toMatch(
+      /assets\/battle\/units\/slinger\.png$/,
+    );
+    expect(battleUnitImage("militia", ["units/slinger.png"])).toBeUndefined();
+    expect(battleUnitImage("../slinger", ["units/../slinger.png"])).toBeUndefined();
+  });
   it("не запрашивает отсутствующие и загруженные файлы", () => {
     const image = vi.fn<(key: string, url: string) => void>();
     const scene = {
@@ -84,6 +99,7 @@ describe("необязательные изображения боя", () => {
     const { scene, parts } = fakeScene([battleAssetKey("units", "slinger")]);
     const stub = createStackStub(scene, stack, 40);
     expect(parts).toContain("battle-art:units:slinger");
+    expect(parts).toContain(`size:${40 * 1.15}x${40 * 1.15}`);
     expect(parts).toContain("flip:true");
     expect(parts).toContain("text:2: 12");
     expect(parts).toContain("triangle");

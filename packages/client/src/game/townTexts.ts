@@ -83,14 +83,23 @@ export function buildingStatus(
   if (obstacle.code === "BUILT_TODAY") {
     return { kind: "blocked", reason: "сегодня уже строили" };
   }
+  if (obstacle.code === "WRONG_FACTION") {
+    return { kind: "blocked", reason: "здание другого замка" };
+  }
   if (obstacle.code === "REQUIREMENT_MISSING") {
     const absent = building.requires.filter((id) => !town.buildings.includes(id));
     const names = absent.map((id) => buildingName(state, id));
     return { kind: "blocked", reason: `нужно: ${names.join(", ")}` };
   }
-  const resources = state.players[town.owner]?.resources;
-  const missing = resources === undefined ? {} : missingResources(resources, building.cost);
-  return { kind: "blocked", reason: `не хватает: ${amountsText(missing)}` };
+  if (obstacle.code === "NOT_ENOUGH_RESOURCES") {
+    const resources = state.players[town.owner]?.resources;
+    const missing = resources === undefined ? {} : missingResources(resources, building.cost);
+    return {
+      kind: "blocked",
+      reason: resources === undefined ? obstacle.message : `не хватает: ${amountsText(missing)}`,
+    };
+  }
+  return { kind: "blocked", reason: obstacle.message };
 }
 
 /** Строка раздела «Наём»: жилище, его существо и числа. */
