@@ -19,7 +19,7 @@ import type { Saver } from "../save/saver.ts";
 import type { SaveStorage } from "../save/saveStorage.ts";
 import { BattleHud } from "./BattleHud.tsx";
 import { FrameCounter } from "./FrameCounter.tsx";
-import { GameDialogs, NO_OVERLAY } from "./GameDialogs.tsx";
+import { GameDialogs, NoticeDialog, NO_OVERLAY } from "./GameDialogs.tsx";
 import type { Overlay } from "./GameDialogs.tsx";
 import { Hud } from "./Hud.tsx";
 import { ConfirmNewScreen, ProblemScreen, StartScreen, UnreadableScreen } from "./StartScreens.tsx";
@@ -88,9 +88,7 @@ export function App({ gameParent, storage }: AppProps) {
       // Номер попытки нужен только чтобы эффект сработал заново: «Прочитать ещё раз».
       void round;
       const { copies, readable } = await readSaveCopies(storage);
-      if (cancelled) {
-        return;
-      }
+      if (cancelled) return;
       const loaded = chooseSave(copies, loadDefaults());
       const start =
         readable && loaded.kind === "ok"
@@ -166,9 +164,7 @@ export function App({ gameParent, storage }: AppProps) {
   }
 
   function continueGame(save: SaveBody): void {
-    if (saver === null) {
-      return;
-    }
+    if (saver === null) return;
     setPhase(begin(saver, save));
     // Отладочный режим: до первого выпуска проверка повтором идёт всегда.
     if (!verifySave(save)) {
@@ -274,6 +270,9 @@ export function App({ gameParent, storage }: AppProps) {
             }
           }}
         />
+        {overlay.kind === "notice" && (
+          <NoticeDialog overlay={overlay} onDump={exportDump} setOverlay={setOverlay} />
+        )}
       </>
     );
   }

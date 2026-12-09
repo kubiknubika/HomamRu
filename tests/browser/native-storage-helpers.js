@@ -7,6 +7,7 @@ export async function installNativeStorage(page, { deferUpdates = false } = {}) 
     ({ names, prefix: filePrefix, deferUpdates: deferred }) => {
       const missing = "OS-PLUG-FILE-0008";
       window.nativeCalls = [];
+      window.pendingNativeSaveWrites = [];
       window.updateRequests = [];
       window.androidBridge = {};
       window.Capacitor = {
@@ -57,6 +58,11 @@ export async function installNativeStorage(page, { deferUpdates = false } = {}) 
           }
           if (method === "writeFile") {
             if (options.directory === "CACHE") return { uri: `file://cache/${options.path}` };
+            if (window.deferNativeSaveWrites) {
+              await new Promise((resolve, reject) =>
+                window.pendingNativeSaveWrites.push({ resolve, reject }),
+              );
+            }
             if (sessionStorage.getItem("native-deny-write") === options.path)
               throw new Error("write denied");
             localStorage.setItem(filePrefix + options.path, options.data);

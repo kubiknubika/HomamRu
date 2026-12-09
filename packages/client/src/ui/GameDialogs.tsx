@@ -28,6 +28,25 @@ interface GameDialogsProps {
   readonly onUpdates: () => void;
 }
 
+/** Одно и то же предупреждение показывается и на карте, и в бою. */
+export function NoticeDialog({
+  overlay,
+  onDump,
+  setOverlay,
+}: {
+  readonly overlay: Extract<Overlay, { kind: "notice" }>;
+  readonly onDump: () => void;
+  readonly setOverlay: (overlay: Overlay) => void;
+}) {
+  return (
+    <Dialog title="Внимание">
+      <div className="dialog-text">{overlay.text}</div>
+      {overlay.offerDump && <DialogButton label="Сохранить дамп" onClick={onDump} />}
+      <DialogButton label="Закрыть" onClick={() => setOverlay(NO_OVERLAY)} />
+    </Dialog>
+  );
+}
+
 /** Окна поверх карты: меню, подтверждение новой игры, сообщение, «Победа» и «Поражение». */
 export function GameDialogs(props: GameDialogsProps) {
   const { overlay, ending, mapIndex, setOverlay, onNew, onTrial, onDump, onUpdates } = props;
@@ -87,13 +106,7 @@ export function GameDialogs(props: GameDialogsProps) {
     );
   }
   if (overlay.kind === "notice") {
-    return (
-      <Dialog title="Внимание">
-        <div className="dialog-text">{overlay.text}</div>
-        {overlay.offerDump && <DialogButton label="Сохранить дамп" onClick={onDump} />}
-        <DialogButton label="Закрыть" onClick={close} />
-      </Dialog>
-    );
+    return <NoticeDialog overlay={overlay} onDump={onDump} setOverlay={setOverlay} />;
   }
   if (ending === null) {
     return null;
