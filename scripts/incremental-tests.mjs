@@ -85,10 +85,11 @@ function snapshot() {
     .digest("hex");
   const cli = hashes.cli.digest("hex");
   const client = hashes.client.digest("hex");
+  // Консольные тесты также читают CSS и ассеты клиента.
   return {
     core: shared,
     data: shared,
-    cli: createHash("sha256").update(shared).update(cli).digest("hex"),
+    cli: createHash("sha256").update(shared).update(cli).update(client).digest("hex"),
     client: createHash("sha256").update(shared).update(client).digest("hex"),
   };
 }
@@ -169,7 +170,7 @@ function main() {
     }
     for (const name of selected) if (before[name] === after[name]) cache[name] = before[name];
     writeCache(cache);
-    if (selected.some((name) => before[name] !== after[name])) {
+    if (groups.some((name) => before[name] !== after[name])) {
       process.stderr.write("Входы изменились во время тестов; повторите запуск.\n");
       return 1;
     }
