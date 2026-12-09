@@ -55,6 +55,11 @@ export function installCameraControl(scene: Phaser.Scene, options: CameraControl
       gestureMoved = true;
       if (started.size > 2 || [...started].some((active) => !active.wasTouch)) {
         gestureCanceled = true;
+      } else if (!gestureCanceled) {
+        const [first, second] = touches();
+        if (first !== undefined && second !== undefined) {
+          pinchDistance = Phaser.Math.Distance.Between(first.x, first.y, second.x, second.y);
+        }
       }
       return;
     }

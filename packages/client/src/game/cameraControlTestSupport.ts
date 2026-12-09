@@ -66,6 +66,9 @@ export function fixture() {
     clampX: (x: number) => x,
     clampY: (y: number) => y,
   };
+  camera.setZoom.mockImplementation((zoom) => {
+    camera.zoom = zoom;
+  });
   const scene = {
     cameras: { main: camera },
     input: {
