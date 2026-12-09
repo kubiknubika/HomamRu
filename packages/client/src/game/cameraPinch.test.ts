@@ -64,6 +64,44 @@ describe("щипок карты", () => {
     expect(f.camera.zoom).toBe(0.5);
   });
 
+  it("сведение пальцев в одну точку достигает минимального масштаба без деления на ноль", () => {
+    const f = fixture();
+    f.pointer2.x = 20;
+    f.down(f.pointer1);
+    f.down(f.pointer2);
+    f.pointer2.x = 10;
+    f.emit("move", f.pointer2);
+    expect(f.camera.zoom).toBe(0.375);
+    f.pointer2.x = 20;
+    f.emit("move", f.pointer2);
+    expect(f.camera.zoom).toBe(0.375);
+    f.pointer2.x = 30;
+    f.emit("move", f.pointer2);
+    expect(f.camera.zoom).toBe(0.75);
+    f.up(f.pointer2);
+    f.up(f.pointer1);
+    expect(f.onTap).not.toHaveBeenCalled();
+  });
+
+  it("после щипка оставшийся палец перемещает камеру без выбора клетки", () => {
+    const f = fixture();
+    f.pointer2.x = 20;
+    f.down(f.pointer1);
+    f.down(f.pointer2);
+    f.pointer2.x = 25;
+    f.emit("move", f.pointer2);
+    expect(f.camera.zoom).toBe(1.5);
+    f.up(f.pointer2);
+    f.pointer1.x = 30;
+    f.emit("move", f.pointer1);
+    expect(f.camera.setScroll).toHaveBeenLastCalledWith(-20 / 1.5, 0);
+    f.up(f.pointer1);
+    expect(f.onTap).not.toHaveBeenCalled();
+    f.down();
+    f.up();
+    expect(f.onTap).toHaveBeenCalledOnce();
+  });
+
   it("третий палец отменяет щипок даже после его отпускания", () => {
     const f = fixture();
     f.pointer2.x = 20;

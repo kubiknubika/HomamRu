@@ -103,7 +103,7 @@ export function installCameraControl(scene: Phaser.Scene, options: CameraControl
     const [first, second] = touches();
     if (first !== undefined && second !== undefined) {
       const distance = Phaser.Math.Distance.Between(first.x, first.y, second.x, second.y);
-      if (pinchDistance > 0 && distance > 0) {
+      if (pinchDistance > 0) {
         setZoom(camera.zoom * (distance / pinchDistance));
       }
       pinchDistance = distance;

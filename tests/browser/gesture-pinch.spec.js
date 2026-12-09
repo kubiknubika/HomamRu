@@ -37,6 +37,7 @@ async function difference(page, first, second) {
 for (const [name, movedFirst, movedSecond] of [
   ["увеличение одним пальцем", 500, 650],
   ["уменьшение двумя пальцами", 525, 575],
+  ["сведение пальцев в одну точку", 500, 500],
 ]) {
   test(`первое движение щипка меняет изображение карты: ${name}`, async ({ page }) => {
     await page.goto("", { waitUntil: "networkidle" });
@@ -72,3 +73,61 @@ for (const [name, movedFirst, movedSecond] of [
     await expect(page.getByText("Запас хода: 1000 из 1000", { exact: true })).toBeVisible();
   });
 }
+
+test("после щипка оставшийся палец перетаскивает карту", async ({ page }) => {
+  await page.goto("", { waitUntil: "networkidle" });
+  await expect(page.getByText(/К\/с [1-9]/)).toBeVisible({ timeout: 30000 });
+  const clip = { x: 220, y: 120, width: 800, height: 460 };
+  expect(await page.evaluate(() => document.elementFromPoint(300, 350)?.tagName)).toBe("CANVAS");
+  await page.evaluate(() => {
+    window.gestureEvents = [];
+    for (const name of ["touchmove", "touchend"]) {
+      document.addEventListener(
+        name,
+        (event) => {
+          window.gestureEvents.push({
+            name,
+            changed: Array.from(event.changedTouches, (item) => item.identifier),
+          });
+        },
+        { capture: true },
+      );
+    }
+  });
+  const initial = await page.screenshot({ clip });
+  const client = await page.context().newCDPSession(page);
+  const first = { x: 500, y: 350, id: 1 };
+  const second = { x: 600, y: 350, id: 2 };
+  await client.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [first] });
+  await client.send("Input.dispatchTouchEvent", {
+    type: "touchStart",
+    touchPoints: [first, second],
+  });
+  await client.send("Input.dispatchTouchEvent", {
+    type: "touchMove",
+    touchPoints: [first, { ...second, x: 650 }],
+  });
+  await expect
+    .poll(async () => difference(page, initial, await page.screenshot({ clip })), {
+      timeout: 10000,
+    })
+    .toBeGreaterThan(0.1);
+  const zoomed = await page.screenshot({ clip });
+  await client.send("Input.dispatchTouchEvent", {
+    type: "touchEnd",
+    touchPoints: [{ ...second, x: 650 }],
+  });
+  await client.send("Input.dispatchTouchEvent", {
+    type: "touchMove",
+    touchPoints: [{ ...first, x: 300 }],
+  });
+  const events = await page.evaluate(() => window.gestureEvents);
+  expect(events.at(-2)).toEqual({ name: "touchend", changed: [2] });
+  expect(events.at(-1)).toEqual({ name: "touchmove", changed: [1] });
+  await expect
+    .poll(async () => difference(page, zoomed, await page.screenshot({ clip })), { timeout: 10000 })
+    .toBeGreaterThan(0.1);
+  await client.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  await client.detach();
+  await expect(page.getByText("Запас хода: 1000 из 1000", { exact: true })).toBeVisible();
+});

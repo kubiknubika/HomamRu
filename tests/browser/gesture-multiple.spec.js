@@ -104,10 +104,28 @@ test("три пальца и повторное касание карты не �
   const first = { x: 432, y: 260, id: 1 };
   const second = { x: 460, y: 260, id: 2 };
   const third = { x: 490, y: 260, id: 3 };
+  await page.evaluate(() => {
+    window.gestureTouches = [];
+    for (const name of ["touchstart", "touchend"]) {
+      document.addEventListener(
+        name,
+        (event) => {
+          window.gestureTouches = Array.from(event.touches, (item) => item.identifier).toSorted(
+            (a, b) => a - b,
+          );
+        },
+        { capture: true },
+      );
+    }
+  });
   await touch(client, "touchStart", [first, second, third]);
-  await touch(client, "touchEnd", [third]);
+  // В CDP touchEnd перечисляет отпущенные указатели, а не оставшиеся.
+  await touch(client, "touchEnd", [first, second]);
+  expect(await page.evaluate(() => window.gestureTouches)).toEqual([3]);
   await touch(client, "touchStart", [third, first]);
-  await touch(client, "touchEnd", [third]);
+  expect(await page.evaluate(() => window.gestureTouches)).toEqual([1, 3]);
+  await touch(client, "touchEnd", [first]);
+  expect(await page.evaluate(() => window.gestureTouches)).toEqual([3]);
   await touch(client, "touchEnd", []);
   await client.detach();
   const canvas = page.locator("canvas");
