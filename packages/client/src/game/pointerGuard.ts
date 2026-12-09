@@ -21,9 +21,39 @@ export function createPointerGuard(scene: Phaser.Scene, onCancel: () => void) {
     return active.get(pointer) === true;
   }
 
+  // Phaser не обновляет Pointer, когда палец ушёл с холста. Проверяем
+  // фактические координаты, не отменяя нативное событие и ввод Phaser.
+  function onTouchMove(event: TouchEvent): void {
+    for (const touch of Array.from(event.changedTouches)) {
+      for (const pointer of active.keys()) {
+        if (
+          pointer.wasTouch &&
+          pointer.identifier === touch.identifier &&
+          document.elementFromPoint(touch.clientX, touch.clientY) !== canvas
+        ) {
+          active.set(pointer, false);
+        }
+      }
+    }
+  }
+
+  function onMouseOut(): void {
+    for (const pointer of active.keys()) {
+      if (!pointer.wasTouch) active.set(pointer, false);
+    }
+  }
+
+  function stopWatching(): void {
+    observer.disconnect();
+    canvas.removeEventListener("touchmove", onTouchMove, true);
+    canvas.removeEventListener("mouseout", onMouseOut);
+  }
+
   function begin(pointer: Phaser.Input.Pointer): void {
     active.set(pointer, true);
     if (active.size === 1) {
+      canvas.addEventListener("touchmove", onTouchMove, { capture: true, passive: true });
+      canvas.addEventListener("mouseout", onMouseOut);
       observer.observe(document.body, {
         childList: true,
         subtree: true,
@@ -36,12 +66,12 @@ export function createPointerGuard(scene: Phaser.Scene, onCancel: () => void) {
 
   function end(pointer: Phaser.Input.Pointer): void {
     active.delete(pointer);
-    if (active.size === 0) observer.disconnect();
+    if (active.size === 0) stopWatching();
   }
 
   function cancel(): void {
     active.clear();
-    observer.disconnect();
+    stopWatching();
     // Phaser не сбрасывает указатели при потере фокуса. Без этого палец,
     // отпущенный вне окна, остаётся зажатым и портит следующие жесты.
     // При уничтожении игры менеджер ввода сцены может уже быть уничтожен.
@@ -51,7 +81,7 @@ export function createPointerGuard(scene: Phaser.Scene, onCancel: () => void) {
 
   function destroy(): void {
     if (active.size > 0) cancel();
-    else observer.disconnect();
+    else stopWatching();
     scene.game.events.off("blur", cancel);
     scene.game.events.off("hidden", cancel);
     scene.events.off("shutdown", destroy);
