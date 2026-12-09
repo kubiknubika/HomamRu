@@ -152,6 +152,11 @@ export function installCameraControl(scene: Phaser.Scene, options: CameraControl
   }
 
   function onWheel(_pointer: Phaser.Input.Pointer, _over: unknown, _dx: number, dy: number): void {
+    // Колесо может изменить масштаб: отпускание уже не относится к исходной клетке.
+    if (dy !== 0 && started.size > 0) {
+      gestureCanceled = true;
+      hold?.remove();
+    }
     setZoom(camera.zoom * Math.exp(-dy * WHEEL_ZOOM_SPEED));
   }
 
