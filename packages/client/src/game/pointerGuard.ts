@@ -4,7 +4,7 @@ import type * as Phaser from "phaser";
  * TouchEvent сохраняет начальную цель даже после появления окна поверх холста.
  * Отменённый жест не восстанавливается, если окно закрыли до отпускания.
  */
-export function createPointerGuard(scene: Phaser.Scene) {
+export function createPointerGuard(scene: Phaser.Scene, onCancel: () => void) {
   const canvas = scene.game.canvas;
   const document = canvas.ownerDocument;
   const active = new Map<Phaser.Input.Pointer, boolean>();
@@ -39,10 +39,26 @@ export function createPointerGuard(scene: Phaser.Scene) {
     if (active.size === 0) observer.disconnect();
   }
 
-  function destroy(): void {
+  function cancel(): void {
     active.clear();
     observer.disconnect();
+    // Phaser не сбрасывает указатели при потере фокуса. Без этого палец,
+    // отпущенный вне окна, остаётся зажатым и портит следующие жесты.
+    // При уничтожении игры менеджер ввода сцены может уже быть уничтожен.
+    if (scene.input.manager !== null) scene.input.resetPointers();
+    onCancel();
   }
+
+  function destroy(): void {
+    if (active.size > 0) cancel();
+    else observer.disconnect();
+    scene.game.events.off("blur", cancel);
+    scene.game.events.off("hidden", cancel);
+    scene.events.off("shutdown", destroy);
+    scene.events.off("destroy", destroy);
+  }
+  scene.game.events.on("blur", cancel);
+  scene.game.events.on("hidden", cancel);
   scene.events.once("shutdown", destroy);
   scene.events.once("destroy", destroy);
   return { begin, allowed, end };

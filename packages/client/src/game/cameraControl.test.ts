@@ -3,11 +3,17 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { installCameraControl } from "./cameraControl.ts";
 
 const guard = vi.hoisted(() => ({
+  cancel: () => {},
   begin: vi.fn<(pointer: Phaser.Input.Pointer) => void>(),
   allowed: vi.fn<(pointer: Phaser.Input.Pointer) => boolean>(),
   end: vi.fn<(pointer: Phaser.Input.Pointer) => void>(),
 }));
-vi.mock("./pointerGuard.ts", () => ({ createPointerGuard: () => guard }));
+vi.mock("./pointerGuard.ts", () => ({
+  createPointerGuard: (_scene: Phaser.Scene, cancel: () => void) => {
+    guard.cancel = cancel;
+    return guard;
+  },
+}));
 beforeEach(() => {
   vi.clearAllMocks();
   guard.allowed.mockReturnValue(true);
@@ -103,6 +109,21 @@ function fixture() {
 }
 
 describe("жесты карты", () => {
+  it("прерывание очищает удержание и щипок, затем новый жест работает", () => {
+    const f = fixture();
+    f.down(f.pointer1);
+    f.down(f.pointer2);
+    guard.cancel();
+    f.hold();
+    f.up(f.pointer1);
+    f.up(f.pointer2);
+    expect(f.onTap).not.toHaveBeenCalled();
+    expect(f.onHold).not.toHaveBeenCalled();
+    f.down();
+    f.up();
+    expect(f.onTap).toHaveBeenCalledOnce();
+  });
+
   it("считает короткий жест на холсте выбором, но не отпускание без нажатия", () => {
     const f = fixture();
     f.up();

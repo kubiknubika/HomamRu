@@ -13,10 +13,15 @@ export function installBattleInput(
   tap: (cell: Cell) => void,
   inspect: (cell: Cell) => void,
 ): void {
-  const guard = createPointerGuard(scene);
   let pressed: Phaser.Input.Pointer | undefined;
   let hold: Phaser.Time.TimerEvent | undefined;
   let held = false;
+  const guard = createPointerGuard(scene, () => {
+    pressed = undefined;
+    hold?.remove();
+    hold = undefined;
+    held = false;
+  });
 
   function onDown(pointer: Phaser.Input.Pointer): void {
     if (pressed !== undefined) {

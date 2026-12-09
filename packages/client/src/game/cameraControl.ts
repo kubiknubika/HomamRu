@@ -27,13 +27,20 @@ export function installCameraControl(scene: Phaser.Scene, options: CameraControl
   // По умолчанию у Phaser мышь и одно касание; для щипка нужно второе.
   input.addPointer(1);
 
-  const guard = createPointerGuard(scene);
   const started = new Set<Phaser.Input.Pointer>();
   let pinchDistance = 0;
   /** Жест уже двигал или масштабировал карту — отпускание не считается касанием. */
   let gestureMoved = false;
   let gestureCanceled = false;
   let hold: Phaser.Time.TimerEvent | undefined;
+  const guard = createPointerGuard(scene, () => {
+    started.clear();
+    pinchDistance = 0;
+    gestureMoved = false;
+    gestureCanceled = false;
+    hold?.remove();
+    hold = undefined;
+  });
 
   function onDown(pointer: Phaser.Input.Pointer): void {
     started.add(pointer);

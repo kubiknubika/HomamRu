@@ -20,13 +20,26 @@ function fixture() {
   }
   vi.stubGlobal("MutationObserver", Observer);
   const listeners = new Map<string, () => void>();
+  const gameEvents = new Map<string, () => void>();
+  const resetPointers = vi.fn<() => void>();
+  const canceled = vi.fn<() => void>();
   const scene = {
-    game: { canvas: { ...canvas, ownerDocument: document } },
+    game: {
+      canvas: { ...canvas, ownerDocument: document },
+      events: {
+        on: (name: string, callback: () => void) => gameEvents.set(name, callback),
+        off: (name: string) => gameEvents.delete(name),
+      },
+    },
+    input: { resetPointers, manager: {} as object | null },
     scale: { displayScale: { x: 2, y: 4 } },
-    events: { once: (event: string, callback: () => void) => listeners.set(event, callback) },
+    events: {
+      once: (event: string, callback: () => void) => listeners.set(event, callback),
+      off: (event: string) => listeners.delete(event),
+    },
   };
   point.mockReturnValue(scene.game.canvas);
-  const guard = createPointerGuard(scene as unknown as Phaser.Scene);
+  const guard = createPointerGuard(scene as unknown as Phaser.Scene, canceled);
   const pointer = { x: 100, y: 80 } as Phaser.Input.Pointer;
   return {
     guard,
@@ -36,6 +49,10 @@ function fixture() {
     observe,
     disconnect,
     listeners,
+    gameEvents,
+    resetPointers,
+    canceled,
+    input: scene.input,
     changed: () => changed?.(),
   };
 }
@@ -67,6 +84,41 @@ describe("защита касаний под HTML", () => {
     f.listeners.get("destroy")?.();
     expect(f.disconnect).toHaveBeenCalledOnce();
     expect(f.guard.allowed(second)).toBe(false);
+  });
+
+  it.each(["blur", "hidden"])("%s отменяет начатые жесты и позволяет новый", (event) => {
+    const f = fixture();
+    f.guard.begin(f.pointer);
+    f.gameEvents.get(event)?.();
+    expect(f.guard.allowed(f.pointer)).toBe(false);
+    expect(f.disconnect).toHaveBeenCalledOnce();
+    expect(f.resetPointers).toHaveBeenCalledOnce();
+    expect(f.canceled).toHaveBeenCalledOnce();
+    f.gameEvents.get("hidden")?.();
+    expect(f.canceled).toHaveBeenCalledTimes(2);
+    f.guard.begin(f.pointer);
+    expect(f.guard.allowed(f.pointer)).toBe(true);
+  });
+
+  it("после уничтожения сцены события игры больше не обрабатываются", () => {
+    const f = fixture();
+    f.guard.begin(f.pointer);
+    f.listeners.get("destroy")?.();
+    expect(f.gameEvents.has("blur")).toBe(false);
+    expect(f.gameEvents.has("hidden")).toBe(false);
+    f.gameEvents.get("blur")?.();
+    expect(f.resetPointers).toHaveBeenCalledOnce();
+    expect(f.canceled).toHaveBeenCalledOnce();
+  });
+
+  it("уничтожение после ввода Phaser не обращается к уничтоженному менеджеру", () => {
+    const f = fixture();
+    f.guard.begin(f.pointer);
+    f.input.manager = null;
+    f.listeners.get("destroy")?.();
+    expect(f.canceled).toHaveBeenCalledOnce();
+    expect(f.resetPointers).not.toHaveBeenCalled();
+    expect(f.gameEvents.size).toBe(0);
   });
 
   it("завершение последнего касания отключает наблюдатель", () => {

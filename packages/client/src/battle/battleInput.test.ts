@@ -3,11 +3,17 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { installBattleInput } from "./battleInput.ts";
 
 const guard = vi.hoisted(() => ({
+  cancel: () => {},
   begin: vi.fn<(pointer: Phaser.Input.Pointer) => void>(),
   end: vi.fn<(pointer: Phaser.Input.Pointer) => void>(),
   allowed: vi.fn<(pointer: Phaser.Input.Pointer) => boolean>(),
 }));
-vi.mock("../game/pointerGuard.ts", () => ({ createPointerGuard: () => guard }));
+vi.mock("../game/pointerGuard.ts", () => ({
+  createPointerGuard: (_scene: Phaser.Scene, cancel: () => void) => {
+    guard.cancel = cancel;
+    return guard;
+  },
+}));
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -46,6 +52,19 @@ function fixture() {
 }
 
 describe("касания поля боя", () => {
+  it("прерывание очищает удержание и отпускание, затем новый жест работает", () => {
+    const f = fixture();
+    f.emit("pointerdown");
+    guard.cancel();
+    f.hold();
+    f.emit("pointerup");
+    expect(f.tap).not.toHaveBeenCalled();
+    expect(f.inspect).not.toHaveBeenCalled();
+    f.emit("pointerdown");
+    f.emit("pointerup");
+    expect(f.tap).toHaveBeenCalledOnce();
+  });
+
   it("выбирает клетку только после начатого на поле жеста", () => {
     const f = fixture();
     f.emit("pointerup");
