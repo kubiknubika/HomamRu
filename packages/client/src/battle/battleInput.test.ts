@@ -25,6 +25,7 @@ function fixture() {
   let hold: (() => void) | undefined;
   const scene = {
     input: {
+      addPointer: vi.fn<() => void>(),
       on: (event: string, callback: (pointer: Phaser.Input.Pointer) => void) =>
         listeners.set(event, callback),
     },
@@ -42,16 +43,121 @@ function fixture() {
   const pointer = {
     isDown: true,
     wasCanceled: false,
+    wasTouch: true,
+    button: 0,
+    buttons: 1,
+    primaryDown: true,
     getDistance: () => 0,
   } as Phaser.Input.Pointer;
   const tap = vi.fn<(cell: { col: number; row: number }) => void>();
   const inspect = vi.fn<(cell: { col: number; row: number }) => void>();
   installBattleInput(scene as unknown as Phaser.Scene, () => ({ col: 3, row: 5 }), tap, inspect);
-  const emit = (event: string) => listeners.get(event)?.(pointer);
-  return { pointer, tap, inspect, emit, hold: () => hold?.() };
+  const emit = (event: string, target = pointer) => listeners.get(event)?.(target);
+  return { pointer, input: scene.input, tap, inspect, emit, hold: () => hold?.() };
 }
 
 describe("касания поля боя", () => {
+  it("регистрирует дополнительные указатели Phaser", () => {
+    const f = fixture();
+    expect(f.input.addPointer).toHaveBeenCalledExactlyOnceWith(9);
+  });
+
+  it("два пальца отменяют удержание до отпускания обоих", () => {
+    const f = fixture();
+    const second = { ...f.pointer } as Phaser.Input.Pointer;
+    f.emit("pointerdown");
+    f.emit("pointerdown", second);
+    f.hold();
+    f.emit("pointerup");
+    f.emit("pointerup", second);
+    expect(f.inspect).not.toHaveBeenCalled();
+    expect(f.tap).not.toHaveBeenCalled();
+    f.emit("pointerdown");
+    f.emit("pointerup");
+    expect(f.tap).toHaveBeenCalledOnce();
+  });
+
+  it("повторное касание во время многопальцевого жеста не становится отдельным", () => {
+    const f = fixture();
+    const second = { ...f.pointer } as Phaser.Input.Pointer;
+    f.emit("pointerdown");
+    f.emit("pointerdown", second);
+    f.emit("pointerup");
+    f.emit("pointerdown");
+    f.emit("pointerup");
+    f.emit("pointerup", second);
+    expect(f.tap).not.toHaveBeenCalled();
+    f.emit("pointerdown");
+    f.emit("pointerup");
+    expect(f.tap).toHaveBeenCalledOnce();
+  });
+
+  it.each(["pointerup", "pointerupoutside", "cancel"])(
+    "завершение второго пальца через %s не восстанавливает первый",
+    (ending) => {
+      const f = fixture();
+      const second = { ...f.pointer } as Phaser.Input.Pointer;
+      f.emit("pointerdown");
+      f.emit("pointerdown", second);
+      if (ending === "cancel") second.wasCanceled = true;
+      f.emit(ending === "pointerupoutside" ? ending : "pointerup", second);
+      f.hold();
+      f.emit("pointerup");
+      expect(f.inspect).not.toHaveBeenCalled();
+      expect(f.tap).not.toHaveBeenCalled();
+      f.emit("pointerdown");
+      f.emit("pointerup");
+      expect(f.tap).toHaveBeenCalledOnce();
+    },
+  );
+
+  it("потеря фокуса очищает все пальцы и разрешает новое касание", () => {
+    const f = fixture();
+    const second = { ...f.pointer } as Phaser.Input.Pointer;
+    f.emit("pointerdown");
+    f.emit("pointerdown", second);
+    guard.cancel();
+    f.emit("pointerup");
+    f.emit("pointerup", second);
+    expect(f.tap).not.toHaveBeenCalled();
+    f.emit("pointerdown");
+    f.emit("pointerup");
+    expect(f.tap).toHaveBeenCalledOnce();
+  });
+
+  it.each([1, 2])("не считает кнопку мыши %s выбором или удержанием", (button) => {
+    const f = fixture();
+    Object.assign(f.pointer, {
+      wasTouch: false,
+      button,
+      buttons: button === 1 ? 4 : 2,
+      primaryDown: false,
+    });
+    f.emit("pointerdown");
+    f.hold();
+    f.emit("pointerup");
+    expect(f.tap).not.toHaveBeenCalled();
+    expect(f.inspect).not.toHaveBeenCalled();
+  });
+
+  it("вторая кнопка мыши отменяет начатый жест", () => {
+    const f = fixture();
+    Object.assign(f.pointer, { wasTouch: false, button: 0, buttons: 1, primaryDown: true });
+    f.emit("pointerdown");
+    Object.assign(f.pointer, { button: 2, buttons: 3 });
+    f.emit("pointerdown");
+    f.hold();
+    f.emit("pointerup");
+    Object.assign(f.pointer, { button: 0, buttons: 0, primaryDown: false });
+    f.emit("pointerup");
+    expect(f.tap).not.toHaveBeenCalled();
+    expect(f.inspect).not.toHaveBeenCalled();
+    Object.assign(f.pointer, { button: 0, buttons: 1, primaryDown: true });
+    f.emit("pointerdown");
+    f.emit("pointerup");
+    expect(f.tap).toHaveBeenCalledOnce();
+  });
+
   it("прерывание очищает удержание и отпускание, затем новый жест работает", () => {
     const f = fixture();
     f.emit("pointerdown");

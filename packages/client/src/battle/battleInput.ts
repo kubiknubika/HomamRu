@@ -1,6 +1,7 @@
 import type { Cell } from "@homamru/core";
 import type * as Phaser from "phaser";
 import { createPointerGuard } from "../game/pointerGuard.ts";
+import { isPrimaryPress } from "../game/pointerButton.ts";
 
 const HOLD_MS = 500;
 /** Сдвиг пальца, после которого касание уже не считается ни нажатием, ни удержанием. */
@@ -13,25 +14,32 @@ export function installBattleInput(
   tap: (cell: Cell) => void,
   inspect: (cell: Cell) => void,
 ): void {
-  let pressed: Phaser.Input.Pointer | undefined;
+  // Отслеживаем все поддерживаемые Phaser пальцы, пока жест не закончился.
+  scene.input.addPointer(9);
+  const started = new Set<Phaser.Input.Pointer>();
+  let canceled = false;
   let hold: Phaser.Time.TimerEvent | undefined;
   let held = false;
   const guard = createPointerGuard(scene, () => {
-    pressed = undefined;
+    started.clear();
+    canceled = false;
     hold?.remove();
     hold = undefined;
     held = false;
   });
 
   function onDown(pointer: Phaser.Input.Pointer): void {
-    if (pressed !== undefined) {
-      guard.end(pressed);
-      hold?.remove();
-      pressed = undefined;
+    if (!isPrimaryPress(pointer)) {
+      finish(pointer, false);
       return;
     }
-    pressed = pointer;
+    started.add(pointer);
     guard.begin(pointer);
+    if (started.size > 1 || canceled) {
+      canceled = true;
+      hold?.remove();
+      return;
+    }
     held = false;
     const cell = cellUnder(pointer);
     if (cell === null) return;
@@ -44,18 +52,26 @@ export function installBattleInput(
   }
 
   function finish(pointer: Phaser.Input.Pointer, inside: boolean): void {
-    if (pressed !== pointer) return;
+    if (!started.delete(pointer)) return;
     const permitted = guard.allowed(pointer);
     guard.end(pointer);
-    pressed = undefined;
     hold?.remove();
-    if (!inside || !permitted || pointer.wasCanceled || held || pointer.getDistance() > HOLD_SLOP)
-      return;
+    const shouldTap =
+      inside &&
+      permitted &&
+      !pointer.wasCanceled &&
+      !canceled &&
+      !held &&
+      pointer.getDistance() <= HOLD_SLOP;
+    if (started.size === 0) canceled = false;
+    if (!shouldTap) return;
     const cell = cellUnder(pointer);
     if (cell !== null) tap(cell);
   }
 
   scene.input.on("pointerdown", onDown);
-  scene.input.on("pointerup", (pointer: Phaser.Input.Pointer) => finish(pointer, true));
+  scene.input.on("pointerup", (pointer: Phaser.Input.Pointer) =>
+    finish(pointer, pointer.wasTouch || pointer.button === 0),
+  );
   scene.input.on("pointerupoutside", (pointer: Phaser.Input.Pointer) => finish(pointer, false));
 }

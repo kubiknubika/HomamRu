@@ -4,6 +4,7 @@
  */
 import * as Phaser from "phaser";
 import { createPointerGuard } from "./pointerGuard.ts";
+import { isPrimaryPress } from "./pointerButton.ts";
 import { CAMERA_MARGIN_PX, cameraBounds, clampZoom, NORMAL_ZOOM } from "./geometry.ts";
 
 /** Сдвиг пальца в пикселях экрана, после которого касание уже не выбор клетки. */
@@ -24,8 +25,8 @@ export interface CameraControlOptions {
 export function installCameraControl(scene: Phaser.Scene, options: CameraControlOptions): void {
   const camera = scene.cameras.main;
   const input = scene.input;
-  // По умолчанию у Phaser мышь и одно касание; для щипка нужно второе.
-  input.addPointer(1);
+  // Отслеживаем все поддерживаемые Phaser пальцы, даже если жест уже отменён.
+  input.addPointer(9);
 
   const started = new Set<Phaser.Input.Pointer>();
   let pinchDistance = 0;
@@ -43,11 +44,18 @@ export function installCameraControl(scene: Phaser.Scene, options: CameraControl
   });
 
   function onDown(pointer: Phaser.Input.Pointer): void {
+    if (!isPrimaryPress(pointer)) {
+      finish(pointer, false);
+      return;
+    }
     started.add(pointer);
     guard.begin(pointer);
     hold?.remove();
-    if (touches().length > 1) {
+    if (started.size > 1) {
       gestureMoved = true;
+      if (started.size > 2 || [...started].some((active) => !active.wasTouch)) {
+        gestureCanceled = true;
+      }
       return;
     }
     hold = scene.time.delayedCall(HOLD_MS, () => {
@@ -80,9 +88,7 @@ export function installCameraControl(scene: Phaser.Scene, options: CameraControl
   }
 
   function touches(): Phaser.Input.Pointer[] {
-    return [input.pointer1, input.pointer2].filter(
-      (pointer) => pointer.isDown && started.has(pointer),
-    );
+    return [...started].filter((pointer) => pointer.wasTouch && pointer.isDown);
   }
 
   function onMove(pointer: Phaser.Input.Pointer): void {
@@ -116,7 +122,7 @@ export function installCameraControl(scene: Phaser.Scene, options: CameraControl
     guard.end(pointer);
     hold?.remove();
     pinchDistance = 0;
-    const stillTouching = touches().length > 0;
+    const stillTouching = started.size > 0;
     if (!inside || !permitted) gestureCanceled = true;
     if (
       inside &&
@@ -137,7 +143,7 @@ export function installCameraControl(scene: Phaser.Scene, options: CameraControl
 
   function onUp(pointer: Phaser.Input.Pointer): void {
     // Phaser передаёт отмену касания через POINTER_UP; это не выбор клетки.
-    finish(pointer, !pointer.wasCanceled);
+    finish(pointer, !pointer.wasCanceled && (pointer.wasTouch || pointer.button === 0));
   }
 
   // Отпускание над HTML-интерфейсом или за холстом отменяет жест, а не выбирает клетку.

@@ -41,6 +41,10 @@ vi.mock("phaser", () => ({
 const makePointer = () => ({
   isDown: false,
   wasCanceled: false,
+  wasTouch: true,
+  button: 0,
+  buttons: 1,
+  primaryDown: true,
   x: 10,
   y: 20,
   prevPosition: { x: 10, y: 20 },
@@ -52,6 +56,7 @@ function fixture() {
   let hold: (() => void) | undefined;
   const pointer1 = makePointer();
   const pointer2 = makePointer();
+  const pointer3 = makePointer();
   const camera = {
     zoom: 1,
     displayWidth: 500,
@@ -105,10 +110,70 @@ function fixture() {
     pointer.isDown = false;
     emit(event, pointer);
   };
-  return { pointer1, pointer2, camera, onTap, onHold, down, up, emit, hold: () => hold?.() };
+  return {
+    pointer1,
+    pointer2,
+    pointer3,
+    input: scene.input,
+    camera,
+    onTap,
+    onHold,
+    down,
+    up,
+    emit,
+    hold: () => hold?.(),
+  };
 }
 
 describe("жесты карты", () => {
+  it("регистрирует дополнительные указатели Phaser", () => {
+    const f = fixture();
+    expect(f.input.addPointer).toHaveBeenCalledExactlyOnceWith(9);
+  });
+
+  it.each([1, 2])("не двигает и не выбирает карту кнопкой мыши %s", (button) => {
+    const f = fixture();
+    f.pointer1.wasTouch = false;
+    f.pointer1.button = button;
+    f.pointer1.buttons = button === 1 ? 4 : 2;
+    f.pointer1.primaryDown = false;
+    f.down();
+    f.pointer1.x = 40;
+    f.emit("move", f.pointer1);
+    f.hold();
+    f.up();
+    expect(f.camera.setScroll).toHaveBeenCalledTimes(1);
+    expect(f.onTap).not.toHaveBeenCalled();
+    expect(f.onHold).not.toHaveBeenCalled();
+  });
+
+  it("три пальца не возобновляют отменённый жест до отпускания всех", () => {
+    const f = fixture();
+    f.down(f.pointer1);
+    f.down(f.pointer2);
+    f.down(f.pointer3);
+    f.up(f.pointer1);
+    f.up(f.pointer2);
+    f.up(f.pointer3);
+    expect(f.onTap).not.toHaveBeenCalled();
+    f.down();
+    f.up();
+    expect(f.onTap).toHaveBeenCalledOnce();
+  });
+
+  it("мышь вместе с касанием не превращаются в два выбора", () => {
+    const f = fixture();
+    f.pointer3.wasTouch = false;
+    f.down(f.pointer3);
+    f.down(f.pointer1);
+    f.up(f.pointer1);
+    f.up(f.pointer3);
+    expect(f.onTap).not.toHaveBeenCalled();
+    f.down();
+    f.up();
+    expect(f.onTap).toHaveBeenCalledOnce();
+  });
+
   it("прерывание очищает удержание и щипок, затем новый жест работает", () => {
     const f = fixture();
     f.down(f.pointer1);
