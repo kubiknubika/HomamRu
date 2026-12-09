@@ -28,6 +28,7 @@ function fixture() {
   vi.stubGlobal("MutationObserver", Observer);
   const listeners = new Map<string, () => void>();
   const gameEvents = new Map<string, () => void>();
+  const scaleEvents = new Map<string, () => void>();
   const resetPointers = vi.fn<() => void>();
   const canceled = vi.fn<() => void>();
   const scene = {
@@ -39,7 +40,11 @@ function fixture() {
       },
     },
     input: { resetPointers, manager: {} as object | null },
-    scale: { displayScale: { x: 2, y: 4 } },
+    scale: {
+      displayScale: { x: 2, y: 4 },
+      on: (name: string, callback: () => void) => scaleEvents.set(name, callback),
+      off: (name: string) => scaleEvents.delete(name),
+    },
     events: {
       once: (event: string, callback: () => void) => listeners.set(event, callback),
       off: (event: string) => listeners.delete(event),
@@ -57,6 +62,7 @@ function fixture() {
     disconnect,
     listeners,
     gameEvents,
+    scaleEvents,
     resetPointers,
     canceled,
     input: scene.input,
@@ -174,6 +180,25 @@ describe("защита касаний под HTML", () => {
     expect(f.canceled).toHaveBeenCalledTimes(2);
     f.guard.begin(f.pointer);
     expect(f.guard.allowed(f.pointer)).toBe(true);
+  });
+
+  it("смена размера отменяет активный жест, но не сбрасывает пустую сцену", () => {
+    const f = fixture();
+    f.scaleEvents.get("resize")?.();
+    expect(f.resetPointers).not.toHaveBeenCalled();
+    f.guard.begin(f.pointer);
+    f.scaleEvents.get("resize")?.();
+    expect(f.guard.allowed(f.pointer)).toBe(false);
+    expect(f.resetPointers).toHaveBeenCalledOnce();
+    expect(f.canceled).toHaveBeenCalledOnce();
+    f.guard.begin(f.pointer);
+    expect(f.guard.allowed(f.pointer)).toBe(true);
+  });
+
+  it("подписка на размер убирается при завершении сцены", () => {
+    const f = fixture();
+    f.listeners.get("shutdown")?.();
+    expect(f.scaleEvents.has("resize")).toBe(false);
   });
 
   it("после уничтожения сцены события игры больше не обрабатываются", () => {

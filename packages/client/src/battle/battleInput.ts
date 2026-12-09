@@ -51,6 +51,14 @@ export function installBattleInput(
     });
   }
 
+  function onMove(pointer: Phaser.Input.Pointer): void {
+    if (started.has(pointer) && pointer.getDistance() > HOLD_SLOP) {
+      // Возврат к исходной точке не делает перетаскивание нажатием.
+      canceled = true;
+      hold?.remove();
+    }
+  }
+
   function finish(pointer: Phaser.Input.Pointer, inside: boolean): void {
     if (!started.delete(pointer)) return;
     const permitted = guard.allowed(pointer);
@@ -70,6 +78,7 @@ export function installBattleInput(
   }
 
   scene.input.on("pointerdown", onDown);
+  scene.input.on("pointermove", onMove);
   scene.input.on("pointerup", (pointer: Phaser.Input.Pointer) =>
     finish(pointer, pointer.wasTouch || pointer.button === 0),
   );

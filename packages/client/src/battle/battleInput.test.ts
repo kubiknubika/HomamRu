@@ -193,6 +193,64 @@ describe("касания поля боя", () => {
     expect(guard.end).toHaveBeenCalledExactlyOnceWith(f.pointer);
   });
 
+  it("сдвиг за порог с возвратом не становится удержанием или выбором", () => {
+    const f = fixture();
+    let distance = 0;
+    Object.assign(f.pointer, { getDistance: () => distance });
+    f.emit("pointerdown");
+    distance = 20;
+    f.emit("pointermove");
+    distance = 0;
+    f.emit("pointermove");
+    f.hold();
+    f.emit("pointerup");
+    expect(f.inspect).not.toHaveBeenCalled();
+    expect(f.tap).not.toHaveBeenCalled();
+    f.emit("pointerdown");
+    f.emit("pointerup");
+    expect(f.tap).toHaveBeenCalledOnce();
+  });
+
+  it("сдвиг с возвратом не становится коротким нажатием и следующий жест работает", () => {
+    const f = fixture();
+    let distance = 0;
+    Object.assign(f.pointer, { getDistance: () => distance });
+    f.emit("pointerdown");
+    distance = 13;
+    f.emit("pointermove");
+    distance = 0;
+    f.emit("pointermove");
+    f.emit("pointerup");
+    expect(f.tap).not.toHaveBeenCalled();
+    f.emit("pointerdown");
+    f.emit("pointerup");
+    expect(f.tap).toHaveBeenCalledOnce();
+  });
+
+  it("движение неизвестного указателя не отменяет текущий жест", () => {
+    const f = fixture();
+    const other = { ...f.pointer, getDistance: () => 50 } as Phaser.Input.Pointer;
+    f.emit("pointerdown");
+    f.emit("pointermove", other);
+    f.emit("pointerup");
+    expect(f.tap).toHaveBeenCalledOnce();
+  });
+
+  it.each([0, 6, 12])("сдвиг не больше порога (%s) сохраняет удержание и нажатие", (distance) => {
+    const f = fixture();
+    Object.assign(f.pointer, { getDistance: () => distance });
+    f.emit("pointerdown");
+    f.emit("pointermove");
+    f.hold();
+    f.emit("pointerup");
+    expect(f.inspect).toHaveBeenCalledOnce();
+    expect(f.tap).not.toHaveBeenCalled();
+    f.emit("pointerdown");
+    f.emit("pointermove");
+    f.emit("pointerup");
+    expect(f.tap).toHaveBeenCalledOnce();
+  });
+
   it("удержание осматривает клетку, но отпускание не выбирает её", () => {
     const f = fixture();
     f.emit("pointerdown");

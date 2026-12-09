@@ -79,16 +79,22 @@ export function createPointerGuard(scene: Phaser.Scene, onCancel: () => void) {
     onCancel();
   }
 
+  function onResize(): void {
+    if (active.size > 0) cancel();
+  }
+
   function destroy(): void {
     if (active.size > 0) cancel();
     else stopWatching();
     scene.game.events.off("blur", cancel);
     scene.game.events.off("hidden", cancel);
+    scene.scale.off("resize", onResize);
     scene.events.off("shutdown", destroy);
     scene.events.off("destroy", destroy);
   }
   scene.game.events.on("blur", cancel);
   scene.game.events.on("hidden", cancel);
+  scene.scale.on("resize", onResize);
   scene.events.once("shutdown", destroy);
   scene.events.once("destroy", destroy);
   return { begin, allowed, end };
