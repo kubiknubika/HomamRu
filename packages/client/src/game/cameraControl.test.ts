@@ -1,6 +1,17 @@
 import type * as Phaser from "phaser";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { installCameraControl } from "./cameraControl.ts";
+
+const guard = vi.hoisted(() => ({
+  begin: vi.fn<(pointer: Phaser.Input.Pointer) => void>(),
+  allowed: vi.fn<(pointer: Phaser.Input.Pointer) => boolean>(),
+  end: vi.fn<(pointer: Phaser.Input.Pointer) => void>(),
+}));
+vi.mock("./pointerGuard.ts", () => ({ createPointerGuard: () => guard }));
+beforeEach(() => {
+  vi.clearAllMocks();
+  guard.allowed.mockReturnValue(true);
+});
 
 vi.mock("phaser", () => ({
   Input: {
@@ -151,6 +162,41 @@ describe("жесты карты", () => {
     f.emit("move", f.pointer2);
     expect(f.camera.setZoom).toHaveBeenLastCalledWith(1.5);
     f.up(f.pointer1);
+    f.up(f.pointer2);
+    expect(f.onTap).not.toHaveBeenCalled();
+  });
+
+  it("перекрытый палец отменяет щипок и продолжение жеста другим пальцем", () => {
+    const f = fixture();
+    f.pointer2.x = 20;
+    f.down(f.pointer1);
+    f.down(f.pointer2);
+    guard.allowed.mockImplementation(
+      (pointer) => pointer !== (f.pointer1 as unknown as Phaser.Input.Pointer),
+    );
+    f.emit("move", f.pointer2);
+    f.pointer2.x = 30;
+    f.emit("move", f.pointer2);
+    expect(f.camera.setZoom).toHaveBeenCalledTimes(1);
+    f.up(f.pointer1, "outside");
+    f.pointer2.x = 40;
+    f.emit("move", f.pointer2);
+    expect(f.camera.setScroll).toHaveBeenCalledTimes(1);
+    f.up(f.pointer2);
+    expect(f.onTap).not.toHaveBeenCalled();
+  });
+
+  it("перекрытый палец отменяет движение второго, даже если первый сразу отпущен", () => {
+    const f = fixture();
+    f.down(f.pointer1);
+    f.down(f.pointer2);
+    guard.allowed.mockImplementation(
+      (pointer) => pointer !== (f.pointer1 as unknown as Phaser.Input.Pointer),
+    );
+    f.up(f.pointer1);
+    f.pointer2.x = 40;
+    f.emit("move", f.pointer2);
+    expect(f.camera.setScroll).toHaveBeenCalledTimes(1);
     f.up(f.pointer2);
     expect(f.onTap).not.toHaveBeenCalled();
   });

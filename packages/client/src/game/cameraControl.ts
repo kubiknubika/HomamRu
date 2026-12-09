@@ -3,6 +3,7 @@
  * меняют масштаб, короткое касание без сдвига считается выбором клетки.
  */
 import * as Phaser from "phaser";
+import { createPointerGuard } from "./pointerGuard.ts";
 import { CAMERA_MARGIN_PX, cameraBounds, clampZoom, NORMAL_ZOOM } from "./geometry.ts";
 
 /** Сдвиг пальца в пикселях экрана, после которого касание уже не выбор клетки. */
@@ -26,14 +27,17 @@ export function installCameraControl(scene: Phaser.Scene, options: CameraControl
   // По умолчанию у Phaser мышь и одно касание; для щипка нужно второе.
   input.addPointer(1);
 
+  const guard = createPointerGuard(scene);
   const started = new Set<Phaser.Input.Pointer>();
   let pinchDistance = 0;
   /** Жест уже двигал или масштабировал карту — отпускание не считается касанием. */
   let gestureMoved = false;
+  let gestureCanceled = false;
   let hold: Phaser.Time.TimerEvent | undefined;
 
   function onDown(pointer: Phaser.Input.Pointer): void {
     started.add(pointer);
+    guard.begin(pointer);
     hold?.remove();
     if (touches().length > 1) {
       gestureMoved = true;
@@ -41,7 +45,13 @@ export function installCameraControl(scene: Phaser.Scene, options: CameraControl
     }
     hold = scene.time.delayedCall(HOLD_MS, () => {
       // Палец всё ещё на месте: это удержание, и отпускание уже не выбор клетки.
-      if (pointer.isDown && !gestureMoved && pointer.getDistance() < TAP_SLOP) {
+      if (
+        pointer.isDown &&
+        !gestureMoved &&
+        !gestureCanceled &&
+        pointer.getDistance() < TAP_SLOP &&
+        guard.allowed(pointer)
+      ) {
         gestureMoved = true;
         const point = camera.getWorldPoint(pointer.x, pointer.y);
         options.onHold(point.x, point.y);
@@ -69,9 +79,9 @@ export function installCameraControl(scene: Phaser.Scene, options: CameraControl
   }
 
   function onMove(pointer: Phaser.Input.Pointer): void {
-    if (!pointer.isDown || !started.has(pointer)) {
-      return;
-    }
+    if (!pointer.isDown || !started.has(pointer)) return;
+    if ([...started].some((active) => !guard.allowed(active))) gestureCanceled = true;
+    if (gestureCanceled) return;
     const [first, second] = touches();
     if (first !== undefined && second !== undefined) {
       const distance = Phaser.Math.Distance.Between(first.x, first.y, second.x, second.y);
@@ -95,16 +105,26 @@ export function installCameraControl(scene: Phaser.Scene, options: CameraControl
   function finish(pointer: Phaser.Input.Pointer, inside: boolean): void {
     const wasStarted = started.delete(pointer);
     if (!wasStarted) return;
+    const permitted = guard.allowed(pointer);
+    guard.end(pointer);
     hold?.remove();
     pinchDistance = 0;
     const stillTouching = touches().length > 0;
-    if (!inside && stillTouching) gestureMoved = true;
-    if (inside && !gestureMoved && !stillTouching && pointer.getDistance() < TAP_SLOP) {
+    if (!inside || !permitted) gestureCanceled = true;
+    if (
+      inside &&
+      permitted &&
+      !gestureCanceled &&
+      !gestureMoved &&
+      !stillTouching &&
+      pointer.getDistance() < TAP_SLOP
+    ) {
       const point = camera.getWorldPoint(pointer.x, pointer.y);
       options.onTap(point.x, point.y);
     }
     if (!stillTouching) {
       gestureMoved = false;
+      gestureCanceled = false;
     }
   }
 

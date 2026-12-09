@@ -8,6 +8,7 @@ import { createAudio, preloadAudio } from "../audio/audio.ts";
 import { battleEffect } from "../audio/cues.ts";
 import type { FrameMeter } from "../game/frameMeter.ts";
 import { preloadBattleAssets } from "./battleAssets.ts";
+import { installBattleInput } from "./battleInput.ts";
 import { createBattleGround } from "./battleGround.ts";
 import { showLabel, showSpell, showStrike, tracePath } from "./battleEffects.ts";
 import { drawBattleField } from "./battleFieldView.ts";
@@ -29,9 +30,6 @@ const MOVE_MS = 260;
 const STEP_MS = 110;
 /** Пауза после показа событий, чтобы игрок успел увидеть, что произошло. */
 const PAUSE_MS = 220;
-const HOLD_MS = 500;
-/** Сдвиг пальца, после которого касание уже не считается ни нажатием, ни удержанием. */
-const HOLD_SLOP = 12;
 
 const HIGHLIGHT_DEPTH = 1;
 const STACK_DEPTH = 2;
@@ -54,8 +52,6 @@ export class BattleScene extends Phaser.Scene {
   private showing = false;
   /** Клетки пути отряда в показываемой команде. */
   private route: Cell[] = [];
-  private hold: Phaser.Time.TimerEvent | undefined;
-  private held = false;
 
   constructor(session: BattleSession, frameMeter: FrameMeter) {
     super("battle");
@@ -81,8 +77,15 @@ export class BattleScene extends Phaser.Scene {
     this.rebuild();
 
     this.scale.on(Phaser.Scale.Events.RESIZE, this.rebuild, this);
-    this.input.on(Phaser.Input.Events.POINTER_DOWN, this.onDown, this);
-    this.input.on(Phaser.Input.Events.POINTER_UP, this.onUp, this);
+    installBattleInput(
+      this,
+      (pointer) => this.cellUnder(pointer),
+      (cell) => {
+        this.audio?.effect("battle-select");
+        this.session.tapCell(cell);
+      },
+      (cell) => this.session.inspectCell(cell),
+    );
     const unsubscribe = this.session.subscribe((snapshot, events, route) => {
       this.onChange(snapshot, events, route);
     });
@@ -313,32 +316,5 @@ export class BattleScene extends Phaser.Scene {
 
   private cellUnder(pointer: Phaser.Input.Pointer): Cell | null {
     return cellAt(this.layout, pointer.x, pointer.y);
-  }
-
-  private onDown(pointer: Phaser.Input.Pointer): void {
-    this.held = false;
-    this.hold?.remove();
-    const cell = this.cellUnder(pointer);
-    if (cell === null) {
-      return;
-    }
-    this.hold = this.time.delayedCall(HOLD_MS, () => {
-      if (pointer.isDown && pointer.getDistance() <= HOLD_SLOP) {
-        this.held = true;
-        this.session.inspectCell(cell);
-      }
-    });
-  }
-
-  private onUp(pointer: Phaser.Input.Pointer): void {
-    this.hold?.remove();
-    if (this.held || pointer.getDistance() > HOLD_SLOP) {
-      return;
-    }
-    const cell = this.cellUnder(pointer);
-    if (cell !== null) {
-      this.audio?.effect("battle-select");
-      this.session.tapCell(cell);
-    }
   }
 }

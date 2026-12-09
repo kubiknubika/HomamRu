@@ -53,3 +53,36 @@ test("карта, город и бой работают без каталога 
   expect(requests).toEqual([]);
   expect(errors).toEqual([]);
 });
+
+test.describe("прерванное касание без ассетов", () => {
+  test.use({ viewport: { width: 1280, height: 720 }, hasTouch: true });
+
+  test("окно отменяет жест, после него герой может идти", async ({ page }) => {
+    const assets = [];
+    page.on("request", (request) => {
+      const path = new URL(request.url()).pathname;
+      if (path.startsWith("/demo/assets/") && path.slice("/demo/assets/".length).includes("/"))
+        assets.push(request.url());
+    });
+    await page.goto("", { waitUntil: "networkidle" });
+    await expect(page.getByText(/К\/с [1-9]/)).toBeVisible({ timeout: 30000 });
+    const client = await page.context().newCDPSession(page);
+    await client.send("Input.dispatchTouchEvent", {
+      type: "touchStart",
+      touchPoints: [{ x: 432, y: 260 }],
+    });
+    await page
+      .getByRole("button", { name: "Меню", exact: true })
+      .evaluate((button) => button.click());
+    await client.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await client.detach();
+    await page.getByRole("button", { name: "Вернуться в игру", exact: true }).click();
+    const canvas = page.locator("canvas");
+    await canvas.tap({ position: { x: 432, y: 260 } });
+    await page.waitForTimeout(1000);
+    await expect(page.getByText("Запас хода: 1000 из 1000", { exact: true })).toBeVisible();
+    await canvas.tap({ position: { x: 432, y: 260 } });
+    await expect(page.getByText(/Запас хода: (?!1000)/)).toBeVisible({ timeout: 15000 });
+    expect(assets).toEqual([]);
+  });
+});
