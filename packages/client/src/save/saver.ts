@@ -7,8 +7,8 @@ import type { SaveBody, SaveSlot } from "@homamru/data";
 import type { SaveStorage } from "./saveStorage.ts";
 
 export interface Saver {
-  /** Ставит запись в очередь. Если предыдущая ещё пишется, на диск попадёт только последняя. */
-  save(body: SaveBody): void;
+  /** Ставит запись в очередь. Новая партия начинает отдельную серию предупреждений. */
+  save(body: SaveBody, newGame?: boolean): void;
   /** Ждёт, пока очередь опустеет. Нужен тестам. */
   idle(): Promise<void>;
 }
@@ -33,15 +33,18 @@ export function createSaver(
   let remainingReset = start.resetUnknown === true ? 2 : 0;
   /** Копия с последней целой записью: её не трогаем, пишем в другую. */
   let good: SaveSlot | null = start.slot;
-  let pending: SaveBody | null = null;
+  let pending: { body: SaveBody; newGame: boolean } | null = null;
   let running: Promise<void> = Promise.resolve();
   let busy = false;
   let reported = false;
 
   async function pump(): Promise<void> {
     while (pending !== null) {
-      const body = pending;
+      const { body, newGame } = pending;
       pending = null;
+      // Сбрасываем при начале записи новой партии, а не при постановке в очередь:
+      // запоздалый отказ предыдущей записи не должен скрыть следующий отказ.
+      if (newGame) reported = false;
       const writes = remainingReset > 0 ? remainingReset : 1;
       for (let index = 0; index < writes; index += 1) {
         const slot: SaveSlot = good === 0 ? 1 : 0;
@@ -66,8 +69,9 @@ export function createSaver(
   }
 
   return {
-    save: (body) => {
-      pending = body;
+    save: (body, newGame = false) => {
+      // Команды могут вытеснить запись новой игры, но не её новую серию предупреждений.
+      pending = { body, newGame: newGame || pending?.newGame === true };
       if (!busy) {
         busy = true;
         running = pump();

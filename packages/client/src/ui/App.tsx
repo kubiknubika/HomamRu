@@ -344,6 +344,6 @@ function begin(saver: Saver, start: SaveBody): Phase {
 function beginNew(saver: Saver, mapIndex: number): Phase {
   const state = startGame(mapIndex);
   const save: SaveBody = { gameVersion: GAME_VERSION, initial: state, commands: [], state };
-  saver.save(save);
+  saver.save(save, true);
   return begin(saver, save);
 }
