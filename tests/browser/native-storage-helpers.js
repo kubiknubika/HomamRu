@@ -8,6 +8,7 @@ export async function installNativeStorage(page, { deferUpdates = false } = {}) 
       const missing = "OS-PLUG-FILE-0008";
       window.nativeCalls = [];
       window.pendingNativeSaveWrites = [];
+      window.pendingNativeDumpWrites = [];
       window.updateRequests = [];
       window.androidBridge = {};
       window.Capacitor = {
@@ -57,7 +58,16 @@ export async function installNativeStorage(page, { deferUpdates = false } = {}) 
             return { data };
           }
           if (method === "writeFile") {
-            if (options.directory === "CACHE") return { uri: `file://cache/${options.path}` };
+            if (options.directory === "CACHE") {
+              if (sessionStorage.getItem("native-deny-cache") === "yes")
+                throw new Error("cache denied");
+              if (window.deferNativeDumpWrites) {
+                await new Promise((resolve, reject) =>
+                  window.pendingNativeDumpWrites.push({ resolve, reject }),
+                );
+              }
+              return { uri: `file://cache/${options.path}` };
+            }
             if (window.deferNativeSaveWrites) {
               await new Promise((resolve, reject) =>
                 window.pendingNativeSaveWrites.push({ resolve, reject }),

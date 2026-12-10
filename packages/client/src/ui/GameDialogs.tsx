@@ -3,6 +3,7 @@ import { mapLabel } from "../game/maps.ts";
 import type { Ending } from "../game/view.ts";
 import { Dialog, DialogButton } from "./Dialog.tsx";
 import { SceneBanner } from "./SceneBanner.tsx";
+import { NoticeDialog } from "./NoticeDialog.tsx";
 import { TEXT } from "./texts.ts";
 
 /** Окно поверх карты. */
@@ -26,25 +27,6 @@ interface GameDialogsProps {
   readonly onTrial: (kind: TrialKind) => void;
   readonly onDump: () => void;
   readonly onUpdates: () => void;
-}
-
-/** Одно и то же предупреждение показывается и на карте, и в бою. */
-export function NoticeDialog({
-  overlay,
-  onDump,
-  setOverlay,
-}: {
-  readonly overlay: Extract<Overlay, { kind: "notice" }>;
-  readonly onDump: () => void;
-  readonly setOverlay: (overlay: Overlay) => void;
-}) {
-  return (
-    <Dialog title="Внимание">
-      <div className="dialog-text">{overlay.text}</div>
-      {overlay.offerDump && <DialogButton label="Сохранить дамп" onClick={onDump} />}
-      <DialogButton label="Закрыть" onClick={() => setOverlay(NO_OVERLAY)} />
-    </Dialog>
-  );
 }
 
 /** Окна поверх карты: меню, подтверждение новой игры, сообщение, «Победа» и «Поражение». */
@@ -106,7 +88,7 @@ export function GameDialogs(props: GameDialogsProps) {
     );
   }
   if (overlay.kind === "notice") {
-    return <NoticeDialog overlay={overlay} onDump={onDump} setOverlay={setOverlay} />;
+    return <NoticeDialog overlay={overlay} setOverlay={setOverlay} />;
   }
   if (ending === null) {
     return null;

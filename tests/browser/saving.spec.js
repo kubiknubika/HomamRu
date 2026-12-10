@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
 
 import { copies, denySaveReads, keys, recruitAndBuild } from "./save-helpers.js";
@@ -164,6 +165,13 @@ test("ошибка второй записи при замене предупр�
   const partial = await copies(page);
   expect(partial[0]).not.toEqual(before[0]);
   expect(partial[1]).toEqual(before[1]);
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Сохранить дамп", exact: true }).click();
+  const file = await download;
+  const dump = JSON.parse(await readFile(await file.path(), "utf8"));
+  expect(dump.state.players[0].resources.gold).toBe(20000);
+  expect(dump.game.commands).toEqual([]);
+  expect(await copies(page)).toEqual(partial);
   await page.getByRole("button", { name: "Закрыть", exact: true }).click();
   await page.evaluate(() => {
     window.testSaveWriteDenied = null;

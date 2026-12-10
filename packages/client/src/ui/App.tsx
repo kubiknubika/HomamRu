@@ -19,7 +19,8 @@ import type { Saver } from "../save/saver.ts";
 import type { SaveStorage } from "../save/saveStorage.ts";
 import { BattleHud } from "./BattleHud.tsx";
 import { FrameCounter } from "./FrameCounter.tsx";
-import { GameDialogs, NoticeDialog, NO_OVERLAY } from "./GameDialogs.tsx";
+import { GameDialogs, NO_OVERLAY } from "./GameDialogs.tsx";
+import { NoticeDialog } from "./NoticeDialog.tsx";
 import type { Overlay } from "./GameDialogs.tsx";
 import { Hud } from "./Hud.tsx";
 import { ConfirmNewScreen, ProblemScreen, StartScreen, UnreadableScreen } from "./StartScreens.tsx";
@@ -78,6 +79,8 @@ export function App({ gameParent, storage }: AppProps) {
   const dumpAttempt = useRef(0);
 
   const notice = useCallback((text: string, offerDump: boolean) => {
+    // Новое предупреждение важнее ответа на предыдущий запрос выгрузки.
+    dumpAttempt.current += 1;
     setOverlay({ kind: "notice", text, offerDump });
   }, []);
 
@@ -95,7 +98,7 @@ export function App({ gameParent, storage }: AppProps) {
           ? { seq: loaded.record.seq, slot: loaded.slot }
           : { seq: -1, slot: null };
       const nextSaver = createSaver(storage, start, () => {
-        notice(TEXT.storage, false);
+        notice(TEXT.storage, true);
       });
       setSaver(nextSaver);
       if (!readable) {
@@ -220,7 +223,7 @@ export function App({ gameParent, storage }: AppProps) {
               storage,
               { seq: -1, slot: null, resetUnknown: true },
               () => {
-                notice(TEXT.storage, false);
+                notice(TEXT.storage, true);
               },
             );
             setSaver(replacement);
@@ -270,9 +273,7 @@ export function App({ gameParent, storage }: AppProps) {
             }
           }}
         />
-        {overlay.kind === "notice" && (
-          <NoticeDialog overlay={overlay} onDump={exportDump} setOverlay={setOverlay} />
-        )}
+        {overlay.kind === "notice" && <NoticeDialog overlay={overlay} setOverlay={setOverlay} />}
       </>
     );
   }
