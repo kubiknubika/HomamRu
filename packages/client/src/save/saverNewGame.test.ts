@@ -72,9 +72,10 @@ describe("новая игра при отказе записи", () => {
     rejectFirst(new Error("нет места"));
     await saver.idle();
     expect(days).toEqual([8, 3]);
-    expect(warnings).toEqual([true, true]);
+    // Старая ошибка устарела: новое предупреждение относится к новой партии.
+    expect(warnings).toEqual([true]);
     saver.save(bodyOnDay(4));
     await saver.idle();
-    expect(warnings).toEqual([true, true]);
+    expect(warnings).toEqual([true]);
   });
 });

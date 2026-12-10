@@ -38,6 +38,11 @@ export function createSaver(
   let busy = false;
   let reported = false;
 
+  // Во время await другие вызовы save могут заменить очередь.
+  function newGamePending(): boolean {
+    return pending?.newGame === true;
+  }
+
   async function pump(): Promise<void> {
     while (pending !== null) {
       const { body, newGame } = pending;
@@ -56,8 +61,9 @@ export function createSaver(
           // После полной записи следующая серия отказов заслуживает нового предупреждения.
           if (remainingReset === 0) reported = false;
         } catch {
-          // Не трогаем другую копию; предупреждаем один раз за серию отказов.
-          if (!reported) {
+          // Отказ предыдущей партии устарел, если уже ждёт новая. Её собственный
+          // отказ всё равно покажет предупреждение; другую копию пока не трогаем.
+          if (!reported && !newGamePending()) {
             reported = true;
             onError(remainingReset > 0);
           }
