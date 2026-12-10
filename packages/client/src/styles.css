@@ -311,6 +311,26 @@ body {
   cursor: pointer;
 }
 
+/* Состояние очереди видно поверх города и боя, но не перехватывает ввод. */
+.save-slow {
+  position: fixed;
+  z-index: 11;
+  top: max(6px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  width: min(430px, calc(100% - 24px));
+  padding: 6px 10px;
+  border: 1px solid #d3a55e;
+  border-radius: 6px;
+  background: #302618;
+  color: #fff3d6;
+  font-size: 13px;
+  line-height: 1.25;
+  text-align: center;
+  pointer-events: none;
+}
+
 /* Затемнение под окном: закрывает весь экран и не пропускает касания к карте. */
 .backdrop {
   position: fixed;

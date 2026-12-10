@@ -27,6 +27,7 @@ export function createSaver(
   storage: SaveStorage,
   start: SaverStart,
   onError: (resetPending: boolean) => void,
+  onSlow?: (slow: boolean) => void,
 ): Saver {
   let { seq } = start;
   // Номера старых копий неизвестны: после подтверждения надо заменить обе.
@@ -37,6 +38,26 @@ export function createSaver(
   let running: Promise<void> = Promise.resolve();
   let busy = false;
   let reported = false;
+  let slow = false;
+  let slowTimer: ReturnType<typeof setTimeout> | null = null;
+
+  function startWaiting(): void {
+    if (onSlow === undefined) return;
+    slowTimer = setTimeout(() => {
+      slowTimer = null;
+      slow = true;
+      onSlow(true);
+    }, 10_000);
+  }
+
+  function stopWaiting(): void {
+    if (slowTimer !== null) clearTimeout(slowTimer);
+    slowTimer = null;
+    if (slow) {
+      slow = false;
+      onSlow?.(false);
+    }
+  }
 
   // Во время await другие вызовы save могут заменить очередь.
   function newGamePending(): boolean {
@@ -72,6 +93,7 @@ export function createSaver(
       }
     }
     busy = false;
+    stopWaiting();
   }
 
   return {
@@ -80,6 +102,7 @@ export function createSaver(
       pending = { body, newGame: newGame || pending?.newGame === true };
       if (!busy) {
         busy = true;
+        startWaiting();
         running = pump();
       }
     },

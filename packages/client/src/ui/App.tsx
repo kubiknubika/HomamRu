@@ -2,21 +2,20 @@ import { chooseSave, verifySave } from "@homamru/data";
 import type { SaveBody } from "@homamru/data";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { dumpSource, saveDump } from "../diagnostics/dump.ts";
-import { GAME_VERSION } from "../diagnostics/version.ts";
 import { createBattleSession } from "../battle/battleSession.ts";
 import type { BattleSession } from "../battle/battleSession.ts";
 import { startTrialBattle } from "../battle/trialBattle.ts";
 import { createBattleGame, createGame, createMenuGame } from "../game/createGame.ts";
 import { loadDefaults } from "../game/content.ts";
 import { createFrameMeter } from "../game/frameMeter.ts";
-import { MAP_COUNT, mapIndexOf, mapLabel, startGame } from "../game/maps.ts";
-import { createSession } from "../game/session.ts";
+import { MAP_COUNT, mapLabel } from "../game/maps.ts";
 import { endingOf } from "../game/view.ts";
-import type { Session } from "../game/session.ts";
 import { readSaveCopies } from "../save/readSaveCopies.ts";
 import { createSaver } from "../save/saver.ts";
 import type { Saver } from "../save/saver.ts";
 import type { SaveStorage } from "../save/saveStorage.ts";
+import { begin, beginNew } from "./beginGame.ts";
+import type { Playing } from "./beginGame.ts";
 import { BattleHud } from "./BattleHud.tsx";
 import { FrameCounter } from "./FrameCounter.tsx";
 import { GameDialogs, NO_OVERLAY } from "./GameDialogs.tsx";
@@ -45,7 +44,7 @@ type Phase =
    * молча начинать новую партию нельзя, и нельзя говорить, что сохранения нет.
    */
   | { readonly kind: "unreadable"; readonly raw: readonly [string | null, string | null] }
-  | { readonly kind: "playing"; readonly session: Session; readonly mapIndex: number };
+  | Playing;
 
 const MAP_INDEXES = Array.from({ length: MAP_COUNT }, (_, index) => index);
 
@@ -67,6 +66,7 @@ export function App({ gameParent, storage }: AppProps) {
   const [phase, setPhase] = useState<Phase>({ kind: "loading" });
   const [overlay, setOverlay] = useState<Overlay>(NO_OVERLAY);
   const [saver, setSaver] = useState<Saver | null>(null);
+  const [slowSave, setSlowSave] = useState(false);
   /**
    * Номер попытки прочитать сохранение. Читается внутри эффекта, поэтому линтер
    * видит, что зависимость настоящая: «Прочитать ещё раз» его увеличивает.
@@ -97,9 +97,14 @@ export function App({ gameParent, storage }: AppProps) {
         readable && loaded.kind === "ok"
           ? { seq: loaded.record.seq, slot: loaded.slot }
           : { seq: -1, slot: null };
-      const nextSaver = createSaver(storage, start, () => {
-        notice(TEXT.storage, true);
-      });
+      const nextSaver = createSaver(
+        storage,
+        start,
+        () => {
+          notice(TEXT.storage, true);
+        },
+        setSlowSave,
+      );
       setSaver(nextSaver);
       if (!readable) {
         // Для дампа оставляем то, что удалось прочитать, но не выбираем партию наугад.
@@ -225,6 +230,7 @@ export function App({ gameParent, storage }: AppProps) {
               (resetPending) => {
                 notice(resetPending ? TEXT.storageReset : TEXT.storage, true);
               },
+              setSlowSave,
             );
             setSaver(replacement);
             setOverlay(NO_OVERLAY);
@@ -274,6 +280,11 @@ export function App({ gameParent, storage }: AppProps) {
           }}
         />
         {overlay.kind === "notice" && <NoticeDialog overlay={overlay} setOverlay={setOverlay} />}
+        {slowSave && (
+          <div className="save-slow" role="status">
+            {TEXT.storageSlow}
+          </div>
+        )}
       </>
     );
   }
@@ -281,6 +292,11 @@ export function App({ gameParent, storage }: AppProps) {
   return (
     <>
       <Hud session={phase.session} onSettings={() => setSettingsOpen(true)} />
+      {slowSave && (
+        <div className="save-slow" role="status">
+          {TEXT.storageSlow}
+        </div>
+      )}
       <button
         type="button"
         className="hud hud-menu"
@@ -325,25 +341,4 @@ export function App({ gameParent, storage }: AppProps) {
       />
     </>
   );
-}
-
-/** Продолжает партию из сохранения; каждая принятая команда сразу записывается. */
-function begin(saver: Saver, start: SaveBody): Phase {
-  let save = start;
-  dumpSource.save = save;
-  dumpSource.rawSaves = [];
-  const session = createSession(start.state, (command, state) => {
-    save = { ...save, commands: [...save.commands, command], state };
-    dumpSource.save = save;
-    saver.save(save);
-  });
-  return { kind: "playing", session, mapIndex: mapIndexOf(start.state.map.id) };
-}
-
-/** Начинает новую партию и сразу записывает её поверх прежней. */
-function beginNew(saver: Saver, mapIndex: number): Phase {
-  const state = startGame(mapIndex);
-  const save: SaveBody = { gameVersion: GAME_VERSION, initial: state, commands: [], state };
-  saver.save(save, true);
-  return begin(saver, save);
 }
