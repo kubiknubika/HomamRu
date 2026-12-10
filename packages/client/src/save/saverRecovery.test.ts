@@ -89,6 +89,37 @@ describe("повторные отказы сохранения", () => {
     });
   });
 
+  it.each([0, 1] as const)(
+    "отказ слота %s: причина предупреждения меняется после завершения замены",
+    async (failedSlot) => {
+      const storage = fakeStorage();
+      const write = storage.write;
+      const denied = new Set<SaveSlot>([failedSlot]);
+      storage.write = async (slot, text) => {
+        if (denied.has(slot)) throw new Error("нет прав");
+        await write(slot, text);
+      };
+      const pending: boolean[] = [];
+      const saver = createSaver(
+        storage,
+        { seq: -1, slot: null, resetUnknown: true },
+        (resetPending: boolean) => {
+          pending.push(resetPending);
+        },
+      );
+      saver.save(bodyOnDay(1));
+      await saver.idle();
+      expect(pending).toEqual([true]);
+      denied.delete(failedSlot);
+      saver.save(bodyOnDay(2));
+      await saver.idle();
+      denied.add(0);
+      saver.save(bodyOnDay(3));
+      await saver.idle();
+      expect(pending).toEqual([true, false]);
+    },
+  );
+
   it("частичная замена неизвестных копий не считается полным восстановлением", async () => {
     const storage = fakeStorage();
     storage.copies[1] = encodeSave(bodyOnDay(9), 51);

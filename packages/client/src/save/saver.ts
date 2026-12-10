@@ -22,7 +22,12 @@ export interface SaverStart {
   readonly resetUnknown?: boolean;
 }
 
-export function createSaver(storage: SaveStorage, start: SaverStart, onError: () => void): Saver {
+/** `resetPending` означает, что при ошибке замена неизвестных копий ещё не завершена. */
+export function createSaver(
+  storage: SaveStorage,
+  start: SaverStart,
+  onError: (resetPending: boolean) => void,
+): Saver {
   let { seq } = start;
   // Номера старых копий неизвестны: после подтверждения надо заменить обе.
   let remainingReset = start.resetUnknown === true ? 2 : 0;
@@ -51,7 +56,7 @@ export function createSaver(storage: SaveStorage, start: SaverStart, onError: ()
           // Не трогаем другую копию; предупреждаем один раз за серию отказов.
           if (!reported) {
             reported = true;
-            onError();
+            onError(remainingReset > 0);
           }
           break;
         }

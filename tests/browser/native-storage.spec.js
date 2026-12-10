@@ -167,9 +167,7 @@ test("после отказа файлового чтения незавершё
   expect(await nativeCopies(page)).toEqual(before);
   expect(await nativeSaveWrites(page)).toEqual([]);
   await page.getByRole("button", { name: "Начать заново", exact: true }).click();
-  await expect(
-    page.getByText("Не удалось записать сохранение. Игра продолжается без сохранения."),
-  ).toBeVisible();
+  await expect(page.getByText(/После перезапуска может вернуться старая партия/)).toBeVisible();
   const partial = await nativeCopies(page);
   expect(partial[0]).not.toEqual(before[0]);
   expect(partial[1]).toEqual(before[1]);

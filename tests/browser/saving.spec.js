@@ -156,9 +156,7 @@ test("ошибка второй записи при замене предупр�
   }, keys[1]);
   await page.getByRole("button", { name: "Новая игра", exact: true }).click();
   await page.getByRole("button", { name: "Начать заново", exact: true }).click();
-  await expect(
-    page.getByText("Не удалось записать сохранение. Игра продолжается без сохранения."),
-  ).toBeVisible();
+  await expect(page.getByText(/После перезапуска может вернуться старая партия/)).toBeVisible();
   await page.evaluate(() => {
     window.testSaveReadDenied = false;
   });

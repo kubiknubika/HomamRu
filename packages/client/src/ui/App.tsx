@@ -222,8 +222,8 @@ export function App({ gameParent, storage }: AppProps) {
             const replacement = createSaver(
               storage,
               { seq: -1, slot: null, resetUnknown: true },
-              () => {
-                notice(TEXT.storage, true);
+              (resetPending) => {
+                notice(resetPending ? TEXT.storageReset : TEXT.storage, true);
               },
             );
             setSaver(replacement);
