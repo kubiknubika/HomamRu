@@ -18,6 +18,7 @@ export const NO_OVERLAY: Overlay = { kind: "none" };
 
 interface GameDialogsProps {
   readonly overlay: Overlay;
+  readonly slowSave: boolean;
   /** Чем кончилась партия; `null` — партия идёт. */
   readonly ending: Ending | null;
   /** Номер карты текущей партии. */
@@ -31,7 +32,8 @@ interface GameDialogsProps {
 
 /** Окна поверх карты: меню, подтверждение новой игры, сообщение, «Победа» и «Поражение». */
 export function GameDialogs(props: GameDialogsProps) {
-  const { overlay, ending, mapIndex, setOverlay, onNew, onTrial, onDump, onUpdates } = props;
+  const { overlay, slowSave, ending, mapIndex, setOverlay, onNew, onTrial, onDump, onUpdates } =
+    props;
   function close(): void {
     setOverlay(NO_OVERLAY);
   }
@@ -88,7 +90,7 @@ export function GameDialogs(props: GameDialogsProps) {
     );
   }
   if (overlay.kind === "notice") {
-    return <NoticeDialog overlay={overlay} setOverlay={setOverlay} />;
+    return <NoticeDialog overlay={overlay} setOverlay={setOverlay} slowSave={slowSave} />;
   }
   if (ending === null) {
     return null;

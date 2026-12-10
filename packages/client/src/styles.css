@@ -311,7 +311,7 @@ body {
   cursor: pointer;
 }
 
-/* Состояние очереди видно поверх города и боя, но не перехватывает ввод. */
+/* Текст статуса не перехватывает ввод, его кнопка остаётся доступной. */
 .save-slow {
   position: fixed;
   z-index: 11;
@@ -319,7 +319,11 @@ body {
   left: 50%;
   transform: translateX(-50%);
   box-sizing: border-box;
-  width: min(430px, calc(100% - 24px));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: min(500px, calc(100% - 24px));
   padding: 6px 10px;
   border: 1px solid #d3a55e;
   border-radius: 6px;
@@ -329,6 +333,19 @@ body {
   line-height: 1.25;
   text-align: center;
   pointer-events: none;
+}
+
+.save-slow button {
+  flex: none;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid #d3a55e;
+  border-radius: 4px;
+  background: #4b3921;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  pointer-events: auto;
 }
 
 /* Затемнение под окном: закрывает весь экран и не пропускает касания к карте. */

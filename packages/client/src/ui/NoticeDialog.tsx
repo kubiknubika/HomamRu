@@ -1,14 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 import { saveDump } from "../diagnostics/dump.ts";
 import { Dialog, DialogButton } from "./Dialog.tsx";
+import { TEXT } from "./texts.ts";
 
 /** Предупреждение на карте и в бою; выгрузка не заменяет само предупреждение. */
 export function NoticeDialog({
   overlay,
   setOverlay,
+  slowSave,
 }: {
   readonly overlay: { readonly text: string; readonly offerDump: boolean };
   readonly setOverlay: (overlay: { readonly kind: "none" }) => void;
+  readonly slowSave: boolean;
 }) {
   const [outcome, setOutcome] = useState<{ notice: typeof overlay; failure: string } | null>(null);
   const attempt = useRef(0);
@@ -31,7 +34,9 @@ export function NoticeDialog({
 
   return (
     <Dialog title="Внимание">
-      <div className="dialog-text">{overlay.text}</div>
+      <div className="dialog-text">
+        {overlay.text === TEXT.storageSlow && !slowSave ? TEXT.storageSlowDone : overlay.text}
+      </div>
       {overlay.offerDump && <DialogButton label="Сохранить дамп" onClick={exportDump} />}
       {failure !== null && (
         <div className="dialog-text" role="status">

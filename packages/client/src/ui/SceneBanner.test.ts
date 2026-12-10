@@ -21,6 +21,7 @@ function game(ending: Ending | null, menu = false): string {
     createElement(GameDialogs, {
       overlay: menu ? { kind: "menu" } : NO_OVERLAY,
       ending,
+      slowSave: false,
       mapIndex: 0,
       setOverlay: noop,
       onNew: noop,

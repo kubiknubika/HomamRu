@@ -9,6 +9,7 @@ function dialog(ending: Ending): string {
     createElement(GameDialogs, {
       overlay: NO_OVERLAY,
       ending,
+      slowSave: false,
       mapIndex: 0,
       setOverlay: () => {},
       onNew: () => {},

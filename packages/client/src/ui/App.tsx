@@ -20,6 +20,7 @@ import { BattleHud } from "./BattleHud.tsx";
 import { FrameCounter } from "./FrameCounter.tsx";
 import { GameDialogs, NO_OVERLAY } from "./GameDialogs.tsx";
 import { NoticeDialog } from "./NoticeDialog.tsx";
+import { SaveSlowNotice } from "./SaveSlowNotice.tsx";
 import type { Overlay } from "./GameDialogs.tsx";
 import { Hud } from "./Hud.tsx";
 import { ConfirmNewScreen, ProblemScreen, StartScreen, UnreadableScreen } from "./StartScreens.tsx";
@@ -62,7 +63,7 @@ function noSnapshot(): null {
 
 /** Держит партию, сохранение и холст Phaser. */
 export function App({ gameParent, storage }: AppProps) {
-  const { setSettingsOpen } = useUpdateSettings();
+  const { settingsOpen, setSettingsOpen } = useUpdateSettings();
   const [phase, setPhase] = useState<Phase>({ kind: "loading" });
   const [overlay, setOverlay] = useState<Overlay>(NO_OVERLAY);
   const [saver, setSaver] = useState<Saver | null>(null);
@@ -180,6 +181,14 @@ export function App({ gameParent, storage }: AppProps) {
     }
   }
 
+  const slowBanner = slowSave &&
+    !(overlay.kind === "notice" && overlay.text === TEXT.storageSlow) && (
+      <SaveSlowNotice
+        detailsEnabled={overlay.kind === "none" && !settingsOpen}
+        onDetails={() => notice(TEXT.storageSlow, true)}
+      />
+    );
+
   if (phase.kind === "loading") {
     return null;
   }
@@ -279,12 +288,10 @@ export function App({ gameParent, storage }: AppProps) {
             }
           }}
         />
-        {overlay.kind === "notice" && <NoticeDialog overlay={overlay} setOverlay={setOverlay} />}
-        {slowSave && (
-          <div className="save-slow" role="status">
-            {TEXT.storageSlow}
-          </div>
+        {overlay.kind === "notice" && (
+          <NoticeDialog overlay={overlay} setOverlay={setOverlay} slowSave={slowSave} />
         )}
+        {slowBanner}
       </>
     );
   }
@@ -292,11 +299,7 @@ export function App({ gameParent, storage }: AppProps) {
   return (
     <>
       <Hud session={phase.session} onSettings={() => setSettingsOpen(true)} />
-      {slowSave && (
-        <div className="save-slow" role="status">
-          {TEXT.storageSlow}
-        </div>
-      )}
+      {slowBanner}
       <button
         type="button"
         className="hud hud-menu"
@@ -326,6 +329,7 @@ export function App({ gameParent, storage }: AppProps) {
       </div>
       <GameDialogs
         overlay={overlay}
+        slowSave={slowSave}
         ending={played === null ? null : endingOf(played.state)}
         mapIndex={phase.mapIndex}
         setOverlay={setOverlay}
