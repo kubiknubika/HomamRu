@@ -45,8 +45,10 @@ export function createSaver(storage: SaveStorage, start: SaverStart, onError: ()
           await storage.write(slot, encodeSave(body, seq));
           good = slot;
           if (remainingReset > 0) remainingReset -= 1;
+          // После полной записи следующая серия отказов заслуживает нового предупреждения.
+          if (remainingReset === 0) reported = false;
         } catch {
-          // Не трогаем другую копию после ошибки; предупреждение показывается один раз.
+          // Не трогаем другую копию; предупреждаем один раз за серию отказов.
           if (!reported) {
             reported = true;
             onError();
