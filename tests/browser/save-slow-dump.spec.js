@@ -1,5 +1,10 @@
+import { execFile } from "node:child_process";
+import { writeFile } from "node:fs/promises";
+import { promisify } from "node:util";
 import { expect, test } from "@playwright/test";
 import { installNativeStorage, nativeCopies } from "./native-storage-helpers.js";
+
+const runCli = promisify(execFile);
 
 const slow = /Сохранение долго не завершается/;
 const done = "Очередь сохранения больше не ожидает записи.";
@@ -119,4 +124,70 @@ test("поздняя ошибка записи заменяет детали о�
   await expect(warning.getByRole("button", { name: "Сохранить дамп", exact: true })).toBeVisible();
   await warning.getByRole("button", { name: "Закрыть", exact: true }).click();
   await expect(page.getByRole("button", { name: "Журнал", exact: true })).toBeVisible();
+});
+
+test("дамп из долгой записи содержит все принятые команды и воспроизводится консолью", async ({
+  page,
+}, testInfo) => {
+  test.setTimeout(90_000);
+  await installNativeStorage(page);
+  await page.goto("", { waitUntil: "networkidle" });
+  await expect(page.getByRole("button", { name: "Город", exact: true })).toBeVisible();
+  await expect.poll(async () => (await nativeCopies(page))[0]).not.toBeNull();
+  const saved = await nativeCopies(page);
+  const firstCopy = saved[0];
+  expect(firstCopy).not.toBeNull();
+  const savedBody = JSON.parse(firstCopy.slice(firstCopy.indexOf("\n") + 1));
+  const beforeRecruits = savedBody.commands.filter((command) => command.type === "recruit").length;
+  await page.evaluate(() => {
+    window.deferNativeSaveWrites = true;
+    window.deferNativeDumpWrites = true;
+  });
+  await page.getByRole("button", { name: "Город", exact: true }).click();
+  const recruit = page.locator(".town-recruit").first();
+  const hire = async () => {
+    await recruit.getByRole("button", { name: "Больше", exact: true }).click();
+    await recruit.getByRole("button", { name: "Нанять", exact: true }).click();
+  };
+  await hire();
+  await expect.poll(() => page.evaluate(() => window.pendingNativeSaveWrites.length)).toBe(1);
+  await expect(page.getByRole("status").filter({ hasText: slow })).toBeVisible({ timeout: 15_000 });
+  await hire();
+  await expect(page.locator(".town-top .hud-resource-gold")).toContainText("19880");
+  await page.getByRole("button", { name: "Подробнее о сохранении", exact: true }).click();
+  const details = page.locator(".dialog").filter({ hasText: slow });
+  await details.getByRole("button", { name: "Сохранить дамп", exact: true }).click();
+  await expect.poll(() => page.evaluate(() => window.pendingNativeDumpWrites.length)).toBe(1);
+  const text = await page.evaluate(() => {
+    const writes = window.nativeCalls.filter(
+      (call) =>
+        call.plugin === "Filesystem" &&
+        call.method === "writeFile" &&
+        call.options.directory === "CACHE",
+    );
+    return writes.at(-1).options.data;
+  });
+  const dump = JSON.parse(text);
+  const dumpedRecruits = dump.game.commands.filter((command) => command.type === "recruit").length;
+  expect(dumpedRecruits).toBe(beforeRecruits + 2);
+  expect(dump.state).not.toBeNull();
+  expect(await nativeCopies(page)).toEqual(saved);
+  const dumpPath = testInfo.outputPath("slow-save-dump.json");
+  await writeFile(dumpPath, text, "utf8");
+  const { stdout } = await runCli(process.execPath, ["packages/cli/src/main.ts", dumpPath]);
+  expect(stdout).toContain("Итог: дамп воспроизведён.");
+  await page.evaluate(() => {
+    window.deferNativeDumpWrites = false;
+    window.pendingNativeDumpWrites.shift().resolve();
+  });
+  await expect
+    .poll(() =>
+      page.evaluate(() => window.nativeCalls.filter((call) => call.plugin === "Share").length),
+    )
+    .toBe(1);
+  await page.evaluate(() => {
+    window.deferNativeSaveWrites = false;
+    window.pendingNativeSaveWrites.shift().resolve();
+  });
+  await expect(page.getByRole("status").filter({ hasText: slow })).toHaveCount(0);
 });
