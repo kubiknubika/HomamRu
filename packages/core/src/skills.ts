@@ -1,5 +1,5 @@
 /**
- * Навыки героя: восемь магических и пять «числовых» — всего тринадцать, выбор при новом уровне.
+ * Навыки героя: восемь магических и десять числовых, выбор при новом уровне.
  * Спецификация: docs/mechanics/65-hero-skills.md.
  */
 import { nextInt } from "./rng.ts";
@@ -24,6 +24,8 @@ export const SKILL_IDS = [
   "learning",
   "estates",
   "ballistics",
+  "pathfinding",
+  "scouting",
 ] as const;
 export type SkillId = (typeof SKILL_IDS)[number];
 
@@ -56,6 +58,8 @@ export const SKILL_NAMES: Readonly<Record<SkillId, string>> = {
   learning: "Обучение",
   estates: "Поместья",
   ballistics: "Баллистика",
+  pathfinding: "Поиск пути",
+  scouting: "Разведка",
 };
 
 const SCHOOL_SKILLS: Readonly<Record<SpellSchool, SkillId>> = {
@@ -71,6 +75,8 @@ const INTELLIGENCE_PERCENT = [25, 50, 100] as const;
 const SORCERY_PERCENT = [5, 10, 15] as const;
 /** «Логистика»: на сколько процентов больше запас хода на суше. */
 const LOGISTICS_PERCENT = [10, 20, 30] as const;
+/** «Поиск пути»: доля надбавки за трудную местность, которую убирает каждый уровень. */
+const PATHFINDING_REDUCTION_PERCENT = [10, 25, 50] as const;
 /** «Нападение»: на сколько процентов больше урон в ближнем бою и от ответного удара. */
 const OFFENCE_PERCENT = [10, 20, 30] as const;
 /** «Защита»: на сколько процентов меньше урона по своим отрядам. */
@@ -118,6 +124,16 @@ export function sorceryPercent(hero: Skilled): number {
 /** На сколько процентов «Логистика» увеличивает дневной запас хода. */
 function logisticsPercent(hero: Skilled): number {
   return byLevel(hero, "logistics", LOGISTICS_PERCENT, 0);
+}
+
+/** Насколько процентов надбавка за трудную местность ниже с «Поиском пути». */
+export function pathfindingReductionPercent(hero: Skilled): number {
+  return byLevel(hero, "pathfinding", PATHFINDING_REDUCTION_PERCENT, 0);
+}
+
+/** Бонус к радиусу обзора от «Разведки»: +1, +2, +3 клетки. */
+export function scoutingBonus(hero: Skilled): number {
+  return skillLevel(hero, "scouting");
 }
 
 /** Дневной запас хода героя: 1000 и больше с «Логистикой»; дробь отбрасывается. */

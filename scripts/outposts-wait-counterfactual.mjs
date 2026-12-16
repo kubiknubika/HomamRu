@@ -1,4 +1,5 @@
 // Исследовательская развилка из снимка: принудительно завершить до N ходов первого игрока.
+// Старый снимок проходит через миграцию сохранений; версия без mapKnowledge полностью разведана.
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import {
@@ -7,15 +8,18 @@ import {
   chooseMapCommand,
   playComputerGame,
 } from "../packages/core/src/index.ts";
+import { loadDefaults } from "../packages/cli/src/files.ts";
+import { readState } from "../packages/data/src/state.ts";
 
 const [countText, ...extra] = process.argv.slice(2),
   count = Number(countText);
 if (extra.length || !/^[1-4]$/.test(countText ?? "") || !Number.isInteger(count))
   throw new Error("Укажите от одного до четырёх ходов.");
-let state = JSON.parse(readFileSync(0, "utf8"));
+let state = readState(JSON.parse(readFileSync(0, "utf8")), loadDefaults());
 const start = state?.day;
 if (
-  state?.map?.id !== "four-outposts" ||
+  state === null ||
+  state.map.id !== "four-outposts" ||
   state.outcome !== null ||
   state.battle !== null ||
   state.currentPlayer !== 0 ||

@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { army, duel, put } from "./duelKit.ts";
 import { chooseMapCommand } from "./opponent.ts";
-import type { MapObjectDefinition } from "./types.ts";
+import { updateMapKnowledge } from "./vision.ts";
+import type { HeroState, MapObjectDefinition } from "./types.ts";
 
 const mine: MapObjectDefinition = { type: "mine", x: 0, y: 1, kind: "sawmill" };
 
@@ -17,7 +18,18 @@ describe("преследование достижимого противника
         terrain: Array.from({ length: 8 }, () => ".".repeat(20)),
       },
     };
-    const state = put(field, "B", 13, 0);
+    const positioned = put(field, "B", 13, 0);
+    const original = positioned.heroes.find((hero) => hero.id === "A");
+    if (original === undefined) throw new Error("нет героя A");
+    const scout: HeroState = {
+      ...original,
+      id: "C",
+      x: 7,
+      y: 3,
+      army: [],
+      skills: [{ id: "scouting", level: 3 }],
+    };
+    const state = updateMapKnowledge({ ...positioned, heroes: [...positioned.heroes, scout] });
     expect(chooseMapCommand(state)).toEqual({
       type: "moveHero",
       player: 0,

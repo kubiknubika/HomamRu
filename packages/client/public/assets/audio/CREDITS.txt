@@ -1,0 +1,24 @@
+Audio credits — first trial set
+
+All recordings listed below are offered under CC0 1.0:
+https://creativecommons.org/publicdomain/zero/1.0/
+They have been renamed for this game; the audio data has not been edited.
+
+Music:
+map.mp3: The Field Of Dreams, by pauliuw.
+https://opengameart.org/content/the-field-of-dreams
+menu.mp3 and town.mp3: Town Theme RPG, by cynicmusic.
+battle.mp3: Battle Theme A, by cynicmusic.
+https://opengameart.org/content/town-theme-rpg
+https://opengameart.org/content/battle-theme-a
+Author links: http://cynicmusic.com and http://pixelsphere.org
+
+Effects:
+Kenney (www.kenney.nl), RPG Audio and Interface Sounds:
+https://kenney.nl/assets/rpg-audio
+https://kenney.nl/assets/interface-sounds
+artisticdude, RPG Sound Pack and Battle Sound Effects:
+https://opengameart.org/content/rpg-sound-pack
+https://opengameart.org/content/battle-sound-effects
+
+Detailed source-file mapping and mirror links: docs/licenses.md in the project repository.

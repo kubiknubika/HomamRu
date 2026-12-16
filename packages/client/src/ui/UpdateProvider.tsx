@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { readChannel, writeChannel } from "../update/update.ts";
 import type { UpdateChannel } from "../update/update.ts";
@@ -15,7 +15,17 @@ const Context = createContext<UpdateSettings | null>(null);
 
 export function UpdateProvider({ children }: { readonly children: ReactNode }) {
   const [channel, setChannelState] = useState<UpdateChannel>(() => readChannel());
-  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [settingsOpen, setSettingsOpenState] = useState(false);
+  const settingsOrigin = useRef<HTMLElement>(null);
+  function setSettingsOpen(open: boolean): void {
+    if (open) {
+      const active = document.activeElement;
+      settingsOrigin.current =
+        active instanceof HTMLElement && active !== document.body ? active : null;
+    }
+    setSettingsOpenState(open);
+    if (!open && settingsOrigin.current?.isConnected === true) settingsOrigin.current.focus();
+  }
   const [storageError, setStorageError] = useState(false);
   function setChannel(value: UpdateChannel): void {
     try {

@@ -186,11 +186,13 @@ export function lostCount(state: BattleState, stack: StackState): number {
   return fled ? stack.initialCount : stack.initialCount - stack.count;
 }
 
-/** Характеристики отряда одной строкой — для показа по удержанию пальца. */
-export function describeStack(state: BattleState, stack: StackState): string {
+/** Те же характеристики отдельными пунктами — для подробного просмотра. */
+export function describeStackParts(state: BattleState, stack: StackState): string[] {
   const { creature } = stack;
   if (isMachine(stack)) {
-    return `Катапульта: здоровье ${stack.firstHealth} из ${creature.health}, защита ${defenseOf(state, stack)}, выстрелов ${stack.shots}. Сама стреляет по стене в начале раунда. Не ходит и не отвечает на удар.`;
+    return [
+      `Катапульта: здоровье ${stack.firstHealth} из ${creature.health}, защита ${defenseOf(state, stack)}, выстрелов ${stack.shots}. Сама стреляет по стене в начале раунда. Не ходит и не отвечает на удар.`,
+    ];
   }
   // «Жажда крови» прибавляет атаку только в ближнем бою, «Точность» — только при стрельбе.
   const shot = attackOf(state, stack, "shot");
@@ -227,5 +229,10 @@ export function describeStack(state: BattleState, stack: StackState): string {
   if (spells !== null) {
     parts.push(`заклинания: ${spells}`);
   }
-  return parts.join(" · ");
+  return parts;
+}
+
+/** Прежняя строка над панелью боя не меняется. */
+export function describeStack(state: BattleState, stack: StackState): string {
+  return describeStackParts(state, stack).join(" · ");
 }

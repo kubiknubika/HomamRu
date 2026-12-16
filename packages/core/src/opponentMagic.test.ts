@@ -1,7 +1,7 @@
 // Компьютер на карте и магия: гильдия, книга, поход за заклинаниями (63-opponent-magic.md).
 import { NO_RESOURCES } from "./objects.ts";
 import { describe, expect, it } from "vitest";
-import { duel, HOME, put, run, withoutHero } from "./duelKit.ts";
+import { duel, fullyKnownTo, HOME, put, run, withoutHero } from "./duelKit.ts";
 import { chooseMapCommand } from "./opponent.ts";
 import { OPPONENT } from "./testkit.ts";
 import type { GameState, HeroState, MapObjectDefinition } from "./types.ts";
@@ -20,13 +20,25 @@ const TO_PILE = "E,E,E,E,E,E";
 /** Герой A один на карте, свой город с гильдией — в (0, 4); золота `gold`, дерева и руды нет. */
 function game(gold: number, extra: MapObjectDefinition[] = [], town = GUILD_TOWN): GameState {
   const state = withoutHero(duel([town, ...extra]), "B");
-  return {
+  const prepared = {
     ...state,
     players: state.players.map((player) => ({
       ...player,
       resources: { ...NO_RESOURCES, gold, wood: 0, ore: 0 },
     })),
+    heroes: state.heroes.map((hero) =>
+      hero.id === "A"
+        ? {
+            ...hero,
+            skills: [
+              ...hero.skills.filter((skill) => skill.id !== "scouting"),
+              { id: "scouting" as const, level: 2 as const },
+            ],
+          }
+        : hero,
+    ),
   };
+  return fullyKnownTo(prepared, 0);
 }
 
 function withHero(state: GameState, changes: Partial<HeroState>): GameState {

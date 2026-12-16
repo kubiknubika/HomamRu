@@ -45,4 +45,6 @@ export const MAP_SPELLS: readonly SpellDefinition[] = [
     "townPortal",
     [300, 300, 200],
   ),
+  mapSpell(["view-earth", "Просмотр земли", 1], ["earth"], [2, 1, 0, 2], "viewEarth", [0, 0, 0]),
+  mapSpell(["view-air", "Просмотр воздуха", 1], ["air"], [2, 1, 0, 2], "viewAir", [0, 0, 0]),
 ];

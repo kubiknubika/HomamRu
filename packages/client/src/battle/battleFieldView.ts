@@ -1,4 +1,4 @@
-/** Рисование поля боя: клетки, стена, ров, ворота, башни. Вынесено из сцены. */
+/** Рисование поля боя: клетки, препятствия, магия и укрепления. Вынесено из сцены. */
 import { BATTLE_HEIGHT, BATTLE_WIDTH, GATE_INNER } from "@homamru/core";
 import type { BattleState, Cell } from "@homamru/core";
 import type * as Phaser from "phaser";
@@ -30,6 +30,46 @@ export function gateArtKey(look: CellLook, cell: Cell): string | undefined {
   return undefined;
 }
 
+/** Только уже видимый вид клетки определяет рисунок: скрытые ловушки не раскрываются. */
+export function fieldArtKey(look: CellLook): string | undefined {
+  switch (look) {
+    case "obstacle":
+    case "quicksand":
+    case "mine":
+      return battleAssetKey("field", look);
+    case "forceField":
+      return battleAssetKey("field", "force-field");
+    case "fireWall":
+      return battleAssetKey("field", "fire-wall");
+    default:
+      return undefined;
+  }
+}
+
+function fieldTintAlpha(col: number, row: number): number {
+  const variant = (col * 17 + row * 31 + col * row * 7) % 7;
+  return 0.14 + variant * 0.006;
+}
+
+interface GrassGlint {
+  readonly x: number;
+  readonly y: number;
+  readonly radius: number;
+}
+
+/** Редкие пятнышки светлой травы устойчивы по клетке и остаются в её центральной зоне. */
+function grassGlint(layout: BattleLayout, cell: Cell): GrassGlint | undefined {
+  let hash = (Math.imul(cell.col + 1, 0x45d9f3b) ^ Math.imul(cell.row + 1, 0x27d4eb2d)) >>> 0;
+  hash = Math.imul(hash ^ (hash >>> 16), 0x45d9f3b) >>> 0;
+  if (hash % 4 !== 0) return undefined;
+  const center = cellCenter(layout, cell);
+  return {
+    x: center.x + (((hash >>> 5) % 7) - 3) * layout.cellWidth * 0.018,
+    y: center.y + (((hash >>> 10) % 7) - 3) * layout.radius * 0.022,
+    radius: Math.min(layout.cellWidth, layout.radius * 2) * 0.03,
+  };
+}
+
 export function drawBattleField(
   graphics: Phaser.GameObjects.Graphics,
   layout: BattleLayout,
@@ -44,20 +84,41 @@ export function drawBattleField(
   const towers = towerMarks(state);
   const size = Math.min(layout.cellWidth, layout.radius * 1.9) * 0.55;
   const available = new Set(
-    ["wall", "wall-cracked", "gate", "gate-open", "moat"]
+    [
+      "wall",
+      "wall-cracked",
+      "gate",
+      "gate-open",
+      "moat",
+      "obstacle",
+      "force-field",
+      "fire-wall",
+      "quicksand",
+      "mine",
+    ]
       .map((id) => battleAssetKey("field", id))
       .filter((key) => siegeArtLayer !== undefined && scene.textures.exists(key)),
   );
-  graphics.lineStyle(1.5, FIELD_LINE_COLOR, 0.9);
   for (let row = 0; row < BATTLE_HEIGHT; row += 1) {
     for (let col = 0; col < BATTLE_WIDTH; col += 1) {
       const look = cellLook(state, { col, row }, playerSide);
-      graphics.fillStyle(CELL_LOOK_COLORS[look], textured && look === "field" ? 0.16 : 1);
+      // На текстурной земле сетка мягче; контуры препятствий и заклинаний сохраняют контраст.
+      const texturedGround = textured && look === "field";
+      graphics.lineStyle(1.5, FIELD_LINE_COLOR, texturedGround ? 0.58 : 0.9);
+      graphics.fillStyle(CELL_LOOK_COLORS[look], texturedGround ? fieldTintAlpha(col, row) : 1);
       tracePath(graphics, cellCorners(layout, { col, row }));
       graphics.fillPath();
       graphics.strokePath();
       const cell = { col, row };
+      if (texturedGround && state.siege === null) {
+        const glint = grassGlint(layout, cell);
+        if (glint !== undefined) {
+          graphics.fillStyle(0xd6cb81, 0.14);
+          graphics.fillEllipse(glint.x, glint.y, glint.radius * 2, glint.radius * 0.9);
+        }
+      }
       const artKey =
+        fieldArtKey(look) ??
         wallArtKey(look) ??
         gateArtKey(look, cell) ??
         (look === "moat" ? battleAssetKey("field", "moat") : undefined);
@@ -69,7 +130,8 @@ export function drawBattleField(
         siegeArtLayer !== undefined
       ) {
         const { x, y } = cellCenter(layout, cell);
-        siegeArtLayer.add(scene.add.image(x, y, artKey).setDisplaySize(size * 1.45, size * 1.45));
+        const artSize = size * (fieldArtKey(look) === undefined ? 1.45 : 1.8);
+        siegeArtLayer.add(scene.add.image(x, y, artKey).setDisplaySize(artSize, artSize));
       }
     }
   }

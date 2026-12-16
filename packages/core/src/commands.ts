@@ -11,6 +11,7 @@ import { applyMoveHero } from "./movement.ts";
 import { applyEndTurn } from "./time.ts";
 import { applyHireHero } from "./tavern.ts";
 import { applyTownCommand } from "./town.ts";
+import { updateMapKnowledge } from "./vision.ts";
 import { reject } from "./types.ts";
 import type { BattleCommand } from "./battle/types.ts";
 import type {
@@ -80,7 +81,7 @@ export function applyCommand(state: GameState, command: Command): CommandResult 
   }
   if (command.type === "chooseSkill") {
     // Навык выбирают и в чужой ход: уровень мог прийти за победу в обороне.
-    return applyChooseSkill(state, command);
+    return learned(applyChooseSkill(state, command));
   }
   if (command.player !== state.currentPlayer) {
     return reject("NOT_YOUR_TURN", `Сейчас ход игрока ${state.currentPlayer + 1}.`);
@@ -112,11 +113,13 @@ function applyMapCommand(state: GameState, command: MapCommand): CommandResult {
 
 /** После принятой команды герой в своём городе с гильдией выучивает её заклинания (61-magic.md). */
 function learned(result: CommandResult): CommandResult {
-  if (!result.ok || result.state.battle !== null) {
+  if (!result.ok) {
     return result;
   }
   const events = [...result.events];
-  const state = learnSpells(result.state, events);
+  const afterSpells =
+    result.state.battle === null ? learnSpells(result.state, events) : result.state;
+  const state = updateMapKnowledge(afterSpells);
   return state === result.state ? result : { ok: true, state, events };
 }
 

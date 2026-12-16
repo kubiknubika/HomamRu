@@ -22,8 +22,8 @@ describe("карты из папки data/maps", () => {
 describe("файл заклинаний data/spells.yaml", () => {
   const { spells } = loadDefaults();
 
-  it("54 заклинания: первый круг, три группы кругов 2–5 и три заклинания карты; набор тестов ядра — тот же", () => {
-    expect(spells).toHaveLength(54);
+  it("56 заклинаний: первый круг, три группы кругов 2–5 и пять заклинаний карты; набор тестов ядра — тот же", () => {
+    expect(spells).toHaveLength(56);
     expect(spells).toEqual(GAME_SPELLS);
   });
 
@@ -90,6 +90,8 @@ describe("файл заклинаний data/spells.yaml", () => {
       ["visions", 4, 0, 1, 2],
       ["disguise", 4, 0, 0, 2],
       ["town-portal", 16, 0, 300, 10],
+      ["view-earth", 2, 0, 0, 2],
+      ["view-air", 2, 0, 0, 2],
     ]);
   });
 });
@@ -111,7 +113,7 @@ describe("список стройки компьютера", () => {
 });
 
 // Каталог того, чего не хватает (docs/content/), называет числа: 141 существо (126 в девяти
-// замках и 15 нейтралов), 138 зданий, 54 заклинания, 6 героев. Улучшения есть у всех девяти замков. Документ — память проекта, и если он разойдётся с данными,
+// замках и 15 нейтралов), 138 зданий, 56 заклинаний, 6 героев. Улучшения есть у всех девяти замков. Документ — память проекта, и если он разойдётся с данными,
 // то читатель получит ложь. Этот сторож читает сам каталог и сверяет его числа с данными.
 // Проверено порчей: подмена числа в creatures.md роняет первый тест.
 describe("каталог docs/content и данные игры", () => {
@@ -119,7 +121,7 @@ describe("каталог docs/content и данные игры", () => {
     const { creatures, buildings, spells, heroes } = loadDefaults();
     const catalog = readFileSync(join(ROOT, "docs/content/creatures.md"), "utf8");
     expect([creatures.length, buildings.length, spells.length, heroes.length]).toEqual([
-      141, 138, 54, 6,
+      141, 138, 56, 6,
     ]);
     // «У нас» в каталоге существ — то же число, что в папке существ.
     expect(catalog).toContain(`| **${String(creatures.length)}** |`);

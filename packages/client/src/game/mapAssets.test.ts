@@ -3,6 +3,7 @@ import type * as Phaser from "phaser";
 import { describe, expect, it, vi } from "vitest";
 import { assetEntries, assetKey, objectAsset, preloadMapAssets } from "./mapAssets.ts";
 import { createObjectStub } from "./objectStubs.ts";
+import { sceneWith } from "./mapAssetsTestKit.ts";
 import { createHeroStub } from "./stubs.ts";
 
 const objects = [
@@ -11,32 +12,6 @@ const objects = [
   { id: "c", type: "pile", x: 0, y: 0, resource: "gold", amount: 100 },
   { id: "d", type: "mine", x: 0, y: 0, kind: "sawmill", owner: 0 },
 ] as const satisfies readonly ObjectState[];
-
-function sceneWith(keys: string[]) {
-  const parts: string[] = [];
-  const make = (name: string) => {
-    parts.push(name);
-    const node = {
-      setDisplaySize: () => node,
-      setStrokeStyle: () => node,
-      setAngle: () => node,
-      setOrigin: () => node,
-    };
-    return node;
-  };
-  const scene = {
-    textures: { exists: (key: string) => keys.includes(key) },
-    add: {
-      image: (_x: number, _y: number, key: string) => make(key),
-      rectangle: () => make("rectangle"),
-      circle: () => make("circle"),
-      triangle: () => make("triangle"),
-      text: (_x: number, _y: number, text: string) => make(`text:${text}`),
-      container: () => make("container"),
-    },
-  } as unknown as Phaser.Scene;
-  return { scene, parts };
-}
 
 describe("необязательные изображения карты", () => {
   it("подбирает по типу и точному идентификатору, не заменяя волка вепрем", () => {
@@ -62,6 +37,181 @@ describe("необязательные изображения карты", () =>
     ]);
     expect(assetEntries([])).toEqual([]);
   });
+  it("регистрирует только допустимые файлы наборов ресурсов", () => {
+    expect(
+      assetEntries([
+        "resources/fivem/mercury.png",
+        "resources/saint11/gold.png",
+        "resources/unknown/gold.png",
+        "resources/horizons/../gold.png",
+      ]),
+    ).toEqual([
+      { key: "resource-art:fivem:mercury", url: "./assets/resources/fivem/mercury.png" },
+      { key: "resource-art:saint11:gold", url: "./assets/resources/saint11/gold.png" },
+    ]);
+  });
+  it("кучка использует выбранный набор и возвращается к прежней картинке или заглушке", () => {
+    const pile = objects[2];
+    const selected = sceneWith(["resource-art:fivem:gold", objectAsset(pile)]);
+    createObjectStub(selected.scene, pile, "", "fivem");
+    expect(selected.parts).toContain("resource-art:fivem:gold");
+    const partial = sceneWith([objectAsset(pile)]);
+    createObjectStub(partial.scene, pile, "", "horizons");
+    expect(partial.parts).toContain(objectAsset(pile));
+    const empty = sceneWith([]);
+    createObjectStub(empty.scene, pile, "", "saint11");
+    expect(empty.parts).toContain("rectangle");
+  });
+  it("новые охранники выбирают свои изображения, а без них остаются буквами", () => {
+    const ids = ["militia", "slinger", "armsman", "falcon"] as const;
+    const guards = ids.map((creature) => ({
+      id: creature,
+      type: "guard" as const,
+      x: 0,
+      y: 0,
+      creature,
+      count: 1,
+      power: 1000,
+    }));
+    const keys = ids.map((id) => assetKey("guards", id));
+    expect(guards.map(objectAsset)).toEqual(keys);
+    const loaded = sceneWith(keys);
+    const missing = sceneWith([]);
+    for (const guard of guards) {
+      createObjectStub(loaded.scene, guard, "Охранник");
+      createObjectStub(missing.scene, guard, "Охранник");
+    }
+    for (const key of keys) expect(loaded.parts).toContain(key);
+    expect(loaded.parts.filter((part) => part === "size:64x64")).toHaveLength(4);
+    expect(missing.parts.filter((part) => part === "text:О")).toHaveLength(4);
+  });
+  it("нейтральные охранники выбираются точно по ID и не подменяют друг друга", () => {
+    const ids = [
+      "peasant",
+      "rogue",
+      "troll",
+      "enchanter",
+      "golem-gold",
+      "golem-diamond",
+      "dragon-azure",
+      "dragon-crystal",
+      "dragon-fairie",
+      "dragon-rust",
+    ];
+    const guards = ids.map((creature) => ({
+      id: creature,
+      type: "guard" as const,
+      x: 0,
+      y: 0,
+      creature,
+      count: 1,
+      power: 1000,
+    }));
+    const keys = ids.map((id) => assetKey("guards", id));
+    expect(guards.map(objectAsset)).toEqual(keys);
+    const loaded = sceneWith(keys);
+    const missing = sceneWith([]);
+    for (const guard of guards) {
+      createObjectStub(loaded.scene, guard, "Охранник");
+      createObjectStub(missing.scene, guard, "Охранник");
+    }
+    for (const key of keys) expect(loaded.parts).toContain(key);
+    expect(loaded.parts.filter((part) => part === "size:64x64")).toHaveLength(ids.length);
+    expect(missing.parts.filter((part) => part === "text:О")).toHaveLength(ids.length);
+  });
+  it("охранники замка и их улучшения выбираются по точному ID", () => {
+    const ids = [
+      "militia-vet",
+      "slinger-ace",
+      "falcon-gold",
+      "armsman-guard",
+      "cavalier",
+      "cavalier-lance",
+      "champion",
+      "champion-paladin",
+      "griffin",
+      "griffin-silver",
+    ];
+    const guards = ids.map((creature) => ({
+      id: creature,
+      type: "guard" as const,
+      x: 0,
+      y: 0,
+      creature,
+      count: 1,
+      power: 1000,
+    }));
+    const keys = ids.map((id) => assetKey("guards", id));
+    expect(guards.map(objectAsset)).toEqual(keys);
+    const loaded = sceneWith(keys);
+    const missing = sceneWith([]);
+    for (const guard of guards) {
+      createObjectStub(loaded.scene, guard, "Охранник");
+      createObjectStub(missing.scene, guard, "Охранник");
+    }
+    for (const key of keys) expect(loaded.parts).toContain(key);
+    expect(loaded.parts.filter((part) => part === "size:64x64")).toHaveLength(ids.length);
+    expect(missing.parts.filter((part) => part === "text:О")).toHaveLength(ids.length);
+  });
+  it("охранники Чащи и их улучшения выбираются по точному ID", () => {
+    const ids = [
+      "kentaur",
+      "kentaur-elder",
+      "huntress",
+      "huntress-ranger",
+      "eagle",
+      "eagle-storm",
+      "ent",
+      "ent-ancient",
+      "warden",
+      "warden-stone",
+      "wyvern",
+      "wyvern-royal",
+      "aurochs",
+      "aurochs-king",
+    ];
+    const guards = ids.map((creature) => ({
+      id: creature,
+      type: "guard" as const,
+      x: 0,
+      y: 0,
+      creature,
+      count: 1,
+      power: 1000,
+    }));
+    const keys = ids.map((id) => assetKey("guards", id));
+    expect(guards.map(objectAsset)).toEqual(keys);
+    const loaded = sceneWith(keys);
+    const missing = sceneWith([]);
+    for (const guard of guards) {
+      createObjectStub(loaded.scene, guard, "Охранник");
+      createObjectStub(missing.scene, guard, "Охранник");
+    }
+    for (const key of keys) expect(loaded.parts).toContain(key);
+    expect(loaded.parts.filter((part) => part === "size:64x64")).toHaveLength(ids.length);
+    expect(missing.parts.filter((part) => part === "text:О")).toHaveLength(ids.length);
+    const partial = sceneWith([assetKey("guards", "ent")]);
+    const ancient = guards.find((guard) => guard.creature === "ent-ancient");
+    if (ancient === undefined) throw new Error("Нет древнего древня");
+    createObjectStub(partial.scene, ancient, "Древний древень");
+    expect(partial.parts).toContain("text:Д");
+    expect(partial.parts).not.toContain(assetKey("guards", "ent"));
+  });
+  it("отсутствующее улучшение не подменяется базовым существом", () => {
+    const scene = sceneWith([assetKey("guards", "griffin")]);
+    const improved = {
+      id: "g",
+      type: "guard",
+      x: 0,
+      y: 0,
+      creature: "griffin-silver",
+      count: 1,
+      power: 1000,
+    } as const satisfies ObjectState;
+    createObjectStub(scene.scene, improved, "Серебряная грива");
+    expect(scene.parts).toContain("text:С");
+    expect(scene.parts).not.toContain("map-art:guards:griffin");
+  });
   it("не запрашивает отсутствующие или уже загруженные файлы", () => {
     const load = vi.fn<(key: string, url: string) => void>();
     const scene = {
@@ -77,6 +227,7 @@ describe("необязательные изображения карты", () =>
     const { scene, parts } = sceneWith(objects.map(objectAsset));
     for (const object of objects) createObjectStub(scene, object, "Вепрь");
     expect(parts).toContain("map-art:guards:boar");
+    expect(parts).toContain("size:64x64");
     expect(parts).toContain("map-art:mines:sawmill");
     expect(parts).toContain("text:1");
     expect(parts).not.toContain("triangle");

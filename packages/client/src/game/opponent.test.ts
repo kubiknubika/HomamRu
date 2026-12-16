@@ -1,5 +1,5 @@
 // Экран с противником: docs/mechanics/43-opponent-screen.md.
-import { CONTENT } from "@homamru/core/testkit";
+import { CONTENT, fullyKnownTo } from "@homamru/core/testkit";
 import { createGame, townsOf } from "@homamru/core";
 import type { ArmyStack, Command, GameEvent, GameState, MapObjectDefinition } from "@homamru/core";
 import { describe, expect, it } from "vitest";
@@ -47,6 +47,11 @@ function place(state: GameState, owner: number, x: number, y: number): GameState
   };
 }
 
+/** Fixture для подписей: предмет наблюдения доступен и не выглядит знанием из тумана. */
+function knownToHuman(state: GameState): GameState {
+  return fullyKnownTo(place(state, 0, 2, 2), 0);
+}
+
 function withoutEnemyHero(state: GameState): GameState {
   return { ...state, heroes: state.heroes.filter((hero) => hero.owner === 0) };
 }
@@ -73,27 +78,31 @@ const linesOf = (session: Session): readonly string[] => session.getSnapshot().n
 
 describe("подписи противника", () => {
   it("удержание на герое и городе противника: имя, армия и гарнизон словами", () => {
-    const state = duel([HOME, { ...THEIRS, garrison: militia(12) } as MapObjectDefinition]);
+    const state = knownToHuman(
+      duel([HOME, { ...THEIRS, garrison: militia(12) } as MapObjectDefinition]),
+    );
     expect(describeCell(state, { x: 4, y: 0 })).toBe(
       "Герой противника: Ратибор. Армия: группа ополченцев (10–19)",
     );
     expect(describeCell(state, { x: 4, y: 4 })).toBe(
       "Город противника. Гарнизон: группа ополченцев (10–19)",
     );
-    expect(describeCell(duel([THEIRS]), { x: 4, y: 4 })).toBe("Город противника. Гарнизон пуст");
+    expect(describeCell(knownToHuman(duel([THEIRS])), { x: 4, y: 4 })).toBe(
+      "Город противника. Гарнизон пуст",
+    );
     expect(describeCell(state, { x: 0, y: 4 })).toBe("Город, ваш. В день: золото +500");
   });
 
   it("герой противника в своём городе — строка о городе и строка о герое", () => {
-    const state = duel([THEIRS]);
-    expect(describeCell(place(state, 1, 4, 4), { x: 4, y: 4 })).toBe(
+    const state = knownToHuman(place(duel([THEIRS]), 1, 4, 4));
+    expect(describeCell(state, { x: 4, y: 4 })).toBe(
       "Город противника. Гарнизон пуст. Герой противника: Ратибор. Армия: группа ополченцев (10–19)",
     );
   });
 
   it("касание героя и города противника: «будет бой», пустого города — «будет захвачен»", () => {
     const session = createSession(
-      duel([{ ...THEIRS, garrison: militia(3) } as MapObjectDefinition]),
+      knownToHuman(duel([{ ...THEIRS, garrison: militia(3) } as MapObjectDefinition])),
     );
     session.tapCell({ x: 4, y: 0 });
     expect(captionOf(session)).toBe(
@@ -103,7 +112,7 @@ describe("подписи противника", () => {
     expect(captionOf(session)).toBe(
       "Город противника. Гарнизон: горстка ополченцев (1–4) — будет бой",
     );
-    const empty = createSession(duel([THEIRS]));
+    const empty = createSession(knownToHuman(duel([THEIRS])));
     empty.tapCell({ x: 4, y: 4 });
     expect(captionOf(empty)).toBe("Город противника, гарнизон пуст — город будет захвачен");
   });
@@ -265,7 +274,8 @@ describe("ход противника", () => {
 
 describe("противник нападает на игрока", () => {
   it("открывается бой, игрок — обороняющийся; «Пропустить» бой не пропускает", () => {
-    const session = createSession(duel([HOME, THEIRS], 20, 300));
+    // Город внутри обзора героя компьютера: здесь проверяется захват, не поиск скрытой цели.
+    const session = createSession(duel([{ ...HOME, x: 1, y: 2 }, THEIRS], 20, 300));
     session.endTurn();
     session.skipOpponent();
     const { state } = session.getSnapshot();

@@ -35,13 +35,19 @@ export function showErrorScreen(reason: unknown): void {
   details.textContent = error.message;
   const status = document.createElement("div");
   status.className = "dialog-text";
+  status.setAttribute("role", "status");
+  let attempt = 0;
   dialog.append(
     title,
     text,
     details,
     button("Сохранить дамп", () => {
+      const current = ++attempt;
+      status.textContent = "";
       void saveDump(error).then((failure) => {
-        status.textContent = failure === null ? "" : `Не удалось сохранить дамп: ${failure}`;
+        if (current === attempt) {
+          status.textContent = failure === null ? "" : `Не удалось сохранить дамп: ${failure}`;
+        }
       });
     }),
     button("Закрыть", () => {

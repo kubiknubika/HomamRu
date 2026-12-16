@@ -4,7 +4,14 @@
  * если армия достаточно сильна, иначе — в город за пополнением. В городе строит и нанимает.
  * Бои ведёт простой компьютер за обе стороны. Игрок-человек играет не хуже.
  */
-import { applyCommand, findPath, heroChoosingSkill, playBattleOut, townOf } from "@homamru/core";
+import {
+  applyCommand,
+  chooseMapCommand,
+  findPath,
+  heroChoosingSkill,
+  playBattleOut,
+  townOf,
+} from "@homamru/core";
 import type {
   Command,
   GameState,
@@ -123,15 +130,14 @@ export function walkThrough(initial: GameState, maxDays: number): Walkthrough {
 
   let defeats = 0;
   while (state.outcome === null && state.day <= maxDays && unfinished(state)) {
-    // Новый уровень: проходчик берёт первое предложение, как компьютер (65-hero-skills.md).
+    // Новый уровень: проходчик использует тот же выбор навыка, что компьютер (42-opponent.md).
     const choosing = heroChoosingSkill(state, state.currentPlayer);
-    const skill = choosing?.skillOffer[0];
-    if (choosing !== undefined && skill !== undefined) {
-      const player = state.currentPlayer;
-      if (!send({ type: "chooseSkill", player, heroId: choosing.id, skill })) {
+    if (choosing !== undefined) {
+      const choice = chooseMapCommand(state);
+      if (choice.type !== "chooseSkill" || !send(choice)) {
         break;
       }
-      journal.push(`день ${state.day}: взят навык ${skill}`);
+      journal.push(`день ${state.day}: взят навык ${choice.skill}`);
       continue;
     }
     const order = townCommand(state);

@@ -11,9 +11,10 @@ import { describe, expect, it } from "vitest";
 import { FILE_NOT_FOUND, SAVE_NAMES, createFileStorage, isMissingFile } from "./fileSaveStorage.ts";
 import type { FileLayer } from "./fileSaveStorage.ts";
 
-/** Файлы одного каталога в памяти; ровно как ведёт себя дополнение «Файлы». */
+/** Файлы в памяти; список добавлен отдельно, чтобы проверять его недостоверность. */
 function fakeLayer(options: { folderBroken?: boolean } = {}): FileLayer & {
   readonly files: Map<string, string>;
+  list(directory: Directory): Promise<string[] | null>;
 } {
   const files = new Map<string, string>();
   return {
@@ -75,11 +76,26 @@ describe("файловое хранилище сохранений", () => {
     expect(isMissingFile(new Error("что-то ещё"))).toBe(false);
   });
 
+  it("не принимает неполный список папки за отсутствие файла", async () => {
+    const layer = fakeLayer();
+    layer.files.set(SAVE_NAMES[0], "сохранённая партия");
+    layer.list = async () => [];
+    await expect(createFileStorage(layer).read(0)).resolves.toBe("сохранённая партия");
+  });
+
+  it("даже при неполном списке ошибка чтения не превращается в отсутствие файла", async () => {
+    const layer = fakeLayer();
+    layer.list = async () => [];
+    layer.readFile = async () => {
+      throw new Error("нет прав");
+    };
+    await expect(createFileStorage(layer).read(0)).rejects.toThrow("нет прав");
+  });
+
   /** Главное: путь чтения — имя файла, а не пустая строка. */
   it("путь чтения совпадает с путём записи", async () => {
     const asked: string[] = [];
     const layer: FileLayer = {
-      list: async () => [...SAVE_NAMES],
       readFile: (path) => {
         asked.push(path);
         return Promise.resolve(path === "" ? null : "целое");

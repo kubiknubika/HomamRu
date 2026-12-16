@@ -17,12 +17,12 @@ function put(path: string, text: string) {
 function setup() {
   dir = mkdtempSync(join(tmpdir(), "homam-incremental-"));
   execFileSync("git", ["init", "-q"], { cwd: dir });
-  put(".gitignore", "node_modules/\n.vitest/\n.vitest-calls\n.fail-next\n");
+  put(".gitignore", "node_modules/\n.vitest/\n.vitest-calls\n.fail-next\n.change-next\n");
   put("package.json", "{}\n");
   put("node_modules/.pnpm/lock.yaml", "lock\n");
   put(
     "node_modules/vitest/vitest.mjs",
-    `import { appendFileSync, existsSync, unlinkSync, writeFileSync } from 'node:fs';\nappendFileSync('.vitest-calls', JSON.stringify(process.argv.slice(2))+'\\n');\nif (existsSync('.fail-next')) { unlinkSync('.fail-next'); process.exit(1); }\nif (process.env.FAKE_CHANGE_PATH) writeFileSync(process.env.FAKE_CHANGE_PATH, 'changed during run');\nif (process.env.FAKE_FAIL === 'yes') process.exit(1);\n`,
+    `import { appendFileSync, existsSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';\nappendFileSync('.vitest-calls', JSON.stringify(process.argv.slice(2))+'\\n');\nif (existsSync('.fail-next')) { unlinkSync('.fail-next'); process.exit(1); }\nif (existsSync('.change-next')) { const path = readFileSync('.change-next', 'utf8'); unlinkSync('.change-next'); writeFileSync(path, 'changed during run'); }\nif (process.env.FAKE_CHANGE_PATH) writeFileSync(process.env.FAKE_CHANGE_PATH, 'changed during run');\nif (process.env.FAKE_FAIL === 'yes') process.exit(1);\n`,
   );
   for (const name of ["core", "data", "cli", "client"]) {
     put(`packages/${name}/src/example.test.ts`, "test\n");
@@ -66,12 +66,17 @@ it("первый запуск полный, повтор без изменени
   expect(calls()).toHaveLength(1);
 });
 
-it("изменения клиента и консоли запускают свои группы, общие данные — все", () => {
+it("изменения клиента запускают клиент и зависимые тесты консоли, общие данные — все", () => {
   setup();
   expect(run().status).toBe(0);
   put("packages/client/src/new.ts", "changed\n");
   expect(run().status).toBe(0);
-  expect(calls().at(-1)).toEqual(["run", "--allowOnly=false", "packages/client/src/"]);
+  expect(calls().at(-1)).toEqual([
+    "run",
+    "--allowOnly=false",
+    "packages/cli/src/",
+    "packages/client/src/",
+  ]);
   put("packages/cli/src/example.test.ts", "changed\n");
   expect(run().status).toBe(0);
   expect(calls().at(-1)).toEqual(["run", "--allowOnly=false", "packages/cli/src/"]);
@@ -79,6 +84,29 @@ it("изменения клиента и консоли запускают св�
   expect(run().status).toBe(0);
   expect(calls().at(-1)).toEqual(["run", "--allowOnly=false"]);
   expect(calls()).toHaveLength(4);
+});
+
+it("изменения и удаление стилей и ассетов клиента повторно проверяют консоль и клиент", () => {
+  setup();
+  put("packages/client/src/styles.css", "style\n");
+  put("packages/client/public/assets/map/a.png", "image\n");
+  expect(run().status).toBe(0);
+  put("packages/client/src/styles.css", "different style\n");
+  expect(run().status).toBe(0);
+  put("packages/client/public/assets/map/a.png", "different image\n");
+  expect(run().status).toBe(0);
+  put("packages/client/public/assets/map/b.png", "new image\n");
+  expect(run().status).toBe(0);
+  rmSync(join(dir, "packages/client/public/assets/map/a.png"));
+  expect(run().status).toBe(0);
+  expect(calls().slice(1)).toEqual(
+    Array.from({ length: 4 }, () => [
+      "run",
+      "--allowOnly=false",
+      "packages/cli/src/",
+      "packages/client/src/",
+    ]),
+  );
 });
 
 it("следит за содержимым, добавлением и удалением скриптов и сохранённых данных", () => {
@@ -92,6 +120,18 @@ it("следит за содержимым, добавлением и удале
   expect(run().status).toBe(0);
   expect(calls()).toHaveLength(4);
   expect(calls().every((call) => call.length === 2)).toBe(true);
+});
+
+it("документация и экспериментальные патчи остаются общими входами", () => {
+  setup();
+  expect(run().status).toBe(0);
+  put("docs/content/creatures.md", "creatures\n");
+  expect(run().status).toBe(0);
+  put("docs/experiments/balance/reversed-turn-order.patch", "patch\n");
+  expect(run().status).toBe(0);
+  put("docs/analysis/work-round-timing.md", "report\n");
+  expect(run().status).toBe(0);
+  expect(calls()).toEqual(Array.from({ length: 4 }, () => ["run", "--allowOnly=false"]));
 });
 
 it("ошибка не сохраняется как успех; полный запуск и CI не используют кэш", () => {
@@ -112,8 +152,8 @@ it("повторяет проваленную группу после прежн
   expect(run().status).toBe(1);
   expect(run().status).toBe(0);
   expect(calls().slice(1)).toEqual([
-    ["run", "--allowOnly=false", "packages/client/src/"],
-    ["run", "--allowOnly=false", "packages/client/src/"],
+    ["run", "--allowOnly=false", "packages/cli/src/", "packages/client/src/"],
+    ["run", "--allowOnly=false", "packages/cli/src/", "packages/client/src/"],
   ]);
 });
 
@@ -137,6 +177,24 @@ it("изменение входа во время тестов не выдаёт
   expect(result.stderr).toContain("во время тестов");
   expect(run().status).toBe(0);
   expect(calls()).toHaveLength(2);
+});
+
+it("обнаруживает изменения даже незапущенной группы во время выборочных тестов", () => {
+  setup();
+  expect(run().status).toBe(0);
+  put("packages/cli/src/example.test.ts", "updated\n");
+  put(".change-next", join(dir, "packages/client/src/example.test.ts"));
+  const result = run();
+  expect(result.status).toBe(1);
+  expect(result.stderr).toContain("во время тестов");
+  expect(calls().at(-1)).toEqual(["run", "--allowOnly=false", "packages/cli/src/"]);
+  expect(run().status).toBe(0);
+  expect(calls().at(-1)).toEqual([
+    "run",
+    "--allowOnly=false",
+    "packages/cli/src/",
+    "packages/client/src/",
+  ]);
 });
 
 it("ручной выбор и изменение установленного lock-файла заставляют проверить заново", () => {

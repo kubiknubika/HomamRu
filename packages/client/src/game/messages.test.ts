@@ -3,7 +3,7 @@ import { CONTENT } from "@homamru/core/testkit";
 import { createGame, MINE_KINDS } from "@homamru/core";
 import type { GameEvent, GameState, MapObjectDefinition } from "@homamru/core";
 import { describe, expect, it } from "vitest";
-import { townlessText } from "./captions.ts";
+import { describeCell, townlessText } from "./captions.ts";
 import { messagesOf } from "./messages.ts";
 
 type Kind = GameEvent["type"];
@@ -170,6 +170,21 @@ describe("сообщения игроку", () => {
         }),
       ).toEqual([theirs[index]]);
     });
+  });
+
+  it("подпись и сообщение о глазах используют правильные формы", () => {
+    for (const [creature, many, plural] of [
+      ["eye", "глаз", "глаза"],
+      ["eye-evil", "злых глаз", "злые глаза"],
+    ] as const) {
+      // В пределах базового обзора героя: подпись проверяет слова, а не утечку из тумана.
+      const state = newGame([{ type: "guard", x: 4, y: 0, creature, count: 12 }]);
+      expect(describeCell(state, { x: 4, y: 0 })).toContain(`группа ${many} (10–19)`);
+      const before = { ...state, currentPlayer: 1 };
+      expect(
+        messagesOf([{ type: "guardDefeated", objectId: "o1" }], { before, after: state }),
+      ).toEqual([`Противник победил охранника: ${plural}`]);
+    }
   });
 
   it("противник нанял героя — строкой с именем из данных", () => {

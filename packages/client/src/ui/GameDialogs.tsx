@@ -2,6 +2,8 @@ import type { TrialKind } from "../battle/trialBattle.ts";
 import { mapLabel } from "../game/maps.ts";
 import type { Ending } from "../game/view.ts";
 import { Dialog, DialogButton } from "./Dialog.tsx";
+import { SceneBanner } from "./SceneBanner.tsx";
+import { NoticeDialog } from "./NoticeDialog.tsx";
 import { TEXT } from "./texts.ts";
 
 /** Окно поверх карты. */
@@ -16,6 +18,7 @@ export const NO_OVERLAY: Overlay = { kind: "none" };
 
 interface GameDialogsProps {
   readonly overlay: Overlay;
+  readonly slowSave: boolean;
   /** Чем кончилась партия; `null` — партия идёт. */
   readonly ending: Ending | null;
   /** Номер карты текущей партии. */
@@ -29,46 +32,50 @@ interface GameDialogsProps {
 
 /** Окна поверх карты: меню, подтверждение новой игры, сообщение, «Победа» и «Поражение». */
 export function GameDialogs(props: GameDialogsProps) {
-  const { overlay, ending, mapIndex, setOverlay, onNew, onTrial, onDump, onUpdates } = props;
+  const { overlay, slowSave, ending, mapIndex, setOverlay, onNew, onTrial, onDump, onUpdates } =
+    props;
   function close(): void {
     setOverlay(NO_OVERLAY);
   }
   if (overlay.kind === "menu") {
     return (
-      <Dialog title="Меню">
-        <DialogButton label="Вернуться в игру" onClick={close} />
-        <DialogButton
-          label="Новая игра"
-          onClick={() => {
-            setOverlay({ kind: "confirmNew", mapIndex });
-          }}
-        />
-        <DialogButton
-          label="Проверочный бой"
-          onClick={() => {
-            onTrial("field");
-          }}
-        />
-        <DialogButton
-          label="Проверочная осада"
-          onClick={() => {
-            onTrial("siege");
-          }}
-        />
-        <DialogButton label="Обновления игры" onClick={onUpdates} />
-        <DialogButton
-          label="Сохранить дамп"
-          onClick={() => {
-            close();
-            onDump();
-          }}
-        />
+      <Dialog title="Меню" className="game-menu-dialog">
+        <SceneBanner kind="menu" />
+        <div className="game-menu-actions">
+          <DialogButton label="Вернуться в игру" onClick={close} />
+          <DialogButton
+            label="Новая игра"
+            onClick={() => {
+              setOverlay({ kind: "confirmNew", mapIndex });
+            }}
+          />
+          <DialogButton
+            label="Проверочный бой"
+            onClick={() => {
+              onTrial("field");
+            }}
+          />
+          <DialogButton
+            label="Проверочная осада"
+            onClick={() => {
+              onTrial("siege");
+            }}
+          />
+          <DialogButton label="Настройки игры" onClick={onUpdates} />
+          <DialogButton
+            label="Сохранить дамп"
+            onClick={() => {
+              close();
+              onDump();
+            }}
+          />
+        </div>
       </Dialog>
     );
   }
   if (overlay.kind === "confirmNew") {
     return (
-      <Dialog title="Новая игра">
+      <Dialog title="Новая игра" className="new-game-confirmation-dialog">
         <div className="dialog-text">
           {TEXT.confirm} Карта: {mapLabel(overlay.mapIndex)}.
         </div>
@@ -83,13 +90,7 @@ export function GameDialogs(props: GameDialogsProps) {
     );
   }
   if (overlay.kind === "notice") {
-    return (
-      <Dialog title="Внимание">
-        <div className="dialog-text">{overlay.text}</div>
-        {overlay.offerDump && <DialogButton label="Сохранить дамп" onClick={onDump} />}
-        <DialogButton label="Закрыть" onClick={close} />
-      </Dialog>
-    );
+    return <NoticeDialog overlay={overlay} setOverlay={setOverlay} slowSave={slowSave} />;
   }
   if (ending === null) {
     return null;
@@ -104,7 +105,8 @@ export function GameDialogs(props: GameDialogsProps) {
           ? TEXT.defeatTownless
           : TEXT.defeatNothing;
   return (
-    <Dialog title={ending.kind === "victory" ? "Победа" : "Поражение"}>
+    <Dialog title={ending.kind === "victory" ? "Победа" : "Поражение"} className={ending.kind}>
+      <SceneBanner kind={ending.kind} />
       <div className="dialog-text">{reason}</div>
       {ending.kind === "defeat" && ending.winner !== undefined && (
         <div className="dialog-text">Победил игрок {ending.winner + 1}</div>

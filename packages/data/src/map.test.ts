@@ -43,6 +43,12 @@ describe("файл карты", () => {
     });
   });
 
+  it("сохраняет проходимые символы дороги и трудной местности", () => {
+    const result = parseMapFile("data/maps/test.yaml", mapText({ terrainRow: "=~......" }));
+    expect(result.ok).toBe(true);
+    expect(result.ok && result.value.terrain[0]).toBe("=~......");
+  });
+
   it("отвергает неизвестное поле", () => {
     const result = parseMapFile("data/maps/test.yaml", mapText({ extra: "roads: true" }));
     expect(result.ok).toBe(false);
@@ -57,7 +63,7 @@ describe("файл карты", () => {
   });
 
   it("проверяет карту по смыслу и называет строку и столбец", () => {
-    const result = parseMapFile("data/maps/test.yaml", mapText({ terrainRow: "...~...." }));
+    const result = parseMapFile("data/maps/test.yaml", mapText({ terrainRow: "...?...." }));
     expect(result).toMatchObject({
       ok: false,
       errors: [{ file: "data/maps/test.yaml", field: "terrain.0" }],

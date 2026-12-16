@@ -1,0 +1,118 @@
+# Пробная карта: у каждого короткий охраняемый створ и более длинный открытый обход.
+id: four-arcs
+name: Четыре дуги
+daysLimit: 120
+terrain:
+  - "..................................."
+  - "..................................."
+  - "..................................."
+  - "..................................."
+  - "..................................."
+  - "..................................."
+  - "..................................."
+  - "..................................."
+  - "..................................."
+  - "..................................."
+  - "..........######.####.###.........."
+  - "..........#.............#.........."
+  - "..........#.............#.........."
+  - "........................#.........."
+  - "..........#.............#.........."
+  - "..........#.............#.........."
+  - "..........#........................"
+  - "..........#.............#.........."
+  - "........................#.........."
+  - "..........#.............#.........."
+  - "..........#.............#.........."
+  - "..........#........................"
+  - "..........#.............#.........."
+  - "..........#.............#.........."
+  - "..........###.####.######.........."
+  - "..................................."
+  - "..................................."
+  - "..................................."
+  - "..................................."
+  - "..................................."
+  - "..................................."
+  - "..................................."
+  - "..................................."
+  - "..................................."
+  - "..................................."
+players:
+  - hero:
+      x: 17
+      y: 2
+      attack: 1
+      defense: 1
+      army:
+        - { creature: militia, count: 20 }
+        - { creature: slinger, count: 8 }
+    resources: { gold: 12000, wood: 15, ore: 15 }
+  - kind: computer
+    hero:
+      x: 32
+      y: 17
+      attack: 1
+      defense: 1
+      army:
+        - { creature: militia, count: 20 }
+        - { creature: slinger, count: 8 }
+    resources: { gold: 12000, wood: 15, ore: 15 }
+  - kind: computer
+    hero:
+      x: 17
+      y: 32
+      attack: 1
+      defense: 1
+      army:
+        - { creature: militia, count: 20 }
+        - { creature: slinger, count: 8 }
+    resources: { gold: 12000, wood: 15, ore: 15 }
+  - kind: computer
+    hero:
+      x: 2
+      y: 17
+      attack: 1
+      defense: 1
+      army:
+        - { creature: militia, count: 20 }
+        - { creature: slinger, count: 8 }
+    resources: { gold: 12000, wood: 15, ore: 15 }
+objects:
+  - { type: town, x: 17, y: 0, owner: 0, buildings: [tavern, fort, militia-yard] }
+  - { type: town, x: 34, y: 17, owner: 1, buildings: [tavern, fort, militia-yard] }
+  - { type: town, x: 17, y: 34, owner: 2, buildings: [tavern, fort, militia-yard] }
+  - { type: town, x: 0, y: 17, owner: 3, buildings: [tavern, fort, militia-yard] }
+  - { type: pile, x: 13, y: 2, resource: gold, amount: 800 }
+  - { type: pile, x: 21, y: 2, resource: wood, amount: 6 }
+  - { type: pile, x: 15, y: 6, resource: ore, amount: 6 }
+  - { type: mine, x: 13, y: 6, kind: gold-mine }
+  - { type: mine, x: 21, y: 6, kind: sawmill }
+  - { type: mine, x: 15, y: 8, kind: ore-pit }
+  - { type: pile, x: 21, y: 9, resource: gold, amount: 700 }
+  - { type: pile, x: 32, y: 13, resource: gold, amount: 800 }
+  - { type: pile, x: 32, y: 21, resource: wood, amount: 6 }
+  - { type: pile, x: 28, y: 15, resource: ore, amount: 6 }
+  - { type: mine, x: 28, y: 13, kind: gold-mine }
+  - { type: mine, x: 28, y: 21, kind: sawmill }
+  - { type: mine, x: 26, y: 15, kind: ore-pit }
+  - { type: pile, x: 25, y: 21, resource: gold, amount: 700 }
+  - { type: pile, x: 21, y: 32, resource: gold, amount: 800 }
+  - { type: pile, x: 13, y: 32, resource: wood, amount: 6 }
+  - { type: pile, x: 19, y: 28, resource: ore, amount: 6 }
+  - { type: mine, x: 21, y: 28, kind: gold-mine }
+  - { type: mine, x: 13, y: 28, kind: sawmill }
+  - { type: mine, x: 19, y: 26, kind: ore-pit }
+  - { type: pile, x: 13, y: 25, resource: gold, amount: 700 }
+  - { type: pile, x: 2, y: 21, resource: gold, amount: 800 }
+  - { type: pile, x: 2, y: 13, resource: wood, amount: 6 }
+  - { type: pile, x: 6, y: 19, resource: ore, amount: 6 }
+  - { type: mine, x: 6, y: 21, kind: gold-mine }
+  - { type: mine, x: 6, y: 13, kind: sawmill }
+  - { type: mine, x: 8, y: 19, kind: ore-pit }
+  - { type: pile, x: 9, y: 13, resource: gold, amount: 700 }
+  - { type: guard, x: 16, y: 10, creature: armsman, count: 8 }
+  - { type: guard, x: 24, y: 16, creature: armsman, count: 8 }
+  - { type: guard, x: 18, y: 24, creature: armsman, count: 8 }
+  - { type: guard, x: 10, y: 18, creature: armsman, count: 8 }
+  - { type: mine, x: 17, y: 17, kind: gem-pond }

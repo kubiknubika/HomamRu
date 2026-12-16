@@ -4,7 +4,10 @@
  */
 import { masteryOf } from "./skills.ts";
 import { spellAtMastery } from "./spells.ts";
+import { surveyAir, surveyEarth, visionsAt, visionsRange, visionsReach } from "./vision.ts";
 import { townOf } from "./town.ts";
+
+export { visionsAt, visionsReach };
 import { reject } from "./types.ts";
 import type { SpellDefinition } from "./spells.ts";
 import type {
@@ -26,9 +29,13 @@ export interface CastMapCommand {
   readonly townId?: string | undefined;
 }
 
-const MAP_EFFECTS: ReadonlySet<string> = new Set(["townPortal", "visions", "disguise"]);
-/** Наименьшая дальность «Видений», клеток. Число — из Heroes 3. */
-const MIN_VISIONS_RANGE = 3;
+const MAP_EFFECTS: ReadonlySet<string> = new Set([
+  "townPortal",
+  "visions",
+  "disguise",
+  "viewEarth",
+  "viewAir",
+]);
 /** С какого уровня школы город для портала выбирают. */
 const CHOICE_MASTERY = 2;
 
@@ -86,39 +93,6 @@ export function portalTowns(state: GameState, hero: HeroState): TownState[] {
     first,
   );
   return isFree(state, nearest) ? [nearest] : [];
-}
-
-/** Дальность «Видений» героя: сила магии × число уровня, но не меньше трёх клеток; 0 — не действуют. */
-function visionsRange(state: GameState, hero: HeroState): number {
-  if (hero.visions === 0) {
-    return 0;
-  }
-  const spell = state.spells.find((candidate) => candidate.effect === "visions");
-  const factor = spell === undefined ? hero.visions : (spell.values[hero.visions - 1] ?? 1);
-  return visionsReach(hero.spellPower, factor);
-}
-
-/** Дальность «Видений» по силе магии и числу заклинания: произведение, но не меньше трёх клеток. */
-export function visionsReach(spellPower: number, factor: number): number {
-  return Math.max(MIN_VISIONS_RANGE, spellPower * factor);
-}
-
-/**
- * Уровень «Видений» игрока в клетке: лучший из его героев, до которых отсюда по прямой
- * не дальше дальности. 0 — не видно; 1 — охранники; 2 — и чужие герои; 3 — и чужие города.
- */
-export function visionsAt(state: GameState, player: number, cell: Position): number {
-  return Math.max(
-    0,
-    ...state.heroes
-      .filter(
-        (hero) =>
-          hero.owner === player &&
-          hero.visions > 0 &&
-          squaredDistance(hero, cell) <= visionsRange(state, hero) ** 2,
-      )
-      .map((hero) => hero.visions),
-  );
 }
 
 /** Отряд, каким его видит противник: `count` `null` — вместо численности «0». */
@@ -193,6 +167,9 @@ function obstacle(
     }
     return town ?? reject("TOWN_OCCUPIED", "В городе стоит герой, или портал туда не ведёт.");
   }
+  if (spell.effect === "viewEarth" || spell.effect === "viewAir") {
+    return null;
+  }
   const active = spell.effect === "visions" ? hero.visions : hero.disguise;
   if (active >= dayLevel(hero, spell)) {
     return reject("SPELL_ACTIVE", `«${spell.name}» уже действует.`);
@@ -227,8 +204,10 @@ export function applyCastMap(state: GameState, command: CastMapCommand): Command
     next = { ...base, x: found.x, y: found.y, movement: hero.movement - spell.value };
   } else if (spell.effect === "visions") {
     next = { ...base, visions: level };
-  } else {
+  } else if (spell.effect === "disguise") {
     next = { ...base, disguise: level };
+  } else {
+    next = base;
   }
   const events: GameEvent[] = [
     {
@@ -241,7 +220,13 @@ export function applyCastMap(state: GameState, command: CastMapCommand): Command
     },
   ];
   const heroes = state.heroes.map((candidate) => (candidate.id === hero.id ? next : candidate));
-  return { ok: true, state: { ...state, heroes }, events };
+  let after: GameState = { ...state, heroes };
+  if (spell.effect === "viewEarth") {
+    after = surveyEarth(after, hero.owner);
+  } else if (spell.effect === "viewAir") {
+    after = surveyAir(after, hero.owner);
+  }
+  return { ok: true, state: after, events };
 }
 
 /** Почему герой не может наколдовать заклинание карты сейчас; `null` — может. Для экрана. */

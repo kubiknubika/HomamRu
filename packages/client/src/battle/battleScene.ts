@@ -4,8 +4,11 @@
  */
 import type { BattleEvent, BattleState, Cell, StackState } from "@homamru/core";
 import * as Phaser from "phaser";
+import { createAudio, preloadAudio } from "../audio/audio.ts";
+import { battleEffect } from "../audio/cues.ts";
 import type { FrameMeter } from "../game/frameMeter.ts";
 import { preloadBattleAssets } from "./battleAssets.ts";
+import { installBattleInput } from "./battleInput.ts";
 import { createBattleGround } from "./battleGround.ts";
 import { showLabel, showSpell, showStrike, tracePath } from "./battleEffects.ts";
 import { drawBattleField } from "./battleFieldView.ts";
@@ -27,9 +30,6 @@ const MOVE_MS = 260;
 const STEP_MS = 110;
 /** Пауза после показа событий, чтобы игрок успел увидеть, что произошло. */
 const PAUSE_MS = 220;
-const HOLD_MS = 500;
-/** Сдвиг пальца, после которого касание уже не считается ни нажатием, ни удержанием. */
-const HOLD_SLOP = 12;
 
 const HIGHLIGHT_DEPTH = 1;
 const STACK_DEPTH = 2;
@@ -43,6 +43,7 @@ export class BattleScene extends Phaser.Scene {
   private readonly stubs = new Map<string, StackStub>();
   private layout: BattleLayout = layoutOf({ x: 0, y: 0, width: 1, height: 1 });
   private field: Phaser.GameObjects.Graphics | undefined;
+  private audio: ReturnType<typeof createAudio> | undefined;
   private siegeArt: Phaser.GameObjects.Container | undefined;
   private grass: Phaser.GameObjects.Image | undefined;
   private highlights: Phaser.GameObjects.Graphics | undefined;
@@ -51,8 +52,6 @@ export class BattleScene extends Phaser.Scene {
   private showing = false;
   /** Клетки пути отряда в показываемой команде. */
   private route: Cell[] = [];
-  private hold: Phaser.Time.TimerEvent | undefined;
-  private held = false;
 
   constructor(session: BattleSession, frameMeter: FrameMeter) {
     super("battle");
@@ -66,22 +65,34 @@ export class BattleScene extends Phaser.Scene {
 
   preload(): void {
     preloadBattleAssets(this);
+    preloadAudio(this, ["battle"]);
   }
 
   create(): void {
+    this.audio = createAudio(this);
+    this.audio.setMusic("battle");
     this.field = this.add.graphics();
     this.siegeArt = this.add.container(0, 0);
     this.highlights = this.add.graphics().setDepth(HIGHLIGHT_DEPTH);
     this.rebuild();
 
     this.scale.on(Phaser.Scale.Events.RESIZE, this.rebuild, this);
-    this.input.on(Phaser.Input.Events.POINTER_DOWN, this.onDown, this);
-    this.input.on(Phaser.Input.Events.POINTER_UP, this.onUp, this);
+    installBattleInput(
+      this,
+      (pointer) => this.cellUnder(pointer),
+      (cell) => {
+        this.audio?.effect("battle-select");
+        this.session.tapCell(cell);
+      },
+      (cell) => this.session.inspectCell(cell),
+    );
     const unsubscribe = this.session.subscribe((snapshot, events, route) => {
       this.onChange(snapshot, events, route);
     });
     const release = (): void => {
       unsubscribe();
+      this.audio?.destroy();
+      this.audio = undefined;
       this.scale.off(Phaser.Scale.Events.RESIZE, this.rebuild, this);
     };
     // Phaser, который уничтожают целиком, о закрытии сцены не сообщает — только об уничтожении.
@@ -181,17 +192,18 @@ export class BattleScene extends Phaser.Scene {
       graphics.fillStyle(style.color, style.alpha);
       tracePath(graphics, cellCorners(this.layout, cell));
       graphics.fillPath();
+      graphics.lineStyle(1.25, style.color, style.outlineAlpha);
+      graphics.strokePath();
     }
     const size = this.stackSize();
     for (const { stack, mark } of highlights.rings) {
       const style = RING_MARK_STYLES[mark];
       const center = cellCenter(this.layout, stack);
+      const radius = size * (mark === "active" ? 0.42 : 0.5);
+      graphics.lineStyle(style.width + 2, 0x111610, 0.78);
+      graphics.strokeCircle(center.x, center.y - size * 0.1, radius);
       graphics.lineStyle(style.width, style.color, 1);
-      graphics.strokeCircle(
-        center.x,
-        center.y - size * 0.1,
-        size * (mark === "active" ? 0.42 : 0.5),
-      );
+      graphics.strokeCircle(center.x, center.y - size * 0.1, radius);
     }
   }
 
@@ -251,6 +263,7 @@ export class BattleScene extends Phaser.Scene {
       });
       return;
     }
+    this.audio?.effect(battleEffect(event));
     const next = (): void => {
       this.showNext();
     };
@@ -304,31 +317,5 @@ export class BattleScene extends Phaser.Scene {
 
   private cellUnder(pointer: Phaser.Input.Pointer): Cell | null {
     return cellAt(this.layout, pointer.x, pointer.y);
-  }
-
-  private onDown(pointer: Phaser.Input.Pointer): void {
-    this.held = false;
-    this.hold?.remove();
-    const cell = this.cellUnder(pointer);
-    if (cell === null) {
-      return;
-    }
-    this.hold = this.time.delayedCall(HOLD_MS, () => {
-      if (pointer.isDown && pointer.getDistance() <= HOLD_SLOP) {
-        this.held = true;
-        this.session.inspectCell(cell);
-      }
-    });
-  }
-
-  private onUp(pointer: Phaser.Input.Pointer): void {
-    this.hold?.remove();
-    if (this.held || pointer.getDistance() > HOLD_SLOP) {
-      return;
-    }
-    const cell = this.cellUnder(pointer);
-    if (cell !== null) {
-      this.session.tapCell(cell);
-    }
   }
 }

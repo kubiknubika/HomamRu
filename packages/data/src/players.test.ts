@@ -1,7 +1,13 @@
 // Два игрока в файлах и в сохранении: docs/mechanics/40-two-players.md, 41-victory.md, 04-save.md.
-import { applyCommand, createGame, playBattleOut } from "@homamru/core";
+import {
+  applyCommand,
+  createGame,
+  playBattleOut,
+  surveyEarth,
+  updateMapKnowledge,
+} from "@homamru/core";
 import type { Command, GameState } from "@homamru/core";
-import { CONTENT } from "@homamru/core/testkit";
+import { CONTENT, fullyKnownTo } from "@homamru/core/testkit";
 import { describe, expect, it } from "vitest";
 import { parseTestMap, readTestState } from "./testkit.ts";
 
@@ -70,6 +76,34 @@ describe("игроки в сохранении", () => {
     expect(readTestState(saved(fighting))).toEqual(fighting);
   });
 
+  it("сохранение сохраняет неизведанный рельеф и последнюю карту наблюдений", () => {
+    const initial = start();
+    const pile = {
+      id: "o3",
+      type: "pile" as const,
+      x: 7,
+      y: 0,
+      resource: "gold" as const,
+      amount: 17,
+    };
+    const surveyed = updateMapKnowledge(
+      surveyEarth({ ...initial, objects: [...initial.objects, pile] }, 0),
+    );
+    expect(surveyed.players[0]?.mapKnowledge.exploredTerrain[0]?.[7]).toBe("?");
+    expect(surveyed.players[0]?.mapKnowledge.rememberedObjects).toContainEqual({
+      object: pile,
+      seenDay: 1,
+    });
+
+    const loaded = readTestState(saved(surveyed));
+    expect(loaded).toEqual(surveyed);
+    expect(loaded?.players[0]?.mapKnowledge.exploredTerrain[0]?.[7]).toBe("?");
+    expect(loaded?.players[0]?.mapKnowledge.rememberedObjects).toContainEqual({
+      object: pile,
+      seenDay: 1,
+    });
+  });
+
   it("идущий бой с героем в городе загружается: гарнизон уже у героя", () => {
     const placed = start();
     const inTown = {
@@ -136,9 +170,15 @@ describe("игроки в сохранении", () => {
       winner: undefined,
       players: state.players.map(({ id, resources, tavern }) => ({ id, resources, tavern })),
     };
-    expect(readTestState(saved(old as unknown as GameState))).toEqual({
-      ...state,
-      players: state.players.map((player) => ({ ...player, kind: "human" })),
-    });
+    const oldVersionExpected = state.players.reduce<GameState>(
+      (known, player) => fullyKnownTo(known, player.id),
+      {
+        ...state,
+        players: state.players.map((player) => ({ ...player, kind: "human" as const })),
+      },
+    );
+    expect(readTestState(saved(old as unknown as GameState))).toEqual(
+      updateMapKnowledge(oldVersionExpected),
+    );
   });
 });

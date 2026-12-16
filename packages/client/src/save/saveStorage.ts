@@ -16,19 +16,13 @@ export interface SaveStorage {
 }
 
 const fileLayer: FileLayer = {
-  list: async (directory) => {
-    try {
-      const { files } = await Filesystem.readdir({ path: "", directory });
-      return files.map((file) => file.name);
-    } catch {
-      // Папка не читается — тогда решает сам `readFile`.
-      return null;
-    }
-  },
   readFile: async (path, directory, encoding) => {
     try {
       const file = await Filesystem.readFile({ path, directory, encoding });
-      return typeof file.data === "string" ? file.data : null;
+      if (typeof file.data !== "string") {
+        throw new Error("Хранилище вернуло не текст файла");
+      }
+      return file.data;
     } catch (error) {
       // Файла нет — это не ошибка, а «сохранения нет». Отказ прав и прочее
       // пробрасываем: иначе игра молча начала бы новую партию поверх старой.

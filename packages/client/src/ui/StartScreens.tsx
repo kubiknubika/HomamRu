@@ -1,4 +1,5 @@
 import { Dialog, DialogButton } from "./Dialog.tsx";
+import { SceneBanner } from "./SceneBanner.tsx";
 import { TEXT } from "./texts.ts";
 
 interface StartScreenProps {
@@ -13,20 +14,36 @@ interface StartScreenProps {
   readonly onCancel: () => void;
 }
 
+/** Одинаковое подтверждение для прочитанной и недоступной партии. */
+export function ConfirmNewScreen({
+  onNew,
+  onCancel,
+}: {
+  readonly onNew: () => void;
+  readonly onCancel: () => void;
+}) {
+  return (
+    <Dialog title="Новая игра" className="new-game-confirmation-dialog">
+      <div className="dialog-text">{TEXT.confirm}</div>
+      <DialogButton label="Начать заново" onClick={onNew} />
+      <DialogButton label="Отмена" onClick={onCancel} />
+    </Dialog>
+  );
+}
+
 /** Окно запуска, когда есть сохранение: продолжить или начать заново. */
 export function StartScreen(props: StartScreenProps) {
   return props.confirming ? (
-    <Dialog title="Новая игра">
-      <div className="dialog-text">{TEXT.confirm}</div>
-      <DialogButton label="Начать заново" onClick={props.onNew} />
-      <DialogButton label="Отмена" onClick={props.onCancel} />
-    </Dialog>
+    <ConfirmNewScreen onNew={props.onNew} onCancel={props.onCancel} />
   ) : (
-    <Dialog title="Герои Ру">
+    <Dialog title="Герои Ру" className="start-screen-dialog">
+      <SceneBanner kind="menu" />
       {props.adapted && <div className="dialog-text">{TEXT.adapted}</div>}
-      <DialogButton label="Продолжить" onClick={props.onContinue} />
-      <DialogButton label="Новая игра" onClick={props.onAskNew} />
-      <DialogButton label="Обновления игры" onClick={props.onUpdates} />
+      <div className="game-menu-actions">
+        <DialogButton label="Продолжить" onClick={props.onContinue} />
+        <DialogButton label="Новая игра" onClick={props.onAskNew} />
+        <DialogButton label="Настройки игры" onClick={props.onUpdates} />
+      </div>
     </Dialog>
   );
 }
@@ -44,20 +61,27 @@ interface ProblemScreenProps {
  * Поэтому не «Продолжить» (читать нечего), а честный выбор: новая партия или дамп.
  */
 export function UnreadableScreen({
+  note,
   onNew,
   onDump,
   onRetry,
 }: {
+  readonly note: string | null;
   readonly onNew: () => void;
   readonly onDump: () => void;
   readonly onRetry: () => void;
 }) {
   return (
-    <Dialog title="Герои Ру">
+    <Dialog title="Герои Ру" className="save-recovery-dialog">
       <div className="dialog-text">{TEXT.unreadable}</div>
       <DialogButton label="Прочитать ещё раз" onClick={onRetry} />
       <DialogButton label="Новая игра" onClick={onNew} />
       <DialogButton label="Сохранить дамп" onClick={onDump} />
+      {note !== null && (
+        <div className="dialog-text" role="alert">
+          {note}
+        </div>
+      )}
     </Dialog>
   );
 }
@@ -65,11 +89,15 @@ export function UnreadableScreen({
 /** Окно запуска, когда сохранение повреждено. */
 export function ProblemScreen({ note, onNew, onDump }: ProblemScreenProps) {
   return (
-    <Dialog title="Герои Ру">
+    <Dialog title="Герои Ру" className="save-recovery-dialog">
       <div className="dialog-text">{TEXT.corrupt}</div>
       <DialogButton label="Новая игра" onClick={onNew} />
       <DialogButton label="Сохранить дамп" onClick={onDump} />
-      {note !== null && <div className="dialog-text">{note}</div>}
+      {note !== null && (
+        <div className="dialog-text" role="alert">
+          {note}
+        </div>
+      )}
     </Dialog>
   );
 }

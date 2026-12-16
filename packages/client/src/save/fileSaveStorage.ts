@@ -1,7 +1,7 @@
 /**
  * Хранилище сохранений в личной папке приложения (Android).
  * Вынесено из `saveStorage.ts` отдельной функцией с внешним «файловым» слоем,
- * чтобы поведение читалось тестами: подменить Capacitor в браузерном прогоне нельзя.
+ * чтобы логику путей можно было проверять отдельно от дополнения.
  * Спецификация: docs/mechanics/04-save.md, раздел «Где хранится».
  */
 import { Directory, Encoding } from "@capacitor/filesystem";
@@ -26,10 +26,8 @@ export function isMissingFile(error: unknown): boolean {
   );
 }
 
-/** Только те три вызова дополнения «Файлы», которые нужны сохранению. */
+/** Только те вызовы дополнения «Файлы», которые нужны сохранению. */
 export interface FileLayer {
-  /** Имена файлов в личной папке; `null`, если папку прочитать не удалось. */
-  list(directory: Directory): Promise<string[] | null>;
   /** Текст файла; `null`, если файла нет. Другие ошибки — исключением. */
   readFile(path: string, directory: Directory, encoding: Encoding): Promise<string | null>;
   writeFile(path: string, data: string, directory: Directory, encoding: Encoding): Promise<void>;
@@ -40,19 +38,12 @@ export interface FileLayer {
  *
  * Имя копии и путь чтения — одно и то же: раньше наличие файла проверялось по
  * имени, а читался он по пустому пути, и на Android сохранение не поднималось
- * ни разу. Проверка `list` больше не нужна: `readFile` на отсутствующем файле
- * отвечает `null`, а не исключением.
+ * ни разу. Список каталога не доказывает отсутствие файла: читаем каждый
+ * путь напрямую, слой дополнения переводит только код отсутствующего файла в `null`.
  */
 export function createFileStorage(layer: FileLayer): SaveStorage {
   return {
-    read: async (slot) => {
-      const path = SAVE_NAMES[slot];
-      const names = await layer.list(Directory.Data);
-      if (names !== null && !names.includes(path)) {
-        return null;
-      }
-      return layer.readFile(path, Directory.Data, Encoding.UTF8);
-    },
+    read: (slot) => layer.readFile(SAVE_NAMES[slot], Directory.Data, Encoding.UTF8),
     write: async (slot, text) => {
       await layer.writeFile(SAVE_NAMES[slot], text, Directory.Data, Encoding.UTF8);
     },

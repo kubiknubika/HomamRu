@@ -3,7 +3,7 @@ import { cameraBounds, cellAt, cellCenter, clampZoom, NORMAL_ZOOM, TILE } from "
 
 describe("геометрия экрана карты", () => {
   it("клетка при обычном масштабе не меньше 44 пикселей экрана", () => {
-    expect(TILE * NORMAL_ZOOM).toBeGreaterThanOrEqual(44);
+    expect(TILE * NORMAL_ZOOM).toBe(64);
     expect(clampZoom(NORMAL_ZOOM)).toBe(NORMAL_ZOOM);
   });
 

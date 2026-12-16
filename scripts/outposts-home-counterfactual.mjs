@@ -1,12 +1,15 @@
 // Одна развилка из сохранённого состояния: обычный выбор против законного конца хода.
+// Старый снимок проходит через миграцию сохранений; версия без mapKnowledge полностью разведана.
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { applyCommand, chooseMapCommand, playComputerGame } from "../packages/core/src/index.ts";
+import { loadDefaults } from "../packages/cli/src/files.ts";
+import { readState } from "../packages/data/src/state.ts";
 
 if (process.argv.length !== 2) throw new Error("Состояние читается из stdin.");
-const state = JSON.parse(readFileSync(0, "utf8"));
+const state = readState(JSON.parse(readFileSync(0, "utf8")), loadDefaults());
 if (
-  !state ||
+  state === null ||
   state.outcome !== null ||
   state.battle !== null ||
   state.currentPlayer !== 0 ||

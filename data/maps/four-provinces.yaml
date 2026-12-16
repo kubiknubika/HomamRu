@@ -1,0 +1,132 @@
+# Пробная карта: четыре домашних региона, общий пояс и центральная зона награды.
+id: four-provinces
+name: Четыре провинции
+daysLimit: 120
+terrain:
+  - "....................#...................."
+  - "....................#...................."
+  - "....................#...................."
+  - "....................#...................."
+  - "....................#...................."
+  - "....................#...................."
+  - "....................#...................."
+  - "....................#...................."
+  - "....................#...................."
+  - "....................#...................."
+  - "..........####.################.........."
+  - "..........#...................#.........."
+  - "..........#...................#.........."
+  - "..........#...................#.........."
+  - "..........#.............................."
+  - "..........#...................#.........."
+  - "..........#...................#.........."
+  - "..........#......###.###......#.........."
+  - "..........#......#.....#......#.........."
+  - "..........#......#.....#......#.........."
+  - "###########...................###########"
+  - "..........#......#.....#......#.........."
+  - "..........#......#.....#......#.........."
+  - "..........#......###.###......#.........."
+  - "..........#...................#.........."
+  - "..........#...................#.........."
+  - "..............................#.........."
+  - "..........#...................#.........."
+  - "..........#...................#.........."
+  - "..........#...................#.........."
+  - "..........################.####.........."
+  - "....................#...................."
+  - "....................#...................."
+  - "....................#...................."
+  - "....................#...................."
+  - "....................#...................."
+  - "....................#...................."
+  - "....................#...................."
+  - "....................#...................."
+  - "....................#...................."
+  - "....................#...................."
+players:
+  - hero:
+      x: 4
+      y: 4
+      attack: 1
+      defense: 1
+      army:
+        - { creature: militia, count: 20 }
+        - { creature: slinger, count: 8 }
+    resources: { gold: 12000, wood: 15, ore: 15 }
+  - kind: computer
+    hero:
+      x: 36
+      y: 4
+      attack: 1
+      defense: 1
+      army:
+        - { creature: militia, count: 20 }
+        - { creature: slinger, count: 8 }
+    resources: { gold: 12000, wood: 15, ore: 15 }
+  - kind: computer
+    hero:
+      x: 36
+      y: 36
+      attack: 1
+      defense: 1
+      army:
+        - { creature: militia, count: 20 }
+        - { creature: slinger, count: 8 }
+    resources: { gold: 12000, wood: 15, ore: 15 }
+  - kind: computer
+    hero:
+      x: 4
+      y: 36
+      attack: 1
+      defense: 1
+      army:
+        - { creature: militia, count: 20 }
+        - { creature: slinger, count: 8 }
+    resources: { gold: 12000, wood: 15, ore: 15 }
+objects:
+  - { type: town, x: 6, y: 6, owner: 0, buildings: [tavern, fort, militia-yard] }
+  - { type: town, x: 34, y: 6, owner: 1, buildings: [tavern, fort, militia-yard] }
+  - { type: town, x: 34, y: 34, owner: 2, buildings: [tavern, fort, militia-yard] }
+  - { type: town, x: 6, y: 34, owner: 3, buildings: [tavern, fort, militia-yard] }
+  - { type: pile, x: 4, y: 8, resource: gold, amount: 800 }
+  - { type: pile, x: 8, y: 4, resource: wood, amount: 6 }
+  - { type: pile, x: 2, y: 6, resource: ore, amount: 6 }
+  - { type: pile, x: 8, y: 8, resource: gold, amount: 700 }
+  - { type: mine, x: 4, y: 12, kind: gold-mine }
+  - { type: mine, x: 8, y: 12, kind: sawmill }
+  - { type: mine, x: 12, y: 8, kind: ore-pit }
+  - { type: pile, x: 32, y: 4, resource: gold, amount: 800 }
+  - { type: pile, x: 36, y: 8, resource: wood, amount: 6 }
+  - { type: pile, x: 34, y: 2, resource: ore, amount: 6 }
+  - { type: pile, x: 32, y: 8, resource: gold, amount: 700 }
+  - { type: mine, x: 28, y: 4, kind: gold-mine }
+  - { type: mine, x: 28, y: 8, kind: sawmill }
+  - { type: mine, x: 32, y: 12, kind: ore-pit }
+  - { type: pile, x: 36, y: 32, resource: gold, amount: 800 }
+  - { type: pile, x: 32, y: 36, resource: wood, amount: 6 }
+  - { type: pile, x: 38, y: 34, resource: ore, amount: 6 }
+  - { type: pile, x: 32, y: 32, resource: gold, amount: 700 }
+  - { type: mine, x: 36, y: 28, kind: gold-mine }
+  - { type: mine, x: 32, y: 28, kind: sawmill }
+  - { type: mine, x: 28, y: 32, kind: ore-pit }
+  - { type: pile, x: 8, y: 36, resource: gold, amount: 800 }
+  - { type: pile, x: 4, y: 32, resource: wood, amount: 6 }
+  - { type: pile, x: 6, y: 38, resource: ore, amount: 6 }
+  - { type: pile, x: 8, y: 32, resource: gold, amount: 700 }
+  - { type: mine, x: 12, y: 36, kind: gold-mine }
+  - { type: mine, x: 12, y: 32, kind: sawmill }
+  - { type: mine, x: 8, y: 28, kind: ore-pit }
+  - { type: pile, x: 13, y: 13, resource: gold, amount: 700 }
+  - { type: pile, x: 27, y: 13, resource: gold, amount: 700 }
+  - { type: pile, x: 27, y: 27, resource: gold, amount: 700 }
+  - { type: pile, x: 13, y: 27, resource: gold, amount: 700 }
+  - { type: guard, x: 14, y: 10, creature: armsman, count: 6 }
+  - { type: guard, x: 30, y: 14, creature: armsman, count: 6 }
+  - { type: guard, x: 26, y: 30, creature: armsman, count: 6 }
+  - { type: guard, x: 10, y: 26, creature: armsman, count: 6 }
+  - { type: guard, x: 20, y: 17, creature: armsman, count: 10 }
+  - { type: guard, x: 23, y: 20, creature: armsman, count: 10 }
+  - { type: guard, x: 20, y: 23, creature: armsman, count: 10 }
+  - { type: guard, x: 17, y: 20, creature: armsman, count: 10 }
+  - { type: mine, x: 20, y: 20, kind: gem-pond }

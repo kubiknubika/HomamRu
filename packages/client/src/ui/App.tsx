@@ -1,27 +1,30 @@
 import { chooseSave, verifySave } from "@homamru/data";
 import type { SaveBody } from "@homamru/data";
-import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { dumpSource, saveDump } from "../diagnostics/dump.ts";
-import { GAME_VERSION } from "../diagnostics/version.ts";
 import { createBattleSession } from "../battle/battleSession.ts";
 import type { BattleSession } from "../battle/battleSession.ts";
 import { startTrialBattle } from "../battle/trialBattle.ts";
-import { createBattleGame, createGame } from "../game/createGame.ts";
+import { createBattleGame, createGame, createMenuGame } from "../game/createGame.ts";
 import { loadDefaults } from "../game/content.ts";
 import { createFrameMeter } from "../game/frameMeter.ts";
-import { MAP_COUNT, mapIndexOf, mapLabel, startGame } from "../game/maps.ts";
-import { createSession } from "../game/session.ts";
+import { createMapNavigator } from "../game/mapNavigation.ts";
+import { MAP_COUNT, mapLabel } from "../game/maps.ts";
 import { endingOf } from "../game/view.ts";
-import type { Session } from "../game/session.ts";
+import { readSaveCopies } from "../save/readSaveCopies.ts";
 import { createSaver } from "../save/saver.ts";
 import type { Saver } from "../save/saver.ts";
 import type { SaveStorage } from "../save/saveStorage.ts";
+import { begin, beginNew } from "./beginGame.ts";
+import type { Playing } from "./beginGame.ts";
 import { BattleHud } from "./BattleHud.tsx";
 import { FrameCounter } from "./FrameCounter.tsx";
 import { GameDialogs, NO_OVERLAY } from "./GameDialogs.tsx";
+import { NoticeDialog } from "./NoticeDialog.tsx";
+import { SaveSlowNotice } from "./SaveSlowNotice.tsx";
 import type { Overlay } from "./GameDialogs.tsx";
 import { Hud } from "./Hud.tsx";
-import { ProblemScreen, StartScreen, UnreadableScreen } from "./StartScreens.tsx";
+import { ConfirmNewScreen, ProblemScreen, StartScreen, UnreadableScreen } from "./StartScreens.tsx";
 import { TEXT } from "./texts.ts";
 import { useUpdateSettings } from "./UpdateProvider.tsx";
 
@@ -43,28 +46,22 @@ type Phase =
    * молча начинать новую партию нельзя, и нельзя говорить, что сохранения нет.
    */
   | { readonly kind: "unreadable"; readonly raw: readonly [string | null, string | null] }
-  | { readonly kind: "playing"; readonly session: Session; readonly mapIndex: number };
+  | Playing;
 
 const MAP_INDEXES = Array.from({ length: MAP_COUNT }, (_, index) => index);
 
-function subscribeToNothing(): () => void {
-  return doNothing;
-}
-
-function doNothing(): void {
-  // Партии нет — подписываться не на что.
-}
-
-function noSnapshot(): null {
-  return null;
-}
+const subscribeToNothing = (): (() => void) => doNothing;
+const doNothing = (): void => {};
+const noSnapshot = (): null => null;
 
 /** Держит партию, сохранение и холст Phaser. */
 export function App({ gameParent, storage }: AppProps) {
-  const { setSettingsOpen } = useUpdateSettings();
+  const { settingsOpen, setSettingsOpen } = useUpdateSettings();
+  const openSettings = () => setSettingsOpen(true);
   const [phase, setPhase] = useState<Phase>({ kind: "loading" });
   const [overlay, setOverlay] = useState<Overlay>(NO_OVERLAY);
   const [saver, setSaver] = useState<Saver | null>(null);
+  const [slowSave, setSlowSave] = useState(false);
   /**
    * Номер попытки прочитать сохранение. Читается внутри эффекта, поэтому линтер
    * видит, что зависимость настоящая: «Прочитать ещё раз» его увеличивает.
@@ -73,8 +70,13 @@ export function App({ gameParent, storage }: AppProps) {
   /** Проверочный бой поверх карты; партия на карте при этом не меняется. */
   const [trial, setTrial] = useState<BattleSession | null>(null);
   const frameMeter = useMemo(() => createFrameMeter(), []);
+  const mapNavigator = useMemo(() => createMapNavigator(), []);
+  // Отложенный ответ экспорта не должен отменять более новый выбор игрока.
+  const dumpAttempt = useRef(0);
 
   const notice = useCallback((text: string, offerDump: boolean) => {
+    // Новое предупреждение важнее ответа на предыдущий запрос выгрузки.
+    dumpAttempt.current += 1;
     setOverlay({ kind: "notice", text, offerDump });
   }, []);
 
@@ -84,37 +86,36 @@ export function App({ gameParent, storage }: AppProps) {
     async function load(round: number): Promise<void> {
       // Номер попытки нужен только чтобы эффект сработал заново: «Прочитать ещё раз».
       void round;
-      let copies: [string | null, string | null] = [null, null];
-      let readable = true;
-      try {
-        copies = [await storage.read(0), await storage.read(1)];
-      } catch {
-        // Отказ хранилища — не «сохранения нет»: что там лежит, неизвестно.
-        readable = false;
-      }
-      if (cancelled) {
-        return;
-      }
+      const { copies, readable } = await readSaveCopies(storage);
+      if (cancelled) return;
       const loaded = chooseSave(copies, loadDefaults());
       const start =
-        loaded.kind === "ok"
+        readable && loaded.kind === "ok"
           ? { seq: loaded.record.seq, slot: loaded.slot }
           : { seq: -1, slot: null };
-      const nextSaver = createSaver(storage, start, () => {
-        notice(TEXT.storage, false);
-      });
+      const nextSaver = createSaver(
+        storage,
+        start,
+        () => {
+          notice(TEXT.storage, true);
+        },
+        setSlowSave,
+      );
       setSaver(nextSaver);
-      if (loaded.kind === "ok") {
+      if (!readable) {
+        // Для дампа оставляем то, что удалось прочитать, но не выбираем партию наугад.
+        dumpSource.save = null;
+        dumpSource.rawSaves = copies;
+        setPhase({ kind: "unreadable", raw: copies });
+      } else if (loaded.kind === "ok") {
+        dumpSource.rawSaves = [];
         const { adapted, ...save } = loaded.record;
+        dumpSource.save = save;
         setPhase({ kind: "start", save, adapted });
       } else if (loaded.kind === "none") {
-        if (!readable) {
-          // Читать не смогли — начинать новую партию молча нельзя: старая цела.
-          setPhase({ kind: "unreadable", raw: copies });
-        } else {
-          setPhase(beginNew(nextSaver, 0));
-        }
+        setPhase(beginNew(nextSaver, 0));
       } else {
+        dumpSource.save = null;
         dumpSource.rawSaves = copies;
         setPhase({ kind: "problem" });
       }
@@ -133,21 +134,26 @@ export function App({ gameParent, storage }: AppProps) {
   // На экране один бой: проверочный или бой партии.
   const battle = trial ?? played?.battle ?? null;
   useEffect(() => {
-    if (session === null) {
-      return undefined;
-    }
+    if (session === null && phase.kind === "loading") return undefined;
     const game =
-      battle === null
-        ? createGame(gameParent, session, frameMeter)
-        : createBattleGame(gameParent, battle, frameMeter);
+      session === null
+        ? createMenuGame(gameParent)
+        : battle === null
+          ? createGame(gameParent, session, frameMeter, mapNavigator)
+          : createBattleGame(gameParent, battle, frameMeter);
     return () => {
       game.destroy(true);
     };
-  }, [gameParent, session, battle, frameMeter]);
+  }, [gameParent, session, battle, frameMeter, mapNavigator, phase.kind]);
 
   function exportDump(): void {
+    // На экране ошибки старое сообщение не должно оставаться после нового запроса.
+    if ((phase.kind === "unreadable" || phase.kind === "problem") && overlay.kind === "notice") {
+      setOverlay(NO_OVERLAY);
+    }
+    const current = ++dumpAttempt.current;
     void saveDump(null).then((failure) => {
-      if (failure !== null) {
+      if (current === dumpAttempt.current && failure !== null) {
         notice(`Не удалось сохранить дамп: ${failure}`, false);
       }
     });
@@ -155,21 +161,28 @@ export function App({ gameParent, storage }: AppProps) {
 
   function newGame(mapIndex: number): void {
     if (saver !== null) {
+      dumpAttempt.current += 1;
       setOverlay(NO_OVERLAY);
       setPhase(beginNew(saver, mapIndex));
     }
   }
 
   function continueGame(save: SaveBody): void {
-    if (saver === null) {
-      return;
-    }
+    if (saver === null) return;
     setPhase(begin(saver, save));
     // Отладочный режим: до первого выпуска проверка повтором идёт всегда.
     if (!verifySave(save)) {
       notice(TEXT.replay, true);
     }
   }
+
+  const slowBanner = slowSave &&
+    !(overlay.kind === "notice" && overlay.text === TEXT.storageSlow) && (
+      <SaveSlowNotice
+        detailsEnabled={overlay.kind === "none" && !settingsOpen}
+        onDetails={() => notice(TEXT.storageSlow, true)}
+      />
+    );
 
   if (phase.kind === "loading") {
     return null;
@@ -210,14 +223,39 @@ export function App({ gameParent, storage }: AppProps) {
   }
 
   if (phase.kind === "unreadable") {
+    if (overlay.kind === "confirmNew") {
+      return (
+        <ConfirmNewScreen
+          onNew={() => {
+            // Номера обеих копий неизвестны: после подтверждения заменить обе.
+            const replacement = createSaver(
+              storage,
+              { seq: -1, slot: null, resetUnknown: true },
+              (resetPending) => {
+                notice(resetPending ? TEXT.storageReset : TEXT.storage, true);
+              },
+              setSlowSave,
+            );
+            setSaver(replacement);
+            setOverlay(NO_OVERLAY);
+            setPhase(beginNew(replacement, 0));
+          }}
+          onCancel={() => setOverlay(NO_OVERLAY)}
+        />
+      );
+    }
     return (
       <UnreadableScreen
+        note={overlay.kind === "notice" ? overlay.text : null}
         onNew={() => {
-          newGame(0);
+          dumpAttempt.current += 1;
+          setOverlay({ kind: "confirmNew", mapIndex: 0 });
         }}
         onDump={exportDump}
         onRetry={() => {
           // Ещё одна попытка прочитать то же хранилище: отказ мог быть случайным.
+          dumpAttempt.current += 1;
+          setOverlay(NO_OVERLAY);
           setPhase({ kind: "loading" });
           setAttempt((value) => value + 1);
         }}
@@ -233,6 +271,7 @@ export function App({ gameParent, storage }: AppProps) {
         </div>
         <BattleHud
           battle={battle}
+          onSettings={() => setSettingsOpen(true)}
           inGame={trial === null}
           summary={trial === null ? played?.summary : null}
           onClose={() => {
@@ -244,13 +283,18 @@ export function App({ gameParent, storage }: AppProps) {
             }
           }}
         />
+        {overlay.kind === "notice" && (
+          <NoticeDialog overlay={overlay} setOverlay={setOverlay} slowSave={slowSave} />
+        )}
+        {slowBanner}
       </>
     );
   }
 
   return (
     <>
-      <Hud session={phase.session} />
+      <Hud session={phase.session} navigation={mapNavigator} onSettings={openSettings} />
+      {slowBanner}
       <button
         type="button"
         className="hud hud-menu"
@@ -280,6 +324,7 @@ export function App({ gameParent, storage }: AppProps) {
       </div>
       <GameDialogs
         overlay={overlay}
+        slowSave={slowSave}
         ending={played === null ? null : endingOf(played.state)}
         mapIndex={phase.mapIndex}
         setOverlay={setOverlay}
@@ -295,25 +340,4 @@ export function App({ gameParent, storage }: AppProps) {
       />
     </>
   );
-}
-
-/** Продолжает партию из сохранения; каждая принятая команда сразу записывается. */
-function begin(saver: Saver, start: SaveBody): Phase {
-  let save = start;
-  dumpSource.save = save;
-  dumpSource.rawSaves = [];
-  const session = createSession(start.state, (command, state) => {
-    save = { ...save, commands: [...save.commands, command], state };
-    dumpSource.save = save;
-    saver.save(save);
-  });
-  return { kind: "playing", session, mapIndex: mapIndexOf(start.state.map.id) };
-}
-
-/** Начинает новую партию и сразу записывает её поверх прежней. */
-function beginNew(saver: Saver, mapIndex: number): Phase {
-  const state = startGame(mapIndex);
-  const save: SaveBody = { gameVersion: GAME_VERSION, initial: state, commands: [], state };
-  saver.save(save);
-  return begin(saver, save);
 }

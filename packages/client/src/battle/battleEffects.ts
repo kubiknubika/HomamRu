@@ -27,14 +27,18 @@ export function showShot(
   size: number,
   onComplete: () => void,
 ): void {
+  const glow = scene.add
+    .circle(from.x, from.y, Math.max(5, size * 0.18), 0xffcf78, 0.22)
+    .setDepth(EFFECT_DEPTH);
   const ball = scene.add.circle(from.x, from.y, Math.max(3, size * 0.1), PROJECTILE_COLOR);
-  ball.setStrokeStyle(1, 0xffffff, 0.8).setDepth(EFFECT_DEPTH);
+  ball.setStrokeStyle(1, 0xffffff, 0.8).setDepth(EFFECT_DEPTH + 1);
   scene.tweens.add({
-    targets: ball,
+    targets: [glow, ball],
     x: to.x,
     y: to.y,
     duration: SHOT_MS,
     onComplete: () => {
+      glow.destroy();
       ball.destroy();
       onComplete();
     },
@@ -161,6 +165,8 @@ export function showSpell(
   const { x, y } = stub.container;
   const { outcome } = cast;
   const color = cast.bySelf ? SPELL_GOOD_COLOR : SPELL_BAD_COLOR;
+  const aura = scene.add.circle(x, y - size * 0.1, size * 0.72, color, 0.18);
+  aura.setDepth(EFFECT_DEPTH - 1).setAlpha(0);
   const flash = scene.add.circle(x, y - size * 0.1, size * 0.5, color, 0.75);
   flash.setDepth(EFFECT_DEPTH).setAlpha(0);
   if (outcome.kind === "damage") {
@@ -178,12 +184,13 @@ export function showSpell(
     stub.count.setText(`${stub.side + 1}: ${outcome.left}`);
   }
   scene.tweens.add({
-    targets: flash,
+    targets: [aura, flash],
     alpha: 1,
     duration: STRIKE_MS / 2,
     yoyo: true,
     repeat: 1,
     onComplete: () => {
+      aura.destroy();
       flash.destroy();
       stub.container.setVisible(outcome.kind !== "damage" || outcome.left > 0);
       onComplete();

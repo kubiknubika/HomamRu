@@ -1,31 +1,18 @@
 /**
  * Помощники для тестов ядра. В игре не используются.
  */
-import { CASTLE_TOP_BUILDINGS } from "./castleTopBuildings.ts";
-import { GUILD_TOP } from "./guildTop.ts";
-import { GLADE_BUILDINGS } from "./gladeBuildings.ts";
-import { TOWER_BUILDINGS } from "./towerBuildings.ts";
-import { INFERNO_BUILDINGS } from "./infernoBuildings.ts";
-import { DUNGEON_BUILDINGS } from "./dungeonBuildings.ts";
-import { NECROPOLIS_BUILDINGS } from "./necropolisBuildings.ts";
-import { STRONGHOLD_BUILDINGS } from "./strongholdBuildings.ts";
-import { FORTRESS_BUILDINGS } from "./fortressBuildings.ts";
-import { CONFLUX_BUILDINGS } from "./confluxBuildings.ts";
-import { UPGRADE_BUILDINGS } from "./upgradeBuildings.ts";
+import { BUILDINGS } from "./testkitBuildings.ts";
 import type { GameContent, HeroKind, OpponentRules, TavernRules } from "./tavernTypes.ts";
 import { CREATURES } from "./battle/testkit.ts";
 import { createGame, DAILY_MOVEMENT, heroIdOf } from "./game.ts";
 import { NO_RESOURCES } from "./objects.ts";
 import { SPELLS } from "./spellKit.ts";
 import { createRng } from "./rng.ts";
+import { emptyMapKnowledge, fullyRevealedMapKnowledge, updateMapKnowledge } from "./vision.ts";
 import { STATE_VERSION } from "./types.ts";
-import type {
-  BuildingDefinition,
-  GameState,
-  MapObjectDefinition,
-  Position,
-  ResourceAmounts,
-} from "./types.ts";
+import type { GameState, MapObjectDefinition, Position, ResourceAmounts } from "./types.ts";
+
+export { BUILDINGS } from "./testkitBuildings.ts";
 
 export { CREATURES } from "./battle/testkit.ts";
 export { NEUTRAL_CREATURES } from "./battle/neutralKit.ts";
@@ -52,6 +39,17 @@ export const OPEN_FIELD = ["S.......", ...Array.from({ length: 7 }, () => ".....
 
 /** Армия героя в тестах, где армия не важна. */
 export const TEST_ARMY = [{ creature: "militia", count: 10 }];
+
+/** Полная память карты для тестов, в которых ограничения тумана не являются предметом проверки. */
+export function fullyKnownTo(state: GameState, player: number): GameState {
+  const mapKnowledge = fullyRevealedMapKnowledge(state, player);
+  return {
+    ...state,
+    players: state.players.map((candidate) =>
+      candidate.id === player ? { ...candidate, mapKnowledge } : candidate,
+    ),
+  };
+}
 
 /** Герои для тестов: те же, что в data/heroes.yaml (32-hero-hire.md). */
 export const HEROES: readonly HeroKind[] = [
@@ -95,103 +93,6 @@ export const TAVERN: TavernRules = {
   ],
 };
 
-/** Здания для тестов: те же, что в data/buildings.yaml (30-town.md). */
-export const BUILDINGS: readonly BuildingDefinition[] = [
-  ...GLADE_BUILDINGS,
-  { id: "tavern", name: "Таверна", cost: { gold: 500, wood: 5 }, requires: [], tavern: true },
-  { id: "town-hall", name: "Ратуша", cost: { gold: 2500 }, requires: ["tavern"], income: 1000 },
-  { id: "fort", name: "Форт", cost: { gold: 5000, wood: 20, ore: 20 }, requires: [] },
-  {
-    id: "citadel",
-    name: "Цитадель",
-    cost: { gold: 2500, ore: 5 },
-    requires: ["fort"],
-    growthPercent: 50,
-  },
-  {
-    id: "castle",
-    name: "Замок",
-    cost: { gold: 5000, wood: 10, ore: 10 },
-    requires: ["citadel"],
-    growthPercent: 100,
-  },
-  { id: "smithy", name: "Кузница", cost: { gold: 1000, wood: 5 }, requires: [] },
-  { id: "market", name: "Рынок", cost: { gold: 500, wood: 5 }, requires: [], market: true },
-  {
-    id: "mage-guild",
-    name: "Гильдия магов",
-    cost: { gold: 2000, wood: 5, ore: 5 },
-    requires: [],
-    mageGuild: 1,
-  },
-  {
-    id: "mage-guild-2",
-    name: "Гильдия магов, уровень 2",
-    cost: { gold: 1000, wood: 5, ore: 5, mercury: 4, sulfur: 4, crystal: 4, gems: 4 },
-    requires: ["mage-guild"],
-    mageGuild: 2,
-  },
-  {
-    id: "mage-guild-3",
-    name: "Гильдия магов, уровень 3",
-    cost: { gold: 1000, wood: 5, ore: 5, mercury: 6, sulfur: 6, crystal: 6, gems: 6 },
-    requires: ["mage-guild-2"],
-    mageGuild: 3,
-  },
-  {
-    id: "mage-guild-4",
-    name: "Гильдия магов, уровень 4",
-    cost: { gold: 1000, wood: 5, ore: 5, mercury: 8, sulfur: 8, crystal: 8, gems: 8 },
-    requires: ["mage-guild-3"],
-    mageGuild: 4,
-  },
-  // Пятый круг (docs/content/towns.md): один он открывает три заклинания пятого круга.
-  ...GUILD_TOP,
-  {
-    id: "militia-yard",
-    name: "Двор ополченцев",
-    cost: { gold: 500, ore: 10 },
-    requires: ["fort"],
-    dwelling: "militia",
-    faction: "castle",
-  },
-  {
-    id: "slinger-range",
-    name: "Стрельбище пращников",
-    cost: { gold: 1000, wood: 5, ore: 5 },
-    requires: ["militia-yard"],
-    dwelling: "slinger",
-    faction: "castle",
-  },
-  {
-    id: "barracks",
-    name: "Казарма",
-    cost: { gold: 2000, ore: 5 },
-    requires: ["smithy", "militia-yard"],
-    dwelling: "armsman",
-    faction: "castle",
-  },
-  {
-    id: "falcon-tower",
-    name: "Соколиная башня",
-    cost: { gold: 1000, ore: 5 },
-    requires: ["barracks"],
-    dwelling: "falcon",
-    faction: "castle",
-  },
-  // Жилища людей 5–7 уровней: в конце списка, чтобы порядок прежних зданий не менялся.
-  ...CASTLE_TOP_BUILDINGS,
-  // Третий замок — в конце: порядок значим для тестов, которые берут первые здания списка.
-  ...TOWER_BUILDINGS,
-  ...INFERNO_BUILDINGS,
-  ...DUNGEON_BUILDINGS,
-  ...NECROPOLIS_BUILDINGS,
-  ...STRONGHOLD_BUILDINGS,
-  ...FORTRESS_BUILDINGS,
-  ...CONFLUX_BUILDINGS,
-  ...UPGRADE_BUILDINGS,
-];
-
 /**
  * Строит состояние по рисунку из спецификации: `S` — герой, `T` — цель,
  * `B` — герой второго игрока, `#` — преграда, `.` — земля.
@@ -204,17 +105,18 @@ export function fromPicture(rows: readonly string[]): Picture {
   }
   const second = findSymbol(rows, "B");
   const positions = second === undefined ? [start] : [start, second];
+  const map = {
+    id: "picture",
+    name: "Рисунок",
+    width: rows[0]?.length ?? 0,
+    height: rows.length,
+    terrain: rows.map((row) => row.replaceAll(/[STB]/g, ".")),
+    starts: positions,
+  };
   const state: GameState = {
     version: STATE_VERSION,
     rng: createRng(1),
-    map: {
-      id: "picture",
-      name: "Рисунок",
-      width: rows[0]?.length ?? 0,
-      height: rows.length,
-      terrain: rows.map((row) => row.replaceAll(/[STB]/g, ".")),
-      starts: positions,
-    },
+    map,
     players: positions.map((_, id) => ({
       id,
       kind: "human" as const,
@@ -222,6 +124,7 @@ export function fromPicture(rows: readonly string[]): Picture {
       townlessDays: null,
       resources: NO_RESOURCES,
       tavern: [],
+      mapKnowledge: emptyMapKnowledge(map),
     })),
     heroes: positions.map((position, owner) => ({
       id: heroIdOf(owner),
@@ -260,7 +163,7 @@ export function fromPicture(rows: readonly string[]): Picture {
     outcome: null,
     winner: null,
   };
-  return { state, target: findSymbol(rows, "T") ?? start };
+  return { state: updateMapKnowledge(state), target: findSymbol(rows, "T") ?? start };
 }
 
 /** Открытое поле заданного размера с героем в левом верхнем углу. */

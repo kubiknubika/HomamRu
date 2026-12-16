@@ -50,6 +50,12 @@ const SKILL_TEXTS: Readonly<Record<SkillId, readonly [string, string, string]>> 
   learning: ["опыт за бой +5 %", "опыт за бой +10 %", "опыт за бой +15 %"],
   estates: ["125 золота в день", "250 золота в день", "500 золота в день"],
   ballistics: ["катапульта бьёт на 1 раз больше", "на 2 раза больше", "на 3 раза больше"],
+  pathfinding: [
+    "надбавка трудной местности −10 %",
+    "надбавка трудной местности −25 %",
+    "надбавка трудной местности −50 %",
+  ],
+  scouting: ["обзор героя +1 клетка", "обзор героя +2 клетки", "обзор героя +3 клетки"],
 };
 
 /** Уровень, за который герой выбирает навык сейчас: за ним могут ждать ещё выборы. */
@@ -62,10 +68,15 @@ export function levelTitle(hero: HeroState): string {
   return `Новый уровень: ${choiceLevel(hero)}`;
 }
 
+/** Характеристика выбранного уровня из событий текущей сессии, если она известна. */
+export function levelGain(hero: HeroState, levelUps: readonly LevelUp[]): LevelUp | undefined {
+  const level = choiceLevel(hero);
+  return levelUps.findLast((item) => item.heroId === hero.id && item.level === level);
+}
+
 /** Строка под заголовком: «Атака +1. Выберите навык». Что выросло, неизвестно — без первой части. */
 export function levelText(hero: HeroState, levelUps: readonly LevelUp[]): string {
-  const level = choiceLevel(hero);
-  const gained = levelUps.findLast((item) => item.heroId === hero.id && item.level === level);
+  const gained = levelGain(hero, levelUps);
   if (gained === undefined) {
     return "Выберите навык";
   }

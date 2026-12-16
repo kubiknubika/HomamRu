@@ -7,14 +7,14 @@ steps:
   # Пока навык не выбран, игрок ничего другого сделать не может.
   - endTurn: {}
     expectError: SKILL_CHOICE_PENDING
-  # Не предложенный навык взять нельзя. Предложены: повышение «Мистицизма» и новое «Волшебство».
-  - chooseSkill: wisdom
+  # Не предложенный навык взять нельзя. Предложены: повышение «Мистицизма» и новая «Мудрость».
+  - chooseSkill: sorcery
     expectError: SKILL_NOT_OFFERED
-  - chooseSkill: sorcery
-  - chooseSkill: sorcery
+  - chooseSkill: wisdom
+  - chooseSkill: wisdom
     expectError: NO_SKILL_OFFER
   - endTurn: {}
 expect:
   day: 2
   heroes:
-    A: { level: 2, learned: [mysticism 1, sorcery 1], offered: [] }
+    A: { level: 2, learned: [mysticism 1, wisdom 1], offered: [] }
