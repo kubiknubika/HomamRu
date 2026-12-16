@@ -2,7 +2,8 @@
  * Команда «переместить героя». Спецификация: docs/mechanics/02-hero-movement.md.
  */
 import { guardWatching } from "./guards.ts";
-import { deltaOf, stepCost, terrainAllowsStep } from "./map.ts";
+import { pathfindingReductionPercent } from "./skills.ts";
+import { deltaOf, stepCostAt, terrainAllowsStep } from "./map.ts";
 import { startBattle } from "./mapBattle.ts";
 import type { BattleTarget } from "./mapBattle.ts";
 import { captureTown } from "./players.ts";
@@ -53,6 +54,7 @@ export function applyMoveHero(state: GameState, command: MoveHeroCommand): Comma
   let { x, y, movement } = hero;
   let picked: Extract<ObjectState, { type: "pile" }> | undefined;
   let captured: Extract<ObjectState, { type: "mine" }> | undefined;
+  const pathfindingReduction = pathfindingReductionPercent(hero);
   /** С кем этот ход начинает бой: охранник (21-guards.md), чужой герой или город. */
   let enemy: BattleTarget | undefined;
   /** Пустой чужой город, в который герой вошёл. */
@@ -83,7 +85,7 @@ export function applyMoveHero(state: GameState, command: MoveHeroCommand): Comma
         `Шаг ${index + 1}: в клетке (${to.x}, ${to.y}) стоит объект, пройти сквозь него нельзя.`,
       );
     }
-    const cost = stepCost(delta);
+    const cost = stepCostAt(state.map, x, y, delta, pathfindingReduction);
     if (movement < cost) {
       return reject(
         "NOT_ENOUGH_MOVEMENT",

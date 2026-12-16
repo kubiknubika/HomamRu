@@ -46,7 +46,10 @@ export function BattleBook({ state, side, myTurn, onChoose }: BattleBookProps) {
         {button.reason !== null && <span className="battle-book-reason">{button.reason}</span>}
       </button>
       {open && (
-        <Dialog title={`Книга заклинаний — мана ${hero.mana}`} className="magic-book-dialog">
+        <Dialog
+          title={`Книга заклинаний — мана ${hero.mana}`}
+          className="magic-book-dialog battle-field-dialog"
+        >
           <CircleNavigation
             levels={circles.map(({ level }) => level)}
             label="Круги заклинаний"

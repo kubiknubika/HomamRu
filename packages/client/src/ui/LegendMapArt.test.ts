@@ -81,7 +81,7 @@ describe("примеры карты в обозначениях", () => {
     expect(html.match(/class="legend-cell legend-art"/g)).toHaveLength(8);
     expect(html).toContain("legend-mine legend-wood");
     expect(html).toContain("Лесопилка: дерево каждый день");
-    expect(html).toContain("Препятствие: пройти нельзя");
+    expect(html).toContain("Преграда (#): пройти нельзя");
     expect(html).toContain("Закрыть");
     vi.stubGlobal("MAP_ASSETS", []);
     const missing = renderToStaticMarkup(

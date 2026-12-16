@@ -20,6 +20,8 @@ export interface CameraControlOptions {
   readonly onTap: (worldX: number, worldY: number) => void;
   /** Вызывается, когда палец держат на месте; после этого отпускание — не касание. */
   readonly onHold: (worldX: number, worldY: number) => void;
+  /** Камера сдвинулась или изменила масштаб: обновить рамку обзора на мини-карте. */
+  readonly onViewportChange?: () => void;
 }
 
 export function installCameraControl(scene: Phaser.Scene, options: CameraControlOptions): void {
@@ -85,6 +87,7 @@ export function installCameraControl(scene: Phaser.Scene, options: CameraControl
     const vertical = cameraBounds(options.worldHeight, camera.displayHeight, margin);
     camera.setBounds(horizontal.start, vertical.start, horizontal.size, vertical.size);
     camera.setScroll(camera.clampX(camera.scrollX), camera.clampY(camera.scrollY));
+    options.onViewportChange?.();
   }
 
   function setZoom(zoom: number): void {
@@ -118,6 +121,7 @@ export function installCameraControl(scene: Phaser.Scene, options: CameraControl
     const dx = (pointer.x - pointer.prevPosition.x) / camera.zoom;
     const dy = (pointer.y - pointer.prevPosition.y) / camera.zoom;
     camera.setScroll(camera.clampX(camera.scrollX - dx), camera.clampY(camera.scrollY - dy));
+    options.onViewportChange?.();
   }
 
   function finish(pointer: Phaser.Input.Pointer, inside: boolean): void {

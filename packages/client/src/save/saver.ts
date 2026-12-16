@@ -6,6 +6,8 @@ import { encodeSave } from "@homamru/data";
 import type { SaveBody, SaveSlot } from "@homamru/data";
 import type { SaveStorage } from "./saveStorage.ts";
 
+const SLOW_SAVE_MS = 10_000;
+
 export interface Saver {
   /** Ставит запись в очередь. Новая партия начинает отдельную серию предупреждений. */
   save(body: SaveBody, newGame?: boolean): void;
@@ -40,19 +42,49 @@ export function createSaver(
   let reported = false;
   let slow = false;
   let slowTimer: ReturnType<typeof setTimeout> | null = null;
+  let slowStartedAt: number | null = null;
+  let visibilityDocument: Document | null = null;
+  let visibilityHandler: (() => void) | null = null;
+
+  function showSlow(): void {
+    if (slowTimer !== null) clearTimeout(slowTimer);
+    slowTimer = null;
+    if (!slow) {
+      slow = true;
+      onSlow?.(true);
+    }
+  }
+
+  // Браузер может задержать таймер в фоне; при возвращении сверяем фактическое ожидание.
+  function onVisibilityChange(): void {
+    if (
+      visibilityDocument?.visibilityState === "visible" &&
+      slowStartedAt !== null &&
+      Date.now() - slowStartedAt >= SLOW_SAVE_MS
+    )
+      showSlow();
+  }
 
   function startWaiting(): void {
     if (onSlow === undefined) return;
-    slowTimer = setTimeout(() => {
-      slowTimer = null;
-      slow = true;
-      onSlow(true);
-    }, 10_000);
+    slowStartedAt = Date.now();
+    slowTimer = setTimeout(showSlow, SLOW_SAVE_MS);
+    if (typeof document !== "undefined") {
+      visibilityDocument = document;
+      visibilityHandler = onVisibilityChange;
+      visibilityDocument.addEventListener("visibilitychange", visibilityHandler);
+    }
   }
 
   function stopWaiting(): void {
     if (slowTimer !== null) clearTimeout(slowTimer);
     slowTimer = null;
+    if (visibilityDocument !== null && visibilityHandler !== null) {
+      visibilityDocument.removeEventListener("visibilitychange", visibilityHandler);
+      visibilityDocument = null;
+      visibilityHandler = null;
+    }
+    slowStartedAt = null;
     if (slow) {
       slow = false;
       onSlow?.(false);

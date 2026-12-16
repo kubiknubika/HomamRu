@@ -11,6 +11,8 @@ const content = loadDefaults();
 const GAMES = 20;
 /** Раньше партия кончаться не должна: карта не пустяк. */
 const SHORTEST_DAYS = 21;
+/** Предел проверяется в начале следующего дня: 120-дневная карта завершает партию на 121-м. */
+const LAST_CHECK_DAY = (map.daysLimit ?? 120) + 1;
 /** Тесты играют по многу партий: в CI это дольше обычного предела. */
 const SLOW = 120_000;
 
@@ -98,7 +100,7 @@ describe("карта первой версии «Четыре края»", () =>
       expect(run.failures).toEqual([]);
       const { from, to } = statsOf(run.lines);
       expect(from).toBeGreaterThanOrEqual(SHORTEST_DAYS);
-      expect(to).toBeLessThanOrEqual(120);
+      expect(to).toBeLessThanOrEqual(LAST_CHECK_DAY);
     },
     SLOW,
   );
@@ -125,7 +127,7 @@ describe("карта первой версии «Четыре края»", () =>
       const southEastFirst = runComputerGames(GAMES, swapped(map), content);
       expect(southEastFirst.failures).toEqual([]);
       const { to } = statsOf(southEastFirst.lines);
-      expect(to).toBeLessThanOrEqual(120);
+      expect(to).toBeLessThanOrEqual(LAST_CHECK_DAY);
     },
     SLOW,
   );

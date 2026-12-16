@@ -8,12 +8,24 @@ import { guardWatching } from "./guards.ts";
 import { movementFor } from "./heroIds.ts";
 import { heroChoosingSkill } from "./hero.ts";
 import { BOOK_PRICE, learnableSpells } from "./magic.ts";
+import { opponentSkillChoice } from "./opponentSkills.ts";
 import { armyValue } from "./army.ts";
 import { heroStrength, recruitSafeGuard, townUnder, weeklySafe } from "./opponentRisk.ts";
 import { accepted, townCommand, townsOf } from "./opponentTown.ts";
 import { findOpponentPath } from "./pathfinding.ts";
-import type { PathResult } from "./pathfinding.ts";
-import type { Command, GameState, HeroState, ObjectState, Position, TownState } from "./types.ts";
+import { deltaOf } from "./map.ts";
+import { explorationPath, freePath, pathTo, pathsTo } from "./opponentTargets.ts";
+import type { FoundPath } from "./opponentTargets.ts";
+import { mapKnowledgeView, terrainKnownTo, terrainVisibleTo, UNKNOWN_TERRAIN } from "./vision.ts";
+import type {
+  Command,
+  Direction,
+  GameState,
+  HeroState,
+  ObjectState,
+  Position,
+  TownState,
+} from "./types.ts";
 
 /** За сколько дней враг должен дойти до города, чтобы герой пошёл его оборонять. */
 const THREAT_DAYS = 2;
@@ -26,21 +38,10 @@ const FINAL_RISK_DAYS = 7;
 const FINAL_RISK_PERCENT = 99;
 const PERCENT = 100;
 
-type FoundPath = Extract<PathResult, { found: true }>;
-
 interface Target {
   readonly path: FoundPath;
   /** Сила защитников цели: сумма цен найма. */
   readonly strength: number;
-}
-
-interface CellTarget extends Target {
-  readonly cell: Position;
-}
-
-function pathTo(state: GameState, hero: HeroState, cell: Position): FoundPath | undefined {
-  const path = findOpponentPath(state, hero.id, cell);
-  return path.found && path.steps.length > 0 ? path : undefined;
 }
 
 function at(hero: HeroState, cell: Position): boolean {
@@ -214,42 +215,6 @@ function attackPath(state: GameState, hero: HeroState): FoundPath | undefined {
   return beatable.toSorted((a, b) => a.strength - b.strength || a.path.cost - b.path.cost)[0]?.path;
 }
 
-function pathsTo(state: GameState, hero: HeroState, cells: readonly Position[]): CellTarget[] {
-  return cells.flatMap((cell) => {
-    const path = pathTo(state, hero, cell);
-    return path === undefined ? [] : [{ path, strength: 0, cell }];
-  });
-}
-
-/** Хеш состояния жребия и клетки; генератор не продвигается и состояние не меняется. */
-function targetHash(state: GameState, cell: Position): number {
-  let hash = (state.rng.s ^ Math.imul(cell.x, 0x9e3779b1) ^ Math.imul(cell.y, 0x85ebca6b)) | 0;
-  hash = Math.imul(hash ^ (hash >>> 16), 0x7feb352d);
-  hash = Math.imul(hash ^ (hash >>> 15), 0x846ca68b);
-  return (hash ^ (hash >>> 16)) >>> 0;
-}
-
-/** Ближайшая безопасная от нового прироста бесплатная цель без зависимости от порядка объектов. */
-function freePath(
-  state: GameState,
-  hero: HeroState,
-  targets: readonly CellTarget[],
-): FoundPath | undefined {
-  const scored = targets
-    .filter((target) => weeklySafe(state, hero, target.path))
-    .map((target) => {
-      const hash = targetHash(state, target.cell);
-      return { target, hash };
-    });
-  return scored.toSorted(
-    (a, b) =>
-      a.target.path.cost - b.target.path.cost ||
-      a.hash - b.hash ||
-      a.target.cell.x - b.target.cell.x ||
-      a.target.cell.y - b.target.cell.y,
-  )[0]?.target.path;
-}
-
 /** Чужой герой, которого можно победить и достать за три дня: ближайший. */
 function huntPath(state: GameState, hero: HeroState): FoundPath | undefined {
   const foes = state.heroes.filter(
@@ -274,7 +239,12 @@ function refillPath(state: GameState, hero: HeroState): FoundPath | undefined {
 }
 
 /** Куда идти герою; `undefined` — стоять. Порядок — из 42-opponent.md. */
-function goalPath(state: GameState, hero: HeroState): FoundPath | undefined {
+function goalPath(
+  state: GameState,
+  hero: HeroState,
+  terrain: readonly string[],
+  visible: readonly boolean[][],
+): FoundPath | undefined {
   if (doomedAtHome(state, hero)) {
     return undefined;
   }
@@ -296,6 +266,10 @@ function goalPath(state: GameState, hero: HeroState): FoundPath | undefined {
   if (attack !== undefined) {
     return attack;
   }
+  const exploration = explorationPath(state, hero, terrain, visible);
+  if (exploration !== undefined) {
+    return exploration;
+  }
   // За пополнением: в ближайший свой город; в городе — ждать.
   if (townUnder(state, hero) !== undefined) {
     return undefined;
@@ -305,22 +279,36 @@ function goalPath(state: GameState, hero: HeroState): FoundPath | undefined {
 }
 
 /** Команда герою: пройти сегодняшнюю часть пути к цели. */
-function heroCommand(state: GameState, hero: HeroState): Command | undefined {
-  const path = goalPath(state, hero);
-  const steps = path?.steps.slice(0, path.stepsToday) ?? [];
+function heroCommand(
+  state: GameState,
+  hero: HeroState,
+  terrain: readonly string[],
+  visible: readonly boolean[][],
+): Command | undefined {
+  const path = goalPath(state, hero, terrain, visible);
+  let x = hero.x;
+  let y = hero.y;
+  const steps: Direction[] = [];
+  for (const direction of path?.steps.slice(0, path.stepsToday) ?? []) {
+    const delta = deltaOf(direction);
+    if (delta === undefined) break;
+    const nextX = x + delta.dx;
+    const nextY = y + delta.dy;
+    if (visible[nextY]?.[nextX] !== true) break;
+    steps.push(direction);
+    x = nextX;
+    y = nextY;
+  }
   if (steps.length === 0) {
     return undefined;
   }
   return accepted(state, { type: "moveHero", player: hero.owner, heroId: hero.id, path: steps });
 }
 
-/**
- * Выбор навыка за игрока: всегда первое предложение — повышение взятого навыка,
- * а если его нет — первый из новых (65-hero-skills.md). `undefined` — выбирать нечего.
- */
+/** Выбор навыка за игрока; `undefined` — выбирать нечего. */
 function skillChoice(state: GameState, player: number): Command | undefined {
   const hero = heroChoosingSkill(state, player);
-  const skill = hero?.skillOffer[0];
+  const skill = hero === undefined ? undefined : opponentSkillChoice(state, hero);
   return hero === undefined || skill === undefined
     ? undefined
     : { type: "chooseSkill", player, heroId: hero.id, skill };
@@ -332,12 +320,18 @@ function skillChoice(state: GameState, player: number): Command | undefined {
  */
 export function chooseMapCommand(state: GameState): Command {
   const player = state.currentPlayer;
-  const choice = skillChoice(state, player);
+  const known = mapKnowledgeView(state, player);
+  const terrain = terrainKnownTo(state, player, UNKNOWN_TERRAIN);
+  const visible = terrainVisibleTo(state, player);
+  const choice = skillChoice(known, player);
   if (choice !== undefined) {
     return choice;
   }
-  const hero = state.heroes.find((candidate) => candidate.owner === player);
-  const command = townCommand(state) ?? (hero === undefined ? undefined : heroCommand(state, hero));
+  const hero = known.heroes.find((candidate) => candidate.owner === player);
+  // Для города важно настоящее владение: устаревшая память о потерянном городе не должна дать команду.
+  const command =
+    townCommand(state) ??
+    (hero === undefined ? undefined : heroCommand(known, hero, terrain, visible));
   return command ?? { type: "endTurn", player };
 }
 
@@ -355,7 +349,8 @@ export function computerCommand(state: GameState): Command | undefined {
   }
   // Навык компьютер выбирает сразу, и в чужой ход: уровень мог прийти за победу в обороне.
   for (const player of state.players) {
-    const choice = player.kind === "computer" ? skillChoice(state, player.id) : undefined;
+    const known = player.kind === "computer" ? mapKnowledgeView(state, player.id) : undefined;
+    const choice = known === undefined ? undefined : skillChoice(known, player.id);
     if (choice !== undefined) {
       return choice;
     }

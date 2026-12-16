@@ -33,7 +33,7 @@ export function NoticeDialog({
   }
 
   return (
-    <Dialog title="Внимание">
+    <Dialog title="Внимание" className="notice-dialog">
       <div className="dialog-text">
         {overlay.text === TEXT.storageSlow && !slowSave ? TEXT.storageSlowDone : overlay.text}
       </div>

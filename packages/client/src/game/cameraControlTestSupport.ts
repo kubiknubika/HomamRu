@@ -92,11 +92,13 @@ export function fixture() {
   };
   const onTap = vi.fn<(x: number, y: number) => void>();
   const onHold = vi.fn<(x: number, y: number) => void>();
+  const onViewportChange = vi.fn<() => void>();
   installCameraControl(scene as unknown as Phaser.Scene, {
     worldWidth: 1000,
     worldHeight: 1000,
     onTap,
     onHold,
+    onViewportChange,
   });
   const emit = (event: string, pointer: typeof pointer1) => {
     listeners.get(event)?.(pointer as never);
@@ -117,6 +119,7 @@ export function fixture() {
     camera,
     onTap,
     onHold,
+    onViewportChange,
     down,
     up,
     emit,

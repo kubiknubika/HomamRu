@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { applyCommand } from "./commands.ts";
 import { visionsAt, shownArmy } from "./mapSpells.ts";
 import { GAME_SPELLS } from "./spellKit.ts";
+import { updateMapKnowledge } from "./vision.ts";
 import { gameWith } from "./testkit.ts";
 import type { Command, GameState, HeroState, MapObjectDefinition, TownState } from "./types.ts";
 
@@ -39,13 +40,13 @@ function game(
     ...towns.map((town, index) => ({ ...sample, ...town, id: `o${index + 1}` }) as TownState),
     ...state.objects.filter((object) => object.type !== "town"),
   ];
-  return {
+  return updateMapKnowledge({
     ...state,
     objects,
     spells: GAME_SPELLS,
     creatures: state.creatures.map((creature) => ({ ...creature, level: LEVELS[creature.id] })),
     heroes: state.heroes.map((hero) => ({ ...hero, ...MAGE, ...changes })),
-  };
+  });
 }
 
 function cast(state: GameState, spell: string, townId?: string): GameState | null {

@@ -27,5 +27,5 @@ expect:
         y: 2,
         book: true,
         mana: 10,
-        spells: [magic-arrow, protection-from-fire, protection-from-water, cure, stone-skin],
+        spells: [bless, protection-from-fire, cure, haste, view-air],
       }

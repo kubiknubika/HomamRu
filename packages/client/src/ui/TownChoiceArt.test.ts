@@ -2,7 +2,7 @@ import { townOf } from "@homamru/core";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { startGame } from "../game/maps.ts";
+import { mapIndexOf, startGame } from "../game/maps.ts";
 import { createSession } from "../game/session.ts";
 import { armyText } from "../game/townTexts.ts";
 import { TownChoice, TownPortrait, TownTitle } from "./TownPortrait.tsx";
@@ -54,7 +54,7 @@ describe("рисунки в выборе городов и таверне", () =
     expect(html).toContain("Город</div>");
   });
   it("таверна сохраняет текст характеристик, армии и условия покупки", () => {
-    const state = startGame(7),
+    const state = startGame(mapIndexOf("test-town")),
       town = townOf(state, 0),
       player = state.players[0];
     if (town === undefined || player === undefined) throw new Error("нет города или игрока");

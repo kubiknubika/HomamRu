@@ -1,0 +1,94 @@
+# Пробная карта: три одинаковых подступа к центральному самоцветному пруду.
+id: three-approaches
+name: Три подступа
+daysLimit: 120
+terrain:
+  - "................................."
+  - "................................."
+  - "................................."
+  - "................................."
+  - "................................."
+  - "................................."
+  - "................................."
+  - "................................."
+  - "................................."
+  - "................................."
+  - "................................."
+  - "................................."
+  - "................................."
+  - ".............###.###............."
+  - ".............#.....#............."
+  - ".............#.....#............."
+  - ".............#.....#............."
+  - "................................."
+  - ".............#.....#............."
+  - ".............#######............."
+  - "................................."
+  - "................................."
+  - "................................."
+  - "................................."
+  - "................................."
+  - "................................."
+  - "................................."
+  - "................................."
+  - "................................."
+  - "................................."
+  - "................................."
+  - "................................."
+  - "................................."
+players:
+  - hero:
+      x: 16
+      y: 1
+      attack: 1
+      defense: 1
+      army:
+        - { creature: militia, count: 20 }
+        - { creature: slinger, count: 8 }
+    resources: { gold: 12000, wood: 15, ore: 15 }
+  - kind: computer
+    hero:
+      x: 5
+      y: 25
+      attack: 1
+      defense: 1
+      army:
+        - { creature: militia, count: 20 }
+        - { creature: slinger, count: 8 }
+    resources: { gold: 12000, wood: 15, ore: 15 }
+  - kind: computer
+    hero:
+      x: 27
+      y: 25
+      attack: 1
+      defense: 1
+      army:
+        - { creature: militia, count: 20 }
+        - { creature: slinger, count: 8 }
+    resources: { gold: 12000, wood: 15, ore: 15 }
+objects:
+  - { type: town, x: 14, y: 3, owner: 0, buildings: [tavern, fort, militia-yard] }
+  - { type: town, x: 3, y: 23, owner: 1, buildings: [tavern, fort, militia-yard] }
+  - { type: town, x: 29, y: 23, owner: 2, buildings: [tavern, fort, militia-yard] }
+  - { type: pile, x: 12, y: 1, resource: gold, amount: 800 }
+  - { type: pile, x: 20, y: 1, resource: wood, amount: 6 }
+  - { type: pile, x: 14, y: 5, resource: ore, amount: 6 }
+  - { type: mine, x: 12, y: 5, kind: gold-mine }
+  - { type: mine, x: 20, y: 5, kind: sawmill }
+  - { type: mine, x: 14, y: 7, kind: ore-pit }
+  - { type: pile, x: 1, y: 25, resource: gold, amount: 800 }
+  - { type: pile, x: 9, y: 25, resource: wood, amount: 6 }
+  - { type: pile, x: 3, y: 21, resource: ore, amount: 6 }
+  - { type: mine, x: 1, y: 21, kind: gold-mine }
+  - { type: mine, x: 9, y: 29, kind: sawmill }
+  - { type: mine, x: 3, y: 19, kind: ore-pit }
+  - { type: pile, x: 31, y: 25, resource: gold, amount: 800 }
+  - { type: pile, x: 23, y: 25, resource: wood, amount: 6 }
+  - { type: pile, x: 29, y: 21, resource: ore, amount: 6 }
+  - { type: mine, x: 31, y: 21, kind: gold-mine }
+  - { type: mine, x: 23, y: 29, kind: sawmill }
+  - { type: mine, x: 29, y: 19, kind: ore-pit }
+  - { type: mine, x: 16, y: 16, kind: gem-pond }
+  - { type: guard, x: 16, y: 12, creature: armsman, count: 8 }
+  - { type: guard, x: 12, y: 17, creature: armsman, count: 8 }
+  - { type: guard, x: 20, y: 17, creature: armsman, count: 8 }

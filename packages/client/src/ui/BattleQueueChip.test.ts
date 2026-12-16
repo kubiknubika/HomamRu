@@ -23,6 +23,17 @@ describe("отряд в очереди боя", () => {
     expect(html).toContain("assets/battle/units/slinger.png");
   });
 
+  it("сохраняет холодный селектор и количество для стороны противника", () => {
+    vi.stubGlobal("BATTLE_ASSETS", []);
+    const stack = startTrialBattle(1, "field").state.stacks.find((item) => item.side === 1);
+    if (stack === undefined) throw new Error("отряд противника отсутствует");
+    const html = renderToStaticMarkup(
+      createElement(BattleQueueChip, { stack, active: false, onInspect: () => {} }),
+    );
+    expect(html).toContain('class="battle-chip battle-chip-1"');
+    expect(html).toContain(`>${stack.count}</span>`);
+  });
+
   it("без файла оставляет букву и количество", () => {
     vi.stubGlobal("BATTLE_ASSETS", []);
     const stack = startTrialBattle(1, "field").state.stacks.find(

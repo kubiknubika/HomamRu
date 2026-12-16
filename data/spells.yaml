@@ -154,8 +154,8 @@
   values: [75, 50, 50]
   expertMass: true
   counters: [haste]
-# Круги 2–5, первая группа (docs/mechanics/67-spells-plain.md). chance: 0 — до шага 7.4 гильдия
-# выше первого уровня не строится; веса замка людей будут выписаны тогда же.
+# Круги 2–5, первая группа (docs/mechanics/67-spells-plain.md). В шаге 7.5 веса временно были 0;
+# текущие chance замка людей записаны после добавления гильдий 2–4 (docs/mechanics/66-rare-resources.md).
 # cumulative — до конца боя и складывается; spareMachines — не действует на катапульту и башни.
 - id: ice-bolt
   name: Ледяная молния
@@ -680,3 +680,26 @@
   effect: townPortal
   target: ally
   values: [300, 300, 200]
+# Однократные глобальные снимки карты: не следят за перемещениями и не открывают рельеф.
+- id: view-earth
+  name: Просмотр земли
+  level: 1
+  schools: [earth]
+  cost: 2
+  skilledCost: 1
+  value: 0
+  chance: 2
+  effect: viewEarth
+  target: ally
+  values: [0, 0, 0]
+- id: view-air
+  name: Просмотр воздуха
+  level: 1
+  schools: [air]
+  cost: 2
+  skilledCost: 1
+  value: 0
+  chance: 2
+  effect: viewAir
+  target: ally
+  values: [0, 0, 0]

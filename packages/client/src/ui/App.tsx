@@ -8,6 +8,7 @@ import { startTrialBattle } from "../battle/trialBattle.ts";
 import { createBattleGame, createGame, createMenuGame } from "../game/createGame.ts";
 import { loadDefaults } from "../game/content.ts";
 import { createFrameMeter } from "../game/frameMeter.ts";
+import { createMapNavigator } from "../game/mapNavigation.ts";
 import { MAP_COUNT, mapLabel } from "../game/maps.ts";
 import { endingOf } from "../game/view.ts";
 import { readSaveCopies } from "../save/readSaveCopies.ts";
@@ -49,21 +50,14 @@ type Phase =
 
 const MAP_INDEXES = Array.from({ length: MAP_COUNT }, (_, index) => index);
 
-function subscribeToNothing(): () => void {
-  return doNothing;
-}
-
-function doNothing(): void {
-  // Партии нет — подписываться не на что.
-}
-
-function noSnapshot(): null {
-  return null;
-}
+const subscribeToNothing = (): (() => void) => doNothing;
+const doNothing = (): void => {};
+const noSnapshot = (): null => null;
 
 /** Держит партию, сохранение и холст Phaser. */
 export function App({ gameParent, storage }: AppProps) {
   const { settingsOpen, setSettingsOpen } = useUpdateSettings();
+  const openSettings = () => setSettingsOpen(true);
   const [phase, setPhase] = useState<Phase>({ kind: "loading" });
   const [overlay, setOverlay] = useState<Overlay>(NO_OVERLAY);
   const [saver, setSaver] = useState<Saver | null>(null);
@@ -76,6 +70,7 @@ export function App({ gameParent, storage }: AppProps) {
   /** Проверочный бой поверх карты; партия на карте при этом не меняется. */
   const [trial, setTrial] = useState<BattleSession | null>(null);
   const frameMeter = useMemo(() => createFrameMeter(), []);
+  const mapNavigator = useMemo(() => createMapNavigator(), []);
   // Отложенный ответ экспорта не должен отменять более новый выбор игрока.
   const dumpAttempt = useRef(0);
 
@@ -144,12 +139,12 @@ export function App({ gameParent, storage }: AppProps) {
       session === null
         ? createMenuGame(gameParent)
         : battle === null
-          ? createGame(gameParent, session, frameMeter)
+          ? createGame(gameParent, session, frameMeter, mapNavigator)
           : createBattleGame(gameParent, battle, frameMeter);
     return () => {
       game.destroy(true);
     };
-  }, [gameParent, session, battle, frameMeter, phase.kind]);
+  }, [gameParent, session, battle, frameMeter, mapNavigator, phase.kind]);
 
   function exportDump(): void {
     // На экране ошибки старое сообщение не должно оставаться после нового запроса.
@@ -298,7 +293,7 @@ export function App({ gameParent, storage }: AppProps) {
 
   return (
     <>
-      <Hud session={phase.session} onSettings={() => setSettingsOpen(true)} />
+      <Hud session={phase.session} navigation={mapNavigator} onSettings={openSettings} />
       {slowBanner}
       <button
         type="button"

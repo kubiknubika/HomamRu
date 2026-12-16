@@ -41,7 +41,13 @@ function mapSpellEffect(spell: SpellDefinition, spellPower: number, mastery: num
     const range = visionsReach(spellPower, spell.value);
     return `карта: до конца дня точные числа ${VISIONS_WHAT[step] ?? ""} не дальше ${range} клеток`;
   }
-  return `карта: до конца дня ${DISGUISE_WHAT[step] ?? ""}`;
+  if (spell.effect === "disguise") {
+    return `карта: до конца дня ${DISGUISE_WHAT[step] ?? ""}`;
+  }
+  if (spell.effect === "viewEarth") {
+    return "карта: навсегда отмечает последние увиденные позиции шахт и кучек ресурсов по всей карте";
+  }
+  return "карта: навсегда отмечает последние увиденные позиции героев и городов по всей карте";
 }
 
 export interface MapSpellRow {

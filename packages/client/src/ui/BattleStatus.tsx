@@ -37,7 +37,7 @@ export function BattleStatus({
         )}
       </div>
       {details !== null && (
-        <Dialog title="Строка боя">
+        <Dialog title="Строка боя" className="battle-field-dialog">
           <div className="dialog-text spell-content">
             {details.spell !== null && (
               <SpellIcon

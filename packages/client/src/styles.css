@@ -3,10 +3,37 @@ body {
   margin: 0;
   height: 100%;
   overflow: hidden;
-  background: #14171c;
-  color: #e8e4d8;
-  font-family: system-ui, sans-serif;
+  background: #101718;
+  color: #f0ecdf;
+  font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
   touch-action: none;
+}
+
+:root {
+  color-scheme: dark;
+  --atlas-ink: #f0ecdf;
+  --atlas-muted: #c4c0b1;
+  --atlas-dim: #a1aa9e;
+  --atlas-canvas: #101718;
+  --atlas-deep: #0c1413;
+  --atlas-panel: #172321;
+  --atlas-panel-raised: #21312c;
+  --atlas-panel-highlight: #304238;
+  --atlas-brass: #a88d59;
+  --atlas-brass-bright: #e1bd70;
+  --atlas-brass-pale: #f5dfaa;
+  --atlas-moss: #a7c393;
+  --atlas-coral: #cf806b;
+  --atlas-sky: #96b5cf;
+  --atlas-violet: #b9a5cf;
+  --atlas-line: rgb(207 186 132 / 28%);
+  --atlas-line-strong: rgb(224 192 117 / 62%);
+  --atlas-glint: rgb(255 244 207 / 22%);
+  --atlas-shadow: 0 12px 32px rgb(0 0 0 / 48%);
+  --atlas-radius-sm: 7px;
+  --atlas-radius-md: 12px;
+  --atlas-radius-lg: 16px;
+  --atlas-focus: #fff0bf;
 }
 
 #game {
@@ -807,6 +834,29 @@ body {
   background: #6b7280;
 }
 
+.legend-terrain-land,
+.legend-terrain-road,
+.legend-terrain-rough {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #28372b;
+  border-radius: 3px;
+}
+
+.legend-terrain-land {
+  background: #5b7548;
+}
+
+.legend-terrain-road {
+  background: linear-gradient(transparent 34%, #725d3c 34% 68%, transparent 68%), #5b7548;
+}
+
+.legend-terrain-rough {
+  background:
+    radial-gradient(ellipse at 28% 38%, #414a2d 0 17%, transparent 19%),
+    radial-gradient(ellipse at 70% 68%, #97824b 0 14%, transparent 17%), #66714b;
+}
+
 .legend-dot {
   width: 10px;
   height: 10px;
@@ -862,15 +912,116 @@ body {
 }
 
 .town-top {
+  position: relative;
+  box-sizing: border-box;
   display: flex;
   flex-wrap: wrap;
+  align-content: flex-start;
   align-items: center;
   gap: 6px 14px;
-  padding: 12px 16px;
+  min-height: 162px;
+  padding: 10px 16px 72px;
   border-bottom: 1px solid #786744;
   background-color: #262f27;
   background-position: center 52%;
   background-size: cover;
+}
+
+.town-title,
+.town-settings,
+.town-close,
+.town-top .hud-resources {
+  position: relative;
+  z-index: 2;
+}
+
+.town-landmarks {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(5px, 2vw, 18px);
+  height: 70px;
+  padding: 0 12px 4px;
+  background: linear-gradient(0deg, rgb(14 19 16 / 86%), rgb(14 19 16 / 0%));
+  pointer-events: none;
+}
+
+.town-landmark {
+  display: flex;
+  flex: 0 1 76px;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  color: #f1e4c1;
+  font-size: 10px;
+  line-height: 1.1;
+  text-align: center;
+  text-shadow: 0 1px 3px #090d0a;
+}
+
+.town-landmark-state {
+  padding: 2px 4px;
+  border: 1px solid rgb(255 243 214 / 32%);
+  border-radius: 999px;
+  background: rgb(19 25 21 / 82%);
+  color: #d9d1b7;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.town-landmark-available .town-landmark-state {
+  border-color: rgb(231 191 101 / 52%);
+  color: #f3d487;
+}
+
+.town-landmark-art {
+  position: relative;
+  display: grid;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgb(237 222 183 / 36%);
+  border-radius: 50% 50% 5px 5px;
+  background: radial-gradient(ellipse at 50% 28%, rgb(221 187 111 / 32%), rgb(20 27 22 / 88%) 72%);
+  box-shadow: 0 2px 5px rgb(0 0 0 / 48%);
+  color: #f0dda9;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.town-landmark-art:has(img:not([hidden])) {
+  color: transparent;
+}
+
+.town-landmark-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 2px rgb(0 0 0 / 60%));
+}
+
+.town-landmark-art img[hidden] {
+  display: none;
+}
+
+.town-landmark-name {
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .town-title .town-portrait {
@@ -950,7 +1101,25 @@ body {
 @media (max-height: 360px) {
   .town-top {
     gap: 4px 10px;
-    padding: 6px 10px;
+    min-height: 124px;
+    padding: 6px 10px 52px;
+  }
+
+  .town-landmarks {
+    gap: 4px;
+    height: 50px;
+    padding-right: 6px;
+    padding-left: 6px;
+  }
+
+  .town-landmark-art {
+    width: 32px;
+    height: 32px;
+    font-size: 17px;
+  }
+
+  .town-landmark-name {
+    display: none;
   }
 
   .town-navigation {
@@ -2377,4 +2546,6994 @@ input:focus-visible {
 
 .settings-section .dialog-button {
   flex: none;
+}
+
+/* Визуальный проход 2: собственный тёплый камень и латунный кант для общих панелей.
+   Меняются только материалы и состояния; размеры, позиции и управление прежние. */
+.hud {
+  border-color: #b69a61;
+  background-image:
+    radial-gradient(ellipse at 8% 0%, rgb(197 158 85 / 12%), transparent 42%),
+    linear-gradient(150deg, rgb(57 63 48 / 97%), rgb(31 38 32 / 98%) 56%, rgb(18 25 22 / 98%));
+  box-shadow:
+    inset 0 1px rgb(255 240 194 / 24%),
+    inset 0 0 0 1px rgb(8 14 10 / 78%),
+    inset 0 0 0 2px rgb(207 178 111 / 10%),
+    inset 0 -2px rgb(7 12 9 / 28%),
+    0 0 0 1px rgb(14 19 15 / 78%),
+    0 4px 12px rgb(0 0 0 / 38%);
+}
+
+.dialog,
+.town {
+  border-color: #b69a61;
+  background-image:
+    radial-gradient(ellipse at 10% 0%, rgb(185 143 69 / 12%), transparent 48%),
+    linear-gradient(148deg, #343c32, #252e28 56%, #1b241f);
+  box-shadow:
+    inset 0 1px rgb(255 240 194 / 24%),
+    inset 0 0 0 3px #252d25,
+    inset 0 0 0 4px rgb(157 127 72 / 78%),
+    0 10px 32px rgb(0 0 0 / 55%);
+}
+
+.hud-info {
+  color: #e7e0ca;
+  text-shadow: 0 1px 1px rgb(0 0 0 / 92%);
+}
+
+.hud-date {
+  color: #f2e6c5;
+}
+
+.hud-movement {
+  color: #d4d0bd;
+  opacity: 0.93;
+}
+
+.hud-resources {
+  text-shadow: 0 1px 1px rgb(0 0 0 / 95%);
+}
+
+.hud-button,
+.hud-menu,
+.hud-map-switch {
+  border-color: #ad9259;
+  background-image:
+    linear-gradient(180deg, rgb(255 238 183 / 14%), transparent 42%),
+    linear-gradient(180deg, #4b503b, #353b30 56%, #242d27);
+  box-shadow:
+    inset 0 1px rgb(255 241 195 / 25%),
+    inset 0 -1px rgb(7 12 9 / 40%),
+    0 2px 4px rgb(0 0 0 / 32%);
+  text-shadow: 0 1px 1px rgb(8 12 9 / 88%);
+}
+
+.hud-end-day {
+  border-color: #cfad68;
+  background-image:
+    linear-gradient(180deg, rgb(255 238 183 / 20%), transparent 42%),
+    linear-gradient(180deg, #81643a, #654a2b 56%, #41301e);
+  box-shadow:
+    inset 0 1px rgb(255 243 203 / 32%),
+    inset 0 -1px rgb(22 16 9 / 54%),
+    0 2px 5px rgb(0 0 0 / 36%);
+  color: #fff0c7;
+}
+
+.dialog-button,
+.town-button:not(:disabled),
+.battle-button:not(:disabled),
+.spell-row:not(:disabled) {
+  border-color: #ad9259;
+  background-image:
+    linear-gradient(180deg, rgb(255 238 183 / 13%), transparent 42%),
+    linear-gradient(180deg, #59513a, #403a2c 56%, #2e3027);
+  box-shadow:
+    inset 0 1px rgb(255 241 195 / 23%),
+    inset 0 -1px rgb(7 12 9 / 38%),
+    0 2px 4px rgb(0 0 0 / 28%);
+  text-shadow: 0 1px 1px rgb(8 12 9 / 88%);
+}
+
+.dialog-button,
+.town-button.town-go:not(:disabled) {
+  border-color: #c2a263;
+  background-image:
+    linear-gradient(180deg, rgb(255 240 192 / 20%), transparent 42%),
+    linear-gradient(180deg, #80643c, #634c2d 56%, #40301f);
+}
+
+.hud-art {
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 82%));
+}
+
+.hud-end-day:not(:disabled):active {
+  background-image:
+    linear-gradient(180deg, rgb(255 238 183 / 10%), transparent 42%),
+    linear-gradient(180deg, #66502f, #513c24 56%, #342719);
+}
+
+@media (hover: hover) {
+  .hud-button:not(:disabled):hover,
+  .hud-menu:hover,
+  .hud-map-switch:hover,
+  .dialog-button:hover,
+  .town-button:not(:disabled):hover,
+  .battle-button:not(:disabled):hover,
+  .spell-row:not(:disabled):hover {
+    filter: brightness(1.12);
+  }
+}
+
+.hud-button:not(:disabled):active,
+.hud-menu:active,
+.hud-map-switch:active,
+.dialog-button:active,
+.town-button:not(:disabled):active,
+.battle-button:not(:disabled):active,
+.spell-row:not(:disabled):active {
+  filter: brightness(0.9);
+}
+
+/* Городской горизонт: здания без медальонов, но с сохранением размеров и подписей. */
+.town-landmarks {
+  background:
+    linear-gradient(0deg, rgb(9 14 11 / 94%), rgb(12 17 13 / 58%) 28%, rgb(14 19 16 / 0%) 100%),
+    linear-gradient(
+      90deg,
+      rgb(10 14 12 / 24%),
+      transparent 24%,
+      transparent 76%,
+      rgb(10 14 12 / 24%)
+    );
+}
+
+.town-landmarks::before {
+  position: absolute;
+  right: clamp(16px, 8vw, 72px);
+  bottom: 6px;
+  left: clamp(16px, 8vw, 72px);
+  height: 6px;
+  border-top: 1px solid rgb(220 194 135 / 32%);
+  background: linear-gradient(180deg, rgb(44 49 36 / 42%), transparent);
+  box-shadow: 0 -1px 10px rgb(196 160 87 / 14%);
+  content: "";
+  pointer-events: none;
+}
+
+.town-landmark {
+  position: relative;
+  z-index: 1;
+}
+
+.town-landmark-art:has(img:not([hidden])) {
+  border-color: transparent;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.town-landmark-art img {
+  filter: drop-shadow(0 3px 2px rgb(0 0 0 / 88%)) drop-shadow(0 0 3px rgb(255 236 187 / 14%));
+}
+
+.town-landmark-built .town-landmark-art:has(img:not([hidden])) img {
+  filter: drop-shadow(0 3px 2px rgb(0 0 0 / 88%)) drop-shadow(0 0 4px rgb(243 212 135 / 25%));
+}
+
+.town-landmark-available .town-landmark-art:has(img:not([hidden])) img {
+  filter: drop-shadow(0 3px 2px rgb(0 0 0 / 88%)) drop-shadow(0 0 5px rgb(231 191 101 / 45%));
+}
+
+/* Боевой пояс: каменная поверхность объединяет журнал, очередь и команды. */
+.battle-log,
+.battle-bar {
+  background-image:
+    linear-gradient(180deg, rgb(255 239 190 / 9%), transparent 26%),
+    linear-gradient(155deg, #393e32, #262f29 56%, #171f1c);
+}
+
+.battle-log {
+  color: #eee5ce;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 92%);
+  box-shadow:
+    inset 0 1px rgb(255 241 195 / 20%),
+    inset 0 -1px rgb(8 13 10 / 42%),
+    0 -3px 10px rgb(0 0 0 / 24%);
+}
+
+.battle-bar {
+  box-shadow:
+    inset 0 1px rgb(255 241 195 / 18%),
+    inset 0 -1px rgb(8 13 10 / 34%),
+    0 4px 12px rgb(0 0 0 / 32%);
+}
+
+.battle-round {
+  color: #f0dda9;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 90%);
+}
+
+.battle-turn {
+  color: #d6d0be;
+  opacity: 0.96;
+}
+
+.battle-status-more,
+.battle-inspect-more {
+  border-color: #ad9259;
+  background-image:
+    linear-gradient(180deg, rgb(255 238 183 / 13%), transparent 42%),
+    linear-gradient(180deg, #59513a, #403a2c 56%, #2e3027);
+  box-shadow:
+    inset 0 1px rgb(255 241 195 / 23%),
+    inset 0 -1px rgb(7 12 9 / 38%),
+    0 2px 4px rgb(0 0 0 / 28%);
+  text-shadow: 0 1px 1px rgb(8 12 9 / 88%);
+}
+
+@media (hover: hover) {
+  .battle-status-more:hover,
+  .battle-inspect-more:hover {
+    filter: brightness(1.12);
+  }
+}
+
+.battle-status-more:active,
+.battle-inspect-more:active {
+  filter: brightness(0.9);
+}
+
+/* Комплексная материальная доводка боевого экрана: только фактура, без размеров и раскладки. */
+.battle-chip {
+  border-color: rgb(235 218 179 / 42%);
+  background-image:
+    linear-gradient(180deg, rgb(255 247 221 / 18%), transparent 40%, rgb(7 11 9 / 16%)),
+    linear-gradient(135deg, rgb(255 255 255 / 4%), transparent 58%);
+  box-shadow:
+    inset 0 1px rgb(255 244 211 / 28%),
+    inset 0 -1px rgb(8 12 10 / 36%),
+    0 2px 4px rgb(0 0 0 / 32%);
+  text-shadow: 0 1px 2px rgb(6 9 8 / 85%);
+}
+
+.battle-chip-0 {
+  background-image:
+    linear-gradient(180deg, rgb(255 245 216 / 19%), transparent 42%, rgb(10 7 6 / 19%)),
+    linear-gradient(135deg, rgb(255 255 255 / 5%), transparent 60%);
+}
+
+.battle-chip-1 {
+  background-image:
+    linear-gradient(180deg, rgb(226 239 255 / 19%), transparent 42%, rgb(5 8 14 / 20%)),
+    linear-gradient(135deg, rgb(255 255 255 / 5%), transparent 60%);
+}
+
+.battle-chip-active {
+  border-color: #f3d995;
+  box-shadow:
+    inset 0 1px rgb(255 248 222 / 36%),
+    inset 0 -1px rgb(8 12 10 / 35%),
+    0 0 0 1px rgb(37 27 13 / 82%),
+    0 0 8px rgb(240 202 113 / 46%);
+}
+
+.battle-chip:focus-visible {
+  outline: 2px solid #fff0c2;
+  outline-offset: -4px;
+}
+
+.battle-chip-count {
+  text-shadow: 0 1px 2px #080b09;
+}
+
+.battle-inspected {
+  border-color: #c4a767;
+  background-image:
+    radial-gradient(ellipse at 12% 0%, rgb(220 187 112 / 13%), transparent 55%),
+    linear-gradient(150deg, rgb(48 54 44 / 98%), rgb(23 30 26 / 98%));
+  box-shadow:
+    inset 0 1px rgb(255 241 198 / 22%),
+    inset 0 0 0 1px rgb(10 15 11 / 80%),
+    0 4px 12px rgb(0 0 0 / 42%);
+}
+
+.battle-journal div {
+  border-bottom-color: rgb(202 176 119 / 28%);
+  background-image: linear-gradient(90deg, rgb(205 181 124 / 5%), transparent 76%);
+}
+
+.battle-inspect-parts > div {
+  border-color: rgb(183 156 96 / 66%);
+  background-image:
+    linear-gradient(180deg, rgb(255 243 204 / 7%), transparent 50%),
+    linear-gradient(145deg, rgb(54 60 48 / 74%), rgb(25 32 27 / 76%));
+  box-shadow: inset 0 1px rgb(255 241 198 / 10%);
+}
+
+.battle-legend-nav {
+  box-shadow: inset 0 -1px rgb(199 169 106 / 42%);
+  background-image:
+    linear-gradient(180deg, rgb(255 240 192 / 8%), transparent 38%),
+    linear-gradient(155deg, #30382f, #1e2722);
+}
+
+.battle-legend-ring {
+  box-shadow:
+    0 0 0 1px rgb(8 13 10 / 78%),
+    inset 0 1px rgb(255 242 201 / 18%);
+}
+
+/* Десятый визуальный проход: общая светотень карты, города и окон героя.
+   Меняются материалы и контраст, но не размеры, порядок, касания или состояния. */
+.backdrop {
+  background-image:
+    radial-gradient(ellipse at 50% 42%, rgb(184 137 66 / 7%), transparent 66%),
+    linear-gradient(180deg, rgb(9 13 10 / 8%), rgb(5 8 7 / 18%));
+}
+
+.hud-info {
+  background-image:
+    radial-gradient(ellipse at 8% 0%, rgb(223 191 119 / 12%), transparent 48%),
+    linear-gradient(155deg, rgb(50 57 46 / 97%), rgb(20 27 23 / 98%));
+  box-shadow:
+    inset 0 1px rgb(255 242 205 / 29%),
+    inset 0 0 0 1px rgb(9 14 10 / 78%),
+    inset 0 0 0 2px rgb(204 174 108 / 11%),
+    0 0 0 1px rgb(11 16 12 / 74%),
+    0 5px 14px rgb(0 0 0 / 40%);
+}
+
+.hud-resources {
+  background-image: linear-gradient(90deg, rgb(235 213 163 / 5%), transparent 82%);
+  box-shadow: inset 0 -1px rgb(224 201 145 / 15%);
+}
+
+.hud-resource {
+  text-shadow: 0 1px 2px rgb(5 8 6 / 92%);
+}
+
+.resource-icon {
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 82%)) drop-shadow(0 0 2px rgb(229 194 116 / 14%));
+}
+
+.hud-date,
+.hud-movement-main {
+  text-shadow: 0 1px 2px rgb(0 0 0 / 86%);
+}
+
+.hud-caption {
+  background-image:
+    radial-gradient(ellipse at 12% 0%, rgb(211 102 76 / 16%), transparent 56%),
+    linear-gradient(145deg, rgb(53 43 37 / 98%), rgb(28 27 24 / 98%));
+  box-shadow:
+    inset 0 1px rgb(255 235 204 / 22%),
+    inset 0 0 0 1px rgb(13 12 10 / 74%),
+    0 4px 12px rgb(0 0 0 / 42%);
+}
+
+.hud-message {
+  color: #fff0ce;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 94%);
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgb(221 187 112 / 12%), transparent 65%),
+    linear-gradient(145deg, rgb(47 50 40 / 98%), rgb(23 29 24 / 98%));
+  box-shadow:
+    inset 0 1px rgb(255 242 202 / 23%),
+    inset 0 0 0 1px rgb(9 14 10 / 72%),
+    0 4px 12px rgb(0 0 0 / 38%);
+}
+
+.hud-opponent {
+  background-image:
+    linear-gradient(180deg, rgb(189 218 255 / 12%), transparent 45%),
+    linear-gradient(150deg, rgb(40 54 70 / 98%), rgb(19 30 43 / 98%));
+  box-shadow:
+    inset 0 1px rgb(223 237 255 / 25%),
+    inset 0 0 0 1px rgb(7 13 21 / 76%),
+    0 4px 14px rgb(0 0 0 / 42%);
+}
+
+.hud-hint {
+  background-image:
+    linear-gradient(180deg, rgb(255 215 194 / 10%), transparent 46%),
+    linear-gradient(145deg, rgb(67 42 37 / 98%), rgb(35 28 26 / 98%));
+  box-shadow:
+    inset 0 1px rgb(255 226 207 / 19%),
+    0 4px 12px rgb(0 0 0 / 38%);
+}
+
+.town-navigation {
+  background-image:
+    linear-gradient(180deg, rgb(255 239 194 / 8%), transparent 38%),
+    linear-gradient(155deg, #29332a, #1a221d);
+  box-shadow:
+    inset 0 1px rgb(255 240 194 / 18%),
+    inset 0 -1px rgb(8 13 10 / 46%);
+}
+
+.town-navigation-button {
+  text-shadow: 0 1px 2px rgb(7 10 8 / 86%);
+}
+
+.town-navigation-button:focus-visible,
+.hero-nav-button:focus-visible,
+.circle-nav-button:focus-visible {
+  border-color: #f0d28f;
+  box-shadow:
+    inset 0 1px rgb(255 247 220 / 30%),
+    0 0 8px rgb(236 197 109 / 28%);
+}
+
+.town-heading {
+  border-bottom-color: rgb(197 168 107 / 68%);
+  background-image: linear-gradient(90deg, transparent, rgb(227 199 137 / 26%), transparent);
+  background-position: bottom;
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 76%);
+}
+
+.town-row {
+  border-radius: 5px;
+  background-image:
+    linear-gradient(105deg, rgb(255 243 209 / 5%), transparent 45%),
+    linear-gradient(180deg, rgb(41 48 39 / 36%), rgb(15 21 17 / 20%));
+  box-shadow:
+    inset 0 1px rgb(255 240 198 / 10%),
+    inset 0 -1px rgb(5 9 7 / 24%);
+}
+
+.town-building > .town-row-text > b,
+.town-recruit .recruit-info b,
+.town-army > b {
+  color: #f0dfb3;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 82%);
+}
+
+.town-notice {
+  background-image: linear-gradient(90deg, rgb(224 190 112 / 9%), transparent 72%);
+  color: #f2d98d;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 86%);
+}
+
+.town-dim {
+  color: #c2bead;
+}
+
+.town-reason {
+  color: #f0a197;
+  text-shadow: 0 1px 2px rgb(24 8 7 / 88%);
+}
+
+.town-built {
+  color: #a6d49a;
+  text-shadow: 0 1px 2px rgb(7 16 7 / 86%);
+}
+
+.town-stack:not(:disabled) {
+  background-image:
+    linear-gradient(180deg, rgb(255 243 210 / 12%), transparent 48%),
+    linear-gradient(150deg, #414638, #252f29);
+  box-shadow:
+    inset 0 1px rgb(255 242 205 / 23%),
+    inset 0 -1px rgb(6 10 8 / 36%),
+    0 2px 5px rgb(0 0 0 / 27%);
+}
+
+.town-chooser {
+  background-image:
+    radial-gradient(ellipse at 8% 0%, rgb(215 179 104 / 11%), transparent 55%),
+    linear-gradient(145deg, #202820, #141b17);
+  box-shadow:
+    inset 0 1px rgb(255 240 194 / 16%),
+    0 3px 9px rgb(0 0 0 / 28%);
+}
+
+.creature-portrait,
+.building-icon,
+.town-portrait,
+.spell-icon {
+  border-color: rgb(195 167 105 / 78%);
+  background-image:
+    linear-gradient(145deg, rgb(255 242 203 / 9%), transparent 52%),
+    radial-gradient(ellipse at 50% 0%, rgb(190 154 82 / 10%), transparent 72%);
+  box-shadow:
+    inset 0 1px rgb(255 242 205 / 18%),
+    inset 0 0 0 1px rgb(9 14 10 / 52%),
+    0 2px 5px rgb(0 0 0 / 28%);
+}
+
+.hero-overview {
+  border-radius: 6px;
+  background-image:
+    linear-gradient(110deg, rgb(220 190 121 / 9%), transparent 58%),
+    linear-gradient(180deg, rgb(14 20 16 / 28%), rgb(14 20 16 / 8%));
+  box-shadow: inset 0 1px rgb(255 239 193 / 12%);
+}
+
+.hero-portrait {
+  border-color: #d0b273;
+  box-shadow:
+    inset 0 0 0 2px rgb(18 24 18 / 72%),
+    inset 0 1px rgb(255 242 204 / 32%),
+    0 3px 8px rgb(0 0 0 / 34%);
+}
+
+.hero-card,
+.guild-circle,
+.settings-section {
+  background-image:
+    linear-gradient(180deg, rgb(255 243 207 / 6%), transparent 46%),
+    linear-gradient(145deg, rgb(52 59 47 / 56%), rgb(21 28 23 / 48%));
+  box-shadow:
+    inset 0 1px rgb(255 241 198 / 13%),
+    inset 0 -1px rgb(6 10 8 / 22%);
+}
+
+.hero-card b,
+.guild-circle-heading,
+.settings-section h2,
+.map-legend-dialog h3 {
+  text-shadow: 0 1px 2px rgb(0 0 0 / 78%);
+}
+
+.hero-stat-icon,
+.spell-icon img,
+.legend-art img {
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 74%)) drop-shadow(0 0 2px rgb(230 197 126 / 12%));
+}
+
+.hero-navigation,
+.circle-navigation,
+.map-legend-toolbar,
+.settings-toolbar {
+  background-image:
+    linear-gradient(180deg, rgb(255 241 198 / 9%), transparent 48%),
+    linear-gradient(155deg, #30382f, #1c251f);
+  box-shadow:
+    inset 0 1px rgb(255 241 198 / 18%),
+    inset 0 -1px rgb(7 12 9 / 36%);
+}
+
+.hero-nav-button,
+.circle-nav-button {
+  background-image:
+    linear-gradient(180deg, rgb(255 241 198 / 14%), transparent 46%),
+    linear-gradient(155deg, #4b503b, #2b332b);
+  box-shadow:
+    inset 0 1px rgb(255 242 205 / 22%),
+    inset 0 -1px rgb(7 11 9 / 34%);
+}
+
+.dialog-title {
+  background-image: linear-gradient(90deg, transparent, rgb(228 202 146 / 28%), transparent);
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+  text-shadow:
+    0 1px 1px rgb(10 14 10 / 92%),
+    0 0 9px rgb(222 186 111 / 10%);
+}
+
+.dialog-text {
+  color: #e9e3d3;
+}
+
+.dialog-details {
+  box-shadow:
+    inset 0 1px rgb(255 241 198 / 12%),
+    inset 0 0 0 1px rgb(8 13 10 / 72%);
+}
+
+.legend-row {
+  background-image: linear-gradient(90deg, rgb(222 194 129 / 5%), transparent 74%);
+  text-shadow: 0 1px 1px rgb(0 0 0 / 70%);
+}
+
+.legend-cell {
+  box-shadow:
+    inset 0 1px rgb(255 243 205 / 22%),
+    inset 0 -1px rgb(9 14 10 / 38%),
+    0 1px 3px rgb(0 0 0 / 26%);
+}
+
+.map-legend-search input {
+  box-shadow:
+    inset 0 1px rgb(255 242 205 / 10%),
+    0 1px 3px rgb(0 0 0 / 24%);
+}
+
+.map-legend-search input:focus-visible {
+  box-shadow:
+    inset 0 1px rgb(255 242 205 / 14%),
+    0 0 8px rgb(236 197 109 / 24%);
+}
+
+/* Одиннадцатый визуальный проход: запуск, подтверждения, рост героя и итоги партии.
+   Только материалы, рамки и текстовые акценты; размеры, порядок и действия прежние. */
+.start-screen-dialog,
+.game-menu-dialog {
+  border-color: #c1a66c;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgb(218 184 111 / 13%), transparent 62%),
+    linear-gradient(148deg, #394035, #252e28 56%, #1a231f);
+  box-shadow:
+    inset 0 1px rgb(255 242 204 / 29%),
+    inset 0 0 0 3px #252d25,
+    inset 0 0 0 4px rgb(177 145 83 / 80%),
+    0 10px 32px rgb(0 0 0 / 58%);
+}
+
+.start-screen-dialog > .dialog-title,
+.game-menu-dialog > .dialog-title {
+  border-bottom-color: rgb(210 181 117 / 74%);
+  background-image: linear-gradient(90deg, transparent, rgb(232 205 149 / 38%), transparent);
+  color: #f4e2b5;
+  text-shadow:
+    0 1px 1px rgb(10 14 10 / 96%),
+    0 0 12px rgb(222 186 111 / 18%);
+}
+
+.scene-banner {
+  border-color: rgb(193 166 108 / 90%);
+  box-shadow:
+    inset 0 0 0 1px rgb(8 12 9 / 84%),
+    inset 0 1px rgb(255 243 207 / 23%),
+    0 3px 9px rgb(0 0 0 / 42%);
+}
+
+.scene-banner-menu {
+  border-color: #d1b576;
+  box-shadow:
+    inset 0 0 0 1px rgb(8 12 9 / 84%),
+    inset 0 1px rgb(255 245 216 / 31%),
+    0 0 10px rgb(220 186 117 / 16%),
+    0 3px 9px rgb(0 0 0 / 42%);
+}
+
+.scene-banner-victory {
+  border-color: #c3b276;
+  box-shadow:
+    inset 0 0 0 1px rgb(8 12 9 / 84%),
+    inset 0 1px rgb(245 244 199 / 24%),
+    0 0 9px rgb(181 190 112 / 16%),
+    0 3px 9px rgb(0 0 0 / 42%);
+}
+
+.scene-banner-defeat {
+  border-color: #b78b74;
+  box-shadow:
+    inset 0 0 0 1px rgb(8 12 9 / 84%),
+    inset 0 1px rgb(255 225 204 / 20%),
+    0 0 9px rgb(180 103 82 / 15%),
+    0 3px 9px rgb(0 0 0 / 42%);
+}
+
+.game-menu-actions > .dialog-button:first-child {
+  border-color: #d1b576;
+  background-image:
+    linear-gradient(180deg, rgb(255 244 202 / 23%), transparent 44%),
+    linear-gradient(180deg, #80663c, #604a2d 56%, #3c2e20);
+  box-shadow:
+    inset 0 1px rgb(255 247 219 / 34%),
+    inset 0 -1px rgb(20 14 8 / 48%),
+    0 2px 5px rgb(0 0 0 / 36%);
+  color: #fff1c9;
+}
+
+.game-menu-actions > .dialog-button:nth-child(n + 3) {
+  border-color: #998b62;
+  background-image:
+    linear-gradient(180deg, rgb(255 241 198 / 10%), transparent 44%),
+    linear-gradient(180deg, #4b513e, #363d32 56%, #252d27);
+  box-shadow:
+    inset 0 1px rgb(255 242 205 / 20%),
+    inset 0 -1px rgb(7 12 9 / 38%),
+    0 2px 4px rgb(0 0 0 / 28%);
+}
+
+.game-menu-actions > .dialog-button:focus-visible {
+  outline-color: #fff0c2;
+  box-shadow:
+    inset 0 1px rgb(255 247 220 / 30%),
+    0 0 9px rgb(236 197 109 / 32%);
+}
+
+.new-game-confirmation-dialog {
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgb(189 123 80 / 10%), transparent 60%),
+    linear-gradient(148deg, #393b32, #272d27 56%, #1c2420);
+}
+
+.new-game-confirmation-dialog > .dialog-button:first-of-type {
+  border-color: #c49268;
+  background-image:
+    linear-gradient(180deg, rgb(255 225 198 / 13%), transparent 44%),
+    linear-gradient(180deg, #70483a, #54372d 56%, #362923);
+  box-shadow:
+    inset 0 1px rgb(255 235 215 / 24%),
+    inset 0 -1px rgb(17 9 7 / 46%),
+    0 2px 4px rgb(0 0 0 / 30%);
+  color: #fff0dd;
+}
+
+.save-recovery-dialog [role="alert"] {
+  color: #f3c4a6;
+  text-shadow: 0 1px 2px rgb(35 12 7 / 92%);
+}
+
+.dialog.victory {
+  border-color: #b9ad72;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgb(190 194 116 / 11%), transparent 60%),
+    linear-gradient(148deg, #373e34, #252e28 56%, #1a231f);
+  box-shadow:
+    inset 0 1px rgb(245 244 199 / 26%),
+    inset 0 0 0 3px #252d25,
+    inset 0 0 0 4px rgb(159 148 91 / 80%),
+    0 10px 32px rgb(0 0 0 / 58%);
+}
+
+.dialog.defeat {
+  border-color: #ae816d;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgb(173 103 81 / 11%), transparent 60%),
+    linear-gradient(148deg, #3d3732, #2e2927 56%, #211f1d);
+  box-shadow:
+    inset 0 1px rgb(255 225 204 / 23%),
+    inset 0 0 0 3px #292725,
+    inset 0 0 0 4px rgb(150 104 81 / 76%),
+    0 10px 32px rgb(0 0 0 / 58%);
+}
+
+.dialog.victory > .dialog-title {
+  border-bottom-color: rgb(190 184 121 / 76%);
+  color: #f0e6b1;
+  text-shadow:
+    0 1px 1px rgb(10 14 10 / 96%),
+    0 0 10px rgb(192 190 112 / 16%);
+}
+
+.dialog.defeat > .dialog-title {
+  border-bottom-color: rgb(181 126 102 / 72%);
+  color: #f0d0bb;
+  text-shadow:
+    0 1px 1px rgb(10 14 10 / 96%),
+    0 0 10px rgb(183 109 84 / 14%);
+}
+
+.dialog.victory > .dialog-text,
+.dialog.defeat > .dialog-text {
+  text-shadow: 0 1px 2px rgb(0 0 0 / 80%);
+}
+
+.battle-losses > b {
+  color: #f0dfb5;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 84%);
+}
+
+.battle-loss-row .battle-portrait {
+  border-radius: 4px;
+  background-image:
+    linear-gradient(145deg, rgb(255 242 203 / 9%), transparent 54%),
+    linear-gradient(155deg, rgb(45 53 42 / 94%), rgb(19 26 22 / 96%));
+  box-shadow:
+    inset 0 0 0 1px rgb(8 13 9 / 82%),
+    inset 0 1px rgb(255 241 198 / 18%),
+    0 2px 4px rgb(0 0 0 / 34%);
+}
+
+.battle-loss-row > span:last-child {
+  color: #e9e3d3;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 86%);
+}
+
+.level-up-dialog {
+  border-color: #c3a86d;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgb(222 186 111 / 13%), transparent 62%),
+    linear-gradient(148deg, #3a4035, #252e28 56%, #1b241f);
+  box-shadow:
+    inset 0 1px rgb(255 243 207 / 29%),
+    inset 0 0 0 3px #252d25,
+    inset 0 0 0 4px rgb(177 145 83 / 80%),
+    0 10px 32px rgb(0 0 0 / 58%);
+}
+
+.level-up-dialog > .dialog-title {
+  border-bottom-color: rgb(211 183 120 / 76%);
+  color: #f4e2b5;
+}
+
+.level-up-dialog .level-intro {
+  border-radius: 6px;
+  background-image:
+    radial-gradient(ellipse at 12% 0%, rgb(228 195 119 / 12%), transparent 58%),
+    linear-gradient(145deg, rgb(219 194 132 / 7%), rgb(15 21 17 / 16%));
+  box-shadow:
+    inset 0 1px rgb(255 242 205 / 17%),
+    inset 0 -1px rgb(6 10 8 / 20%);
+  text-shadow: 0 1px 2px rgb(0 0 0 / 80%);
+}
+
+.level-up-dialog .level-intro strong {
+  color: #f1dfb2;
+}
+
+.level-up-dialog .level-portrait {
+  box-shadow:
+    inset 0 0 0 2px rgb(18 24 18 / 76%),
+    inset 0 1px rgb(255 242 204 / 34%),
+    0 0 0 1px rgb(197 164 97 / 46%),
+    0 3px 8px rgb(0 0 0 / 38%);
+}
+
+.level-up-dialog > .dialog-button {
+  border-color: #c0a366;
+  background-image:
+    linear-gradient(180deg, rgb(255 243 207 / 17%), transparent 45%),
+    linear-gradient(180deg, #62583d, #453f30 56%, #302f28);
+  box-shadow:
+    inset 0 1px rgb(255 243 207 / 25%),
+    inset 0 -1px rgb(7 12 9 / 38%),
+    0 2px 4px rgb(0 0 0 / 28%);
+}
+
+.level-up-dialog > .dialog-button:focus-visible {
+  outline-color: #fff0c2;
+  box-shadow:
+    inset 0 1px rgb(255 247 220 / 30%),
+    0 0 9px rgb(236 197 109 / 32%);
+}
+
+/* Двенадцатый визуальный проход: предупреждения, прогресс и диагностика.
+   Контент, размеры, позиции, таймеры и перехват ввода не меняются. */
+.save-slow {
+  border-color: #d4b16a;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgb(226 188 107 / 13%), transparent 68%),
+    linear-gradient(145deg, #3c3323, #29251e 62%, #211f1b);
+  box-shadow:
+    inset 0 1px rgb(255 241 198 / 27%),
+    inset 0 0 0 1px rgb(9 12 9 / 72%),
+    0 0 0 1px rgb(12 15 11 / 76%),
+    0 4px 14px rgb(0 0 0 / 46%);
+}
+
+.save-slow [role="status"] {
+  color: #fff0c8;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 90%);
+}
+
+.save-slow button {
+  border-color: #c5a15e;
+  background-image:
+    linear-gradient(180deg, rgb(255 242 198 / 18%), transparent 46%),
+    linear-gradient(180deg, #645033, #463823 58%, #30271b);
+  box-shadow:
+    inset 0 1px rgb(255 242 202 / 26%),
+    inset 0 -1px rgb(10 8 5 / 42%),
+    0 1px 3px rgb(0 0 0 / 30%);
+}
+
+.save-slow button:focus-visible {
+  outline-color: #fff0c2;
+  box-shadow:
+    inset 0 1px rgb(255 247 220 / 32%),
+    0 0 9px rgb(236 197 109 / 36%);
+}
+
+.hud-townless {
+  background-image: linear-gradient(90deg, rgb(179 83 65 / 12%), transparent 78%);
+  box-shadow: inset 0 -1px rgb(210 117 94 / 18%);
+  text-shadow: 0 1px 2px rgb(28 8 7 / 92%);
+}
+
+.dialog-text[role="alert"] {
+  background-image: linear-gradient(90deg, rgb(192 98 72 / 10%), transparent 82%);
+  box-shadow: inset 0 -1px rgb(195 112 83 / 42%);
+  color: #f3c3a6;
+  text-shadow: 0 1px 2px rgb(32 12 8 / 88%);
+}
+
+.dialog-text[role="status"] {
+  background-image: linear-gradient(90deg, rgb(145 176 132 / 10%), transparent 82%);
+  box-shadow: inset 0 -1px rgb(153 183 136 / 40%);
+  color: #d9e3c2;
+  text-shadow: 0 1px 2px rgb(7 12 8 / 86%);
+}
+
+.notice-dialog {
+  border-color: #c3a269;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgb(207 158 83 / 13%), transparent 62%),
+    linear-gradient(148deg, #3b3b31, #282e27 56%, #1b231f);
+  box-shadow:
+    inset 0 1px rgb(255 240 194 / 28%),
+    inset 0 0 0 3px #252d25,
+    inset 0 0 0 4px rgb(173 137 78 / 76%),
+    0 10px 32px rgb(0 0 0 / 58%);
+}
+
+.notice-dialog > .dialog-title {
+  border-bottom-color: rgb(207 173 111 / 70%);
+  color: #f3dfb1;
+}
+
+.notice-dialog .dialog-text[role="status"] {
+  background-image: linear-gradient(90deg, rgb(197 107 76 / 12%), transparent 82%);
+  box-shadow: inset 0 -1px rgb(204 123 89 / 46%);
+  color: #f1c5aa;
+}
+
+.update-dialog {
+  border-color: #a9a879;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgb(171 190 151 / 10%), transparent 62%),
+    linear-gradient(148deg, #363e35, #252e29 56%, #1a231f);
+  box-shadow:
+    inset 0 1px rgb(231 241 210 / 25%),
+    inset 0 0 0 3px #252d25,
+    inset 0 0 0 4px rgb(150 158 112 / 76%),
+    0 10px 32px rgb(0 0 0 / 58%);
+}
+
+.update-dialog > .dialog-title {
+  border-bottom-color: rgb(177 190 144 / 70%);
+  color: #e8e8be;
+}
+
+.update-dialog .dialog-text[role="status"] {
+  background-image: linear-gradient(90deg, rgb(127 174 166 / 11%), transparent 82%);
+  box-shadow: inset 0 -1px rgb(132 183 169 / 44%);
+  color: #d0e5d7;
+}
+
+.update-preview-note {
+  background-image: linear-gradient(90deg, rgb(210 169 96 / 11%), transparent 84%);
+  box-shadow: inset 0 -1px rgb(205 166 97 / 44%);
+  color: #ecd9ad;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 84%);
+}
+
+.update-progress {
+  background-image: linear-gradient(90deg, rgb(133 175 186 / 11%), transparent 84%);
+  box-shadow: inset 0 -1px rgb(137 190 199 / 44%);
+  color: #d6e5e5;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 86%);
+}
+
+.backdrop.error-screen {
+  background-image:
+    radial-gradient(ellipse at 50% 42%, rgb(171 86 65 / 10%), transparent 66%),
+    linear-gradient(180deg, rgb(15 11 10 / 10%), rgb(5 7 7 / 24%));
+}
+
+.error-screen .dialog {
+  border-color: #aa806b;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgb(174 100 77 / 11%), transparent 60%),
+    linear-gradient(148deg, #3a3732, #2a2926 56%, #1f201e);
+  box-shadow:
+    inset 0 1px rgb(255 228 207 / 22%),
+    inset 0 0 0 3px #292725,
+    inset 0 0 0 4px rgb(147 102 82 / 72%),
+    0 10px 32px rgb(0 0 0 / 62%);
+}
+
+.error-screen .dialog-title {
+  border-bottom-color: rgb(181 128 103 / 66%);
+  color: #edc9b1;
+}
+
+.error-screen .dialog-details {
+  background-image:
+    linear-gradient(145deg, rgb(255 231 209 / 5%), transparent 55%),
+    linear-gradient(145deg, #1b201d, #141817);
+  box-shadow:
+    inset 0 1px rgb(255 231 209 / 12%),
+    inset 0 0 0 1px rgb(8 12 10 / 80%);
+  color: #e5ddcf;
+}
+
+.error-screen .dialog-text[role="status"] {
+  background-image: linear-gradient(90deg, rgb(197 107 76 / 12%), transparent 82%);
+  box-shadow: inset 0 -1px rgb(204 123 89 / 46%);
+  color: #f1c5aa;
+}
+
+.error-screen .dialog-button:first-of-type {
+  border-color: #c49368;
+  background-image:
+    linear-gradient(180deg, rgb(255 225 198 / 13%), transparent 44%),
+    linear-gradient(180deg, #70483a, #54372d 56%, #362923);
+  box-shadow:
+    inset 0 1px rgb(255 235 215 / 24%),
+    inset 0 -1px rgb(17 9 7 / 46%),
+    0 2px 4px rgb(0 0 0 / 30%);
+  color: #fff0dd;
+}
+
+/* Тринадцатый визуальный проход: боевые окна и справка.
+   Материал и контраст — без изменения размеров и раскладки. */
+.battle-field-dialog,
+.battle-danger {
+  border-color: #b0a171;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgb(160 181 143 / 11%), transparent 62%),
+    linear-gradient(148deg, #363d35, #252e29 56%, #19221f);
+  box-shadow:
+    inset 0 1px rgb(232 240 211 / 25%),
+    inset 0 0 0 3px #252d25,
+    inset 0 0 0 4px rgb(150 158 112 / 74%),
+    0 10px 32px rgb(0 0 0 / 58%);
+}
+
+.battle-field-dialog > .dialog-title,
+.battle-danger > .dialog-title {
+  border-bottom-color: rgb(183 194 148 / 70%);
+  color: #e8e6c5;
+}
+
+.battle-field-dialog .dialog-text,
+.battle-danger .dialog-text {
+  text-shadow: 0 1px 2px rgb(0 0 0 / 86%);
+}
+
+.battle-field-dialog .dialog-button,
+.battle-danger .dialog-button {
+  border-color: #b4a16c;
+  background-image:
+    linear-gradient(180deg, rgb(235 240 205 / 14%), transparent 44%),
+    linear-gradient(180deg, #5b563d, #3d4233 56%, #2b3329);
+  box-shadow:
+    inset 0 1px rgb(241 244 214 / 24%),
+    inset 0 -1px rgb(7 12 9 / 40%),
+    0 2px 4px rgb(0 0 0 / 30%);
+}
+
+.battle-field-dialog .dialog-button:focus-visible {
+  outline-color: #fff0c2;
+  box-shadow:
+    inset 0 1px rgb(255 247 220 / 32%),
+    0 0 9px rgb(236 197 109 / 36%);
+}
+
+.battle-field-dialog .battle-journal div {
+  border-bottom-color: rgb(190 187 145 / 32%);
+  background-image: linear-gradient(90deg, rgb(173 188 150 / 7%), transparent 78%);
+}
+
+.battle-inspect-dialog .battle-inspect-header {
+  box-shadow: inset 0 -1px rgb(185 193 148 / 44%);
+  text-shadow: 0 1px 2px rgb(0 0 0 / 88%);
+}
+
+.battle-inspect-dialog .battle-inspect-header strong {
+  color: #f0e4b9;
+}
+
+.battle-legend-dialog .battle-legend h3 {
+  color: #e8e6c5;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 88%);
+}
+
+.battle-legend-dialog .battle-legend-row {
+  color: #e7e3d4;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 82%);
+}
+
+.battle-legend-dialog .battle-legend-cell {
+  filter: drop-shadow(0 2px 2px rgb(0 0 0 / 54%));
+}
+
+.battle-danger {
+  border-color: #b7836c;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgb(188 111 82 / 11%), transparent 62%),
+    linear-gradient(148deg, #3d3832, #2e2b28 56%, #211f1e);
+  box-shadow:
+    inset 0 1px rgb(255 228 207 / 23%),
+    inset 0 0 0 3px #292725,
+    inset 0 0 0 4px rgb(151 105 82 / 74%),
+    0 10px 32px rgb(0 0 0 / 58%);
+}
+
+.battle-danger > .dialog-title {
+  border-bottom-color: rgb(189 133 105 / 70%);
+  color: #f0d0bb;
+}
+
+.battle-danger > .dialog-button:first-of-type {
+  border-color: #c49368;
+  background-image:
+    linear-gradient(180deg, rgb(255 225 198 / 14%), transparent 44%),
+    linear-gradient(180deg, #70483a, #54372d 56%, #362923);
+  box-shadow:
+    inset 0 1px rgb(255 235 215 / 24%),
+    inset 0 -1px rgb(17 9 7 / 46%),
+    0 2px 4px rgb(0 0 0 / 30%);
+  color: #fff0dd;
+}
+
+.battle-danger > .dialog-button:first-of-type:focus-visible {
+  outline-color: #ffe0c2;
+  box-shadow:
+    inset 0 1px rgb(255 240 224 / 30%),
+    0 0 9px rgb(216 142 108 / 36%);
+}
+
+/* Четырнадцатый визуальный проход: состояния всех интерактивных поверхностей.
+   Только декоративная обратная связь; размеры и действия остаются прежними. */
+@media (hover: hover) {
+  .hud-button:not(:disabled):hover,
+  .hud-menu:hover,
+  .hud-map-switch:hover,
+  .dialog-button:not(:disabled):hover,
+  .town-button:not(:disabled):hover,
+  .battle-button:not(:disabled):hover,
+  .spell-row:not(:disabled):hover,
+  .battle-status-more:hover,
+  .battle-inspect-more:hover,
+  .battle-chip:hover,
+  .town-stack:not(:disabled):hover,
+  .hero-nav-button:hover,
+  .circle-nav-button:hover,
+  .update-choice:hover,
+  .audio-volume:hover,
+  .audio-mute:hover {
+    filter: brightness(1.1);
+  }
+}
+
+.hud-button:not(:disabled):active,
+.hud-menu:active,
+.hud-map-switch:active,
+.dialog-button:not(:disabled):active,
+.town-button:not(:disabled):active,
+.battle-button:not(:disabled):active,
+.spell-row:not(:disabled):active,
+.battle-status-more:active,
+.battle-inspect-more:active,
+.battle-chip:active,
+.town-stack:not(:disabled):active,
+.hero-nav-button:active,
+.circle-nav-button:active,
+.update-choice:active,
+.audio-volume:active,
+.audio-mute:active {
+  filter: brightness(0.92) saturate(0.9);
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline-color: #fff1c5;
+  box-shadow:
+    0 0 0 1px rgb(14 19 15 / 92%),
+    0 0 9px rgb(236 197 109 / 36%);
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  accent-color: #ddc27c;
+}
+
+.update-choice:has(input[type="radio"]:checked) {
+  background-image: linear-gradient(90deg, rgb(224 192 113 / 10%), transparent 88%);
+  box-shadow: inset 0 0 0 1px rgb(195 166 102 / 38%);
+}
+
+.resource-style-choice:has(input[type="radio"]:checked) {
+  background-image:
+    linear-gradient(90deg, rgb(232 199 118 / 13%), transparent 90%),
+    linear-gradient(180deg, rgb(255 241 196 / 5%), transparent 76%);
+  box-shadow: inset 0 0 0 1px rgb(208 178 109 / 50%);
+}
+
+.audio-mute:has(input[type="checkbox"]:checked) {
+  background-image: linear-gradient(90deg, rgb(179 197 147 / 10%), transparent 82%);
+  box-shadow: inset 0 -1px rgb(179 197 147 / 40%);
+}
+
+.update-choice:focus-within,
+.audio-volume:focus-within,
+.audio-mute:focus-within {
+  background-image: linear-gradient(90deg, rgb(242 219 159 / 8%), transparent 88%);
+  box-shadow: inset 0 -1px rgb(226 199 132 / 42%);
+}
+
+.hud-button:disabled,
+.dialog-button:disabled,
+.town-button:disabled,
+.battle-button:disabled,
+.spell-row:disabled,
+.town-stack:disabled {
+  filter: saturate(0.68);
+}
+
+/* Пятнадцатый визуальный проход: общий свет сцены карты и боя поверх холста Phaser. */
+#game {
+  isolation: isolate;
+}
+
+#game::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 46%, transparent 48%, rgb(8 13 11 / 14%) 100%),
+    linear-gradient(
+      180deg,
+      rgb(226 200 137 / 5%),
+      transparent 18%,
+      transparent 80%,
+      rgb(7 11 9 / 9%)
+    );
+  content: "";
+  pointer-events: none;
+}
+
+/* Семнадцатый визуальный проход: связываем девять городских пейзажей и их постройки. */
+.town-top {
+  isolation: isolate;
+}
+
+.town-top::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 82% 20%, rgb(230 191 121 / 18%), transparent 38%),
+    radial-gradient(ellipse at 20% 86%, rgb(108 133 92 / 12%), transparent 42%),
+    linear-gradient(180deg, rgb(16 22 18 / 4%), transparent 43%, rgb(10 15 12 / 20%));
+  content: "";
+  pointer-events: none;
+}
+
+.town-landmarks {
+  background:
+    radial-gradient(ellipse at 50% 112%, rgb(217 181 112 / 15%), transparent 61%),
+    linear-gradient(0deg, rgb(9 14 11 / 94%), rgb(12 17 13 / 58%) 28%, rgb(14 19 16 / 0%) 100%),
+    linear-gradient(
+      90deg,
+      rgb(10 14 12 / 24%),
+      transparent 24%,
+      transparent 76%,
+      rgb(10 14 12 / 24%)
+    );
+}
+
+.town-landmarks::before {
+  z-index: 0;
+}
+
+.town-landmarks::after {
+  position: absolute;
+  z-index: 0;
+  right: clamp(16px, 8vw, 72px);
+  bottom: 0;
+  left: clamp(16px, 8vw, 72px);
+  height: 10px;
+  border-top: 1px solid rgb(218 193 139 / 24%);
+  background:
+    linear-gradient(180deg, rgb(69 69 52 / 34%), rgb(17 22 18 / 55%)),
+    repeating-linear-gradient(90deg, transparent 0 28px, rgb(231 210 165 / 7%) 29px 30px);
+  box-shadow: 0 -2px 10px rgb(0 0 0 / 30%);
+  content: "";
+  pointer-events: none;
+}
+
+.town-landmark-art::before {
+  position: absolute;
+  z-index: 0;
+  right: 16%;
+  bottom: 2px;
+  left: 16%;
+  height: 7px;
+  border: 1px solid rgb(226 207 160 / 42%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgb(237 217 168 / 35%), rgb(25 31 25 / 82%) 76%);
+  box-shadow: 0 0 7px rgb(208 178 109 / 17%);
+  content: "";
+  pointer-events: none;
+}
+
+.town-landmark-art img {
+  z-index: 1;
+}
+
+.town-landmark-built .town-landmark-art::before {
+  border-color: rgb(241 217 160 / 55%);
+  box-shadow: 0 0 9px rgb(230 197 121 / 27%);
+}
+
+.town-landmark-available .town-landmark-art::before {
+  border-color: rgb(249 210 119 / 78%);
+  background: radial-gradient(ellipse, rgb(255 222 145 / 55%), rgb(47 39 23 / 88%) 78%);
+  box-shadow: 0 0 12px rgb(231 191 101 / 42%);
+}
+
+.town-landmark-name {
+  background: linear-gradient(90deg, transparent, rgb(10 14 12 / 22%), transparent);
+}
+
+/* Двадцатый визуальный проход: состояние постройки считывается по краю строки. */
+.town-building:has(> .town-button) {
+  box-shadow:
+    inset 3px 0 rgb(232 194 112 / 72%),
+    inset 0 1px rgb(255 240 198 / 10%),
+    inset 0 -1px rgb(5 9 7 / 24%);
+}
+
+.town-building:has(> .town-built) {
+  box-shadow:
+    inset 3px 0 rgb(151 196 124 / 64%),
+    inset 0 1px rgb(255 240 198 / 10%),
+    inset 0 -1px rgb(5 9 7 / 24%);
+}
+
+.town-building:has(.town-reason) {
+  box-shadow:
+    inset 3px 0 rgb(190 119 105 / 56%),
+    inset 0 1px rgb(255 240 198 / 10%),
+    inset 0 -1px rgb(5 9 7 / 24%);
+}
+
+/* Двадцать второй проход: мягкие оттенки помогают группировать показатели героя. */
+.hero-stat {
+  border-radius: 3px;
+  background-image: linear-gradient(90deg, rgb(232 218 181 / 5%), transparent 92%);
+  box-shadow: inset 0 -1px rgb(255 240 194 / 8%);
+  text-shadow: 0 1px 2px rgb(0 0 0 / 78%);
+}
+
+.hero-stat[data-stat="level"],
+.hero-stat[data-stat="experience"],
+.hero-stat[data-stat="next-level"] {
+  background-image: linear-gradient(90deg, rgb(231 194 112 / 13%), transparent 92%);
+}
+
+.hero-stat[data-stat="attack"] {
+  background-image: linear-gradient(90deg, rgb(210 112 92 / 12%), transparent 92%);
+}
+
+.hero-stat[data-stat="defense"] {
+  background-image: linear-gradient(90deg, rgb(139 183 122 / 12%), transparent 92%);
+}
+
+.hero-stat[data-stat="spell-power"] {
+  background-image: linear-gradient(90deg, rgb(177 150 207 / 13%), transparent 92%);
+}
+
+.hero-stat[data-stat="knowledge"],
+.hero-stat[data-stat="mana"] {
+  background-image: linear-gradient(90deg, rgb(129 169 204 / 13%), transparent 92%);
+}
+
+/* Двадцать третий проход: строка активного хода различает стороны тёплым и холодным светом. */
+.battle-turn-player {
+  color: #f0dda9;
+  background-image: linear-gradient(90deg, rgb(231 194 112 / 13%), transparent 88%);
+  box-shadow: inset 2px 0 rgb(231 194 112 / 42%);
+  text-shadow:
+    0 1px 2px rgb(0 0 0 / 90%),
+    0 0 7px rgb(231 194 112 / 12%);
+}
+
+.battle-turn-opponent {
+  color: #c5d9ef;
+  background-image: linear-gradient(90deg, rgb(137 177 218 / 14%), transparent 88%);
+  box-shadow: inset 2px 0 rgb(137 177 218 / 46%);
+  text-shadow:
+    0 1px 2px rgb(0 0 0 / 90%),
+    0 0 7px rgb(137 177 218 / 14%);
+}
+
+/* Двадцать четвёртый проход: состав гарнизона и героя визуально разделён на две группы. */
+.town-army-garrison {
+  background-image: linear-gradient(90deg, rgb(226 190 111 / 8%), transparent 84%);
+  box-shadow: inset 1px 0 rgb(226 190 111 / 32%);
+}
+
+.town-army-hero {
+  background-image: linear-gradient(90deg, rgb(133 177 208 / 8%), transparent 84%);
+  box-shadow: inset 1px 0 rgb(133 177 208 / 34%);
+}
+
+.town-army-garrison > b {
+  color: #edd6a2;
+}
+
+.town-army-hero > b {
+  color: #c4d9df;
+}
+
+/* Двадцать пятый проход: направления обмена на рынке имеют разные оттенки выбора. */
+.town-picker-give .town-resource-button[aria-pressed="true"] {
+  border-color: #c58b74;
+  background-image:
+    linear-gradient(180deg, rgb(255 224 204 / 16%), transparent 48%),
+    linear-gradient(150deg, #5e4338, #332a27);
+  box-shadow:
+    inset 0 0 0 1px rgb(25 13 10 / 35%),
+    inset 0 1px rgb(255 233 215 / 22%),
+    0 0 6px rgb(201 137 112 / 18%);
+}
+
+.town-picker-want .town-resource-button[aria-pressed="true"] {
+  border-color: #91b7c9;
+  background-image:
+    linear-gradient(180deg, rgb(225 243 255 / 16%), transparent 48%),
+    linear-gradient(150deg, #405563, #26343b);
+  box-shadow:
+    inset 0 0 0 1px rgb(8 15 20 / 36%),
+    inset 0 1px rgb(231 246 255 / 22%),
+    0 0 6px rgb(123 174 201 / 18%);
+}
+
+/* Двадцать шестой проход: выбранное число найма отделено от цены и прироста. */
+.town-recruit-choice {
+  border-radius: 3px;
+  background-image: linear-gradient(90deg, rgb(224 192 113 / 8%), transparent 82%);
+  text-shadow: 0 1px 2px rgb(0 0 0 / 82%);
+}
+
+.town-recruit-count {
+  color: #f4dda0;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  text-shadow: 0 0 5px rgb(231 194 112 / 22%);
+}
+
+.town-recruit-choice .town-gold-amount {
+  color: #e7d49f;
+}
+
+/* Двадцать седьмой проход: тонкая внутренняя латунная линия обрамляет портрет героя. */
+.hero-portrait::after {
+  position: absolute;
+  z-index: 1;
+  inset: 5px;
+  border: 1px solid rgb(246 222 169 / 28%);
+  border-radius: 2px;
+  box-shadow: inset 0 0 9px rgb(6 10 8 / 42%);
+  content: "";
+  pointer-events: none;
+}
+
+/* Двадцать восьмой проход: навыки, книга и армия получают разные оттенки камня. */
+.hero-card[data-hero-section="skills"] {
+  background-image:
+    linear-gradient(90deg, rgb(149 185 127 / 9%), transparent 78%),
+    linear-gradient(180deg, rgb(255 243 207 / 6%), transparent 46%),
+    linear-gradient(145deg, rgb(52 59 47 / 56%), rgb(21 28 23 / 48%));
+}
+
+.hero-card[data-hero-section="book"] {
+  background-image:
+    linear-gradient(90deg, rgb(151 147 194 / 10%), transparent 78%),
+    linear-gradient(180deg, rgb(255 243 207 / 6%), transparent 46%),
+    linear-gradient(145deg, rgb(52 59 47 / 56%), rgb(21 28 23 / 48%));
+}
+
+.hero-card[data-hero-section="army"] {
+  background-image:
+    linear-gradient(90deg, rgb(201 166 112 / 10%), transparent 78%),
+    linear-gradient(180deg, rgb(255 243 207 / 6%), transparent 46%),
+    linear-gradient(145deg, rgb(52 59 47 / 56%), rgb(21 28 23 / 48%));
+}
+
+/* Двадцать девятый проход: ряды армии героя мягко отделены друг от друга. */
+.hero-army-row {
+  border-radius: 3px;
+  background-image: linear-gradient(90deg, rgb(221 203 158 / 7%), transparent 88%);
+  box-shadow: inset 0 -1px rgb(221 203 158 / 12%);
+}
+
+.hero-army-row:nth-of-type(even) {
+  background-image: linear-gradient(90deg, rgb(156 180 189 / 7%), transparent 88%);
+}
+
+/* Тридцатый проход: числа очереди подсвечивают сторону, не меняя подписи или размер чипа. */
+.battle-chip-0 .battle-chip-count {
+  color: #fff0d2;
+  text-shadow:
+    0 1px 2px #080b09,
+    0 0 5px rgb(255 208 163 / 32%);
+}
+
+.battle-chip-1 .battle-chip-count {
+  color: #eaf3ff;
+  text-shadow:
+    0 1px 2px #080b09,
+    0 0 5px rgb(160 200 245 / 34%);
+}
+
+/* Тридцать второй проход: календарная дата получает собственную светлую плашку. */
+.hud-date {
+  border-radius: 3px;
+  background-image: linear-gradient(90deg, rgb(230 199 127 / 12%), transparent 86%);
+  box-shadow: inset 0 -1px rgb(226 198 135 / 24%);
+  color: #f4e8c8;
+}
+
+.hud-date .hud-art {
+  filter: drop-shadow(0 0 4px rgb(238 202 117 / 34%));
+}
+
+/* Тридцать третий проход: значения ресурсов читаются как семь отдельных запасов. */
+.hud-resource {
+  font-variant-numeric: tabular-nums;
+  text-shadow:
+    0 1px 2px rgb(4 7 5 / 96%),
+    0 0 5px currentColor;
+}
+
+.hud-resource-gold {
+  box-shadow: inset 0 -1px rgb(233 197 58 / 30%);
+}
+
+.hud-resource-wood {
+  box-shadow: inset 0 -1px rgb(196 138 82 / 30%);
+}
+
+.hud-resource-ore {
+  box-shadow: inset 0 -1px rgb(195 201 211 / 26%);
+}
+
+.hud-resource-mercury {
+  box-shadow: inset 0 -1px rgb(159 211 230 / 28%);
+}
+
+.hud-resource-sulfur {
+  box-shadow: inset 0 -1px rgb(216 224 74 / 26%);
+}
+
+.hud-resource-crystal {
+  box-shadow: inset 0 -1px rgb(232 104 127 / 28%);
+}
+
+.hud-resource-gems {
+  box-shadow: inset 0 -1px rgb(63 191 122 / 28%);
+}
+
+/* Тридцать четвёртый проход: главный запас хода отличается от пояснений заклинаний дня. */
+.hud-movement-main {
+  border-radius: 3px;
+  background-image: linear-gradient(90deg, rgb(133 177 150 / 12%), transparent 86%);
+  box-shadow: inset 0 -1px rgb(129 178 150 / 25%);
+  color: #d6e4d1;
+}
+
+.hud-movement-main .hud-art {
+  filter: drop-shadow(0 0 4px rgb(139 202 154 / 30%));
+}
+
+.hud-movement:not(.hud-movement-main) {
+  color: #c6c7b6;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 92%);
+}
+
+/* Тридцать пятый проход: подпись выбранной клетки опирается на отдельную медную кромку. */
+.hud-caption {
+  border-color: #ca7163;
+  background-image:
+    radial-gradient(ellipse at 9% 0%, rgb(220 118 83 / 20%), transparent 52%),
+    linear-gradient(145deg, rgb(60 44 37 / 98%), rgb(27 27 24 / 98%));
+  box-shadow:
+    inset 3px 0 rgb(207 104 85 / 68%),
+    inset 0 1px rgb(255 234 204 / 23%),
+    inset 0 0 0 1px rgb(10 13 10 / 90%),
+    0 4px 12px rgb(0 0 0 / 48%);
+}
+
+.hud-caption .map-caption-art img {
+  filter: drop-shadow(0 2px 2px rgb(0 0 0 / 84%)) drop-shadow(0 0 4px rgb(239 208 151 / 24%));
+}
+
+/* Тридцать шестой проход: строки события получают аккуратные разделители внутри сообщения. */
+.hud-message {
+  border-color: #b69860;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgb(221 189 120 / 12%), transparent 64%),
+    linear-gradient(145deg, rgb(48 51 41 / 98%), rgb(24 29 25 / 98%));
+  box-shadow:
+    inset 0 1px rgb(255 239 194 / 23%),
+    inset 0 0 0 1px rgb(8 13 9 / 80%),
+    0 4px 12px rgb(0 0 0 / 42%);
+  color: #f0e3bf;
+}
+
+.hud-message > div:not(:last-child) {
+  box-shadow: inset 0 -1px rgb(207 181 126 / 20%);
+}
+
+.hud-message > div:first-child {
+  color: #f3dfa9;
+}
+
+/* Тридцать седьмой проход: ход соперника читается холодным эмалевым материалом. */
+.hud-opponent {
+  border-color: #82a8ce;
+  background-image:
+    radial-gradient(ellipse at 12% 0%, rgb(157 197 235 / 16%), transparent 58%),
+    linear-gradient(145deg, rgb(40 53 62 / 98%), rgb(21 31 37 / 98%));
+  box-shadow:
+    inset 0 1px rgb(224 240 255 / 25%),
+    inset 0 0 0 1px rgb(6 12 18 / 80%),
+    0 4px 14px rgb(0 0 0 / 48%),
+    0 0 8px rgb(103 153 204 / 20%);
+  color: #e0edfa;
+}
+
+.hud-opponent .hud-button {
+  border-color: #88a8c7;
+  background-image:
+    linear-gradient(180deg, rgb(225 241 255 / 18%), transparent 46%),
+    linear-gradient(150deg, #465d6a, #283943);
+}
+
+/* Тридцать восьмой проход: обычные действия карты получают холодный внутренний кант. */
+.hud-actions .hud-button:not(:disabled):not(.hud-end-day) {
+  border-color: #9aa98e;
+  background-image:
+    linear-gradient(180deg, rgb(232 241 215 / 14%), transparent 42%),
+    linear-gradient(155deg, #465246, #2c382f 58%, #202923);
+  box-shadow:
+    inset 0 1px rgb(245 249 224 / 23%),
+    inset 0 -1px rgb(7 12 9 / 42%),
+    inset 1px 0 rgb(164 190 151 / 16%),
+    0 2px 5px rgb(0 0 0 / 36%);
+}
+
+.hud-actions .hud-button:not(.hud-end-day) .hud-art {
+  filter: drop-shadow(0 1px 1px #070a07) drop-shadow(0 0 3px rgb(193 217 171 / 22%));
+}
+
+/* Тридцать девятый проход: «Конец дня» становится отчётливой финальной командой панели. */
+.hud-actions .hud-end-day:not(:disabled) {
+  border-color: #e0be73;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgb(255 228 164 / 26%), transparent 62%),
+    linear-gradient(180deg, #80613a, #5b452b 58%, #34291c);
+  box-shadow:
+    inset 0 1px rgb(255 245 209 / 38%),
+    inset 0 -1px rgb(22 15 8 / 54%),
+    0 3px 7px rgb(0 0 0 / 42%),
+    0 0 8px rgb(221 179 94 / 15%);
+  text-shadow: 0 1px 2px rgb(27 17 8 / 90%);
+}
+
+/* Сороковой проход: название фракции и её знак собраны в единый городской герб. */
+.town-title {
+  color: #f8e9bd;
+  text-shadow:
+    0 1px 1px #090d0a,
+    0 2px 4px rgb(0 0 0 / 92%),
+    0 0 9px rgb(238 207 135 / 20%);
+}
+
+.town-title .town-portrait {
+  border-color: #d3b36d;
+  box-shadow:
+    inset 0 0 0 2px rgb(20 25 19 / 75%),
+    inset 0 1px rgb(255 242 204 / 32%),
+    0 0 0 1px rgb(12 16 11 / 82%),
+    0 2px 5px rgb(0 0 0 / 54%);
+}
+
+/* Сорок первый проход: казна города получает более ясное разделение по видам ресурса. */
+.town-top .hud-resources {
+  color: #e9e2cf;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 94%);
+}
+
+.town-top .hud-resources .hud-resource {
+  background-image: linear-gradient(180deg, rgb(255 241 201 / 7%), transparent 88%);
+  box-shadow:
+    inset 0 1px rgb(255 240 199 / 13%),
+    inset 0 -1px rgb(7 12 9 / 36%);
+}
+
+.town-top .hud-resources .resource-icon {
+  filter: drop-shadow(0 1px 1px #000) drop-shadow(0 0 3px currentColor);
+}
+
+/* Сорок второй проход: ряд переходов города выглядит как набор каменных вкладок. */
+.town-navigation {
+  background-image:
+    linear-gradient(180deg, rgb(255 236 183 / 7%), transparent 36%),
+    linear-gradient(155deg, #273129, #19221d);
+  box-shadow:
+    inset 0 1px rgb(255 239 193 / 16%),
+    inset 0 -1px rgb(7 11 9 / 50%);
+}
+
+.town-navigation-button:not(:disabled) {
+  border-color: #9e8958;
+  background-image:
+    linear-gradient(180deg, rgb(255 239 190 / 12%), transparent 44%),
+    linear-gradient(155deg, #424a3b, #2b352d);
+  box-shadow:
+    inset 0 1px rgb(255 242 200 / 20%),
+    inset 0 -1px rgb(7 12 9 / 36%);
+}
+
+.town-navigation-button .building-icon {
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 82%)) drop-shadow(0 0 3px rgb(223 194 123 / 20%));
+}
+
+/* Сорок третий проход: заголовки разделов получают тонкий световой горизонт. */
+.town-heading {
+  background-image: linear-gradient(90deg, rgb(227 195 126 / 9%), transparent 82%);
+  box-shadow:
+    inset 0 1px rgb(255 240 198 / 9%),
+    inset 0 -1px rgb(6 10 8 / 24%);
+  color: #f0dca8;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 82%);
+}
+
+/* Сорок четвёртый проход: статус здания поддержан мягкой заливкой строки, не только кантом. */
+.town-building:has(> .town-button) {
+  background-image: linear-gradient(90deg, rgb(230 190 105 / 8%), transparent 78%);
+}
+
+.town-building:has(> .town-built) {
+  background-image: linear-gradient(90deg, rgb(141 187 119 / 8%), transparent 78%);
+}
+
+.town-building:has(.town-reason) {
+  background-image: linear-gradient(90deg, rgb(189 111 97 / 7%), transparent 78%);
+}
+
+.town-building .building-icon {
+  filter: drop-shadow(0 2px 2px rgb(0 0 0 / 55%)) drop-shadow(0 0 3px rgb(228 197 130 / 14%));
+}
+
+/* Сорок пятый проход: строка найма отделена от зданий и усилена портретом существа. */
+.town-recruit {
+  background-image:
+    radial-gradient(ellipse at 7% 0%, rgb(204 177 113 / 9%), transparent 58%),
+    linear-gradient(90deg, rgb(227 211 165 / 4%), transparent 84%);
+  box-shadow:
+    inset 0 1px rgb(255 240 196 / 11%),
+    inset 0 -1px rgb(6 10 8 / 22%);
+}
+
+.town-recruit .creature-portrait {
+  border-color: #a38a58;
+  background-image:
+    linear-gradient(145deg, rgb(255 242 203 / 10%), transparent 56%),
+    linear-gradient(155deg, #303a30, #1b241f);
+  box-shadow:
+    inset 0 0 0 1px rgb(9 13 10 / 85%),
+    inset 0 1px rgb(255 241 199 / 22%),
+    0 2px 5px rgb(0 0 0 / 42%);
+}
+
+.town-recruit .recruit-info b {
+  color: #f0e0b5;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 84%);
+}
+
+/* Сорок шестой проход: кнопки переноса армии отличаются от обычных команд города. */
+.town-army .town-stack:not(:disabled) {
+  border-color: #9e895a;
+  background-image:
+    linear-gradient(180deg, rgb(255 241 195 / 12%), transparent 45%),
+    linear-gradient(145deg, #42483a, #27312a);
+  box-shadow:
+    inset 0 1px rgb(255 243 207 / 21%),
+    inset 0 -1px rgb(6 10 8 / 38%),
+    0 2px 4px rgb(0 0 0 / 29%);
+}
+
+.town-army-garrison .town-stack:not(:disabled) {
+  box-shadow:
+    inset 0 1px rgb(255 243 207 / 20%),
+    inset 0 -1px rgb(6 10 8 / 38%),
+    inset 1px 0 rgb(226 190 111 / 22%),
+    0 2px 4px rgb(0 0 0 / 29%);
+}
+
+.town-army-hero .town-stack:not(:disabled) {
+  box-shadow:
+    inset 0 1px rgb(255 243 207 / 20%),
+    inset 0 -1px rgb(6 10 8 / 38%),
+    inset 1px 0 rgb(133 177 208 / 24%),
+    0 2px 4px rgb(0 0 0 / 29%);
+}
+
+/* Сорок седьмой проход: подписи направления рынка различаются до выбора ресурса. */
+.town-picker-give > .town-dim {
+  color: #d6b4a4;
+  text-shadow: 0 1px 2px rgb(18 8 6 / 82%);
+}
+
+.town-picker-want > .town-dim {
+  color: #b8d0dc;
+  text-shadow: 0 1px 2px rgb(5 12 16 / 82%);
+}
+
+.town-picker-give .town-resource-button:not([aria-pressed="true"]) {
+  border-color: rgb(173 131 111 / 65%);
+}
+
+.town-picker-want .town-resource-button:not([aria-pressed="true"]) {
+  border-color: rgb(126 161 178 / 64%);
+}
+
+/* Сорок восьмой проход: курс и предложение рынка собраны в отдельную каменную карточку. */
+.town-section[data-town-section="market"] > .town-chooser {
+  border-color: #a08c61;
+  background-image:
+    radial-gradient(ellipse at 12% 0%, rgb(206 160 111 / 13%), transparent 52%),
+    linear-gradient(150deg, rgb(49 51 43 / 98%), rgb(22 29 26 / 98%));
+  box-shadow:
+    inset 0 1px rgb(255 241 200 / 20%),
+    inset 0 0 0 1px rgb(8 13 10 / 78%),
+    0 2px 6px rgb(0 0 0 / 28%);
+}
+
+.town-section[data-town-section="market"] > .town-chooser > div:first-child {
+  color: #f0dda9;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 88%);
+}
+
+.town-section[data-town-section="market"] > .town-chooser > div:nth-child(2) {
+  color: #e4dfce;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 84%);
+}
+
+/* Сорок девятый проход: круги гильдии получают аметистовый свет старой библиотеки. */
+.guild-circle {
+  background-image:
+    radial-gradient(ellipse at 8% 0%, rgb(162 142 191 / 12%), transparent 58%),
+    linear-gradient(145deg, rgb(49 47 52 / 52%), rgb(20 27 24 / 64%));
+  box-shadow:
+    inset 0 1px rgb(235 224 247 / 15%),
+    inset 0 -1px rgb(5 9 7 / 24%);
+}
+
+.guild-circle-heading {
+  color: #e6d7ed;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 88%);
+}
+
+/* Пятидесятый проход: строки заклинаний гильдии получают листовые разделители. */
+.guild-spell {
+  background-image: linear-gradient(90deg, rgb(183 166 199 / 8%), transparent 84%);
+  box-shadow: inset 0 -1px rgb(188 170 205 / 15%);
+  color: #dedbd1;
+}
+
+.guild-spell .spell-icon {
+  border-color: #847894;
+  background-image:
+    linear-gradient(145deg, rgb(225 209 239 / 10%), transparent 60%),
+    linear-gradient(155deg, #34323a, #1e2522);
+  box-shadow:
+    inset 0 1px rgb(239 226 250 / 17%),
+    0 2px 4px rgb(0 0 0 / 30%);
+}
+
+/* Пятьдесят первый проход: предложение героя в таверне выглядит самостоятельной карточкой. */
+.tavern-offer {
+  background-image:
+    radial-gradient(ellipse at 4% 0%, rgb(212 177 111 / 10%), transparent 52%),
+    linear-gradient(145deg, rgb(45 51 43 / 44%), rgb(18 25 21 / 50%));
+  box-shadow:
+    inset 0 1px rgb(255 240 194 / 13%),
+    inset 0 -1px rgb(6 10 8 / 24%);
+}
+
+.tavern-person > .tavern-portrait {
+  border-color: #b69a64;
+  box-shadow:
+    inset 0 0 0 2px rgb(16 22 17 / 78%),
+    inset 0 1px rgb(255 239 194 / 26%),
+    0 2px 6px rgb(0 0 0 / 40%);
+}
+
+.tavern-stats {
+  color: #d2c9ac;
+}
+
+/* Пятьдесят второй проход: портрет и показатели героя связаны единым нефритовым полем. */
+.hero-overview {
+  background-image:
+    radial-gradient(ellipse at 8% 8%, rgb(156 185 133 / 10%), transparent 48%),
+    linear-gradient(145deg, rgb(42 50 42 / 36%), rgb(17 24 20 / 30%));
+  box-shadow:
+    inset 0 1px rgb(238 241 211 / 12%),
+    inset 0 -1px rgb(6 10 8 / 22%);
+}
+
+.hero-overview .hero-stats {
+  text-shadow: 0 1px 2px rgb(0 0 0 / 88%);
+}
+
+.hero-xp-progress {
+  grid-column: 1 / -1;
+  box-sizing: border-box;
+  width: 100%;
+  height: 9px;
+  overflow: hidden;
+  border: 1px solid rgb(8 13 10 / 88%);
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg, rgb(244 231 189 / 8%), transparent 48%),
+    linear-gradient(180deg, #111a15, #283126);
+  box-shadow:
+    inset 0 1px rgb(255 242 205 / 12%),
+    inset 0 0 0 1px rgb(5 9 7 / 72%),
+    0 1px 3px rgb(0 0 0 / 35%);
+}
+
+.hero-xp-progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background:
+    linear-gradient(180deg, rgb(255 244 210 / 48%), transparent 54%),
+    linear-gradient(90deg, #8a6b36, #d9b765);
+  box-shadow:
+    inset 0 1px rgb(255 244 210 / 35%),
+    0 0 7px rgb(226 190 108 / 34%);
+  transition: width 180ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-xp-progress-fill {
+    transition: none;
+  }
+}
+
+/* Пятьдесят третий проход: навигация героя похожа на гравированные каменные вкладки. */
+.hero-navigation {
+  border-color: #8e805d;
+  background-image:
+    linear-gradient(180deg, rgb(255 240 192 / 9%), transparent 42%),
+    linear-gradient(150deg, #303a31, #1d2722);
+  box-shadow:
+    inset 0 1px rgb(255 242 204 / 18%),
+    inset 0 -1px rgb(5 10 7 / 32%),
+    0 2px 5px rgb(0 0 0 / 24%);
+}
+
+.hero-nav-button {
+  border-color: #9d8956;
+  background-image:
+    linear-gradient(180deg, rgb(255 241 197 / 12%), transparent 46%),
+    linear-gradient(150deg, #46503f, #2a342d);
+  box-shadow:
+    inset 0 1px rgb(255 243 207 / 21%),
+    inset 0 -1px rgb(5 10 7 / 36%);
+  text-shadow: 0 1px 2px rgb(0 0 0 / 80%);
+}
+
+/* Пятьдесят четвёртый проход: числа характеристик выстраиваются таблично и контрастнее. */
+.hero-stat > span {
+  color: #ece6d5;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 92%);
+}
+
+.hero-stat-icon {
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 88%)) drop-shadow(0 0 3px rgb(219 192 129 / 16%));
+}
+
+/* Пятьдесят пятый проход: строки навыков и книги получают тонкие внутренние разделители. */
+.hero-card .spell-content {
+  background-image: linear-gradient(90deg, rgb(228 218 188 / 6%), transparent 90%);
+  box-shadow: inset 0 -1px rgb(218 203 165 / 13%);
+  text-shadow: 0 1px 2px rgb(0 0 0 / 86%);
+}
+
+.hero-card .spell-icon {
+  border-color: #8d805d;
+  background-image:
+    linear-gradient(145deg, rgb(246 231 190 / 9%), transparent 58%),
+    linear-gradient(155deg, #33392f, #202722);
+  box-shadow:
+    inset 0 1px rgb(255 240 198 / 16%),
+    0 2px 4px rgb(0 0 0 / 28%);
+}
+
+/* Пятьдесят шестой проход: строки выбора заклинаний выделены из текста книги и карты. */
+.magic-book-dialog .spell-row:not(:disabled),
+.map-spell-row:not(:disabled) {
+  border-color: #a58e59;
+  background-image:
+    linear-gradient(180deg, rgb(255 241 196 / 13%), transparent 44%),
+    linear-gradient(145deg, #49483a, #2a332b);
+  box-shadow:
+    inset 0 1px rgb(255 243 207 / 22%),
+    inset 0 -1px rgb(6 10 8 / 40%),
+    0 2px 4px rgb(0 0 0 / 27%);
+}
+
+.magic-book-dialog .spell-row:not(:disabled) .spell-icon,
+.map-spell-row:not(:disabled) .spell-icon {
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 72%)) drop-shadow(0 0 4px rgb(226 193 115 / 18%));
+}
+
+/* Пятьдесят седьмой проход: варианты роста героя получают ясный золотой отблеск выбора. */
+.level-up-dialog > .dialog-button {
+  border-color: #d0b36e;
+  background-image:
+    linear-gradient(180deg, rgb(255 244 207 / 21%), transparent 44%),
+    linear-gradient(145deg, #665b3c, #403b2e 58%, #2b3028);
+  box-shadow:
+    inset 0 1px rgb(255 246 214 / 29%),
+    inset 0 -1px rgb(6 10 8 / 42%),
+    0 2px 5px rgb(0 0 0 / 30%);
+  text-shadow: 0 1px 2px rgb(0 0 0 / 86%);
+}
+
+.level-up-dialog > .dialog-button .spell-icon {
+  border-color: #b7a06a;
+  box-shadow:
+    inset 0 1px rgb(255 242 204 / 22%),
+    0 0 5px rgb(220 185 103 / 16%);
+}
+
+/* Пятьдесят восьмой проход: закреплённая навигация настроек становится отдельным приборным рядом. */
+.settings-toolbar {
+  background-image:
+    linear-gradient(180deg, rgb(255 241 196 / 10%), transparent 50%),
+    linear-gradient(150deg, #30392f, #1e2822);
+  box-shadow:
+    inset 0 1px rgb(255 243 207 / 19%),
+    inset 0 -1px rgb(5 10 7 / 34%),
+    0 2px 5px rgb(0 0 0 / 20%);
+}
+
+.settings-nav .circle-nav-button {
+  border-color: #978557;
+  background-image:
+    linear-gradient(180deg, rgb(255 241 197 / 11%), transparent 46%),
+    linear-gradient(150deg, #424a3b, #29332c);
+  box-shadow:
+    inset 0 1px rgb(255 243 207 / 20%),
+    inset 0 -1px rgb(5 10 7 / 34%);
+}
+
+/* Пятьдесят девятый проход: звук, ресурсы и обновления различаются оттенками секций. */
+.settings-section:has(> h2#settings-sound) {
+  background-image:
+    linear-gradient(90deg, rgb(144 184 157 / 9%), transparent 82%),
+    linear-gradient(145deg, rgb(38 48 42 / 48%), rgb(16 24 20 / 48%));
+  box-shadow:
+    inset 0 1px rgb(220 241 222 / 14%),
+    inset 0 -1px rgb(6 10 8 / 24%);
+}
+
+.settings-section:has(> h2#settings-resources) {
+  background-image:
+    linear-gradient(90deg, rgb(219 181 100 / 9%), transparent 82%),
+    linear-gradient(145deg, rgb(49 46 36 / 48%), rgb(20 25 20 / 48%));
+  box-shadow:
+    inset 0 1px rgb(248 229 181 / 14%),
+    inset 0 -1px rgb(6 10 8 / 24%);
+}
+
+.settings-section:has(> h2#settings-updates) {
+  background-image:
+    linear-gradient(90deg, rgb(140 172 202 / 9%), transparent 82%),
+    linear-gradient(145deg, rgb(39 47 51 / 48%), rgb(17 24 25 / 48%));
+  box-shadow:
+    inset 0 1px rgb(222 237 245 / 14%),
+    inset 0 -1px rgb(6 10 8 / 24%);
+}
+
+/* Шестьдесятый проход: журнал боя становится читаемой полосой из неброского сланца. */
+.battle-log {
+  border-color: #a99a71;
+  background-image:
+    radial-gradient(ellipse at 8% 0%, rgb(207 194 151 / 11%), transparent 54%),
+    linear-gradient(155deg, #3d443a, #252e29 60%, #171e1b);
+  box-shadow:
+    inset 0 1px rgb(255 243 207 / 23%),
+    inset 0 -1px rgb(5 9 7 / 42%),
+    0 -3px 11px rgb(0 0 0 / 27%);
+}
+
+.battle-log .spell-icon {
+  border-color: #b49b62;
+  background-image: linear-gradient(145deg, rgb(255 241 194 / 15%), #242a24);
+  box-shadow:
+    inset 0 1px rgb(255 242 204 / 22%),
+    0 0 5px rgb(228 190 109 / 19%);
+}
+
+/* Шестьдесят первый проход: карточка осмотренного отряда получает цвет его стороны. */
+.battle-inspected-0 {
+  border-color: #d1aa65;
+  background-image:
+    radial-gradient(ellipse at 12% 0%, rgb(226 184 104 / 17%), transparent 56%),
+    linear-gradient(150deg, rgb(53 48 37 / 98%), rgb(23 28 23 / 98%));
+  box-shadow:
+    inset 0 1px rgb(255 239 193 / 25%),
+    inset 0 0 0 1px rgb(9 13 9 / 82%),
+    0 4px 12px rgb(0 0 0 / 44%),
+    0 0 7px rgb(218 176 95 / 17%);
+}
+
+.battle-inspected-1 {
+  border-color: #8aa9c3;
+  background-image:
+    radial-gradient(ellipse at 12% 0%, rgb(143 183 220 / 16%), transparent 56%),
+    linear-gradient(150deg, rgb(42 52 59 / 98%), rgb(20 28 31 / 98%));
+  box-shadow:
+    inset 0 1px rgb(226 241 255 / 23%),
+    inset 0 0 0 1px rgb(7 12 16 / 82%),
+    0 4px 12px rgb(0 0 0 / 44%),
+    0 0 7px rgb(119 166 204 / 18%);
+}
+
+.battle-inspected-0 .battle-portrait {
+  border-color: #c6a361;
+}
+
+.battle-inspected-1 .battle-portrait {
+  border-color: #86a5c0;
+}
+
+/* Панорама города: фон — сцена, постройки в ней — доступные переходы к управлению. */
+.town {
+  width: min(1120px, 100%);
+  border-color: #b29a66;
+  border-radius: 10px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(211 181 119 / 8%), transparent 46%),
+    linear-gradient(150deg, #303a31, #1b241f 58%, #151d19);
+}
+
+.town-top {
+  min-height: clamp(198px, 30vh, 282px);
+  padding: 14px 18px 124px;
+  background-position: center 53%;
+}
+
+.town-top::before {
+  background:
+    linear-gradient(
+      180deg,
+      rgb(8 13 15 / 53%) 0%,
+      rgb(9 14 13 / 21%) 30%,
+      transparent 56%,
+      rgb(8 13 11 / 42%) 100%
+    ),
+    radial-gradient(ellipse at 50% 57%, transparent 30%, rgb(6 10 9 / 22%) 100%);
+}
+
+.town-title {
+  padding: 6px 10px;
+  border: 1px solid rgb(237 217 173 / 38%);
+  border-radius: 6px;
+  background: linear-gradient(145deg, rgb(27 32 27 / 82%), rgb(14 19 17 / 78%));
+  box-shadow:
+    inset 0 1px rgb(255 244 210 / 14%),
+    0 2px 8px rgb(0 0 0 / 34%);
+  backdrop-filter: blur(3px);
+}
+
+.town-top .hud-resources {
+  padding: 5px 9px;
+  border: 1px solid rgb(237 217 173 / 28%);
+  border-radius: 6px;
+  background: linear-gradient(145deg, rgb(24 29 25 / 84%), rgb(11 16 14 / 78%));
+  box-shadow:
+    inset 0 1px rgb(255 241 199 / 15%),
+    0 2px 8px rgb(0 0 0 / 32%);
+  backdrop-filter: blur(3px);
+}
+
+.town-top > .town-button {
+  border-color: rgb(219 193 134 / 72%);
+  background-image:
+    linear-gradient(180deg, rgb(255 242 201 / 17%), transparent 45%),
+    linear-gradient(145deg, rgb(56 61 48 / 95%), rgb(25 32 27 / 96%));
+  box-shadow:
+    inset 0 1px rgb(255 243 207 / 24%),
+    0 2px 7px rgb(0 0 0 / 35%);
+  text-shadow: 0 1px 2px #080b09;
+}
+
+.town-landmarks {
+  align-items: stretch;
+  gap: clamp(3px, 1.5vw, 14px);
+  height: 116px;
+  padding: 0 18px 9px;
+  background:
+    radial-gradient(ellipse at 50% 110%, rgb(226 188 106 / 18%), transparent 62%),
+    linear-gradient(0deg, rgb(8 13 10 / 93%), rgb(10 15 12 / 56%) 45%, transparent 100%),
+    linear-gradient(90deg, rgb(8 12 10 / 16%), transparent 20% 80%, rgb(8 12 10 / 16%));
+}
+
+.town-landmark {
+  box-sizing: border-box;
+  display: flex;
+  flex: 0 1 136px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+  min-width: 56px;
+  min-height: 44px;
+  max-width: 154px;
+  padding: 4px 7px 3px;
+  border: 1px solid rgb(211 190 144 / 34%);
+  border-bottom-color: rgb(230 209 162 / 58%);
+  border-radius: 7px 7px 2px 2px;
+  background-image:
+    linear-gradient(180deg, rgb(233 210 158 / 12%), transparent 42%),
+    linear-gradient(155deg, rgb(31 37 30 / 88%), rgb(12 17 14 / 92%));
+  box-shadow:
+    inset 0 1px rgb(255 241 201 / 16%),
+    0 2px 6px rgb(0 0 0 / 35%);
+  color: #f1e4c1;
+  font-family: inherit;
+  font-size: 10px;
+  line-height: 1.1;
+  text-align: center;
+  text-shadow: 0 1px 3px #080b09;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    transform 130ms ease,
+    border-color 130ms ease,
+    background-color 130ms ease,
+    filter 130ms ease;
+}
+
+.town-landmark:hover {
+  transform: translateY(-2px);
+  border-color: rgb(245 221 166 / 76%);
+  filter: brightness(1.12);
+}
+
+.town-landmark:active {
+  transform: translateY(1px);
+  filter: brightness(0.92);
+}
+
+.town-landmark:focus-visible {
+  z-index: 2;
+  outline: 2px solid #fff0b7;
+  outline-offset: -3px;
+}
+
+.town-landmark-built {
+  border-color: rgb(162 204 139 / 62%);
+  background-image:
+    linear-gradient(180deg, rgb(178 219 149 / 12%), transparent 42%),
+    linear-gradient(155deg, rgb(31 39 30 / 90%), rgb(12 18 14 / 94%));
+}
+
+.town-landmark-available {
+  border-color: rgb(239 202 118 / 78%);
+  background-image:
+    linear-gradient(180deg, rgb(245 211 135 / 20%), transparent 42%),
+    linear-gradient(155deg, rgb(43 38 26 / 92%), rgb(17 18 13 / 95%));
+  box-shadow:
+    inset 0 1px rgb(255 240 191 / 25%),
+    0 2px 8px rgb(0 0 0 / 43%),
+    0 0 9px rgb(232 190 99 / 15%);
+}
+
+.town-landmark-state {
+  max-width: 100%;
+  padding: 2px 5px;
+  border-color: rgb(255 243 214 / 35%);
+  background: rgb(11 16 13 / 82%);
+  color: #e2decf;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  text-transform: none;
+}
+
+.town-landmark-built .town-landmark-state {
+  border-color: rgb(171 212 151 / 53%);
+  color: #c7e5b2;
+}
+
+.town-landmark-available .town-landmark-state {
+  border-color: rgb(244 205 117 / 66%);
+  color: #f4d786;
+}
+
+.town-landmark-art {
+  flex: 0 0 66px;
+  width: 66px;
+  height: 66px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 24px;
+}
+
+.town-landmark-art::before {
+  right: 14%;
+  left: 14%;
+  height: 6px;
+}
+
+.town-landmark-art img {
+  filter: drop-shadow(0 3px 2px rgb(0 0 0 / 88%)) drop-shadow(0 0 4px rgb(255 238 192 / 16%));
+}
+
+.town-landmark-name {
+  font-size: 10px;
+  font-weight: 650;
+  line-height: 1.15;
+}
+
+/* Шестьдесят второй визуальный проход: здания становятся частью панорамы, а не рядом карточек. */
+.town-top::before {
+  background:
+    linear-gradient(
+      180deg,
+      rgb(8 13 15 / 56%) 0%,
+      rgb(9 14 13 / 20%) 28%,
+      transparent 52%,
+      rgb(8 13 11 / 48%) 100%
+    ),
+    radial-gradient(ellipse at 51% 63%, rgb(233 191 121 / 14%), transparent 46%),
+    radial-gradient(ellipse at 16% 80%, rgb(108 133 92 / 13%), transparent 42%),
+    radial-gradient(ellipse at 50% 57%, transparent 30%, rgb(6 10 9 / 24%) 100%);
+}
+
+.town-top::after {
+  position: absolute;
+  z-index: 0;
+  right: 0;
+  bottom: 112px;
+  left: 0;
+  height: 42px;
+  background:
+    radial-gradient(ellipse at 50% 100%, rgb(235 197 126 / 22%), transparent 68%),
+    linear-gradient(180deg, transparent, rgb(10 15 12 / 34%));
+  content: "";
+  pointer-events: none;
+}
+
+.town-landmarks {
+  background:
+    radial-gradient(ellipse at 50% 110%, rgb(239 199 119 / 22%), transparent 60%),
+    linear-gradient(0deg, rgb(7 12 9 / 96%), rgb(9 14 11 / 62%) 43%, transparent 100%),
+    linear-gradient(90deg, rgb(8 12 10 / 18%), transparent 20% 80%, rgb(8 12 10 / 18%));
+}
+
+.town-landmarks::after {
+  border-top-color: rgb(231 204 151 / 34%);
+  background:
+    linear-gradient(180deg, rgb(78 74 52 / 40%), rgb(15 20 16 / 72%)),
+    repeating-linear-gradient(90deg, transparent 0 40px, rgb(231 210 165 / 6%) 41px 42px);
+  box-shadow: 0 -2px 12px rgb(0 0 0 / 38%);
+}
+
+.town-landmark {
+  z-index: 1;
+  padding: 2px 4px 3px;
+  border-color: transparent;
+  border-radius: 10px;
+  background: transparent;
+  box-shadow: none;
+  --town-landmark-glow: rgb(220 190 126 / 22%);
+  pointer-events: auto;
+}
+
+.town-landmark::before {
+  position: absolute;
+  z-index: 0;
+  right: 17%;
+  bottom: 15px;
+  left: 17%;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, var(--town-landmark-glow), transparent 72%);
+  filter: blur(4px);
+  content: "";
+  pointer-events: none;
+}
+
+.town-landmark-state,
+.town-landmark-art,
+.town-landmark-name {
+  position: relative;
+  z-index: 1;
+}
+
+.town-landmark-state {
+  padding: 2px 5px;
+  border-color: rgb(250 238 205 / 43%);
+  background: linear-gradient(180deg, rgb(25 31 25 / 92%), rgb(10 15 12 / 88%));
+  box-shadow: 0 1px 4px rgb(0 0 0 / 35%);
+  color: #f1e9d4;
+  font-size: 8px;
+  line-height: 1.15;
+}
+
+.town-landmark-art {
+  flex-basis: 70px;
+  width: 70px;
+  height: 70px;
+  border: 1px solid rgb(232 210 163 / 38%);
+  border-radius: 50% 50% 8px 8px;
+  background: radial-gradient(ellipse at 50% 32%, rgb(224 188 111 / 28%), rgb(17 23 18 / 91%) 75%);
+  box-shadow:
+    inset 0 1px rgb(255 240 198 / 16%),
+    0 3px 8px rgb(0 0 0 / 44%);
+  color: #f4dda5;
+}
+
+.town-landmark-art:has(img:not([hidden])) {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.town-landmark-art::before {
+  height: 5px;
+}
+
+.town-landmark-art img {
+  filter: drop-shadow(0 4px 3px rgb(0 0 0 / 90%)) drop-shadow(0 0 5px rgb(255 235 184 / 18%));
+}
+
+.town-landmark-built {
+  --town-landmark-glow: rgb(160 205 137 / 25%);
+}
+
+.town-landmark-available {
+  --town-landmark-glow: rgb(244 204 118 / 38%);
+}
+
+.town-landmark-name {
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent, rgb(7 11 9 / 46%), transparent);
+}
+
+.town-landmark:hover {
+  transform: none;
+  border-color: transparent;
+  background: transparent;
+  filter: none;
+}
+
+.town-landmark:active {
+  transform: translateY(1px);
+  filter: brightness(0.92);
+}
+
+.town-landmark:focus-visible {
+  z-index: 2;
+  outline: 2px solid #fff0b7;
+  outline-offset: -4px;
+  background: radial-gradient(ellipse at 50% 55%, rgb(255 235 177 / 13%), transparent 74%);
+}
+
+@media (hover: hover) {
+  .town-landmark:hover {
+    transform: translateY(-2px);
+    border-color: rgb(245 221 166 / 32%);
+    background: radial-gradient(ellipse at 50% 58%, rgb(231 202 141 / 11%), transparent 76%);
+    filter: brightness(1.08);
+  }
+}
+
+.town-building:focus-visible {
+  outline: 2px solid #fff0b7;
+  outline-offset: -2px;
+}
+
+.town-body {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px clamp(14px, 2vw, 24px);
+  padding: 10px clamp(12px, 2vw, 22px) 20px;
+}
+
+@media (max-width: 720px) {
+  .town-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .town {
+    border-radius: 6px;
+  }
+
+  .town-top {
+    gap: 5px 8px;
+    padding: 10px 10px 112px;
+    background-position: center 52%;
+  }
+
+  .town-top::after {
+    bottom: 102px;
+  }
+
+  .town-title {
+    gap: 5px;
+    padding: 5px 7px;
+    font-size: 19px;
+  }
+
+  .town-landmarks {
+    gap: 2px;
+    height: 106px;
+    padding: 0 5px 7px;
+  }
+
+  .town-landmark {
+    flex: 1 1 58px;
+    min-width: 48px;
+    padding: 3px 2px 2px;
+  }
+
+  .town-landmark-art {
+    flex-basis: 58px;
+    width: 54px;
+    height: 58px;
+  }
+
+  .town-landmark-name {
+    font-size: 9px;
+  }
+}
+
+@media (max-height: 360px) {
+  .town-top {
+    min-height: 126px;
+    padding: 6px 10px 64px;
+  }
+
+  .town-top::after {
+    bottom: 56px;
+  }
+
+  .town-landmarks {
+    gap: 3px;
+    height: 60px;
+    padding: 0 6px 4px;
+  }
+
+  .town-landmark {
+    min-height: 44px;
+    padding: 2px;
+  }
+
+  .town-landmark-state,
+  .town-landmark-name {
+    display: none;
+  }
+
+  .town-landmark-art {
+    flex-basis: 42px;
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .town-landmark {
+    transition: none;
+  }
+}
+
+/* Полночный атлас: единая визуальная система карты, боя, города и окон кампании. */
+#game {
+  isolation: isolate;
+}
+
+#game::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 46%, transparent 54%, rgb(6 12 12 / 23%) 100%),
+    linear-gradient(180deg, rgb(228 204 148 / 5%), transparent 18% 78%, rgb(5 10 9 / 12%));
+  content: "";
+  pointer-events: none;
+}
+
+.hud,
+.dialog,
+.town {
+  border-color: var(--atlas-brass);
+  background-color: var(--atlas-panel);
+  background-image:
+    radial-gradient(ellipse at 10% 0%, rgb(221 189 117 / 11%), transparent 46%),
+    linear-gradient(148deg, rgb(42 57 48 / 98%), rgb(25 37 33 / 98%) 58%, rgb(14 24 23 / 98%));
+  box-shadow:
+    inset 0 1px var(--atlas-glint),
+    inset 0 0 0 1px rgb(5 12 11 / 78%),
+    0 4px 14px rgb(0 0 0 / 38%);
+  color: var(--atlas-ink);
+  backdrop-filter: blur(8px) saturate(0.86);
+}
+
+.hud {
+  border-radius: var(--atlas-radius-md);
+}
+
+.hud-info {
+  display: grid;
+  gap: 8px;
+  box-sizing: border-box;
+  width: min(
+    438px,
+    calc(
+      100vw - max(12px, env(safe-area-inset-left)) - max(12px, env(safe-area-inset-right)) -
+        min(312px, 36vw) - 8px
+    )
+  );
+  max-width: calc(
+    100vw - max(12px, env(safe-area-inset-left)) - max(12px, env(safe-area-inset-right)) -
+      min(312px, 36vw) - 8px
+  );
+  padding: 10px;
+  border-color: rgb(219 190 125 / 76%);
+  background-image:
+    radial-gradient(ellipse at 9% 0%, rgb(227 197 126 / 13%), transparent 50%),
+    linear-gradient(150deg, rgb(31 46 41 / 97%), rgb(15 26 25 / 98%));
+  box-shadow:
+    inset 0 1px rgb(255 244 207 / 27%),
+    inset 0 0 0 1px rgb(5 12 10 / 82%),
+    0 7px 20px rgb(0 0 0 / 43%);
+  color: var(--atlas-ink);
+  font-size: 13px;
+  line-height: 1.3;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 82%);
+  pointer-events: none;
+}
+
+.hud-resources {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--atlas-line);
+  font-size: 11px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-resource {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  min-height: 28px;
+  box-sizing: border-box;
+  padding: 3px;
+  border: 1px solid rgb(227 207 158 / 12%);
+  border-radius: 6px;
+  background: linear-gradient(145deg, rgb(255 244 207 / 7%), rgb(4 13 12 / 15%));
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 92%);
+}
+
+.hud-resource > span {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.hud-resource-gold {
+  color: #f2d06f;
+}
+
+.hud-resource-wood {
+  color: #d3a276;
+}
+
+.hud-resource-ore {
+  color: #d0d6d8;
+}
+
+.hud-resource-mercury {
+  color: #a9d5e2;
+}
+
+.hud-resource-sulfur {
+  color: #e2dc80;
+}
+
+.hud-resource-crystal {
+  color: #ed9cab;
+}
+
+.hud-resource-gems {
+  color: #92d2a1;
+}
+
+.resource-icon {
+  width: 17px;
+  height: 17px;
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 82%));
+}
+
+.hud-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 6px;
+}
+
+.hud-date,
+.hud-movement-main {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  min-height: 36px;
+  box-sizing: border-box;
+  padding: 5px 8px;
+  border: 1px solid rgb(220 195 137 / 26%);
+  border-radius: 8px;
+  background: linear-gradient(90deg, rgb(226 194 119 / 12%), transparent 78%), rgb(8 18 16 / 32%);
+  color: #f2e6c6;
+  font-size: 12px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 90%);
+}
+
+.hud-movement-main {
+  border-color: rgb(143 184 153 / 35%);
+  background: linear-gradient(90deg, rgb(117 168 133 / 13%), transparent 78%), rgb(8 18 16 / 32%);
+  color: #d7e5d2;
+}
+
+.hud-date > span,
+.hud-movement-main > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.hud-date .hud-art {
+  filter: drop-shadow(0 0 4px rgb(238 202 117 / 34%));
+}
+
+.hud-movement-main .hud-art {
+  filter: drop-shadow(0 0 4px rgb(139 202 154 / 34%));
+}
+
+.hud-alerts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.hud-alerts:empty {
+  display: none;
+}
+
+.hud-alerts > .hud-movement,
+.hud-townless {
+  box-sizing: border-box;
+  padding: 4px 7px;
+  border: 1px solid rgb(178 190 154 / 20%);
+  border-radius: 6px;
+  background: linear-gradient(90deg, rgb(137 174 141 / 10%), rgb(9 18 15 / 20%));
+  color: #d1d7c5;
+  font-size: 11px;
+  line-height: 1.25;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 92%);
+}
+
+.hud-alerts > .hud-limit {
+  border-color: rgb(218 177 110 / 30%);
+  background: linear-gradient(90deg, rgb(210 165 91 / 13%), rgb(9 18 15 / 20%));
+  color: #ecd8a8;
+}
+
+.hud-alerts > .hud-townless,
+.hud-townless {
+  border-color: rgb(205 116 99 / 42%);
+  background: linear-gradient(90deg, rgb(192 88 72 / 17%), rgb(29 14 13 / 25%));
+  color: #ffc2b3;
+  font-weight: 700;
+}
+
+.hud-actions {
+  position: absolute;
+  z-index: 3;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  box-sizing: border-box;
+  width: min(354px, 34vw);
+  padding: 8px;
+  border: 1px solid rgb(210 184 127 / 64%);
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(230 201 135 / 9%), transparent 70%),
+    linear-gradient(150deg, rgb(17 29 26 / 96%), rgb(10 19 19 / 96%));
+  box-shadow:
+    inset 0 1px rgb(255 243 206 / 18%),
+    0 7px 22px rgb(0 0 0 / 46%);
+  pointer-events: none;
+}
+
+.hud-actions .hud,
+.hud-notes .hud {
+  position: static;
+}
+
+.hud-actions .hud-button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 7px;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  text-align: left;
+}
+
+.hud-actions .hud-button > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.hud-actions .hud-hint {
+  grid-column: 1 / -1;
+  max-width: none;
+  border-color: rgb(205 128 104 / 54%);
+  background-image: linear-gradient(145deg, rgb(83 47 40 / 96%), rgb(34 25 24 / 96%));
+  text-align: center;
+}
+
+.hud-button,
+.hud-menu,
+.hud-map-switch {
+  border-color: #a99360;
+  background-image:
+    linear-gradient(180deg, rgb(255 244 207 / 17%), transparent 42%),
+    linear-gradient(155deg, #435246, #263630 56%, #192622);
+  box-shadow:
+    inset 0 1px rgb(255 244 211 / 22%),
+    inset 0 -1px rgb(4 11 9 / 48%),
+    0 2px 5px rgb(0 0 0 / 32%);
+  color: var(--atlas-ink);
+  text-shadow: 0 1px 2px rgb(0 0 0 / 88%);
+}
+
+.hud-actions .hud-button:not(:disabled):not(.hud-end-day) {
+  border-color: #829987;
+  background-image:
+    linear-gradient(180deg, rgb(217 239 216 / 15%), transparent 42%),
+    linear-gradient(155deg, #3a5045, #25382f 58%, #192722);
+  box-shadow:
+    inset 0 1px rgb(236 250 225 / 23%),
+    inset 0 -1px rgb(4 11 9 / 48%),
+    0 2px 5px rgb(0 0 0 / 34%);
+}
+
+.hud-actions .hud-end-day:not(:disabled) {
+  grid-column: 1 / -1;
+  border-color: #e1bd70;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgb(255 228 157 / 27%), transparent 64%),
+    linear-gradient(180deg, #785a37, #56412a 58%, #34291e);
+  box-shadow:
+    inset 0 1px rgb(255 245 210 / 35%),
+    inset 0 -1px rgb(25 15 8 / 52%),
+    0 3px 8px rgb(0 0 0 / 42%),
+    0 0 11px rgb(221 179 94 / 15%);
+  color: #fff1cb;
+  font-weight: 750;
+  text-align: center;
+}
+
+.hud-end-day:not(:disabled):active {
+  background-image:
+    linear-gradient(180deg, rgb(255 238 183 / 9%), transparent 42%),
+    linear-gradient(180deg, #634a2d, #493823 58%, #302419);
+}
+
+.hud-actions .hud-art {
+  filter: drop-shadow(0 1px 1px #060a08) drop-shadow(0 0 3px rgb(210 229 192 / 22%));
+}
+
+.hud-end-day .hud-art {
+  filter: drop-shadow(0 0 4px rgb(255 222 150 / 42%));
+}
+
+.hud-menu {
+  z-index: 3;
+  min-width: 92px;
+  border-radius: 9px;
+  font-weight: 650;
+}
+
+.hud-map-overview-trigger {
+  position: absolute;
+  z-index: 3;
+  bottom: calc(max(12px, env(safe-area-inset-bottom)) + 58px);
+  left: max(12px, env(safe-area-inset-left));
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 142px;
+  min-height: 48px;
+  padding: 0 12px;
+  border-radius: 9px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.map-overview-trigger-icon {
+  flex: none;
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.map-overview-trigger-icon circle {
+  fill: var(--atlas-brass-bright);
+}
+
+.hud-notes {
+  bottom: calc(max(12px, env(safe-area-inset-bottom)) + 184px);
+  gap: 7px;
+}
+
+.hud-caption,
+.hud-message {
+  border-radius: 9px;
+  color: var(--atlas-ink);
+  line-height: 1.4;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 90%);
+  backdrop-filter: blur(8px) saturate(0.88);
+}
+
+.hud-caption {
+  border-color: #c87968;
+  background-image:
+    linear-gradient(90deg, rgb(204 112 87 / 20%), transparent 65%),
+    linear-gradient(145deg, rgb(55 40 36 / 97%), rgb(24 25 23 / 98%));
+  box-shadow:
+    inset 3px 0 rgb(207 104 85 / 72%),
+    inset 0 1px rgb(255 234 204 / 23%),
+    0 5px 16px rgb(0 0 0 / 42%);
+}
+
+.hud-caption .map-caption-art img {
+  filter: drop-shadow(0 2px 2px rgb(0 0 0 / 84%)) drop-shadow(0 0 4px rgb(239 208 151 / 24%));
+}
+
+.hud-message {
+  border-color: rgb(190 171 119 / 72%);
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgb(221 189 120 / 12%), transparent 64%),
+    linear-gradient(145deg, rgb(34 48 40 / 98%), rgb(15 25 23 / 98%));
+  box-shadow:
+    inset 0 1px rgb(255 239 194 / 23%),
+    0 5px 15px rgb(0 0 0 / 38%);
+}
+
+.hud-message > div:not(:last-child) {
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgb(207 181 126 / 20%);
+}
+
+.hud-message > div:first-child {
+  color: #f3dfa9;
+}
+
+.hud-debug {
+  gap: 7px;
+}
+
+.hud-frames {
+  border-radius: 6px;
+  background: rgb(11 18 17 / 82%);
+  color: #c8c5b6;
+  backdrop-filter: blur(6px);
+}
+
+.hud-map-switch {
+  min-height: 44px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.hud-opponent {
+  z-index: 4;
+  border-color: #85a9c8;
+  border-radius: 10px;
+  background-image:
+    radial-gradient(ellipse at 10% 0%, rgb(158 198 234 / 16%), transparent 58%),
+    linear-gradient(145deg, rgb(36 54 65 / 98%), rgb(16 29 37 / 98%));
+  box-shadow:
+    inset 0 1px rgb(224 240 255 / 25%),
+    inset 0 0 0 1px rgb(6 12 18 / 80%),
+    0 5px 16px rgb(0 0 0 / 46%),
+    0 0 9px rgb(103 153 204 / 20%);
+  color: #e0edfa;
+}
+
+.hud-opponent .hud-button {
+  border-color: #91b2cf;
+  background-image:
+    linear-gradient(180deg, rgb(225 241 255 / 18%), transparent 46%),
+    linear-gradient(150deg, #40596b, #243843);
+}
+
+.save-slow {
+  border-color: #d4b16a;
+  border-radius: 10px;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgb(226 188 107 / 15%), transparent 68%),
+    linear-gradient(145deg, #393222, #24231d 62%, #1d201d);
+  box-shadow:
+    inset 0 1px rgb(255 241 198 / 27%),
+    0 5px 16px rgb(0 0 0 / 48%);
+}
+
+.save-slow [role="status"] {
+  color: #fff0c8;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 90%);
+}
+
+.save-slow button {
+  border-color: #c5a15e;
+  border-radius: 7px;
+  background-image:
+    linear-gradient(180deg, rgb(255 242 198 / 18%), transparent 46%),
+    linear-gradient(180deg, #5c4b31, #3b3324 58%, #29241a);
+}
+
+/* Общие каменные и эмалевые контролы и состояния фокуса. */
+.dialog-button,
+.town-button:not(:disabled),
+.battle-button:not(:disabled),
+.spell-row:not(:disabled),
+.hero-nav-button,
+.circle-nav-button {
+  border-color: #a68f5d;
+  border-radius: 8px;
+  background-image:
+    linear-gradient(180deg, rgb(255 244 207 / 15%), transparent 44%),
+    linear-gradient(155deg, #4c5543, #303a31 56%, #202a25);
+  box-shadow:
+    inset 0 1px rgb(255 243 207 / 22%),
+    inset 0 -1px rgb(5 10 8 / 38%),
+    0 2px 5px rgb(0 0 0 / 27%);
+  color: var(--atlas-ink);
+  text-shadow: 0 1px 2px rgb(0 0 0 / 84%);
+  transition:
+    border-color 130ms ease,
+    background-color 130ms ease,
+    filter 130ms ease,
+    transform 130ms ease;
+}
+
+.dialog-button,
+.town-button.town-go:not(:disabled) {
+  border-color: #c3a463;
+  background-image:
+    linear-gradient(180deg, rgb(255 244 207 / 20%), transparent 44%),
+    linear-gradient(155deg, #75603d, #51432d 56%, #302b21);
+  color: #fff0c7;
+  font-weight: 650;
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--atlas-focus);
+  outline-offset: 2px;
+  box-shadow:
+    0 0 0 1px rgb(10 15 13 / 94%),
+    0 0 10px rgb(236 197 109 / 34%);
+}
+
+@media (hover: hover) {
+  .hud-button:not(:disabled):hover,
+  .hud-menu:hover,
+  .hud-map-switch:hover,
+  .dialog-button:not(:disabled):hover,
+  .town-button:not(:disabled):hover,
+  .battle-button:not(:disabled):hover,
+  .spell-row:not(:disabled):hover,
+  .battle-status-more:hover,
+  .battle-inspect-more:hover,
+  .battle-chip:hover,
+  .town-stack:not(:disabled):hover,
+  .hero-nav-button:hover,
+  .circle-nav-button:hover,
+  .update-choice:hover,
+  .town-landmark:hover {
+    filter: brightness(1.1);
+  }
+}
+
+.hud-button:not(:disabled):active,
+.hud-menu:active,
+.hud-map-switch:active,
+.dialog-button:not(:disabled):active,
+.town-button:not(:disabled):active,
+.battle-button:not(:disabled):active,
+.spell-row:not(:disabled):active,
+.battle-status-more:active,
+.battle-inspect-more:active,
+.battle-chip:active,
+.town-stack:not(:disabled):active,
+.hero-nav-button:active,
+.circle-nav-button:active,
+.update-choice:active,
+.town-landmark:active {
+  filter: brightness(0.92) saturate(0.9);
+  transform: translateY(1px);
+}
+
+.hud-button:disabled,
+.dialog-button:disabled,
+.town-button:disabled,
+.battle-button:disabled,
+.spell-row:disabled,
+.town-stack:disabled {
+  filter: saturate(0.66);
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  accent-color: var(--atlas-brass-bright);
+}
+
+.update-choice:has(input[type="radio"]:checked),
+.resource-style-choice:has(input[type="radio"]:checked) {
+  background-image:
+    linear-gradient(90deg, rgb(224 192 113 / 13%), transparent 90%),
+    linear-gradient(180deg, rgb(255 241 196 / 5%), transparent 76%);
+  box-shadow: inset 0 0 0 1px rgb(208 178 109 / 54%);
+}
+
+.audio-mute:has(input[type="checkbox"]:checked) {
+  background-image: linear-gradient(90deg, rgb(179 197 147 / 10%), transparent 82%);
+  box-shadow: inset 0 -1px rgb(179 197 147 / 42%);
+}
+
+.update-choice:focus-within,
+.audio-volume:focus-within,
+.audio-mute:focus-within {
+  background-image: linear-gradient(90deg, rgb(242 219 159 / 8%), transparent 88%);
+  box-shadow: inset 0 -1px rgb(226 199 132 / 42%);
+}
+
+/* Модальная рамка и основные окна кампании. */
+.backdrop {
+  background:
+    radial-gradient(ellipse at 50% 40%, rgb(121 108 74 / 8%), transparent 64%), rgb(3 8 9 / 78%);
+  backdrop-filter: blur(4px) saturate(0.76);
+}
+
+.dialog,
+.town {
+  border: 1px solid #b79a60;
+  border-radius: var(--atlas-radius-lg);
+  background-image:
+    radial-gradient(ellipse at 10% 0%, rgb(207 169 96 / 12%), transparent 50%),
+    linear-gradient(148deg, #2c3a32, #1d2b27 56%, #121e1d);
+  box-shadow:
+    inset 0 1px rgb(255 243 205 / 25%),
+    inset 0 0 0 2px rgb(8 15 13 / 78%),
+    inset 0 0 0 3px rgb(177 145 83 / 56%),
+    var(--atlas-shadow);
+}
+
+.dialog {
+  width: min(440px, 100%);
+  padding: 20px;
+  gap: 12px;
+  touch-action: pan-y;
+}
+
+.dialog-title {
+  padding: 4px 4px 12px;
+  border-bottom: 1px solid rgb(218 190 128 / 54%);
+  background-image: linear-gradient(90deg, transparent, rgb(228 202 146 / 29%), transparent);
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+  color: #f5e4ba;
+  font-size: 23px;
+  letter-spacing: 0.025em;
+  text-shadow:
+    0 1px 2px rgb(6 11 9 / 94%),
+    0 0 10px rgb(222 186 111 / 12%);
+}
+
+.dialog-text {
+  color: #e9e5d8;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.dialog-text[role="alert"] {
+  padding: 6px 8px;
+  border-left: 2px solid var(--atlas-coral);
+  background: linear-gradient(90deg, rgb(192 98 72 / 13%), transparent 88%);
+  color: #f1c2ad;
+}
+
+.dialog-text[role="status"] {
+  padding: 6px 8px;
+  border-left: 2px solid var(--atlas-moss);
+  background: linear-gradient(90deg, rgb(145 176 132 / 12%), transparent 88%);
+  color: #d9e3c2;
+}
+
+.dialog-details {
+  padding: 9px;
+  border: 1px solid var(--atlas-line);
+  border-radius: 8px;
+  background: linear-gradient(145deg, #121c1a, #0c1414);
+  color: #ded9c9;
+  box-shadow: inset 0 1px rgb(255 241 198 / 12%);
+}
+
+.dialog-button {
+  min-height: 48px;
+  padding: 7px 12px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.town-choice {
+  border-radius: 8px;
+  background: linear-gradient(90deg, rgb(235 213 163 / 7%), transparent 82%);
+  text-align: left;
+}
+
+.town-portrait {
+  border-color: var(--atlas-brass);
+  border-radius: 8px;
+  background-color: #1d2b26;
+  color: var(--atlas-brass-pale);
+  box-shadow:
+    inset 0 1px rgb(255 242 205 / 18%),
+    0 2px 5px rgb(0 0 0 / 30%);
+}
+
+.town-portrait img {
+  border-radius: inherit;
+}
+
+.scene-banner {
+  border-color: rgb(219 192 132 / 82%);
+  border-radius: 9px;
+  box-shadow:
+    inset 0 0 0 1px rgb(8 12 9 / 84%),
+    inset 0 1px rgb(255 243 207 / 23%),
+    0 4px 11px rgb(0 0 0 / 42%);
+}
+
+.scene-banner-menu {
+  border-color: #e0c17a;
+  box-shadow:
+    inset 0 0 0 1px rgb(8 12 9 / 84%),
+    inset 0 1px rgb(255 245 216 / 32%),
+    0 0 13px rgb(220 186 117 / 17%),
+    0 4px 11px rgb(0 0 0 / 42%);
+}
+
+.scene-banner-victory {
+  border-color: #bdc58b;
+  box-shadow:
+    inset 0 0 0 1px rgb(8 12 9 / 84%),
+    inset 0 1px rgb(245 244 199 / 24%),
+    0 0 12px rgb(181 190 112 / 17%),
+    0 4px 11px rgb(0 0 0 / 42%);
+}
+
+.scene-banner-defeat {
+  border-color: #c18a78;
+  box-shadow:
+    inset 0 0 0 1px rgb(8 12 9 / 84%),
+    inset 0 1px rgb(255 225 204 / 20%),
+    0 0 12px rgb(180 103 82 / 17%),
+    0 4px 11px rgb(0 0 0 / 42%);
+}
+
+.game-menu-dialog,
+.start-screen-dialog {
+  width: min(480px, 100%);
+  border-color: #c2a66a;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgb(218 184 111 / 14%), transparent 62%),
+    linear-gradient(148deg, #354238, #22312b 56%, #121f1d);
+}
+
+.start-screen-dialog > .dialog-title,
+.game-menu-dialog > .dialog-title {
+  border-bottom-color: rgb(226 198 136 / 68%);
+  color: #f6e5b9;
+}
+
+.game-menu-actions {
+  gap: 9px;
+}
+
+.game-menu-actions .dialog-button {
+  min-height: 50px;
+  padding: 7px;
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+.game-menu-actions > .dialog-button:first-child {
+  border-color: #dfbd70;
+  background-image:
+    linear-gradient(180deg, rgb(255 244 202 / 24%), transparent 44%),
+    linear-gradient(180deg, #80663c, #604a2d 56%, #3c2e20);
+  color: #fff1c9;
+}
+
+.game-menu-actions > .dialog-button:nth-child(n + 3) {
+  background-image:
+    linear-gradient(180deg, rgb(255 241 198 / 11%), transparent 44%),
+    linear-gradient(180deg, #3c5144, #293a31 56%, #1d2b26);
+}
+
+.new-game-confirmation-dialog {
+  border-color: #c78e69;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgb(189 123 80 / 12%), transparent 60%),
+    linear-gradient(148deg, #383a32, #272e29 56%, #171f1d);
+}
+
+.new-game-confirmation-dialog > .dialog-button:first-of-type,
+.error-screen .dialog-button:first-of-type,
+.battle-danger > .dialog-button:first-of-type {
+  border-color: #c9936b;
+  background-image:
+    linear-gradient(180deg, rgb(255 225 198 / 15%), transparent 44%),
+    linear-gradient(180deg, #70483a, #54372d 56%, #362923);
+  color: #fff0dd;
+}
+
+.save-recovery-dialog [role="alert"],
+.error-screen .dialog-text[role="status"] {
+  color: #f1c2ad;
+}
+
+.dialog.victory {
+  border-color: #b9bd7d;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgb(190 194 116 / 13%), transparent 60%),
+    linear-gradient(148deg, #343e34, #202e29 56%, #141f1d);
+}
+
+.dialog.defeat,
+.error-screen .dialog {
+  border-color: #b77d6b;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgb(173 103 81 / 13%), transparent 60%),
+    linear-gradient(148deg, #3a3531, #2b2927 56%, #1e1d1b);
+}
+
+.dialog.victory > .dialog-title {
+  color: #f0e6b1;
+}
+
+.dialog.defeat > .dialog-title {
+  color: #f0d0bb;
+}
+
+.battle-losses > b {
+  color: #f0dfb5;
+}
+
+.battle-loss-row .battle-portrait {
+  border-color: var(--atlas-brass);
+  border-radius: 7px;
+  background: linear-gradient(155deg, #2d3931, #17211d);
+  box-shadow:
+    inset 0 1px rgb(255 241 198 / 18%),
+    0 2px 5px rgb(0 0 0 / 34%);
+}
+
+.battle-loss-row > span:last-child {
+  color: #e9e3d3;
+}
+
+.level-up-dialog {
+  border-color: #cfb16c;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgb(222 186 111 / 15%), transparent 62%),
+    linear-gradient(148deg, #384237, #22312b 56%, #141f1d);
+}
+
+.level-up-dialog > .dialog-title {
+  color: #f4e2b5;
+}
+
+.level-up-dialog .level-intro {
+  padding: 7px;
+  border: 1px solid rgb(223 192 125 / 22%);
+  border-radius: 9px;
+  background: linear-gradient(145deg, rgb(219 194 132 / 9%), rgb(15 21 17 / 18%));
+}
+
+.level-up-dialog .level-intro strong {
+  color: #f1dfb2;
+}
+
+.level-up-dialog .level-portrait {
+  border-color: #cfb16c;
+}
+
+.level-up-dialog > .dialog-button {
+  border-color: #d0b36e;
+  background-image:
+    linear-gradient(180deg, rgb(255 244 207 / 21%), transparent 44%),
+    linear-gradient(145deg, #62583d, #403b2e 58%, #2b3028);
+}
+
+.notice-dialog,
+.update-dialog,
+.error-screen .dialog,
+.battle-field-dialog,
+.battle-danger {
+  border-radius: 14px;
+}
+
+.notice-dialog {
+  border-color: #c3a269;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgb(207 158 83 / 13%), transparent 62%),
+    linear-gradient(148deg, #373a31, #242e28 56%, #171f1d);
+}
+
+.notice-dialog > .dialog-title {
+  color: #f3dfb1;
+}
+
+.notice-dialog .dialog-text[role="status"] {
+  border-left-color: var(--atlas-coral);
+  color: #f1c5aa;
+}
+
+.update-dialog {
+  border-color: #a9b181;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgb(171 190 151 / 12%), transparent 62%),
+    linear-gradient(148deg, #354138, #222f2a 56%, #151f1d);
+}
+
+.update-dialog > .dialog-title {
+  color: #e8e8be;
+}
+
+.update-dialog .dialog-text[role="status"] {
+  border-left-color: var(--atlas-sky);
+  color: #d0e5d7;
+}
+
+.update-preview-note,
+.update-progress {
+  padding: 5px 8px;
+  border-left: 2px solid var(--atlas-brass);
+  background: linear-gradient(90deg, rgb(210 169 96 / 11%), transparent 84%);
+  color: #ecd9ad;
+}
+
+.update-progress {
+  border-left-color: var(--atlas-sky);
+  background: linear-gradient(90deg, rgb(133 175 186 / 12%), transparent 84%);
+  color: #d6e5e5;
+}
+
+.backdrop.error-screen {
+  background:
+    radial-gradient(ellipse at 50% 42%, rgb(171 86 65 / 12%), transparent 66%), rgb(10 7 7 / 82%);
+}
+
+.error-screen .dialog-title {
+  color: #edc9b1;
+}
+
+.error-screen .dialog-details {
+  background: linear-gradient(145deg, #1b201d, #141817);
+  color: #e5ddcf;
+}
+
+.battle-field-dialog {
+  border-color: #aab38a;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgb(160 181 143 / 12%), transparent 62%),
+    linear-gradient(148deg, #323d35, #202e29 56%, #141f1d);
+}
+
+.battle-danger {
+  border-color: #b7836c;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgb(188 111 82 / 13%), transparent 62%),
+    linear-gradient(148deg, #393530, #2b2927 56%, #1e1d1b);
+}
+
+.battle-danger > .dialog-title {
+  color: #f0d0bb;
+}
+
+.battle-danger > .dialog-button:first-of-type {
+  border-color: #c49368;
+}
+
+/* HUD боя: единая сланцевая панель команд и цветовые маркеры сторон. */
+.battle-log,
+.battle-bar {
+  border-color: rgb(198 177 124 / 68%);
+  background-image:
+    linear-gradient(180deg, rgb(255 239 190 / 9%), transparent 26%),
+    linear-gradient(155deg, #303d34, #1e2a26 56%, #101a19);
+  color: #eee7d5;
+}
+
+.battle-log {
+  box-sizing: border-box;
+  height: 24px;
+  padding: 0 10px;
+  border-style: solid;
+  border-width: 1px 1px 0;
+  border-radius: 11px 11px 0 0;
+  box-shadow:
+    inset 0 1px rgb(255 241 195 / 19%),
+    0 -3px 11px rgb(0 0 0 / 25%);
+  text-shadow: 0 1px 2px rgb(0 0 0 / 92%);
+}
+
+.battle-bar {
+  box-sizing: border-box;
+  height: 48px;
+  padding: 1px 5px;
+  border-style: solid;
+  border-width: 1px 1px 0;
+  border-radius: 0 0 11px 11px;
+  box-shadow:
+    inset 0 1px rgb(255 241 195 / 18%),
+    inset 0 -1px rgb(8 13 10 / 34%),
+    0 5px 14px rgb(0 0 0 / 36%);
+}
+
+.battle-round {
+  max-width: min(150px, 18vw);
+  padding: 0 7px;
+  border-right: 1px solid var(--atlas-line);
+  color: #f0dda9;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 90%);
+}
+
+.battle-turn {
+  padding: 2px 5px;
+  border-radius: 4px;
+  color: #d6d0be;
+  font-size: 11px;
+  opacity: 1;
+}
+
+.battle-turn-player {
+  background: linear-gradient(90deg, rgb(231 194 112 / 15%), transparent 88%);
+  box-shadow: inset 2px 0 rgb(231 194 112 / 50%);
+  color: #f4d993;
+}
+
+.battle-turn-opponent {
+  background: linear-gradient(90deg, rgb(137 177 218 / 16%), transparent 88%);
+  box-shadow: inset 2px 0 rgb(137 177 218 / 52%);
+  color: #c5d9ef;
+}
+
+.battle-queue {
+  scrollbar-color: #8d7952 #15211e;
+}
+
+.battle-chip {
+  border-color: rgb(235 218 179 / 38%);
+  border-radius: 8px;
+  background-image:
+    linear-gradient(180deg, rgb(255 247 221 / 17%), transparent 40%, rgb(7 11 9 / 16%)),
+    linear-gradient(135deg, rgb(255 255 255 / 4%), transparent 58%);
+  box-shadow:
+    inset 0 1px rgb(255 244 211 / 26%),
+    inset 0 -1px rgb(8 12 10 / 36%),
+    0 2px 4px rgb(0 0 0 / 32%);
+  text-shadow: 0 1px 2px rgb(6 9 8 / 85%);
+}
+
+.battle-chip-0 {
+  background-color: #9b4137;
+  background-image:
+    linear-gradient(180deg, rgb(255 245 216 / 18%), transparent 42%, rgb(10 7 6 / 19%)),
+    linear-gradient(135deg, rgb(255 255 255 / 5%), transparent 60%);
+}
+
+.battle-chip-1 {
+  background-color: #345f88;
+  background-image:
+    linear-gradient(180deg, rgb(226 239 255 / 18%), transparent 42%, rgb(5 8 14 / 20%)),
+    linear-gradient(135deg, rgb(255 255 255 / 5%), transparent 60%);
+}
+
+.battle-chip-active {
+  border-color: #f3d995;
+  box-shadow:
+    inset 0 1px rgb(255 248 222 / 36%),
+    inset 0 -1px rgb(8 12 10 / 35%),
+    0 0 0 1px rgb(37 27 13 / 82%),
+    0 0 9px rgb(240 202 113 / 46%);
+}
+
+.battle-chip:focus-visible {
+  outline: 2px solid #fff0c2;
+  outline-offset: -4px;
+}
+
+.battle-chip-count {
+  text-shadow: 0 1px 2px #080b09;
+}
+
+.battle-chip-0 .battle-chip-count {
+  color: #fff0d2;
+  text-shadow:
+    0 1px 2px #080b09,
+    0 0 5px rgb(255 208 163 / 32%);
+}
+
+.battle-chip-1 .battle-chip-count {
+  color: #eaf3ff;
+  text-shadow:
+    0 1px 2px #080b09,
+    0 0 5px rgb(160 200 245 / 34%);
+}
+
+.battle-button {
+  height: 44px;
+  padding: 0 9px;
+  border-color: #9e8a5c;
+  border-radius: 8px;
+  background-image:
+    linear-gradient(180deg, rgb(255 242 201 / 12%), transparent 44%),
+    linear-gradient(155deg, #455145, #2b3831 58%, #1b2824);
+  box-shadow:
+    inset 0 1px rgb(255 243 207 / 20%),
+    0 2px 4px rgb(0 0 0 / 28%);
+  color: #f0ecdf;
+  font-size: 13px;
+}
+
+.battle-settings {
+  font-size: 19px;
+}
+
+.battle-status-more,
+.battle-inspect-more {
+  border-color: #a68f5d;
+  border-radius: 8px;
+  background-image:
+    linear-gradient(180deg, rgb(255 244 207 / 15%), transparent 44%),
+    linear-gradient(155deg, #4c5543, #303a31 56%, #202a25);
+  box-shadow:
+    inset 0 1px rgb(255 243 207 / 22%),
+    0 2px 5px rgb(0 0 0 / 27%);
+}
+
+.battle-inspected {
+  border-color: #c4a767;
+  border-radius: 10px;
+  background-image:
+    radial-gradient(ellipse at 12% 0%, rgb(220 187 112 / 13%), transparent 55%),
+    linear-gradient(150deg, rgb(39 52 44 / 98%), rgb(16 25 23 / 98%));
+  box-shadow:
+    inset 0 1px rgb(255 241 198 / 22%),
+    0 5px 15px rgb(0 0 0 / 44%);
+}
+
+.battle-inspected-0 {
+  border-color: #cba761;
+  background-image:
+    radial-gradient(ellipse at 12% 0%, rgb(226 184 104 / 17%), transparent 56%),
+    linear-gradient(150deg, rgb(48 43 34 / 98%), rgb(22 27 23 / 98%));
+}
+
+.battle-inspected-1 {
+  border-color: #8aa9c3;
+  background-image:
+    radial-gradient(ellipse at 12% 0%, rgb(143 183 220 / 16%), transparent 56%),
+    linear-gradient(150deg, rgb(36 48 56 / 98%), rgb(15 24 28 / 98%));
+}
+
+.battle-inspected-0 .battle-portrait {
+  border-color: #c6a361;
+}
+
+.battle-inspected-1 .battle-portrait {
+  border-color: #86a5c0;
+}
+
+.battle-journal div {
+  padding: 4px 5px;
+  border-bottom: 1px solid rgb(202 176 119 / 28%);
+  background-image: linear-gradient(90deg, rgb(205 181 124 / 5%), transparent 76%);
+}
+
+.battle-inspect-header {
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--atlas-line);
+}
+
+.battle-inspect-header strong {
+  color: #f0e4b9;
+}
+
+.battle-inspect-parts > div {
+  border-color: rgb(183 156 96 / 56%);
+  border-radius: 7px;
+  background-image:
+    linear-gradient(180deg, rgb(255 243 204 / 7%), transparent 50%),
+    linear-gradient(145deg, rgb(43 54 45 / 80%), rgb(18 27 24 / 82%));
+}
+
+.battle-legend-nav,
+.map-legend-toolbar,
+.settings-toolbar,
+.hero-navigation,
+.circle-navigation {
+  border-color: var(--atlas-line);
+  background-image:
+    linear-gradient(180deg, rgb(255 240 192 / 9%), transparent 48%),
+    linear-gradient(155deg, #29372f, #17221f);
+  box-shadow:
+    inset 0 1px rgb(255 241 198 / 18%),
+    inset 0 -1px rgb(7 12 9 / 36%);
+}
+
+.battle-legend-nav,
+.map-legend-toolbar,
+.settings-toolbar {
+  border-radius: 8px;
+}
+
+.battle-legend-dialog,
+.map-legend-dialog {
+  width: min(600px, 100%);
+}
+
+.battle-legend {
+  color: #e7e3d4;
+  line-height: 1.45;
+}
+
+.battle-legend h3,
+.map-legend-dialog h3 {
+  color: #f0dda9;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 78%);
+}
+
+.battle-legend-row,
+.legend-row {
+  border-radius: 6px;
+  background-image: linear-gradient(90deg, rgb(222 194 129 / 5%), transparent 74%);
+  color: #e7e3d4;
+}
+
+.battle-legend-cell,
+.legend-cell {
+  border: 1px solid rgb(238 224 188 / 32%);
+  border-radius: 5px;
+  box-shadow:
+    inset 0 1px rgb(255 243 205 / 22%),
+    0 2px 5px rgb(0 0 0 / 28%);
+}
+
+.battle-legend-ring,
+.legend-ring {
+  box-shadow:
+    0 0 0 1px rgb(8 13 10 / 78%),
+    inset 0 1px rgb(255 242 201 / 18%);
+}
+
+.battle-legend-unit-1 {
+  background: #a63f35;
+}
+
+.battle-legend-unit-2 {
+  background: #315f8b;
+}
+
+.battle-legend-unit-1 .battle-legend-count {
+  background: #74231e;
+}
+
+.battle-legend-unit-2 .battle-legend-count {
+  background: #193f79;
+}
+
+.battle-field-dialog .battle-journal div {
+  border-bottom-color: rgb(190 187 145 / 32%);
+  background-image: linear-gradient(90deg, rgb(173 188 150 / 7%), transparent 78%);
+}
+
+/* Город: панорамная шапка над двухколоночным реестром управления. */
+.town {
+  width: min(1160px, 100%);
+  border-color: #b79a60;
+  border-radius: 16px;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgb(211 181 119 / 8%), transparent 46%),
+    linear-gradient(150deg, #2b3931, #182622 58%, #101a19);
+  font-size: 14px;
+}
+
+.town-top {
+  isolation: isolate;
+  min-height: clamp(208px, 31vh, 296px);
+  padding: 16px 20px 126px;
+  border-bottom: 1px solid rgb(220 193 137 / 56%);
+  background-position: center 53%;
+}
+
+.town-top::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgb(8 13 15 / 56%) 0%,
+      rgb(9 14 13 / 20%) 28%,
+      transparent 52%,
+      rgb(8 13 11 / 52%) 100%
+    ),
+    radial-gradient(ellipse at 51% 63%, rgb(233 191 121 / 15%), transparent 46%),
+    radial-gradient(ellipse at 16% 80%, rgb(108 133 92 / 13%), transparent 42%),
+    radial-gradient(ellipse at 50% 57%, transparent 30%, rgb(6 10 9 / 27%) 100%);
+  content: "";
+  pointer-events: none;
+}
+
+.town-top::after {
+  position: absolute;
+  z-index: 0;
+  right: 0;
+  bottom: 112px;
+  left: 0;
+  height: 42px;
+  background:
+    radial-gradient(ellipse at 50% 100%, rgb(235 197 126 / 22%), transparent 68%),
+    linear-gradient(180deg, transparent, rgb(10 15 12 / 36%));
+  content: "";
+  pointer-events: none;
+}
+
+.town-title {
+  z-index: 2;
+  gap: 9px;
+  padding: 7px 11px;
+  border: 1px solid rgb(237 217 173 / 42%);
+  border-radius: 9px;
+  background: linear-gradient(145deg, rgb(22 31 28 / 88%), rgb(10 17 16 / 84%));
+  box-shadow:
+    inset 0 1px rgb(255 244 210 / 17%),
+    0 3px 10px rgb(0 0 0 / 42%);
+  color: #f8e9bd;
+  font-size: 23px;
+  text-shadow:
+    0 1px 1px #090d0a,
+    0 2px 4px rgb(0 0 0 / 92%),
+    0 0 9px rgb(238 207 135 / 18%);
+  backdrop-filter: blur(5px);
+}
+
+.town-title .town-portrait {
+  flex-basis: 38px;
+  width: 38px;
+  height: 38px;
+  border-color: #d3b36d;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #34443a, #17231f);
+  box-shadow:
+    inset 0 0 0 2px rgb(20 25 19 / 75%),
+    inset 0 1px rgb(255 242 204 / 32%),
+    0 0 0 1px rgb(12 16 11 / 82%),
+    0 2px 5px rgb(0 0 0 / 54%);
+}
+
+.town-top .hud-resources {
+  z-index: 2;
+  gap: 4px;
+  padding: 6px;
+  border: 1px solid rgb(237 217 173 / 34%);
+  border-radius: 9px;
+  background: linear-gradient(145deg, rgb(18 27 24 / 88%), rgb(8 15 14 / 84%));
+  box-shadow:
+    inset 0 1px rgb(255 241 199 / 15%),
+    0 3px 9px rgb(0 0 0 / 35%);
+  backdrop-filter: blur(5px);
+}
+
+.town-top .hud-resources .hud-resource {
+  min-height: 27px;
+  border-color: rgb(255 241 201 / 10%);
+  background-image: linear-gradient(180deg, rgb(255 241 201 / 7%), transparent 88%);
+  box-shadow:
+    inset 0 1px rgb(255 240 199 / 13%),
+    inset 0 -1px rgb(7 12 9 / 36%);
+}
+
+.town-top > .town-button {
+  z-index: 2;
+  border-color: rgb(219 193 134 / 72%);
+  border-radius: 8px;
+  background-image:
+    linear-gradient(180deg, rgb(255 242 201 / 17%), transparent 45%),
+    linear-gradient(145deg, rgb(51 62 52 / 97%), rgb(20 29 25 / 97%));
+  box-shadow:
+    inset 0 1px rgb(255 243 207 / 24%),
+    0 2px 7px rgb(0 0 0 / 35%);
+}
+
+.town-landmarks {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  align-items: stretch;
+  gap: clamp(3px, 1.5vw, 14px);
+  height: 116px;
+  padding: 0 18px 9px;
+  background:
+    radial-gradient(ellipse at 50% 110%, rgb(239 199 119 / 22%), transparent 60%),
+    linear-gradient(0deg, rgb(7 12 9 / 97%), rgb(9 14 11 / 63%) 43%, transparent 100%),
+    linear-gradient(90deg, rgb(8 12 10 / 18%), transparent 20% 80%, rgb(8 12 10 / 18%));
+}
+
+.town-landmarks::before {
+  position: absolute;
+  z-index: 0;
+  right: clamp(16px, 8vw, 72px);
+  bottom: 6px;
+  left: clamp(16px, 8vw, 72px);
+  height: 6px;
+  border-top: 1px solid rgb(231 204 151 / 36%);
+  background: linear-gradient(180deg, rgb(78 74 52 / 36%), transparent);
+  box-shadow: 0 -2px 10px rgb(196 160 87 / 14%);
+  content: "";
+  pointer-events: none;
+}
+
+.town-landmarks::after {
+  position: absolute;
+  z-index: 0;
+  right: clamp(16px, 8vw, 72px);
+  bottom: 0;
+  left: clamp(16px, 8vw, 72px);
+  height: 10px;
+  border-top: 1px solid rgb(231 204 151 / 30%);
+  background:
+    linear-gradient(180deg, rgb(78 74 52 / 40%), rgb(15 20 16 / 72%)),
+    repeating-linear-gradient(90deg, transparent 0 40px, rgb(231 210 165 / 6%) 41px 42px);
+  box-shadow: 0 -2px 12px rgb(0 0 0 / 38%);
+  content: "";
+  pointer-events: none;
+}
+
+.town-landmark {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  display: flex;
+  flex: 0 1 136px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+  min-width: 56px;
+  min-height: 44px;
+  max-width: 154px;
+  padding: 2px 4px 3px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  box-shadow: none;
+  color: #f1e4c1;
+  font-family: inherit;
+  font-size: 10px;
+  line-height: 1.1;
+  text-align: center;
+  text-shadow: 0 1px 3px #080b09;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    transform 130ms ease,
+    background-color 130ms ease,
+    filter 130ms ease;
+  --town-landmark-glow: rgb(220 190 126 / 22%);
+}
+
+.town-landmark::before {
+  position: absolute;
+  z-index: 0;
+  right: 17%;
+  bottom: 15px;
+  left: 17%;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, var(--town-landmark-glow), transparent 72%);
+  filter: blur(4px);
+  content: "";
+  pointer-events: none;
+}
+
+.town-landmark-state,
+.town-landmark-art,
+.town-landmark-name {
+  position: relative;
+  z-index: 1;
+}
+
+.town-landmark-state {
+  max-width: 100%;
+  padding: 3px 6px;
+  border: 1px solid rgb(250 238 205 / 43%);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgb(25 31 25 / 94%), rgb(10 15 12 / 90%));
+  box-shadow: 0 1px 4px rgb(0 0 0 / 35%);
+  color: #f1e9d4;
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.town-landmark-art {
+  flex: 0 0 70px;
+  width: 70px;
+  height: 70px;
+  border: 1px solid rgb(232 210 163 / 38%);
+  border-radius: 50% 50% 8px 8px;
+  background: radial-gradient(ellipse at 50% 32%, rgb(224 188 111 / 28%), rgb(17 23 18 / 91%) 75%);
+  box-shadow:
+    inset 0 1px rgb(255 240 198 / 16%),
+    0 3px 8px rgb(0 0 0 / 44%);
+  color: #f4dda5;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.town-landmark-art::before {
+  position: absolute;
+  z-index: 0;
+  right: 16%;
+  bottom: 2px;
+  left: 16%;
+  height: 5px;
+  border: 1px solid rgb(226 207 160 / 42%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgb(237 217 168 / 35%), rgb(25 31 25 / 82%) 76%);
+  box-shadow: 0 0 7px rgb(208 178 109 / 17%);
+  content: "";
+  pointer-events: none;
+}
+
+.town-landmark-art:has(img:not([hidden])) {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: transparent;
+}
+
+.town-landmark-art img {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 3px rgb(0 0 0 / 90%)) drop-shadow(0 0 5px rgb(255 235 184 / 18%));
+}
+
+.town-landmark-built {
+  --town-landmark-glow: rgb(160 205 137 / 27%);
+}
+
+.town-landmark-built .town-landmark-state {
+  border-color: rgb(171 212 151 / 56%);
+  color: #c7e5b2;
+}
+
+.town-landmark-available {
+  --town-landmark-glow: rgb(244 204 118 / 40%);
+}
+
+.town-landmark-available .town-landmark-state {
+  border-color: rgb(244 205 117 / 70%);
+  color: #f4d786;
+}
+
+.town-landmark-built .town-landmark-art::before {
+  border-color: rgb(241 217 160 / 55%);
+  box-shadow: 0 0 9px rgb(230 197 121 / 27%);
+}
+
+.town-landmark-available .town-landmark-art::before {
+  border-color: rgb(249 210 119 / 78%);
+  background: radial-gradient(ellipse, rgb(255 222 145 / 55%), rgb(47 39 23 / 88%) 78%);
+  box-shadow: 0 0 12px rgb(231 191 101 / 42%);
+}
+
+.town-landmark-name {
+  width: 100%;
+  overflow: hidden;
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent, rgb(7 11 9 / 50%), transparent);
+  font-size: 10px;
+  font-weight: 650;
+  line-height: 1.15;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.town-landmark:focus-visible {
+  z-index: 2;
+  outline: 2px solid var(--atlas-focus);
+  outline-offset: -4px;
+  background: radial-gradient(ellipse at 50% 55%, rgb(255 235 177 / 13%), transparent 74%);
+}
+
+.town-navigation {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: none;
+  gap: 6px;
+  padding: 7px 14px;
+  overflow-x: auto;
+  border-bottom: 1px solid rgb(197 168 107 / 42%);
+  background-image:
+    linear-gradient(180deg, rgb(255 239 194 / 8%), transparent 38%),
+    linear-gradient(155deg, #26352d, #151f1c);
+  box-shadow:
+    inset 0 1px rgb(255 240 194 / 18%),
+    inset 0 -1px rgb(8 13 10 / 46%);
+  scrollbar-color: #8d7952 #14211d;
+  scrollbar-width: thin;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x;
+}
+
+.town-navigation-button:not(:disabled) {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 3px 11px;
+  border-color: #9e8958;
+  border-radius: 8px;
+  background-image:
+    linear-gradient(180deg, rgb(255 239 190 / 12%), transparent 44%),
+    linear-gradient(155deg, #3c4a3b, #25342c);
+}
+
+.town-navigation-button .building-icon {
+  flex-basis: 26px;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 15px;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 82%)) drop-shadow(0 0 3px rgb(223 194 123 / 20%));
+}
+
+.town-navigation-button:focus-visible {
+  outline: 2px solid var(--atlas-focus);
+  outline-offset: -3px;
+}
+
+.town-notice {
+  box-sizing: border-box;
+  min-height: 28px;
+  padding: 3px 16px;
+  border-bottom: 1px solid rgb(203 177 117 / 18%);
+  background: linear-gradient(90deg, rgb(224 190 112 / 8%), transparent 72%);
+  color: #f2d98d;
+  font-size: 13px;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 86%);
+}
+
+.town-notice .hud {
+  position: static;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  text-align: left;
+}
+
+.town-body {
+  display: grid;
+  flex: 1 1 0;
+  min-height: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 14px;
+  padding: 14px clamp(12px, 2vw, 22px) 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(190 160 96 / 5%), transparent 54%),
+    linear-gradient(180deg, #17231f, #101a18);
+  touch-action: pan-y;
+}
+
+.town-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid rgb(185 164 111 / 38%);
+  border-radius: 12px;
+  background:
+    linear-gradient(180deg, rgb(255 243 207 / 5%), transparent 46%),
+    linear-gradient(145deg, rgb(37 50 42 / 92%), rgb(18 28 25 / 94%));
+  box-shadow:
+    inset 0 1px rgb(255 241 198 / 12%),
+    0 3px 8px rgb(0 0 0 / 20%);
+}
+
+.town-heading {
+  margin: 0;
+  padding: 0 2px 7px;
+  border-bottom: 1px solid rgb(197 168 107 / 62%);
+  background: linear-gradient(90deg, rgb(227 195 126 / 11%), transparent 82%);
+  color: #f0dca8;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 82%);
+}
+
+.town-row {
+  gap: 10px;
+  padding: 7px;
+  border: 1px solid rgb(221 202 158 / 9%);
+  border-radius: 9px;
+  background:
+    linear-gradient(105deg, rgb(255 243 209 / 5%), transparent 45%),
+    linear-gradient(180deg, rgb(31 44 36 / 70%), rgb(14 23 19 / 48%));
+  box-shadow:
+    inset 0 1px rgb(255 240 198 / 9%),
+    inset 0 -1px rgb(5 9 7 / 24%);
+}
+
+.town-building:has(> .town-button) {
+  box-shadow:
+    inset 3px 0 rgb(232 194 112 / 72%),
+    inset 0 1px rgb(255 240 198 / 9%);
+  background-image: linear-gradient(90deg, rgb(230 190 105 / 9%), transparent 78%);
+}
+
+.town-building:has(> .town-built) {
+  box-shadow:
+    inset 3px 0 rgb(151 196 124 / 64%),
+    inset 0 1px rgb(255 240 198 / 9%);
+  background-image: linear-gradient(90deg, rgb(141 187 119 / 9%), transparent 78%);
+}
+
+.town-building:has(.town-reason) {
+  box-shadow:
+    inset 3px 0 rgb(190 119 105 / 58%),
+    inset 0 1px rgb(255 240 198 / 9%);
+  background-image: linear-gradient(90deg, rgb(189 111 97 / 8%), transparent 78%);
+}
+
+.town-building > .town-row-text > b,
+.town-recruit .recruit-info b,
+.town-army > b {
+  color: #f0dfb3;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 82%);
+}
+
+.town-building:focus-visible {
+  outline: 2px solid var(--atlas-focus);
+  outline-offset: -2px;
+}
+
+.town-dim {
+  color: #c2c4b5;
+}
+
+.town-reason {
+  color: #f0a197;
+  text-shadow: 0 1px 2px rgb(24 8 7 / 88%);
+}
+
+.town-built {
+  color: #b8d99e;
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgb(7 16 7 / 86%);
+}
+
+.town-recruit {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 7px;
+  background-image:
+    radial-gradient(ellipse at 7% 0%, rgb(204 177 113 / 10%), transparent 58%),
+    linear-gradient(90deg, rgb(227 211 165 / 5%), transparent 84%);
+}
+
+.town-recruit .creature-portrait {
+  border-color: #a38a58;
+  border-radius: 8px;
+  background-image:
+    linear-gradient(145deg, rgb(255 242 203 / 10%), transparent 56%),
+    linear-gradient(155deg, #303a30, #1b241f);
+}
+
+.town-recruit-choice {
+  display: inline-block;
+  margin-top: 3px;
+  padding: 3px 6px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, rgb(224 192 113 / 10%), transparent 82%);
+  color: #e7d9b8;
+  font-variant-numeric: tabular-nums;
+}
+
+.town-recruit-count {
+  color: #f4dda0;
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+  text-shadow: 0 0 5px rgb(231 194 112 / 22%);
+}
+
+.town-recruit-choice .town-gold-amount {
+  color: #ecdba9;
+}
+
+.town-resource-button[aria-pressed="true"] {
+  border-color: #dbc071;
+  background-image:
+    linear-gradient(180deg, rgb(255 244 207 / 18%), transparent 44%),
+    linear-gradient(155deg, #5c563a, #30342a);
+  box-shadow:
+    inset 0 0 0 1px rgb(25 13 10 / 35%),
+    0 0 6px rgb(201 170 112 / 18%);
+}
+
+.town-picker-give .town-resource-button[aria-pressed="true"] {
+  border-color: #c58b74;
+  background-image:
+    linear-gradient(180deg, rgb(255 224 204 / 16%), transparent 48%),
+    linear-gradient(150deg, #5e4338, #332a27);
+}
+
+.town-picker-want .town-resource-button[aria-pressed="true"] {
+  border-color: #91b7c9;
+  background-image:
+    linear-gradient(180deg, rgb(225 243 255 / 16%), transparent 48%),
+    linear-gradient(150deg, #405563, #26343b);
+}
+
+.town-picker-give > .town-dim {
+  color: #d6b4a4;
+}
+
+.town-picker-want > .town-dim {
+  color: #b8d0dc;
+}
+
+.town-picker-give .town-resource-button:not([aria-pressed="true"]) {
+  border-color: rgb(173 131 111 / 65%);
+}
+
+.town-picker-want .town-resource-button:not([aria-pressed="true"]) {
+  border-color: rgb(126 161 178 / 64%);
+}
+
+.town-army-garrison {
+  background-image: linear-gradient(90deg, rgb(226 190 111 / 9%), transparent 84%);
+  box-shadow: inset 2px 0 rgb(226 190 111 / 38%);
+}
+
+.town-army-hero {
+  background-image: linear-gradient(90deg, rgb(133 177 208 / 9%), transparent 84%);
+  box-shadow: inset 2px 0 rgb(133 177 208 / 38%);
+}
+
+.town-army-garrison > b {
+  color: #edd6a2;
+}
+
+.town-army-hero > b {
+  color: #c4d9df;
+}
+
+.town-army .town-stack:not(:disabled) {
+  border-color: #9e895a;
+  border-radius: 9px;
+  background-image:
+    linear-gradient(180deg, rgb(255 241 195 / 12%), transparent 45%),
+    linear-gradient(145deg, #3d4a3b, #25332b);
+}
+
+.town-army-garrison .town-stack:not(:disabled) {
+  box-shadow:
+    inset 0 1px rgb(255 243 207 / 20%),
+    inset 1px 0 rgb(226 190 111 / 24%),
+    0 2px 4px rgb(0 0 0 / 29%);
+}
+
+.town-army-hero .town-stack:not(:disabled) {
+  box-shadow:
+    inset 0 1px rgb(255 243 207 / 20%),
+    inset 1px 0 rgb(133 177 208 / 26%),
+    0 2px 4px rgb(0 0 0 / 29%);
+}
+
+.town-chooser {
+  border-color: #a08c61;
+  border-radius: 10px;
+  background-image:
+    radial-gradient(ellipse at 12% 0%, rgb(206 160 111 / 13%), transparent 52%),
+    linear-gradient(150deg, rgb(42 48 42 / 98%), rgb(18 26 24 / 98%));
+  box-shadow:
+    inset 0 1px rgb(255 241 200 / 20%),
+    0 3px 8px rgb(0 0 0 / 28%);
+}
+
+.town-section[data-town-section="market"] > .town-chooser > div:first-child {
+  color: #f0dda9;
+  font-variant-numeric: tabular-nums;
+}
+
+.town-section[data-town-section="market"] > .town-chooser > div:nth-child(2) {
+  color: #e4dfce;
+}
+
+.creature-portrait,
+.building-icon,
+.town-portrait,
+.spell-icon {
+  border-color: rgb(195 167 105 / 78%);
+  border-radius: 8px;
+  background-image:
+    linear-gradient(145deg, rgb(255 242 203 / 9%), transparent 52%),
+    radial-gradient(ellipse at 50% 0%, rgb(190 154 82 / 10%), transparent 72%);
+  box-shadow:
+    inset 0 1px rgb(255 242 205 / 18%),
+    inset 0 0 0 1px rgb(9 14 10 / 52%),
+    0 2px 5px rgb(0 0 0 / 28%);
+}
+
+.guild-circle {
+  border-color: rgb(164 145 187 / 44%);
+  border-radius: 10px;
+  background-image:
+    radial-gradient(ellipse at 8% 0%, rgb(162 142 191 / 12%), transparent 58%),
+    linear-gradient(145deg, rgb(43 43 49 / 66%), rgb(17 25 23 / 78%));
+}
+
+.guild-circle-heading {
+  color: #e6d7ed;
+}
+
+.guild-spell {
+  padding: 4px 0;
+  border-bottom: 1px solid rgb(188 170 205 / 16%);
+  background-image: linear-gradient(90deg, rgb(183 166 199 / 8%), transparent 84%);
+  color: #dedbd1;
+}
+
+.guild-spell .spell-icon {
+  border-color: #847894;
+  background-image:
+    linear-gradient(145deg, rgb(225 209 239 / 10%), transparent 60%),
+    linear-gradient(155deg, #34323a, #1e2522);
+}
+
+.tavern-offer {
+  padding: 9px;
+  border: 1px solid rgb(205 177 115 / 30%);
+  border-radius: 10px;
+  background-image:
+    radial-gradient(ellipse at 4% 0%, rgb(212 177 111 / 10%), transparent 52%),
+    linear-gradient(145deg, rgb(39 49 42 / 72%), rgb(16 24 20 / 72%));
+}
+
+.tavern-person > .tavern-portrait {
+  border-color: #b69a64;
+}
+
+.tavern-stats {
+  color: #d2c9ac;
+}
+
+/* Досье героя: портрет, опыт и четыре раздела с быстрой навигацией. */
+.hero-dialog {
+  width: min(780px, 100%);
+}
+
+.hero-navigation {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  gap: 6px;
+  padding: 5px;
+  border: 1px solid var(--atlas-line);
+  border-radius: 9px;
+  scrollbar-color: #8d7952 #14211d;
+}
+
+.hero-nav-button {
+  min-height: 42px;
+  padding: 4px 13px;
+  border-radius: 7px;
+  font-size: 13px;
+}
+
+.hero-overview {
+  display: grid;
+  grid-template-columns: minmax(112px, 158px) minmax(0, 1fr);
+  gap: 12px 16px;
+  align-items: start;
+  padding: 12px;
+  border: 1px solid rgb(165 188 145 / 34%);
+  border-radius: 12px;
+  background:
+    radial-gradient(ellipse at 8% 8%, rgb(156 185 133 / 12%), transparent 48%),
+    linear-gradient(145deg, rgb(37 51 43 / 72%), rgb(14 23 20 / 68%));
+  box-shadow:
+    inset 0 1px rgb(238 241 211 / 13%),
+    inset 0 -1px rgb(6 10 8 / 22%);
+}
+
+.hero-portrait {
+  border-color: #d0b273;
+  border-radius: 9px;
+  background-color: #30433a;
+  box-shadow:
+    inset 0 0 0 2px rgb(18 24 18 / 72%),
+    inset 0 1px rgb(255 242 204 / 32%),
+    0 4px 10px rgb(0 0 0 / 38%);
+}
+
+.hero-portrait::after {
+  position: absolute;
+  z-index: 1;
+  inset: 5px;
+  border: 1px solid rgb(246 222 169 / 30%);
+  border-radius: 4px;
+  box-shadow: inset 0 0 9px rgb(6 10 8 / 42%);
+  content: "";
+  pointer-events: none;
+}
+
+.hero-overview .hero-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 8px;
+  columns: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-stat {
+  min-height: 28px;
+  padding: 3px 5px;
+  border-radius: 5px;
+  background-image: linear-gradient(90deg, rgb(232 218 181 / 6%), transparent 92%);
+  box-shadow: inset 0 -1px rgb(255 240 194 / 9%);
+  text-shadow: 0 1px 2px rgb(0 0 0 / 78%);
+}
+
+.hero-stat[data-stat="level"],
+.hero-stat[data-stat="experience"],
+.hero-stat[data-stat="next-level"] {
+  background-image: linear-gradient(90deg, rgb(231 194 112 / 15%), transparent 92%);
+}
+
+.hero-stat[data-stat="attack"] {
+  background-image: linear-gradient(90deg, rgb(210 112 92 / 13%), transparent 92%);
+}
+
+.hero-stat[data-stat="defense"] {
+  background-image: linear-gradient(90deg, rgb(139 183 122 / 14%), transparent 92%);
+}
+
+.hero-stat[data-stat="spell-power"] {
+  background-image: linear-gradient(90deg, rgb(177 150 207 / 14%), transparent 92%);
+}
+
+.hero-stat[data-stat="knowledge"],
+.hero-stat[data-stat="mana"] {
+  background-image: linear-gradient(90deg, rgb(129 169 204 / 14%), transparent 92%);
+}
+
+.hero-stat > span {
+  color: #ece6d5;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 92%);
+}
+
+.hero-stat-icon {
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 88%)) drop-shadow(0 0 3px rgb(219 192 129 / 16%));
+}
+
+.hero-xp-progress {
+  grid-column: 1 / -1;
+  box-sizing: border-box;
+  width: 100%;
+  height: 11px;
+  overflow: hidden;
+  border: 1px solid rgb(8 13 10 / 88%);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #101a15, #263126);
+  box-shadow:
+    inset 0 1px rgb(255 242 205 / 12%),
+    inset 0 0 0 1px rgb(5 9 7 / 72%);
+}
+
+.hero-xp-progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background:
+    linear-gradient(180deg, rgb(255 244 210 / 48%), transparent 54%),
+    linear-gradient(90deg, #8a6b36, #e0be69);
+  box-shadow:
+    inset 0 1px rgb(255 244 210 / 35%),
+    0 0 8px rgb(226 190 108 / 38%);
+  transition: width 180ms ease-out;
+}
+
+.hero-details {
+  gap: 10px;
+}
+
+.hero-card,
+.settings-section {
+  padding: 11px;
+  border: 1px solid rgb(181 158 106 / 34%);
+  border-radius: 10px;
+  background:
+    linear-gradient(180deg, rgb(255 243 207 / 6%), transparent 46%),
+    linear-gradient(145deg, rgb(38 49 41 / 74%), rgb(17 25 21 / 76%));
+  box-shadow:
+    inset 0 1px rgb(255 241 198 / 13%),
+    inset 0 -1px rgb(6 10 8 / 22%);
+}
+
+.hero-card[data-hero-section="skills"] {
+  background-image:
+    linear-gradient(90deg, rgb(149 185 127 / 10%), transparent 78%),
+    linear-gradient(145deg, rgb(38 49 41 / 74%), rgb(17 25 21 / 76%));
+}
+
+.hero-card[data-hero-section="book"] {
+  background-image:
+    linear-gradient(90deg, rgb(151 147 194 / 11%), transparent 78%),
+    linear-gradient(145deg, rgb(38 49 41 / 74%), rgb(17 25 21 / 76%));
+}
+
+.hero-card[data-hero-section="army"] {
+  background-image:
+    linear-gradient(90deg, rgb(201 166 112 / 11%), transparent 78%),
+    linear-gradient(145deg, rgb(38 49 41 / 74%), rgb(17 25 21 / 76%));
+}
+
+.hero-card b,
+.settings-section h2 {
+  color: #f0dfb3;
+}
+
+.hero-card .spell-content {
+  padding: 4px 2px;
+  border-bottom: 1px solid rgb(218 203 165 / 14%);
+  background-image: linear-gradient(90deg, rgb(228 218 188 / 6%), transparent 90%);
+}
+
+.hero-card .spell-icon {
+  border-color: #8d805d;
+  background-image:
+    linear-gradient(145deg, rgb(246 231 190 / 9%), transparent 58%),
+    linear-gradient(155deg, #33392f, #202722);
+}
+
+.hero-army-row {
+  min-height: 44px;
+  padding: 4px 5px;
+  border-radius: 5px;
+  background-image: linear-gradient(90deg, rgb(221 203 158 / 7%), transparent 88%);
+  box-shadow: inset 0 -1px rgb(221 203 158 / 12%);
+}
+
+.hero-army-row:nth-of-type(even) {
+  background-image: linear-gradient(90deg, rgb(156 180 189 / 7%), transparent 88%);
+}
+
+.settings-dialog {
+  width: min(580px, 100%);
+}
+
+.settings-toolbar {
+  position: sticky;
+  top: -18px;
+  z-index: 3;
+  display: flex;
+  flex: none;
+  gap: 5px;
+  padding: 4px 0;
+}
+
+.settings-nav,
+.map-legend-nav {
+  display: flex;
+  flex: 1;
+  gap: 5px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #8d7952 #14211d;
+  touch-action: pan-x;
+}
+
+.settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.settings-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font-size: 16px;
+  scroll-margin-top: 64px;
+}
+
+.settings-section:has(> h2#settings-sound) {
+  border-color: rgb(144 184 157 / 42%);
+  background-image:
+    linear-gradient(90deg, rgb(144 184 157 / 9%), transparent 82%),
+    linear-gradient(145deg, rgb(38 48 42 / 78%), rgb(16 24 20 / 78%));
+}
+
+.settings-section:has(> h2#settings-resources) {
+  border-color: rgb(219 181 100 / 44%);
+  background-image:
+    linear-gradient(90deg, rgb(219 181 100 / 9%), transparent 82%),
+    linear-gradient(145deg, rgb(49 46 36 / 78%), rgb(20 25 20 / 78%));
+}
+
+.settings-section:has(> h2#settings-updates) {
+  border-color: rgb(140 172 202 / 44%);
+  background-image:
+    linear-gradient(90deg, rgb(140 172 202 / 9%), transparent 82%),
+    linear-gradient(145deg, rgb(39 47 51 / 78%), rgb(17 24 25 / 78%));
+}
+
+.settings-audio-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.settings-section .dialog-button {
+  flex: none;
+}
+
+.audio-volume input {
+  accent-color: var(--atlas-brass-bright);
+}
+
+.audio-mute input {
+  accent-color: var(--atlas-brass-bright);
+}
+
+.map-legend-dialog {
+  overflow-wrap: anywhere;
+}
+
+.map-legend-toolbar {
+  position: sticky;
+  top: -18px;
+  z-index: 2;
+  display: flex;
+  flex: none;
+  gap: 5px;
+  padding: 4px 0;
+}
+
+.map-legend-toolbar > button,
+.map-legend-nav > button,
+.settings-toolbar > button,
+.settings-nav > button {
+  flex: none;
+}
+
+.map-legend-dialog h3 {
+  margin: 8px 0;
+  font-size: 15px;
+  scroll-margin-top: 58px;
+}
+
+.map-legend-search input {
+  border-color: #aa905d;
+  border-radius: 7px;
+  background: #111c19;
+  color: var(--atlas-ink);
+  box-shadow:
+    inset 0 1px rgb(255 242 205 / 10%),
+    0 1px 3px rgb(0 0 0 / 24%);
+}
+
+.map-legend-search input:focus-visible {
+  box-shadow:
+    inset 0 1px rgb(255 242 205 / 14%),
+    0 0 9px rgb(236 197 109 / 30%);
+}
+
+/* Крупный обзор карты. */
+.map-overview-dialog {
+  width: min(980px, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+
+.map-overview-toolbar {
+  position: sticky;
+  top: -18px;
+  z-index: 3;
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  background: linear-gradient(155deg, #25342d, #15211e);
+}
+
+.map-overview-toolbar > button {
+  flex: none;
+  min-height: 44px;
+}
+
+.map-overview-position {
+  margin-left: auto;
+  color: #f0dda9;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.map-overview-instructions {
+  color: #e7e0ca;
+}
+
+.map-overview-stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 80px;
+  padding: 8px;
+  overflow: auto;
+  border: 1px solid rgb(203 177 117 / 45%);
+  border-radius: 10px;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgb(210 181 113 / 12%), transparent 75%),
+    linear-gradient(145deg, #17231e, #0d1715);
+  box-shadow: inset 0 1px rgb(255 242 205 / 9%);
+  touch-action: none;
+}
+
+.map-overview-svg {
+  display: block;
+  width: min(100%, var(--map-max-width), var(--map-max-width-px));
+  max-width: 100%;
+  max-height: min(62vh, 560px);
+  max-height: min(62dvh, 560px);
+  aspect-ratio: var(--map-aspect);
+  overflow: hidden;
+  border: 1px solid #aa905d;
+  border-radius: 4px;
+  background: #15221a;
+  box-shadow:
+    0 0 0 1px rgb(8 13 10 / 88%),
+    0 5px 16px rgb(0 0 0 / 42%);
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+
+.map-overview-svg:focus-visible {
+  outline: 3px solid var(--atlas-focus);
+  outline-offset: 3px;
+}
+
+.map-overview-base {
+  fill: #14211a;
+}
+
+.map-overview-land {
+  fill: #617b4d;
+  stroke: #40573a;
+  stroke-width: 0.055;
+}
+
+.map-overview-obstacle {
+  fill: #4a514d;
+  stroke: #303c38;
+  stroke-width: 0.055;
+}
+
+.map-overview-road {
+  fill: #9b8053;
+  stroke: #6d5a3b;
+  stroke-width: 0.055;
+}
+
+.map-overview-rough {
+  fill: #647047;
+  stroke: #424d31;
+  stroke-width: 0.055;
+}
+
+.map-overview-unknown {
+  fill: #202a34;
+  stroke: #111820;
+  stroke-width: 0.055;
+}
+
+.map-overview-remembered,
+.map-overview-stale {
+  opacity: 0.48;
+}
+
+.map-overview-current {
+  opacity: 1;
+}
+
+.map-overview-camera {
+  fill: rgb(255 238 183 / 9%);
+  stroke: #fff0bd;
+  stroke-dasharray: 0.42 0.2;
+  stroke-width: 0.18;
+  pointer-events: none;
+}
+
+.map-overview-target {
+  fill: none;
+  stroke: #f4d27b;
+  stroke-width: 0.16;
+  pointer-events: none;
+}
+
+.map-overview-key {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 6px 10px;
+  padding: 6px 2px;
+  color: #ddd6c1;
+  font-size: 12px;
+}
+
+.map-overview-key-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.map-overview-key-mark {
+  display: inline-block;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 1px solid rgb(255 243 214 / 48%);
+  border-radius: 3px;
+}
+
+.map-overview-key-land {
+  background: #617b4d;
+}
+
+.map-overview-key-obstacle {
+  background: #4a514d;
+}
+
+.map-overview-key-road {
+  background: #9b8053;
+}
+
+.map-overview-key-rough {
+  background: #647047;
+}
+
+.map-overview-key-unknown {
+  background: #202a34;
+  border-style: dashed;
+}
+
+.map-overview-key-current {
+  background: #d0bf83;
+}
+
+.map-overview-key-remembered {
+  opacity: 0.48;
+  background: #617b4d;
+}
+
+.map-overview-key-town,
+.map-overview-key-hero {
+  background: #c34d3e;
+}
+
+.map-overview-key-mine {
+  width: 11px;
+  height: 11px;
+  margin: 1px;
+  transform: rotate(45deg);
+  background: #c8a95e;
+}
+
+.map-overview-key-guard {
+  border: 0;
+  background: #d58a58;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.map-overview-key-pile {
+  width: 11px;
+  height: 11px;
+  margin: 1px;
+  border-radius: 50%;
+  background: #edce55;
+}
+
+.map-overview-key-camera {
+  border: 2px dashed #fff0bd;
+  background: rgb(255 238 183 / 8%);
+}
+
+.map-overview-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  padding-top: 6px;
+  border-top: 1px solid rgb(203 177 117 / 30%);
+  color: #cfc8b4;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.map-overview-loading {
+  color: #e8d8ad;
+  font-size: 13px;
+}
+
+@media (max-width: 720px) {
+  .town-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .town-section {
+    padding: 10px;
+  }
+}
+
+@media (max-width: 700px) {
+  .hud-info {
+    padding: 8px;
+    font-size: 12px;
+  }
+
+  .hud-resources {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3px;
+    padding-bottom: 6px;
+  }
+
+  .resource-icon {
+    width: 15px;
+    height: 15px;
+  }
+
+  .hud-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+    width: min(
+      330px,
+      calc(
+        100vw - max(12px, env(safe-area-inset-left)) - max(12px, env(safe-area-inset-right)) - 126px
+      )
+    );
+    padding: 6px;
+  }
+
+  .hud-actions .hud-button {
+    min-height: 46px;
+    padding: 0 6px;
+    font-size: 12px;
+  }
+
+  .hud-notes {
+    bottom: calc(max(12px, env(safe-area-inset-bottom)) + 170px);
+  }
+
+  .hud-art {
+    width: 18px;
+    height: 18px;
+  }
+
+  .town-top .hud-resources {
+    font-size: 12px;
+  }
+
+  .battle-bar {
+    gap: 3px;
+  }
+
+  .battle-round {
+    max-width: 12vw;
+    padding: 0 4px;
+    font-size: 11px;
+  }
+
+  .battle-turn {
+    font-size: 10px;
+  }
+
+  .battle-button {
+    padding: 0 5px;
+    font-size: 12px;
+  }
+
+  .battle-settings {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 560px) {
+  .town-top {
+    gap: 5px 8px;
+    padding: 10px 10px 112px;
+    background-position: center 52%;
+  }
+
+  .town-top::after {
+    bottom: 102px;
+  }
+
+  .town-title {
+    gap: 5px;
+    padding: 5px 7px;
+    font-size: 19px;
+  }
+
+  .town-landmarks {
+    gap: 2px;
+    height: 106px;
+    padding: 0 5px 7px;
+  }
+
+  .town-landmark {
+    flex: 1 1 58px;
+    min-width: 48px;
+    padding: 3px 2px 2px;
+  }
+
+  .town-landmark-art {
+    flex-basis: 58px;
+    width: 54px;
+    height: 58px;
+  }
+
+  .town-landmark-name {
+    font-size: 9px;
+  }
+
+  .hud-map-overview-trigger {
+    min-width: 112px;
+    padding: 0 7px;
+    font-size: 12px;
+  }
+
+  .map-overview-dialog {
+    padding: 14px;
+  }
+
+  .map-overview-position {
+    margin-left: 0;
+    flex-basis: 100%;
+    text-align: left;
+  }
+}
+
+@media (max-width: 400px) {
+  .hud-info {
+    gap: 5px;
+    padding: 6px;
+    font-size: 11px;
+  }
+
+  .hud-resources {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hud-resource {
+    min-height: 24px;
+    gap: 3px;
+    padding: 2px 3px;
+    font-size: 10px;
+  }
+
+  .resource-icon {
+    width: 13px;
+    height: 13px;
+  }
+
+  .hud-meta {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .hud-date,
+  .hud-movement-main {
+    min-height: 28px;
+    padding: 4px 5px;
+    font-size: 10px;
+  }
+
+  .hud-actions {
+    width: min(
+      220px,
+      calc(
+        100vw - max(12px, env(safe-area-inset-left)) - max(12px, env(safe-area-inset-right)) - 112px
+      )
+    );
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .hud-actions:has(> :nth-child(5)) {
+    width: min(
+      220px,
+      calc(
+        100vw - max(12px, env(safe-area-inset-left)) - max(12px, env(safe-area-inset-right)) - 112px
+      )
+    );
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hud-actions:has(> :nth-child(5)) > :nth-child(4) {
+    grid-column: auto;
+  }
+
+  .hud-actions .hud-button {
+    flex-direction: column;
+    min-height: 44px;
+    gap: 1px;
+    padding: 2px;
+    font-size: 10px;
+    line-height: 1.05;
+    text-align: center;
+  }
+
+  .hud-actions .hud-art {
+    width: 15px;
+    height: 15px;
+  }
+
+  .hud-map-overview-trigger {
+    min-width: 112px;
+    padding: 0 7px;
+    font-size: 11px;
+  }
+
+  .hud-notes {
+    right: max(12px, env(safe-area-inset-right));
+    bottom: calc(max(12px, env(safe-area-inset-bottom)) + 102px);
+    left: auto;
+    width: min(120px, 36vw);
+    max-height: max(
+      0px,
+      calc(
+        100dvh - max(12px, env(safe-area-inset-top)) - 96px -
+          max(12px, env(safe-area-inset-bottom)) - 102px
+      )
+    );
+    overflow-y: auto;
+    padding: 0;
+    touch-action: pan-y;
+  }
+
+  .hud-notes[data-overflow="true"] {
+    pointer-events: auto;
+  }
+
+  .hud-notes > * {
+    flex-shrink: 0;
+  }
+
+  .hud-caption,
+  .hud-message {
+    gap: 3px;
+    padding: 4px;
+    font-size: 10px;
+    line-height: 1.15;
+  }
+
+  .map-caption-art img {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 360px) and (min-width: 480px) {
+  .hud-info {
+    gap: 4px;
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+
+  .hud-resources {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2px;
+    padding-bottom: 4px;
+  }
+
+  .hud-resource {
+    min-height: 22px;
+    padding: 1px 3px;
+    font-size: 10px;
+  }
+
+  .hud-date,
+  .hud-movement-main {
+    min-height: 26px;
+    padding: 3px 5px;
+    font-size: 10px;
+  }
+
+  .hud-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    width: min(
+      306px,
+      calc(
+        100vw - max(12px, env(safe-area-inset-left)) - max(12px, env(safe-area-inset-right)) - 126px
+      )
+    );
+    padding: 5px;
+  }
+
+  .hud-actions:has(> :nth-child(5)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: min(
+      306px,
+      calc(
+        100vw - max(12px, env(safe-area-inset-left)) - max(12px, env(safe-area-inset-right)) - 126px
+      )
+    );
+  }
+
+  .hud-actions .hud-button {
+    flex-direction: column;
+    min-height: 42px;
+    gap: 0;
+    padding: 0 4px;
+    font-size: 9px;
+    line-height: 1.05;
+    text-align: center;
+  }
+
+  .hud-actions .hud-art {
+    width: 14px;
+    height: 14px;
+  }
+
+  .hud-actions .hud-button {
+    min-height: 36px;
+    padding: 0 2px;
+  }
+
+  .hud-actions > .hud-end-day:nth-child(4),
+  .hud-actions:has(> :nth-child(5)) > .hud-end-day {
+    grid-column: 2 / -1;
+  }
+
+  .hud-notes {
+    bottom: calc(max(12px, env(safe-area-inset-bottom)) + 102px);
+  }
+
+  .hud-caption {
+    gap: 5px;
+    padding: 5px 8px;
+    font-size: 11px;
+  }
+
+  .town-top {
+    min-height: 126px;
+    padding: 6px 10px 64px;
+  }
+
+  .town-top::after {
+    bottom: 56px;
+  }
+
+  .town-landmarks {
+    gap: 3px;
+    height: 60px;
+    padding: 0 6px 4px;
+  }
+
+  .town-landmark {
+    min-height: 44px;
+    padding: 2px;
+  }
+
+  .town-landmark-state,
+  .town-landmark-name {
+    display: none;
+  }
+
+  .town-landmark-art {
+    flex-basis: 42px;
+    width: 42px;
+    height: 42px;
+  }
+
+  .town-body {
+    gap: 8px;
+    padding: 8px 10px 12px;
+  }
+
+  .town-section {
+    gap: 5px;
+    padding: 7px;
+  }
+
+  .town-heading {
+    padding-bottom: 4px;
+    font-size: 16px;
+  }
+
+  .battle-log {
+    font-size: 12px;
+  }
+}
+
+@media (max-height: 460px) {
+  .map-overview-svg {
+    width: min(100%, var(--map-short-max-width), var(--map-short-max-width-px));
+    max-height: min(43vh, 260px);
+    max-height: min(43dvh, 260px);
+  }
+}
+
+@media (max-height: 360px) {
+  .scene-banner {
+    height: 40px;
+  }
+}
+
+/* На квадратном телефоне сворачиваем панель ресурсов и не накладываем команды на статусы. */
+@media (max-width: 400px) and (max-height: 400px) {
+  .hud-info {
+    gap: 2px;
+    padding: 3px 4px 2px;
+    font-size: 10px;
+  }
+
+  .hud-resources {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2px;
+    padding-bottom: 2px;
+  }
+
+  .hud-resource {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 2px;
+    min-height: 24px;
+    padding: 1px 2px;
+    font-size: 8px;
+  }
+
+  .hud-resource > span,
+  .hud-alerts > .hud-movement,
+  .hud-alerts > .hud-townless {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .hud-resource > span {
+    font-size: 8px;
+    line-height: 1.05;
+  }
+
+  .resource-icon {
+    width: 11px;
+    height: 11px;
+  }
+
+  .hud-meta {
+    gap: 3px;
+  }
+
+  .hud-date,
+  .hud-movement-main {
+    gap: 4px;
+    min-height: 26px;
+    padding: 3px 4px;
+    font-size: 9px;
+  }
+
+  .hud-alerts {
+    gap: 2px;
+  }
+
+  .hud-alerts > .hud-movement,
+  .hud-alerts > .hud-townless {
+    padding: 2px 4px;
+    font-size: 9px;
+  }
+
+  .town-top {
+    min-height: 168px;
+    gap: 4px;
+    padding: 6px 8px 56px;
+  }
+
+  .town-top::after {
+    bottom: 52px;
+  }
+
+  .town-title {
+    gap: 4px;
+    padding: 3px 5px;
+    font-size: 16px;
+  }
+
+  .town-title .town-portrait {
+    flex-basis: 28px;
+    width: 28px;
+    height: 28px;
+  }
+
+  .town-top > .town-button {
+    min-height: 36px;
+    padding: 0 8px;
+    font-size: 11px;
+  }
+
+  .town-close {
+    margin-left: 0;
+  }
+
+  .town-top .hud-resources {
+    gap: 2px;
+    padding: 2px;
+  }
+
+  .town-top .hud-resources .hud-resource {
+    gap: 0;
+    min-height: 27px;
+    padding: 1px;
+    font-size: 9px;
+  }
+
+  .town-top .hud-resources .hud-resource > span {
+    max-width: 100%;
+    font-size: 8px;
+    line-height: 1;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .town-landmarks {
+    gap: 2px;
+    height: 52px;
+    padding: 0 4px 3px;
+  }
+
+  .town-landmark {
+    min-height: 40px;
+    padding: 1px;
+  }
+
+  .town-landmark-state,
+  .town-landmark-name {
+    display: none;
+  }
+
+  .town-landmark-art {
+    flex-basis: 36px;
+    width: 36px;
+    height: 36px;
+  }
+
+  .town-navigation {
+    gap: 4px;
+    padding: 3px 6px;
+  }
+
+  .town-navigation-button:not(:disabled) {
+    min-height: 34px;
+    padding: 2px 6px;
+    font-size: 10px;
+  }
+
+  .town-notice:empty {
+    display: none;
+  }
+
+  .town-body {
+    gap: 6px;
+    padding: 6px;
+  }
+
+  .hud-actions .hud-button {
+    min-height: 38px;
+    padding: 1px 2px;
+    font-size: 9px;
+  }
+
+  .hud-actions .hud-art {
+    width: 14px;
+    height: 14px;
+  }
+
+  .hud-actions,
+  .hud-actions:has(> :nth-child(5)) {
+    width: min(
+      178px,
+      calc(
+        100vw - max(12px, env(safe-area-inset-left)) - max(12px, env(safe-area-inset-right)) - 118px
+      )
+    );
+  }
+
+  .hud-actions:has(> :nth-child(5)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .hud-actions > .hud-end-day:nth-child(4),
+  .hud-actions:has(> :nth-child(5)) > .hud-end-day {
+    grid-column: 2 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .town-landmark,
+  .hero-xp-progress-fill,
+  .dialog-button,
+  .town-button,
+  .battle-button,
+  .spell-row,
+  .hero-nav-button,
+  .circle-nav-button {
+    transition: none;
+  }
+}
+
+/* На коротком экране уплотняем шапку и оставляем место прокручиваемому реестру. */
+@media (max-height: 400px) {
+  .town {
+    height: 100%;
+  }
+
+  .town-top {
+    min-height: 148px;
+    gap: 4px;
+    padding: 6px 8px 52px;
+  }
+
+  .town-top::after {
+    bottom: 48px;
+  }
+
+  .town-top .hud-resources {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2px;
+    padding: 2px;
+  }
+
+  .town-landmarks {
+    gap: 2px;
+    height: 44px;
+    padding: 0 4px 2px;
+  }
+
+  .town-landmark {
+    min-height: 36px;
+    padding: 1px;
+  }
+
+  .town-landmark-state,
+  .town-landmark-name {
+    display: none;
+  }
+
+  .town-landmark-art {
+    flex-basis: 30px;
+    width: 30px;
+    height: 30px;
+  }
+
+  .town-navigation {
+    gap: 3px;
+    padding: 2px 6px;
+  }
+
+  .town-navigation-button:not(:disabled) {
+    min-height: 32px;
+    gap: 3px;
+    padding: 2px 4px;
+    font-size: 9px;
+  }
+
+  .town-notice:empty {
+    display: none;
+  }
+
+  .town-body {
+    gap: 4px;
+    padding: 4px;
+  }
+}
+
+/* На телефоне окно города занимает доступную высоту, чтобы реестр не схлопывался. */
+@media (max-width: 560px) {
+  .town {
+    height: 100%;
+  }
+}
+
+/* Короткая мобильная шапка сохраняет подписи, но убирает лишние переносы. */
+@media (max-width: 560px) and (max-height: 400px) {
+  .town-title {
+    gap: 3px;
+    padding: 2px 4px;
+    font-size: 15px;
+  }
+
+  .town-title .town-portrait {
+    flex-basis: 24px;
+    width: 24px;
+    height: 24px;
+  }
+
+  .town-top > .town-button {
+    min-width: 0;
+    min-height: 34px;
+    padding: 0 4px;
+    font-size: 10px;
+  }
+
+  .town-close {
+    margin-left: 0;
+  }
+
+  .town-top .hud-resources .hud-resource {
+    gap: 2px;
+    min-height: 24px;
+    padding: 1px;
+    font-size: 8px;
+  }
+
+  .town-top .hud-resources .resource-icon {
+    width: 12px;
+    height: 12px;
+  }
+
+  .town-top .hud-resources .hud-resource > span {
+    max-width: 100%;
+    font-size: 8px;
+    line-height: 1;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* На коротком мобильном экране пункты игрового меню помещаются в окне без прокрутки. */
+@media (max-width: 560px) and (max-height: 400px) {
+  .game-menu-dialog {
+    padding: 8px;
+  }
+
+  .game-menu-actions {
+    gap: 5px;
+  }
+
+  .game-menu-actions .dialog-button {
+    min-height: 44px;
+    padding: 4px;
+    font-size: 12px;
+    line-height: 1.15;
+  }
+}
+
+/* Статистика героя становится широкой таблицей вместо узких столбцов на телефоне. */
+@media (max-width: 560px) {
+  .hero-overview {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .hero-overview > .hero-portrait {
+    justify-self: center;
+    width: 84px;
+    height: 84px;
+  }
+
+  .hero-overview .hero-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .hero-stat {
+    min-width: 0;
+    padding: 3px 4px;
+    font-size: 12px;
+  }
+
+  .hero-details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Town screen: a full-frame painted city, scenic building anchors, and a compact management deck.
+   The game backdrop remains covered; the lists are still scrollable and every original action stays put. */
+.backdrop.town-backdrop {
+  box-sizing: border-box;
+  padding: max(env(safe-area-inset-top), 0px) max(env(safe-area-inset-right), 0px)
+    max(env(safe-area-inset-bottom), 0px) max(env(safe-area-inset-left), 0px);
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 24%, rgb(125 144 139 / 12%), transparent 64%), #080d0d;
+  backdrop-filter: none;
+}
+
+.backdrop.town-backdrop > .town {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: min(100%, 1680px);
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  border: 2px solid #8c774b;
+  border-radius: 2px;
+  background: #111a18;
+  box-shadow:
+    inset 0 0 0 1px rgb(244 219 162 / 28%),
+    inset 0 0 0 4px rgb(8 14 12 / 88%),
+    0 0 0 1px #070b0a,
+    0 12px 38px rgb(0 0 0 / 62%);
+  backdrop-filter: none;
+}
+
+.backdrop.town-backdrop > .town::before {
+  position: absolute;
+  z-index: 6;
+  inset: 0;
+  border: 1px solid rgb(237 209 151 / 20%);
+  content: "";
+  pointer-events: none;
+}
+
+.town-top {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex: 3 1 0;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  min-height: clamp(210px, 54vh, 460px);
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background-color: #26342f;
+  background-position: center 53%;
+  background-size: cover;
+}
+
+.town-top::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    rgb(198 209 183 / 17%),
+    rgb(168 193 210 / 8%) 54%,
+    transparent
+  );
+  content: "";
+  mix-blend-mode: screen;
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+.town-top::after {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgb(5 10 12 / 42%) 0%,
+      rgb(7 12 12 / 10%) 22%,
+      transparent 46%,
+      rgb(4 8 7 / 17%) 72%,
+      rgb(3 7 6 / 49%) 100%
+    ),
+    radial-gradient(ellipse at 50% 54%, transparent 42%, rgb(4 8 8 / 35%) 100%);
+  content: "";
+  pointer-events: none;
+}
+
+.town-topbar {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  box-sizing: border-box;
+  flex: none;
+  width: 100%;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "identity resources actions";
+  align-items: center;
+  gap: 8px;
+  padding: 7px clamp(8px, 1.4vw, 18px);
+  border-bottom: 1px solid rgb(229 198 129 / 62%);
+  background: linear-gradient(
+    180deg,
+    rgb(10 16 16 / 95%),
+    rgb(16 24 22 / 88%) 76%,
+    rgb(13 20 18 / 76%)
+  );
+  box-shadow:
+    inset 0 1px rgb(255 244 210 / 16%),
+    0 3px 10px rgb(0 0 0 / 35%);
+}
+
+.town-topbar > .town-title {
+  grid-area: identity;
+  gap: 8px;
+  width: max-content;
+  max-width: 100%;
+  padding: 3px 8px 3px 3px;
+  border: 1px solid rgb(210 180 112 / 44%);
+  border-radius: 3px;
+  background: linear-gradient(180deg, rgb(72 65 47 / 58%), rgb(23 30 26 / 78%));
+  box-shadow:
+    inset 0 1px rgb(255 238 188 / 16%),
+    0 2px 5px rgb(0 0 0 / 32%);
+  color: #f1dfae;
+  font-size: clamp(16px, 1.65vw, 22px);
+  white-space: nowrap;
+}
+
+.town-topbar .town-title .town-portrait {
+  flex-basis: 36px;
+  width: 36px;
+  height: 36px;
+  border-radius: 2px;
+}
+
+.town-topbar > .hud-resources {
+  grid-area: resources;
+  display: grid;
+  order: 0;
+  flex: initial;
+  flex-basis: auto;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+  width: 100%;
+  min-width: 0;
+  padding: 3px;
+  border: 1px solid rgb(202 181 131 / 39%);
+  border-radius: 3px;
+  background: linear-gradient(180deg, rgb(255 242 205 / 5%), transparent 40%), rgb(5 12 12 / 83%);
+  box-shadow:
+    inset 0 1px rgb(255 246 216 / 10%),
+    0 2px 6px rgb(0 0 0 / 30%);
+}
+
+.town-topbar .hud-resource {
+  box-sizing: border-box;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  min-height: 27px;
+  padding: 3px 4px;
+  border: 1px solid rgb(255 242 201 / 9%);
+  border-radius: 2px;
+  background: linear-gradient(180deg, rgb(255 244 210 / 7%), transparent 55%), rgb(11 18 17 / 66%);
+  font-size: clamp(9px, 0.88vw, 12px);
+  line-height: 1.1;
+}
+
+.town-topbar .hud-resource > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.town-topbar .resource-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.town-top-actions {
+  grid-area: actions;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+}
+
+.town-top-actions .town-button {
+  min-width: 44px;
+  min-height: 38px;
+  padding: 0 clamp(7px, 1vw, 13px);
+  border: 1px solid #a68c56;
+  border-radius: 3px;
+  background:
+    linear-gradient(180deg, rgb(255 237 185 / 15%), transparent 43%),
+    linear-gradient(180deg, #394239, #202b27);
+  box-shadow:
+    inset 0 1px rgb(255 242 201 / 22%),
+    inset 0 -1px rgb(4 9 8 / 54%),
+    0 2px 5px rgb(0 0 0 / 32%);
+  color: #f0e7d1;
+  font-size: clamp(10px, 0.95vw, 13px);
+  white-space: nowrap;
+}
+
+.town-top-actions .town-close {
+  margin-left: 0;
+  border-color: #c1a264;
+  background:
+    linear-gradient(180deg, rgb(255 231 168 / 20%), transparent 44%),
+    linear-gradient(180deg, #665239, #382d21);
+  color: #ffedc2;
+}
+
+.town-landmarks {
+  position: relative;
+  z-index: 1;
+  inset: auto;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: stretch;
+  justify-content: center;
+  gap: clamp(5px, 2vw, 24px);
+  width: min(100%, 1060px);
+  min-height: 112px;
+  height: auto;
+  margin: 0 auto;
+  padding: 4px clamp(8px, 2vw, 24px) 12px;
+  background: linear-gradient(0deg, rgb(4 9 8 / 34%), transparent 42%, transparent);
+  pointer-events: none;
+}
+
+.town-landmarks::before {
+  right: 7%;
+  bottom: 3px;
+  left: 7%;
+  height: 22px;
+  border: 0;
+  background:
+    radial-gradient(ellipse at 50% 100%, rgb(237 201 125 / 24%), transparent 70%),
+    linear-gradient(180deg, transparent, rgb(5 9 8 / 33%));
+  box-shadow: none;
+}
+
+.town-landmarks::after {
+  display: none;
+}
+
+.town-landmark {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 0 1 172px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  min-width: 62px;
+  min-height: 0;
+  max-width: 190px;
+  padding: 2px 5px 0;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  box-shadow: none;
+  color: #f3e5c2;
+  font-size: 12px;
+  line-height: 1.1;
+  text-shadow:
+    0 2px 3px #060909,
+    0 0 7px rgb(0 0 0 / 95%);
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  transition:
+    transform 140ms ease,
+    filter 140ms ease,
+    background-color 140ms ease;
+  --town-landmark-glow: rgb(160 205 137 / 24%);
+}
+
+.town-landmark::before {
+  position: absolute;
+  z-index: 0;
+  right: 15%;
+  bottom: 21px;
+  left: 15%;
+  height: 32px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, var(--town-landmark-glow), transparent 74%);
+  filter: blur(5px);
+  content: "";
+  pointer-events: none;
+}
+
+.town-landmark-state,
+.town-landmark-art,
+.town-landmark-name {
+  position: relative;
+  z-index: 1;
+}
+
+.town-landmark-state {
+  position: absolute;
+  z-index: 2;
+  top: auto;
+  right: calc(50% - 50px);
+  bottom: calc(12px + 22px + 4px + clamp(64px, 8.2vw, 98px) - 10px);
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  padding: 0;
+  border: 2px solid #bfd3a1;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #475e3a, #1a2b21);
+  box-shadow:
+    0 1px 4px rgb(0 0 0 / 82%),
+    0 0 7px rgb(158 202 130 / 24%);
+  color: #e4f4d0;
+  font-family: system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1;
+  text-shadow: 0 1px 2px #071008;
+}
+
+.town-landmark-built .town-landmark-state {
+  font-size: 0;
+}
+
+.town-landmark-built .town-landmark-state::before {
+  display: block;
+  width: 11px;
+  height: 12px;
+  background: #e4f4d0;
+  clip-path: polygon(41% 66%, 88% 15%, 100% 28%, 42% 100%, 0 57%, 13% 44%);
+  content: "";
+  filter: drop-shadow(0 1px 1px #071008);
+}
+
+.town-landmark-available .town-landmark-state {
+  border-color: #f3d27b;
+  background: linear-gradient(180deg, #806637, #35291a);
+  box-shadow:
+    0 1px 4px rgb(0 0 0 / 82%),
+    0 0 10px rgb(251 208 112 / 44%);
+  color: #fff0bd;
+  font-size: 18px;
+}
+
+.town-landmark-art {
+  display: grid;
+  flex: 0 0 clamp(64px, 8.2vw, 98px);
+  width: clamp(64px, 8.2vw, 98px);
+  height: clamp(64px, 8.2vw, 98px);
+  place-items: center;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: transparent;
+  font-size: 0;
+}
+
+.town-landmark-art::before {
+  display: none;
+}
+
+.town-landmark-art:has(img:not([hidden])) {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.town-landmark-art img {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 7px 5px rgb(0 0 0 / 88%)) drop-shadow(0 0 5px rgb(255 229 164 / 20%));
+}
+
+.town-landmark-built {
+  --town-landmark-glow: rgb(151 211 134 / 23%);
+}
+
+.town-landmark-available {
+  --town-landmark-glow: rgb(255 210 107 / 42%);
+}
+
+.town-landmark-name {
+  box-sizing: border-box;
+  width: auto;
+  max-width: min(100%, 168px);
+  overflow: hidden;
+  padding: 4px 9px 5px;
+  border: 1px solid rgb(220 190 122 / 82%);
+  border-radius: 2px;
+  background:
+    linear-gradient(180deg, rgb(255 241 201 / 17%), transparent 45%),
+    linear-gradient(180deg, rgb(69 53 32 / 97%), rgb(23 23 18 / 96%));
+  box-shadow:
+    inset 0 1px rgb(255 239 190 / 22%),
+    inset 0 -1px rgb(0 0 0 / 50%),
+    0 2px 5px rgb(0 0 0 / 63%);
+  color: #f6e6bb;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(10px, 1vw, 13px);
+  font-weight: 700;
+  line-height: 1.1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.town-landmark-available .town-landmark-name {
+  border-color: #e4bf70;
+  color: #fff0c3;
+}
+
+.town-landmark:hover {
+  z-index: 2;
+  transform: translateY(-3px);
+  border-color: rgb(245 219 162 / 32%);
+  background: radial-gradient(ellipse at 50% 75%, rgb(255 226 152 / 12%), transparent 72%);
+  filter: brightness(1.12);
+}
+
+.town-landmark:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.town-landmark:focus-visible {
+  z-index: 3;
+  outline: 2px solid #fff0b7;
+  outline-offset: -2px;
+  background: radial-gradient(ellipse at 50% 72%, rgb(255 235 177 / 15%), transparent 74%);
+}
+
+.town-navigation {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  box-sizing: border-box;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  height: 52px;
+  min-height: 52px;
+  padding: 3px clamp(6px, 1vw, 14px);
+  overflow-x: auto;
+  border-top: 1px solid rgb(224 193 130 / 68%);
+  border-bottom: 2px solid #6e5a38;
+  background:
+    linear-gradient(180deg, rgb(255 238 190 / 13%), transparent 35%),
+    linear-gradient(180deg, rgb(35 42 35 / 96%), rgb(11 19 17 / 98%));
+  box-shadow:
+    inset 0 1px rgb(255 243 208 / 19%),
+    0 -3px 12px rgb(0 0 0 / 35%);
+  scrollbar-color: #9d8350 #121b18;
+  scrollbar-width: thin;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x;
+}
+
+.town-navigation-button:not(:disabled) {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  min-height: 38px;
+  padding: 2px 10px;
+  border: 1px solid #897344;
+  border-radius: 3px;
+  background:
+    linear-gradient(180deg, rgb(255 238 188 / 13%), transparent 42%),
+    linear-gradient(180deg, #354137, #1b2823);
+  box-shadow:
+    inset 0 1px rgb(255 241 199 / 18%),
+    0 2px 4px rgb(0 0 0 / 33%);
+  color: #eee4cc;
+  font-size: 12px;
+  text-shadow: 0 1px 2px #060909;
+}
+
+.town-navigation-button .building-icon {
+  flex-basis: 24px;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 14px;
+}
+
+.town-navigation-button:focus-visible {
+  outline: 2px solid #fff0b7;
+  outline-offset: -3px;
+}
+
+.town-notice {
+  box-sizing: border-box;
+  flex: none;
+  min-height: 28px;
+  padding: 3px 14px;
+  border-top: 1px solid rgb(211 181 119 / 34%);
+  border-bottom: 1px solid rgb(211 181 119 / 22%);
+  background: linear-gradient(90deg, rgb(211 175 100 / 12%), transparent 68%), #17211d;
+  color: #f1d68c;
+  font-size: 13px;
+  text-shadow: 0 1px 2px #000;
+}
+
+.town-notice:empty {
+  display: none;
+}
+
+.town-body {
+  display: grid;
+  flex: 2 1 0;
+  min-height: 150px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  align-items: start;
+  gap: 8px;
+  padding: 9px clamp(8px, 1.3vw, 16px) 12px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border-top: 1px solid rgb(221 192 131 / 62%);
+  background:
+    linear-gradient(180deg, rgb(255 243 206 / 5%), transparent 24px),
+    linear-gradient(180deg, #202c26, #111b18 72%);
+  box-shadow: inset 0 2px 8px rgb(0 0 0 / 25%);
+  scrollbar-color: #a18a58 #131d19;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+
+.town-column {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.town-section {
+  min-width: 0;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid rgb(188 165 111 / 42%);
+  border-radius: 4px;
+  background:
+    linear-gradient(180deg, rgb(255 243 207 / 5%), transparent 38%),
+    linear-gradient(145deg, rgb(36 48 40 / 93%), rgb(16 26 22 / 96%));
+  box-shadow:
+    inset 0 1px rgb(255 241 198 / 12%),
+    0 2px 6px rgb(0 0 0 / 25%);
+}
+
+.town-heading {
+  padding: 0 3px 5px;
+  border-bottom-color: rgb(197 168 107 / 58%);
+  color: #f0dca8;
+  font-size: 17px;
+}
+
+.town-row {
+  gap: 8px;
+  padding: 5px;
+  border-radius: 4px;
+}
+
+.town-building:focus-visible {
+  outline-offset: -1px;
+}
+
+@media (max-width: 1000px) {
+  .town-topbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "identity actions"
+      "resources resources";
+    gap: 5px 8px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+  }
+
+  .town-topbar > .town-title {
+    font-size: 19px;
+  }
+
+  .town-topbar .town-title .town-portrait {
+    flex-basis: 32px;
+    width: 32px;
+    height: 32px;
+  }
+
+  .town-topbar .hud-resource {
+    min-height: 24px;
+  }
+}
+
+@media (max-width: 720px) {
+  .town-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    min-height: 110px;
+    padding: 6px;
+  }
+
+  .town-topbar > .hud-resources {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .town-topbar .hud-resource {
+    justify-content: flex-start;
+    gap: 3px;
+    padding: 2px 3px;
+    font-size: 10px;
+  }
+
+  .town-topbar .resource-icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  .town-landmarks {
+    gap: 3px;
+    padding-right: 4px;
+    padding-left: 4px;
+  }
+
+  .town-landmark {
+    flex-basis: 120px;
+    min-width: 50px;
+  }
+
+  .town-landmark-state {
+    right: calc(50% - 39px);
+  }
+
+  .town-landmark-art {
+    flex-basis: clamp(54px, 13vw, 74px);
+    width: clamp(54px, 13vw, 74px);
+    height: clamp(54px, 13vw, 74px);
+  }
+
+  .town-landmark-name {
+    max-width: 100%;
+    padding: 3px 5px;
+    font-size: 10px;
+  }
+
+  .town-navigation {
+    justify-content: flex-start;
+    height: 46px;
+    min-height: 46px;
+    gap: 3px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+  }
+
+  .town-navigation-button:not(:disabled) {
+    min-height: 36px;
+    padding-right: 7px;
+    padding-left: 7px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 560px) {
+  .town-topbar {
+    gap: 4px 5px;
+    padding: 4px 5px;
+  }
+
+  .town-topbar > .town-title {
+    gap: 4px;
+    padding: 2px 5px 2px 2px;
+    font-size: 15px;
+  }
+
+  .town-topbar .town-title .town-portrait {
+    flex-basis: 27px;
+    width: 27px;
+    height: 27px;
+  }
+
+  .town-top-actions {
+    gap: 3px;
+  }
+
+  .town-top-actions .town-button {
+    min-height: 32px;
+    padding: 0 6px;
+    font-size: 10px;
+  }
+
+  .town-topbar > .hud-resources {
+    gap: 2px;
+    padding: 2px;
+  }
+
+  .town-topbar .hud-resource {
+    min-height: 21px;
+    font-size: 9px;
+  }
+
+  .town-topbar .resource-icon {
+    width: 12px;
+    height: 12px;
+  }
+
+  .town-landmark-state {
+    top: 3px;
+    right: calc(50% - 34px);
+    width: 18px;
+    height: 18px;
+    border-width: 1px;
+  }
+
+  .town-landmark-state {
+    font-size: 13px;
+  }
+
+  .town-landmark-available .town-landmark-state {
+    font-size: 15px;
+  }
+}
+
+@media (max-height: 420px) {
+  .town-top {
+    min-height: 194px;
+  }
+
+  .town-topbar {
+    gap: 3px 6px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+  }
+
+  .town-topbar > .hud-resources {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2px;
+    padding: 2px;
+  }
+
+  .town-topbar .hud-resource {
+    justify-content: flex-start;
+    min-height: 19px;
+    padding: 1px 2px;
+    font-size: 9px;
+  }
+
+  .town-topbar .resource-icon {
+    width: 12px;
+    height: 12px;
+  }
+
+  .town-landmarks {
+    min-height: 48px;
+    padding: 1px 3px 3px;
+  }
+
+  .town-landmark {
+    gap: 0;
+    min-width: 40px;
+    padding: 0 1px;
+  }
+
+  .town-landmark-state {
+    top: 0;
+    right: calc(50% - 20px);
+    width: 16px;
+    height: 16px;
+  }
+
+  .town-landmark-state {
+    font-size: 11px;
+  }
+
+  .town-landmark-available .town-landmark-state {
+    font-size: 13px;
+  }
+
+  .town-landmark-art {
+    flex-basis: 40px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .town-landmark-name {
+    display: none;
+  }
+
+  .town-navigation {
+    height: 36px;
+    min-height: 36px;
+    padding: 1px 4px;
+  }
+
+  .town-navigation-button:not(:disabled) {
+    min-height: 30px;
+    gap: 2px;
+    padding: 1px 5px;
+    font-size: 9px;
+  }
+
+  .town-navigation-button .building-icon {
+    flex-basis: 20px;
+    width: 20px;
+    height: 20px;
+    font-size: 12px;
+  }
+
+  .town-notice {
+    min-height: 22px;
+    padding: 2px 6px;
+    font-size: 10px;
+  }
+
+  .town-body {
+    min-height: 66px;
+    gap: 4px;
+    padding: 4px;
+  }
+
+  .town-section {
+    gap: 4px;
+    padding: 6px;
+  }
+
+  .town-heading {
+    font-size: 14px;
+  }
+
+  .town-row {
+    gap: 5px;
+    padding: 3px;
+  }
+}
+
+/* Clicking a city landmark opens its own compact build-information panel. */
+.town-building-detail {
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  box-sizing: border-box;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 11px;
+  width: min(470px, calc(100% - 28px));
+  padding: 17px 20px 15px;
+  transform: translate(-50%, -50%);
+  border: 2px solid #c3a363;
+  border-radius: 4px;
+  background:
+    radial-gradient(ellipse at 12% 0%, rgb(225 190 110 / 16%), transparent 58%),
+    linear-gradient(150deg, rgb(53 58 46 / 98%), rgb(25 33 29 / 98%) 58%, rgb(13 21 19 / 99%));
+  box-shadow:
+    inset 0 1px rgb(255 244 207 / 24%),
+    inset 0 0 0 3px rgb(8 13 10 / 86%),
+    inset 0 0 0 4px rgb(173 143 83 / 70%),
+    0 12px 30px rgb(0 0 0 / 72%);
+  color: #f2e8cf;
+  backdrop-filter: blur(8px) saturate(0.8);
+}
+
+.town-building-detail::before {
+  position: absolute;
+  z-index: 0;
+  inset: 6px;
+  border: 1px solid rgb(234 208 151 / 17%);
+  content: "";
+  pointer-events: none;
+}
+
+.town-building-detail-main,
+.town-building-detail-footer,
+.town-building-detail-close {
+  position: relative;
+  z-index: 1;
+}
+
+.town-building-detail-main {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding-right: 22px;
+}
+
+.town-building-detail-art {
+  display: grid;
+  width: 72px;
+  height: 72px;
+  place-items: center;
+  border: 1px solid rgb(226 199 138 / 65%);
+  border-radius: 3px;
+  background:
+    linear-gradient(180deg, rgb(255 240 198 / 11%), transparent 45%),
+    linear-gradient(145deg, #2d382e, #111c18);
+  box-shadow:
+    inset 0 1px rgb(255 242 202 / 18%),
+    0 3px 8px rgb(0 0 0 / 46%);
+  color: #efdca8;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.town-building-detail-art .building-icon {
+  flex: none;
+  width: 66px;
+  height: 66px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 25px;
+}
+
+.town-building-detail-copy h2 {
+  margin: 0 0 5px;
+  color: #f5e3b4;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 21px;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 86%);
+}
+
+.town-building-detail-copy p {
+  margin: 0;
+  color: #d3d0c0;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.town-building-detail-close {
+  position: absolute;
+  z-index: 2;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgb(222 194 130 / 65%);
+  border-radius: 3px;
+  background: linear-gradient(180deg, #493b2a, #211e19);
+  color: #f8e9c4;
+  font:
+    24px/1 system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+
+.town-building-detail-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  padding-top: 9px;
+  border-top: 1px solid rgb(209 183 122 / 42%);
+}
+
+.town-building-detail-cost,
+.town-building-detail-status {
+  min-width: 0;
+  color: #e2d6b8;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.town-building-detail-cost {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 6px;
+  align-items: center;
+}
+
+.town-building-detail-built {
+  color: #c4e2a9;
+  font-weight: 700;
+}
+
+.town-building-detail-build {
+  flex: none;
+  min-height: 40px;
+  padding: 0 16px;
+  border-color: #c3a363;
+  background:
+    linear-gradient(180deg, rgb(255 239 191 / 17%), transparent 44%),
+    linear-gradient(180deg, #665437, #352b1f);
+  color: #fff0c4;
+}
+
+.town-building-detail :focus-visible {
+  outline: 2px solid #fff0b7;
+  outline-offset: 2px;
+}
+
+@media (max-width: 560px) {
+  .town-building-detail {
+    width: calc(100% - 16px);
+    gap: 8px;
+    padding: 12px 13px 11px;
+  }
+
+  .town-building-detail-main {
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 9px;
+    padding-right: 20px;
+  }
+
+  .town-building-detail-art {
+    width: 56px;
+    height: 56px;
+  }
+
+  .town-building-detail-art .building-icon {
+    width: 52px;
+    height: 52px;
+  }
+
+  .town-building-detail-copy h2 {
+    font-size: 17px;
+  }
+
+  .town-building-detail-copy p,
+  .town-building-detail-cost,
+  .town-building-detail-status {
+    font-size: 11px;
+  }
+
+  .town-building-detail-footer {
+    gap: 6px;
+    padding-top: 7px;
+  }
+
+  .town-building-detail-build {
+    min-height: 36px;
+    padding: 0 10px;
+    font-size: 11px;
+  }
+}
+
+@media (max-height: 420px) {
+  .town-building-detail {
+    gap: 6px;
+    padding: 9px 12px 8px;
+  }
+
+  .town-building-detail-main {
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .town-building-detail-art {
+    width: 48px;
+    height: 48px;
+    font-size: 22px;
+  }
+
+  .town-building-detail-art .building-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .town-building-detail-copy h2 {
+    font-size: 16px;
+  }
+
+  .town-building-detail-copy p,
+  .town-building-detail-cost,
+  .town-building-detail-status {
+    font-size: 10px;
+  }
+
+  .town-building-detail-close {
+    top: 5px;
+    right: 5px;
+    width: 27px;
+    height: 27px;
+    font-size: 19px;
+  }
+
+  .town-building-detail-footer {
+    gap: 5px;
+    padding-top: 5px;
+  }
+
+  .town-building-detail-build {
+    min-height: 32px;
+    padding: 0 9px;
+    font-size: 10px;
+  }
 }

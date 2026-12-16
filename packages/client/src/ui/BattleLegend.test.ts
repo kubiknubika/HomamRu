@@ -56,6 +56,7 @@ describe("обозначения боя", () => {
     expect(html).toContain("battle-legend-unit-2");
     expect(html).toContain("1: 12");
     expect(html).toContain("2: 10");
+    expect(html).toContain('class="dialog battle-legend-dialog battle-field-dialog"');
     expect(html).toContain('role="dialog"');
     expect(html).toContain('aria-modal="true"');
     expect(html).toContain('aria-label="Разделы обозначений боя"');

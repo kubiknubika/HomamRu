@@ -76,7 +76,14 @@ const ROWS = [
   ["legend-pile legend-sulfur", "", "Кучка серы", "piles", "sulfur"],
   ["legend-pile legend-crystal", "", "Кучка кристаллов", "piles", "crystal"],
   ["legend-pile legend-gems", "", "Кучка самоцветов", "piles", "gems"],
-  ["legend-obstacle", "", "Препятствие: пройти нельзя", "terrain", "obstacle"],
+  ["legend-terrain-land", ".", "Равнина (.): 100 очков прямо, 141 по диагонали"],
+  ["legend-terrain-road", "=", "Дорога (=): 75 очков прямо, 105 по диагонали"],
+  [
+    "legend-terrain-rough",
+    "~",
+    "Трудная местность (~): 150 / 211 без навыка; «Поиск пути» снижает надбавку",
+  ],
+  ["legend-obstacle", "", "Преграда (#): пройти нельзя", "terrain", "obstacle"],
   ["legend-dot legend-today", "", "Путь: сюда герой дойдёт сегодня"],
   ["legend-dot legend-later", "", "Путь: сюда — в следующие дни"],
   ["legend-ring", "", "Здесь герой остановится сегодня"],
@@ -189,12 +196,12 @@ export function Legend({ state, onClose }: LegendProps) {
         <LegendRows start={0} end={13} />
       </section>
       <section aria-labelledby="map-legend-resources">
-        <h3 id="map-legend-resources">Ресурсы и препятствие</h3>
-        <LegendRows start={13} end={21} />
+        <h3 id="map-legend-resources">Ресурсы и местность</h3>
+        <LegendRows start={13} end={24} />
       </section>
       <section aria-labelledby="map-legend-path">
         <h3 id="map-legend-path">Путь и зона охранника</h3>
-        <LegendRows start={21} end={ROWS.length} />
+        <LegendRows start={24} end={ROWS.length} />
       </section>
       {state.players.length > 2 && (
         <section aria-labelledby="map-legend-players">

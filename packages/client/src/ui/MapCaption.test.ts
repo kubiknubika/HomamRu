@@ -1,4 +1,4 @@
-import { RESOURCES } from "@homamru/core";
+import { fullyRevealedMapKnowledge, RESOURCES } from "@homamru/core";
 import type { GameState } from "@homamru/core";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -8,7 +8,18 @@ import { startGame } from "../game/maps.ts";
 import { select } from "../game/view.ts";
 import { captionPictures, MapCaption } from "./MapCaption.tsx";
 
-const state = startGame(0);
+function fullyKnownToHuman(source: GameState): GameState {
+  return {
+    ...source,
+    players: source.players.map((player) =>
+      player.id === 0
+        ? { ...player, mapKnowledge: fullyRevealedMapKnowledge(source, player.id) }
+        : player,
+    ),
+  };
+}
+
+const state = fullyKnownToHuman(startGame(0));
 const find = <T extends "pile" | "guard" | "mine" | "town">(type: T) => {
   const object = state.objects.find((item) => item.type === type);
   if (object === undefined) throw new Error(`нет ${type}`);
@@ -28,7 +39,7 @@ describe("рисунки подписей карты", () => {
   it("отбирает точные изображения для всех ресурсов и шахт", () => {
     for (const resource of RESOURCES) {
       const object = { ...pile, resource };
-      const s = { ...state, objects: [object] };
+      const s = fullyKnownToHuman({ ...state, objects: [object] });
       expect(captionPictures(s, null, object)).toEqual([{ group: "piles", id: resource }]);
     }
     for (const kind of [
@@ -41,9 +52,9 @@ describe("рисунки подписей карты", () => {
       "gem-pond",
     ] as const) {
       const object = { ...mine, kind };
-      expect(captionPictures({ ...state, objects: [object] }, null, object)).toEqual([
-        { group: "mines", id: kind },
-      ]);
+      expect(
+        captionPictures(fullyKnownToHuman({ ...state, objects: [object] }), null, object),
+      ).toEqual([{ group: "mines", id: kind }]);
     }
   });
   it("учитывает все виды объектов, совпадение с героем и не показывает своего героя", () => {
@@ -59,15 +70,15 @@ describe("рисунки подписей карты", () => {
       "conflux",
     ]) {
       const object = { ...town, faction };
-      expect(captionPictures({ ...state, objects: [object] }, null, object)).toEqual([
-        { group: "towns", id: faction },
-      ]);
+      expect(
+        captionPictures(fullyKnownToHuman({ ...state, objects: [object] }), null, object),
+      ).toEqual([{ group: "towns", id: faction }]);
     }
-    const s: GameState = {
+    const s = fullyKnownToHuman({
       ...state,
       objects: [guard],
       heroes: [{ ...enemy, x: guard.x, y: guard.y }],
-    };
+    });
     expect(captionPictures(s, null, guard)).toEqual([
       { group: "guards", id: guard.creature },
       { group: "heroes", id: enemy.kind },
@@ -75,22 +86,28 @@ describe("рисунки подписей карты", () => {
     expect(describeCell(s, guard)).toContain("Герой противника");
     const own = state.heroes.find((hero) => hero.owner === 0);
     if (own === undefined) throw new Error("нет своего героя");
-    expect(captionPictures({ ...state, objects: [], heroes: [own] }, null, own)).toEqual([]);
+    expect(
+      captionPictures(fullyKnownToHuman({ ...state, objects: [], heroes: [own] }), null, own),
+    ).toEqual([]);
   });
   it("сохраняет точный вид каждого существующего охранника и героя", () => {
     expect(state.creatures.length).toBeGreaterThan(100);
     for (const creature of state.creatures) {
       const object = { ...guard, creature: creature.id };
-      expect(captionPictures({ ...state, objects: [object], heroes: [] }, null, object)).toEqual([
-        { group: "guards", id: creature.id },
-      ]);
+      expect(
+        captionPictures(
+          fullyKnownToHuman({ ...state, objects: [object], heroes: [] }),
+          null,
+          object,
+        ),
+      ).toEqual([{ group: "guards", id: creature.id }]);
     }
     expect(state.heroKinds.length).toBeGreaterThan(1);
     for (const kind of state.heroKinds) {
       const hero = { ...enemy, kind: kind.id };
-      expect(captionPictures({ ...state, objects: [], heroes: [hero] }, null, hero)).toEqual([
-        { group: "heroes", id: kind.id },
-      ]);
+      expect(
+        captionPictures(fullyKnownToHuman({ ...state, objects: [], heroes: [hero] }), null, hero),
+      ).toEqual([{ group: "heroes", id: kind.id }]);
     }
   });
 
@@ -144,7 +161,7 @@ describe("рисунки подписей карты", () => {
     expect(html).toContain('alt=""');
     const unsafe = { ...guard, creature: "../boar" };
     vi.stubGlobal("MAP_ASSETS", ["guards/../boar.png"]);
-    expect(render({ ...state, objects: [unsafe] })).not.toContain("<img");
+    expect(render(fullyKnownToHuman({ ...state, objects: [unsafe] }))).not.toContain("<img");
     expect(
       renderToStaticMarkup(createElement(MapCaption, { state, selection: null, inspected: null })),
     ).toBe("");

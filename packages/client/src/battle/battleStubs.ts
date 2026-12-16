@@ -31,15 +31,15 @@ export const PROJECTILE_COLOR = 0x1c1c1c;
 
 /** Цвет и прозрачность подсветки клеток (см. battleHighlights.ts). */
 export const CELL_MARK_STYLES = {
-  reach: { color: 0xfff3a0, alpha: 0.28 },
-  otherReach: { color: 0x3aa0ff, alpha: 0.45 },
-  overlap: { color: 0xb04ad8, alpha: 0.6 },
+  reach: { color: 0xfff3a0, alpha: 0.28, outlineAlpha: 0.66 },
+  otherReach: { color: 0x3aa0ff, alpha: 0.45, outlineAlpha: 0.82 },
+  overlap: { color: 0xb04ad8, alpha: 0.6, outlineAlpha: 0.96 },
   /** Клетки пути к выбранной клетке. */
-  path: { color: 0xffffff, alpha: 0.3 },
-  moveChoice: { color: 0xffffff, alpha: 0.55 },
-  attackCell: { color: 0xe2463c, alpha: 0.55 },
-  attackChoice: { color: 0xff9a1f, alpha: 0.9 },
-  spellArea: { color: 0xe2463c, alpha: 0.4 },
+  path: { color: 0xffffff, alpha: 0.3, outlineAlpha: 0.72 },
+  moveChoice: { color: 0xffffff, alpha: 0.55, outlineAlpha: 0.94 },
+  attackCell: { color: 0xe2463c, alpha: 0.55, outlineAlpha: 0.94 },
+  attackChoice: { color: 0xff9a1f, alpha: 0.9, outlineAlpha: 1 },
+  spellArea: { color: 0xe2463c, alpha: 0.4, outlineAlpha: 0.84 },
 } as const;
 
 /** Цвет и толщина обводки отрядов. */
@@ -78,8 +78,13 @@ export interface StackStub {
 export function createStackStub(scene: Phaser.Scene, stack: StackState, size: number): StackStub {
   const key = battleAssetKey("units", stack.creature.id);
   const illustrated = scene.textures.exists(key);
+  // Два низкоконтрастных овала остаются в контейнере и следуют за отрядом.
+  const shadows = [
+    scene.add.ellipse(0, size * 0.18, size * 0.94, size * 0.26, 0x080d09, 0.14),
+    scene.add.ellipse(0, size * 0.18, size * 0.66, size * 0.15, 0x080d09, 0.1),
+  ];
   const circle = scene.add.circle(0, -size * 0.1, size * 0.36, SIDE_COLORS[stack.side]);
-  circle.setStrokeStyle(2, 0x000000, 0.5);
+  circle.setStrokeStyle(2, 0xe2ce99, 0.82);
   const letter = scene.add
     .text(0, -size * 0.1, stack.creature.name.slice(0, 1), {
       fontFamily: FONT,
@@ -94,11 +99,14 @@ export function createStackStub(scene: Phaser.Scene, stack: StackState, size: nu
       fontSize: `${Math.max(11, Math.round(size * 0.3))}px`,
       fontStyle: "bold",
       color: "#ffffff",
+      stroke: "#10140f",
+      strokeThickness: 2,
+      shadow: { offsetX: 0, offsetY: 1, color: "#080b09", blur: 2, fill: true },
       backgroundColor: stack.side === 0 ? "#74231e" : "#193f79",
       padding: { x: 3, y: 0 },
     })
     .setOrigin(0.5);
-  const parts: Phaser.GameObjects.GameObject[] = [circle];
+  const parts: Phaser.GameObjects.GameObject[] = [...shadows, circle];
   if (illustrated) {
     const image = scene.add.image(0, -size * 0.1, key).setDisplaySize(size * 1.15, size * 1.15);
     image.setFlipX(stack.side === 1);
@@ -123,7 +131,7 @@ export function createStackStub(scene: Phaser.Scene, stack: StackState, size: nu
       tip * 2,
       0xffd23f,
     );
-    mark.setStrokeStyle(1.5, 0x000000, 0.8);
+    mark.setStrokeStyle(1.75, 0x17130b, 0.96);
     parts.push(mark);
   }
   // Метки заклинаний слева сверху: зелёная — полезное, красная — вредное.
@@ -131,7 +139,7 @@ export function createStackStub(scene: Phaser.Scene, stack: StackState, size: nu
   const good = scene.add.circle(-size * 0.34, -size * 0.4, dot, SPELL_GOOD_COLOR);
   const bad = scene.add.circle(-size * 0.34 + dot * 2.4, -size * 0.4, dot, SPELL_BAD_COLOR);
   for (const mark of [good, bad]) {
-    mark.setStrokeStyle(1.5, 0x000000, 0.8).setVisible(false);
+    mark.setStrokeStyle(1.5, 0xf0dfb1, 0.88).setVisible(false);
   }
   parts.push(good, bad);
   return { container: scene.add.container(0, 0, parts), count, side: stack.side, good, bad };
@@ -144,9 +152,10 @@ export function createDamageText(scene: Phaser.Scene, text: string, size: number
       fontFamily: FONT,
       fontSize: `${Math.max(14, Math.round(size * 0.45))}px`,
       fontStyle: "bold",
-      color: "#ffe08a",
-      stroke: "#000000",
+      color: "#fff0bf",
+      stroke: "#22150c",
       strokeThickness: 4,
+      shadow: { offsetX: 0, offsetY: 2, color: "#100a06", blur: 3, stroke: true, fill: true },
     })
     .setOrigin(0.5);
 }

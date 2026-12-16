@@ -6,6 +6,7 @@ import { createGame } from "./game.ts";
 import { formatEvent } from "./render.ts";
 import { CONTENT } from "./testkit.ts";
 import type { ArmyStack, Command, Direction, GameState, MapObjectDefinition } from "./types.ts";
+export { fullyKnownTo } from "./testkit.ts";
 
 const ROWS = Array.from({ length: 8 }, () => "........");
 export const START = ["tavern", "fort", "militia-yard"];

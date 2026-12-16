@@ -109,12 +109,12 @@ export function UpdatePrompt() {
 
   if (available === null || available.channel !== channel) return null;
   return (
-    <Dialog title="Доступно обновление">
+    <Dialog title="Доступно обновление" className="update-dialog">
       <div className="dialog-text">
         Новая сборка: {available.build}. Android попросит подтвердить установку.
       </div>
       {available.channel === "preview" && (
-        <div className="dialog-text">
+        <div className="dialog-text update-preview-note">
           Это может быть пробная версия с ошибками или без других недавних изменений.
         </div>
       )}
@@ -130,7 +130,7 @@ export function UpdatePrompt() {
         )
       )}
       {busy ? (
-        <div className="dialog-text">Скачивание обновления…</div>
+        <div className="dialog-text update-progress">Скачивание обновления…</div>
       ) : (
         <>
           {!checking && verified && (

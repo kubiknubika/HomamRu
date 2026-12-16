@@ -30,7 +30,7 @@ export function HeroStatPicture({ id }: { readonly id: string }) {
 /** Необязательный декоративный значок не заменяет текст и числа. */
 export function HeroStat({ id, children }: { readonly id: string; readonly children?: ReactNode }) {
   return (
-    <div className="hero-stat">
+    <div className="hero-stat" data-stat={id}>
       <HeroStatPicture key={id} id={id} />
       <span>{children}</span>
     </div>

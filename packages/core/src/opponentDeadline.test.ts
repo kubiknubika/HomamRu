@@ -1,9 +1,13 @@
 // В конце партии отстающий ИИ может рискнуть при равной силе армий героев.
 import { describe, expect, it } from "vitest";
-import { army, duel, put } from "./duelKit.ts";
+import { army, duel, fullyKnownTo, put } from "./duelKit.ts";
 import { NO_RESOURCES } from "./objects.ts";
-import { chooseMapCommand } from "./opponent.ts";
+import { chooseMapCommand as chooseMapCommandForState } from "./opponent.ts";
 import type { GameState, MapObjectDefinition } from "./types.ts";
+
+/** Полная память отделяет стратегические веса от тумана; ограничения видимости проверяются отдельно. */
+const chooseMapCommand = (state: GameState) =>
+  chooseMapCommandForState(fullyKnownTo(state, state.currentPlayer));
 
 const mine: MapObjectDefinition = { type: "mine", x: 0, y: 1, kind: "sawmill" };
 const enemyTown: MapObjectDefinition = {

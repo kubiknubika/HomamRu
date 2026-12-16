@@ -65,7 +65,7 @@ export function BattleInspect({
   const [open, setOpen] = useState(false);
   return (
     <>
-      <div className="battle-inspected">
+      <div className={`battle-inspected battle-inspected-${stack.side}`}>
         <BattlePortrait key={stack.creature.id} id={stack.creature.id} name={stack.creature.name} />
         <div>
           <strong>{stack.creature.name}</strong>
@@ -78,7 +78,7 @@ export function BattleInspect({
         </div>
       </div>
       {open && (
-        <Dialog title="Отряд в бою" className="battle-inspect-dialog">
+        <Dialog title="Отряд в бою" className="battle-inspect-dialog battle-field-dialog">
           <BattleInspectDetails state={state} stack={stack} />
           <DialogButton label="Закрыть" onClick={() => setOpen(false)} />
         </Dialog>

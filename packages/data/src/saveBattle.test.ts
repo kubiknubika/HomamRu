@@ -1,6 +1,5 @@
 // Параметры шага 3.2 в сохранении: docs/mechanics/04-save.md и 23-map-battle.md.
-import { applyCommand, createGame, playBattleOut, replay, STATE_VERSION } from "@homamru/core";
-import type { Command, GameState } from "@homamru/core";
+import { playBattleOut, replay, STATE_VERSION } from "@homamru/core";
 import { BUILDINGS, CONTENT, CREATURES, HEROES, OPPONENT, TAVERN } from "@homamru/core/testkit";
 import { describe, expect, it } from "vitest";
 import { encodeSave, verifySave } from "./save.ts";
@@ -12,34 +11,7 @@ import {
   withChecksumOf,
 } from "./testkit.ts";
 
-const TO_ZONE: Command = { type: "moveHero", player: 0, heroId: "A", path: ["E", "E"] };
-
-/** Партия: герой в (1, 1), охранник в (4, 1). */
-function newGame(army: { creature: string; count: number }[], guardCount: number): GameState {
-  const created = createGame(
-    {
-      id: "t",
-      name: "Проверочная",
-      terrain: Array.from({ length: 8 }, () => "........"),
-      players: [{ hero: { x: 1, y: 1, attack: 1, army } }],
-      objects: [{ type: "guard", x: 4, y: 1, creature: "militia", count: guardCount }],
-    },
-    11,
-    CONTENT,
-  );
-  if (!created.ok) {
-    throw new Error("партия не создана");
-  }
-  return created.state;
-}
-
-function apply(state: GameState, command: Command): GameState {
-  const result = applyCommand(state, command);
-  if (!result.ok) {
-    throw new Error(result.message);
-  }
-  return result.state;
-}
+import { apply, newGame, TO_ZONE } from "./saveBattleKit.ts";
 
 describe("сохранение посреди боя", () => {
   const initial = newGame(
@@ -97,7 +69,14 @@ describe("параметры шага 3.2: чего нет — начально�
       version: 2,
       rng: FULL.rng,
       map: FULL.map,
-      players: FULL.players,
+      players: FULL.players.map((player) => ({
+        id: player.id,
+        kind: player.kind,
+        eliminated: player.eliminated,
+        townlessDays: player.townlessDays,
+        resources: player.resources,
+        tavern: player.tavern,
+      })),
       heroes: [{ id: "A", owner: 0, x: 0, y: 0, movement: 359 }],
       objects: FULL.objects.slice(0, 2),
       day: 9,
@@ -114,33 +93,47 @@ describe("параметры шага 3.2: чего нет — начально�
         state: old,
       }),
     );
+    const heroes = [
+      {
+        ...old.heroes[0],
+        kind: "ratibor",
+        name: "Ратибор",
+        attack: 0,
+        defense: 0,
+        spellPower: 1,
+        knowledge: 1,
+        mana: 10,
+        book: false,
+        spells: [],
+        skills: [],
+        skillOffer: [],
+        skillsOwed: 0,
+        visions: 0,
+        disguise: 0,
+        army: [{ creature: "militia", count: 10 }],
+        experience: 0,
+        level: 1,
+      },
+    ];
+    const objects = FULL.objects.slice(0, 2);
+    const players = FULL.players.map((player) => ({
+      ...player,
+      // Города в записи нет — нет и таверны.
+      tavern: [],
+      mapKnowledge: {
+        exploredTerrain: [...FULL.map.terrain],
+        rememberedObjects: objects.map((object) => ({ object, seenDay: 9 })),
+        rememberedHeroes: heroes
+          .filter((hero) => hero.owner !== player.id)
+          .map((hero) => ({ hero, seenDay: 9 })),
+      },
+    }));
     const state = {
       ...old,
       version: STATE_VERSION,
-      // Города в записи нет — нет и таверны.
-      players: FULL.players.map((player) => ({ ...player, tavern: [] })),
-      heroes: [
-        {
-          ...old.heroes[0],
-          kind: "ratibor",
-          name: "Ратибор",
-          attack: 0,
-          defense: 0,
-          spellPower: 1,
-          knowledge: 1,
-          mana: 10,
-          book: false,
-          spells: [],
-          skills: [],
-          skillOffer: [],
-          skillsOwed: 0,
-          visions: 0,
-          disguise: 0,
-          army: [{ creature: "militia", count: 10 }],
-          experience: 0,
-          level: 1,
-        },
-      ],
+      players,
+      heroes,
+      objects,
       creatures: CREATURES,
       buildings: BUILDINGS,
       heroKinds: HEROES,
@@ -229,89 +222,6 @@ describe("параметры шага 3.2: чего нет — начально�
     const state = readState({ ...FULL, creatures: [changed, "существо", { id: "x" }, inverted] });
     // Свойства существа в партии — те, с которыми она началась; незнакомое поле убрано.
     expect(state?.creatures).toEqual([{ ...militia, health: 99 }, ...CREATURES.slice(1)]);
-  });
-
-  it("осада сохраняется целиком; запись боя без осады читается как бой без стены", () => {
-    const created = createGame(
-      {
-        id: "s",
-        name: "Осада",
-        terrain: Array.from({ length: 8 }, () => "........"),
-        players: [
-          { hero: { x: 1, y: 1, army: [{ creature: "militia", count: 50 }] } },
-          { hero: { x: 6, y: 6, army: [{ creature: "militia", count: 1 }] }, kind: "computer" },
-        ],
-        objects: [
-          {
-            type: "town",
-            x: 3,
-            y: 1,
-            owner: 1,
-            buildings: ["tavern", "fort", "citadel"],
-            garrison: [{ creature: "militia", count: 5 }],
-          },
-        ],
-      },
-      3,
-      CONTENT,
-    );
-    if (!created.ok) {
-      throw new Error("Партия не создана.");
-    }
-    const entered = apply(created.state, TO_ZONE);
-    expect(entered.battle?.state.siege?.moat).toBe(true);
-    expect(readState(entered)?.battle).toEqual(entered.battle);
-    const guarded = apply(newGame([{ creature: "militia", count: 12 }], 14), TO_ZONE);
-    const { siege: _siege, ...old } = guarded.battle?.state ?? { siege: null };
-    expect(readState({ ...guarded, battle: { ...guarded.battle, state: old } })?.battle).toEqual(
-      guarded.battle,
-    );
-  });
-
-  it("постройки заклинаний сохраняются; запись боя без них читается как бой без построек", () => {
-    const guarded = apply(newGame([{ creature: "militia", count: 12 }], 14), TO_ZONE);
-    const battle = guarded.battle;
-    if (battle === null) {
-      throw new Error("Боя нет.");
-    }
-    const field = {
-      kind: "forceField" as const,
-      cells: [{ col: 7, row: 5 }],
-      side: 0 as const,
-      rounds: 2,
-    };
-    const built = {
-      ...guarded,
-      battle: { ...battle, state: { ...battle.state, fields: [field] } },
-    };
-    expect(readState(built)?.battle?.state.fields).toEqual([field]);
-    const { fields: _fields, ...old } = battle.state;
-    expect(readState({ ...guarded, battle: { ...battle, state: old } })?.battle).toEqual(battle);
-  });
-
-  it("бой, который не читается или относится к пропавшему охраннику, убирается", () => {
-    const entered = apply(newGame([{ creature: "militia", count: 12 }], 14), TO_ZONE);
-    expect(readState(entered)?.battle).toEqual(entered.battle);
-    const broken = { ...entered.battle, state: { ...entered.battle?.state, round: "третий" } };
-    expect(readState({ ...entered, battle: broken })?.battle).toBeNull();
-    expect(readState({ ...entered, battle: { ...entered.battle, spell: 1 } })?.battle).toBeNull();
-    expect(readState({ ...entered, objects: [] })?.battle).toBeNull();
-    expect(
-      readState({ ...entered, heroes: [{ ...entered.heroes[0], id: "Z" }] })?.battle,
-    ).toBeNull();
-    // Армия героя или число охранника разошлись с боем — конец боя на карту не перенести.
-    const [hero] = entered.heroes;
-    const thinner = { ...hero, army: [{ creature: "militia", count: 11 }] };
-    expect(readState({ ...entered, heroes: [thinner] })?.battle).toBeNull();
-    const [guard] = entered.objects;
-    expect(
-      readState({ ...entered, objects: [{ ...guard, count: 15, power: 15_000 }] })?.battle,
-    ).toBeNull();
-    // Без боя партия продолжается с карты: герой стоит в зоне охранника и может ходить.
-    const state = readState({ ...entered, battle: 5 });
-    expect(
-      state === null ? null : applyCommand(state, { type: "endTurn", player: 0 }),
-    ).toMatchObject({ ok: true });
   });
 
   it("итог партии: нечитаемое значение — партия идёт", () => {

@@ -1,5 +1,5 @@
 // Экран карты на этапе 3: docs/mechanics/24-map-screen.md.
-import { CONTENT } from "@homamru/core/testkit";
+import { CONTENT, fullyKnownTo } from "@homamru/core/testkit";
 import { createGame } from "@homamru/core";
 import type { Command, GameEvent, GameState, MapObjectDefinition } from "@homamru/core";
 import { describe, expect, it, vi } from "vitest";
@@ -72,8 +72,8 @@ describe("подписи и предупреждение о бое", () => {
     expect(mapCaption(state, selection, inspected)).toBeNull();
   });
 
-  it("удержание пальца показывает подпись объекта, касание её убирает", () => {
-    const session = createSession(newGame());
+  it("удержание показывает и последнее наблюдение, касание убирает подпись", () => {
+    const session = createSession(fullyKnownTo(newGame(), 0));
     const state = session.getSnapshot().state;
     const captions = OBJECTS.map((object) => {
       session.inspectCell(object);
@@ -84,12 +84,23 @@ describe("подписи и предупреждение о бое", () => {
       "Охранник: несколько ополченцев (5–9)",
       "Лесопилка, ничья. В день: дерево +2",
       "Кучка: золото 700",
-      "Охранник: полчище соколов (250–499)",
+      "Последнее наблюдение: день 1. Охранник: полчище соколов (250–499)",
     ]);
     session.tapCell({ x: 1, y: 1 });
     expect(session.getSnapshot().inspected).toBeNull();
     // На пустой клетке рассматривать нечего.
     session.inspectCell({ x: 5, y: 5 });
+    expect(session.getSnapshot().inspected).toBeNull();
+  });
+
+  it("не раскрывает подпись неизведанного охранника за пределами обзора", () => {
+    const state = newGame();
+    const session = createSession(state);
+    const hidden = OBJECTS[3];
+    if (hidden === undefined) throw new Error("нет дальнего охранника");
+
+    expect(describeCell(state, hidden)).toBeNull();
+    session.inspectCell(hidden);
     expect(session.getSnapshot().inspected).toBeNull();
   });
 });

@@ -1,5 +1,5 @@
 /** Помощники для тестов сохранения. В игру не входят. */
-import { STATE_VERSION } from "@homamru/core";
+import { fullyRevealedMapKnowledge, STATE_VERSION, updateMapKnowledge } from "@homamru/core";
 import type { GameState } from "@homamru/core";
 import { CONTENT } from "@homamru/core/testkit";
 import type { SaveDefaults } from "./defaults.ts";
@@ -17,7 +17,7 @@ export const TEST_DEFAULTS: SaveDefaults = {
 export const TEST_TERRAIN = ["....", ".#..", "....", "...."];
 
 /** Состояние этой версии со всеми параметрами, отличными от начальных. */
-export const FULL_STATE: GameState = {
+const INITIAL_FULL_STATE: GameState = {
   version: STATE_VERSION,
   rng: { s: 77 },
   map: {
@@ -39,6 +39,7 @@ export const FULL_STATE: GameState = {
       townlessDays: null,
       resources: { gold: 700, wood: 3, ore: 4, mercury: 0, sulfur: 0, crystal: 0, gems: 0 },
       tavern: [],
+      mapKnowledge: { exploredTerrain: TEST_TERRAIN, rememberedObjects: [], rememberedHeroes: [] },
     },
     {
       id: 1,
@@ -56,6 +57,7 @@ export const FULL_STATE: GameState = {
           ],
         },
       ],
+      mapKnowledge: { exploredTerrain: TEST_TERRAIN, rememberedObjects: [], rememberedHeroes: [] },
     },
   ],
   heroes: [
@@ -144,6 +146,14 @@ export const FULL_STATE: GameState = {
   outcome: null,
   winner: null,
 };
+
+export const FULL_STATE: GameState = updateMapKnowledge({
+  ...INITIAL_FULL_STATE,
+  players: INITIAL_FULL_STATE.players.map((player) => ({
+    ...player,
+    mapKnowledge: fullyRevealedMapKnowledge(INITIAL_FULL_STATE, player.id),
+  })),
+});
 
 /** Собирает текст записи с верной контрольной суммой для произвольного JSON — тем же FNV-1a. */
 export function withChecksumOf(json: string): string {

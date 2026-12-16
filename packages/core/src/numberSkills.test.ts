@@ -1,6 +1,5 @@
-// Числовые навыки героя (65-hero-skills.md, порция 77): «Логистика», «Удача», «Боевой дух»,
-// «Нападение», «Защита», «Стрельба», «Обучение», «Поместья», «Баллистика».
-// Правил они не добавляют: каждый меняет число, которое в игре уже было.
+// Числовые навыки героя (65-hero-skills.md): девять из порции 77 и «Поиск пути».
+// «Поиск пути» уменьшает стоимость перехода по уже описанной трудной местности.
 import { describe, expect, it } from "vitest";
 import { computeDamage } from "./battle/damage.ts";
 import { applyCommand } from "./commands.ts";
@@ -75,6 +74,63 @@ describe("логистика", () => {
     const quick = findPath(fast, "A", { x: 7, y: 7 });
     expect(slow.found && quick.found).toBe(true);
     expect(quick.found ? quick.cost : -1).toBe(slow.found ? slow.cost : -2);
+  });
+});
+
+describe("поиск пути и стоимость местности", () => {
+  it("дорога и трудная местность имеют одинаковую стоимость в поиске и команде движения", () => {
+    const terrain = Array.from({ length: 8 }, () => "........");
+    terrain[0] = ".=~.....";
+    const expectedTotal = [325, 320, 312, 300];
+    const expectedRough = [150, 145, 137, 125];
+
+    for (let level = 0; level <= 3; level += 1) {
+      const learned: readonly Skill[] = level === 0 ? [] : [["pathfinding", level as 1 | 2 | 3]];
+      const original = withSkills(...learned);
+      const state = { ...original, map: { ...original.map, terrain } };
+      const path = findPath(state, "A", { x: 3, y: 0 });
+      expect(path).toMatchObject({
+        found: true,
+        steps: ["E", "E", "E"],
+        cost: expectedTotal[level],
+        movementLeft: 1000 - (expectedTotal[level] ?? 0),
+      });
+      if (!path.found) throw new Error("путь не найден");
+      const moved = applyCommand(state, {
+        type: "moveHero",
+        player: 0,
+        heroId: "A",
+        path: path.steps,
+      });
+      if (!moved.ok) throw new Error(moved.message);
+      expect(moved.events.map((event) => ("cost" in event ? event.cost : null))).toEqual([
+        75,
+        expectedRough[level],
+        100,
+      ]);
+    }
+  });
+
+  it("считает диагональ по местности назначения и округляет дробную стоимость вниз", () => {
+    const base = gameWith(OPEN_FIELD, []);
+    const terrain = base.map.terrain.map((row, y) => (y === 1 ? ".~......" : row));
+    const expected = [211, 204, 193, 176];
+    for (let level = 0; level <= 3; level += 1) {
+      const skills: readonly Skill[] = level === 0 ? [] : [["pathfinding", level as 1 | 2 | 3]];
+      const original = withSkills(...skills);
+      const state = { ...original, map: { ...original.map, terrain } };
+      const path = findPath(state, "A", { x: 1, y: 1 });
+      expect(path).toMatchObject({ found: true, steps: ["SE"], cost: expected[level] });
+      if (!path.found) throw new Error("путь не найден");
+      const moved = applyCommand(state, {
+        type: "moveHero",
+        player: 0,
+        heroId: "A",
+        path: path.steps,
+      });
+      if (!moved.ok) throw new Error(moved.message);
+      expect(moved.events[0]).toMatchObject({ cost: expected[level] });
+    }
   });
 });
 

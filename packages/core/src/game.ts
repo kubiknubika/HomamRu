@@ -6,6 +6,7 @@ import { DAILY_MOVEMENT, heroIdOf } from "./heroIds.ts";
 import { maxMana, withGuildSpells } from "./magic.ts";
 import { validateMap } from "./map.ts";
 import type { MapError } from "./map.ts";
+import { emptyMapKnowledge, updateMapKnowledge } from "./vision.ts";
 import { addResources, createObjects, NO_RESOURCES } from "./objects.ts";
 import { createRng } from "./rng.ts";
 import { STATE_VERSION } from "./types.ts";
@@ -74,19 +75,20 @@ export function createGame(
     return { ok: false, errors };
   }
   const { objects, rng } = createObjects(map.objects ?? [], createRng(seed));
+  const mapState = {
+    id: map.id,
+    name: map.name,
+    width: map.terrain[0]?.length ?? 0,
+    height: map.terrain.length,
+    terrain: [...map.terrain],
+    starts: map.players.map((player) => ({ x: player.hero.x, y: player.hero.y })),
+    // Поля нет — карта без предела: пустое значение в сохранение не попадает.
+    ...(map.daysLimit === undefined ? {} : { daysLimit: map.daysLimit }),
+  };
   const state: GameState = {
     version: STATE_VERSION,
     rng,
-    map: {
-      id: map.id,
-      name: map.name,
-      width: map.terrain[0]?.length ?? 0,
-      height: map.terrain.length,
-      terrain: [...map.terrain],
-      starts: map.players.map((player) => ({ x: player.hero.x, y: player.hero.y })),
-      // Поля нет — карта без предела: пустое значение в сохранение не попадает.
-      ...(map.daysLimit === undefined ? {} : { daysLimit: map.daysLimit }),
-    },
+    map: mapState,
     players: map.players.map((player, id) => ({
       id,
       kind: player.kind ?? "human",
@@ -94,6 +96,7 @@ export function createGame(
       townlessDays: null,
       resources: addResources(NO_RESOURCES, player.resources ?? {}),
       tavern: [],
+      mapKnowledge: emptyMapKnowledge(mapState),
     })),
     heroes: map.players.map((player, owner) => {
       // Героя называет карта; имени нет — первый из списка (32-hero-hire.md).
@@ -143,5 +146,5 @@ export function createGame(
     ready = refreshTavern(ready, player.id, []);
   }
   // Набор каждой гильдии магов решается в начале партии, после таверн (61-magic.md).
-  return { ok: true, state: withGuildSpells(ready) };
+  return { ok: true, state: updateMapKnowledge(withGuildSpells(ready)) };
 }

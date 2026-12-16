@@ -2,12 +2,12 @@ import { townOf } from "@homamru/core";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it } from "vitest";
-import { startGame } from "../game/maps.ts";
+import { mapIndexOf, startGame } from "../game/maps.ts";
 import { createSession } from "../game/session.ts";
 import { TownTavern } from "./TownTavern.tsx";
 
 it("портреты не заменяют имена, описания и условия найма", () => {
-  const state = startGame(7);
+  const state = startGame(mapIndexOf("test-town"));
   const town = townOf(state, 0);
   if (town === undefined) throw new Error("нет города");
   const html = renderToStaticMarkup(
@@ -27,7 +27,7 @@ it("портреты не заменяют имена, описания и ус�
 });
 
 it("условия найма остаются доступными при отсутствии героя", () => {
-  const initial = startGame(7);
+  const initial = startGame(mapIndexOf("test-town"));
   const town = townOf(initial, 0);
   if (town === undefined) throw new Error("нет города");
   const state = { ...initial, heroes: [] };

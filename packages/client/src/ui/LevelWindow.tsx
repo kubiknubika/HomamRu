@@ -19,7 +19,7 @@ interface LevelWindowProps {
 export function LevelWindow({ session, hero }: LevelWindowProps) {
   const { levelUps, state } = useSyncExternalStore(session.subscribe, session.getSnapshot);
   return (
-    <Dialog title={levelTitle(hero)}>
+    <Dialog title={levelTitle(hero)} className="level-up-dialog">
       <LevelIntro state={state} hero={hero} levelUps={levelUps} />
       {hero.skillOffer.map((skill) => {
         const label = skillButton(hero, skill);

@@ -192,17 +192,18 @@ export class BattleScene extends Phaser.Scene {
       graphics.fillStyle(style.color, style.alpha);
       tracePath(graphics, cellCorners(this.layout, cell));
       graphics.fillPath();
+      graphics.lineStyle(1.25, style.color, style.outlineAlpha);
+      graphics.strokePath();
     }
     const size = this.stackSize();
     for (const { stack, mark } of highlights.rings) {
       const style = RING_MARK_STYLES[mark];
       const center = cellCenter(this.layout, stack);
+      const radius = size * (mark === "active" ? 0.42 : 0.5);
+      graphics.lineStyle(style.width + 2, 0x111610, 0.78);
+      graphics.strokeCircle(center.x, center.y - size * 0.1, radius);
       graphics.lineStyle(style.width, style.color, 1);
-      graphics.strokeCircle(
-        center.x,
-        center.y - size * 0.1,
-        size * (mark === "active" ? 0.42 : 0.5),
-      );
+      graphics.strokeCircle(center.x, center.y - size * 0.1, radius);
     }
   }
 

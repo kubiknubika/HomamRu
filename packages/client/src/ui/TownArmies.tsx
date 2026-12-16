@@ -42,6 +42,7 @@ function StackButton({ label, creature, name, disabled, onMoveAll, onChoose }: S
 
 interface ArmyLineProps {
   readonly state: GameState;
+  readonly side: Side;
   readonly title: string;
   readonly army: readonly ArmyStack[];
   readonly arrow: string;
@@ -54,9 +55,9 @@ interface ArmyLineProps {
 }
 
 function ArmyLine(props: ArmyLineProps) {
-  const { state, title, army, arrow, locked, keepLast, onMove, onChoose } = props;
+  const { state, side, title, army, arrow, locked, keepLast, onMove, onChoose } = props;
   return (
-    <div className="town-army">
+    <div className={`town-army town-army-${side}`}>
       <b>{title}</b>
       <div className="town-stacks">
         {army.length === 0 && <span className="town-dim">пусто</span>}
@@ -159,6 +160,7 @@ export function TownArmies({ session, state, town }: TownArmiesProps) {
   const max = chosen === undefined ? 0 : chosen.count - (lastOfHero ? 1 : 0);
   const line = (side: Side) => ({
     state,
+    side,
     army: armyOf(side),
     locked: hero === undefined,
     onMove: (stack: ArmyStack) => {

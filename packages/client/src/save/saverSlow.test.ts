@@ -2,11 +2,19 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { createSaver } from "./saver.ts";
 import { bodyOnDay, fakeStorage } from "./saverTestSupport.ts";
 
-afterEach(() => vi.useRealTimers());
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.useRealTimers();
+});
 
 describe("медленная очередь сохранения", () => {
   it("через 10 секунд сообщает об ожидании, остаётся видимой до конца очереди и не пишет параллельно", async () => {
     vi.useFakeTimers();
+    class VisibilityDocument extends EventTarget {
+      visibilityState: "hidden" | "visible" = "visible";
+    }
+    const visibilityDocument = new VisibilityDocument();
+    vi.stubGlobal("document", visibilityDocument);
     const storage = fakeStorage();
     const write = storage.write;
     const resolvers: (() => void)[] = [];
@@ -37,10 +45,68 @@ describe("медленная очередь сохранения", () => {
     await saver.idle();
     expect(states).toEqual([true, false]);
     expect(storage.writes).toEqual([0, 1]);
+
+    saver.save(bodyOnDay(4));
+    expect(resolvers).toHaveLength(1);
+    await vi.advanceTimersByTimeAsync(9_999);
+    visibilityDocument.dispatchEvent(new Event("visibilitychange"));
+    expect(states).toEqual([true, false]);
+    vi.setSystemTime(Date.now() + 1);
+    visibilityDocument.dispatchEvent(new Event("visibilitychange"));
+    expect(states).toEqual([true, false, true]);
+    resolvers.shift()?.();
+    await saver.idle();
+    expect(states).toEqual([true, false, true, false]);
+    expect(storage.writes).toEqual([0, 1, 0]);
   });
 
-  it("быстрая запись не вызывает статус; поздний отказ завершает ожидание и предупреждает об ошибке", async () => {
+  it("после задержки таймера учитывает порог и видимость при возвращении", async () => {
     vi.useFakeTimers();
+    class VisibilityDocument extends EventTarget {
+      visibilityState: "hidden" | "visible" = "hidden";
+    }
+    const visibilityDocument = new VisibilityDocument();
+    vi.stubGlobal("document", visibilityDocument);
+    const storage = fakeStorage();
+    let finishWrite!: () => void;
+    storage.write = () =>
+      new Promise<void>((resolve) => {
+        finishWrite = resolve;
+      });
+    const states: boolean[] = [];
+    const saver = createSaver(
+      storage,
+      { seq: -1, slot: null },
+      () => {},
+      (slow) => states.push(slow),
+    );
+    saver.save(bodyOnDay(1));
+    await vi.advanceTimersByTimeAsync(9_999);
+    visibilityDocument.visibilityState = "visible";
+    visibilityDocument.dispatchEvent(new Event("visibilitychange"));
+    expect(states).toEqual([]);
+    visibilityDocument.visibilityState = "hidden";
+    vi.setSystemTime(Date.now() + 1);
+    visibilityDocument.dispatchEvent(new Event("visibilitychange"));
+    expect(states).toEqual([]);
+    visibilityDocument.visibilityState = "visible";
+    visibilityDocument.dispatchEvent(new Event("visibilitychange"));
+    expect(states).toEqual([true]);
+    finishWrite();
+    await saver.idle();
+    expect(states).toEqual([true, false]);
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(states).toEqual([true, false]);
+  });
+
+  it("быстрая запись снимает обработчик видимости; поздний отказ завершает ожидание и предупреждает", async () => {
+    vi.useFakeTimers();
+    class VisibilityDocument extends EventTarget {
+      visibilityState: "hidden" | "visible" = "hidden";
+    }
+    const visibilityDocument = new VisibilityDocument();
+    vi.stubGlobal("document", visibilityDocument);
+    const removeVisibilityListener = vi.spyOn(visibilityDocument, "removeEventListener");
     const storage = fakeStorage();
     const states: boolean[] = [];
     let errors = 0;
@@ -54,7 +120,12 @@ describe("медленная очередь сохранения", () => {
     );
     saver.save(bodyOnDay(1));
     await saver.idle();
-    await vi.advanceTimersByTimeAsync(10000);
+    expect(removeVisibilityListener).toHaveBeenCalledWith("visibilitychange", expect.any(Function));
+    vi.setSystemTime(Date.now() + 10_000);
+    visibilityDocument.visibilityState = "visible";
+    visibilityDocument.dispatchEvent(new Event("visibilitychange"));
+    expect(states).toEqual([]);
+    await vi.advanceTimersByTimeAsync(10_000);
     expect(states).toEqual([]);
     let reject!: (reason: Error) => void;
     storage.write = () =>

@@ -2,19 +2,52 @@
 import { NO_RESOURCES } from "./objects.ts";
 import { describe, expect, it } from "vitest";
 import { applyCommand } from "./commands.ts";
-import { army, duel, end, enemyTown, HOME, put, run, untilTurnOf, withoutHero } from "./duelKit.ts";
+import {
+  army,
+  duel,
+  end,
+  enemyTown,
+  fullyKnownTo,
+  HOME,
+  put,
+  run,
+  untilTurnOf,
+  withoutHero,
+} from "./duelKit.ts";
 import { chooseMapCommand, computerCommand } from "./opponent.ts";
-import { OPPONENT } from "./testkit.ts";
+import { gameWith, OPPONENT } from "./testkit.ts";
 import type { ArmyStack, Command, GameState, MapObjectDefinition } from "./types.ts";
+import { objectObservationsFor } from "./vision.ts";
 
 /** Партия, где герой A (100 ополченцев, цена 6000) один: чужого героя на карте нет. */
 function alone(objects: MapObjectDefinition[], mine?: ArmyStack[]): GameState {
   return withoutHero(duel(objects, mine), "B");
 }
 
+/** Полная видимость для тестов стратегических весов на синтетических картах 8×8. */
+function fullyVisibleTo(initial: GameState, player: number): GameState {
+  const known = fullyKnownTo(initial, player);
+  const scoutingLevel = Math.max(known.map.width, known.map.height) as unknown as 3;
+  return {
+    ...known,
+    heroes: known.heroes.map((hero) =>
+      hero.owner === player
+        ? {
+            ...hero,
+            skills: [
+              ...hero.skills.filter((skill) => skill.id !== "scouting"),
+              { id: "scouting", level: scoutingLevel },
+            ],
+          }
+        : hero,
+    ),
+  };
+}
+
 /** Ход компьютера за игрока, чей сейчас ход: команды городов и куда пошёл герой. */
 function turn(initial: GameState): { town: string[]; hero: string } {
-  let state = initial;
+  // Эти проверки фиксируют стратегические веса, поэтому весь контент изначально известен ИИ.
+  let state = fullyVisibleTo(initial, initial.currentPlayer);
   const town: string[] = [];
   for (let count = 0; count < 50; count += 1) {
     const command = chooseMapCommand(state);
@@ -112,6 +145,33 @@ describe("город компьютера", () => {
 describe("куда идёт герой компьютера", () => {
   const pile: MapObjectDefinition = { type: "pile", x: 3, y: 3, resource: "gold", amount: 100 };
   const mine: MapObjectDefinition = { type: "mine", x: 0, y: 2, kind: "sawmill" };
+
+  it("исследует известную границу, не используя скрытую кучку или рельеф", () => {
+    const state = gameWith(
+      ["S.......", ...Array.from({ length: 7 }, () => "........")],
+      [{ type: "pile", x: 7, y: 7, resource: "gold", amount: 100 }],
+    );
+    const command = chooseMapCommand(state);
+    expect(command).toMatchObject({ type: "moveHero", path: ["SE", "SE"] });
+    const explored = applyCommand(state, command);
+    if (!explored.ok) throw new Error(explored.message);
+    expect(
+      objectObservationsFor(explored.state, 0).some(({ object }) => object.type === "pile"),
+    ).toBe(false);
+
+    // Перемещение скрытого объекта и препятствие в неразведанной клетке не меняют решение.
+    const hiddenVariant: GameState = {
+      ...state,
+      map: {
+        ...state.map,
+        terrain: state.map.terrain.map((row, y) => (y === 7 ? `${row.slice(0, 7)}#` : row)),
+      },
+      objects: state.objects.map((object) =>
+        object.type === "pile" ? { ...object, x: 7, y: 0 } : object,
+      ),
+    };
+    expect(chooseMapCommand(hiddenVariant)).toEqual(command);
+  });
 
   it("без боя: ближайшее из кучек, не своих шахт и пустых чужих городов", () => {
     expect(heroGoes(alone([pile, mine]))).toBe("S,S");

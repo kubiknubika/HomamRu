@@ -4,6 +4,8 @@ import { MenuScene } from "../audio/menuScene.ts";
 import type { BattleSession } from "../battle/battleSession.ts";
 import type { FrameMeter } from "./frameMeter.ts";
 import { MapScene } from "./mapScene.ts";
+import { createMapNavigator } from "./mapNavigation.ts";
+import type { MapNavigator } from "./mapNavigation.ts";
 import type { Session } from "./session.ts";
 import { BACKGROUND_COLOR } from "./stubs.ts";
 
@@ -31,8 +33,9 @@ export function createGame(
   parent: HTMLElement,
   session: Session,
   frameMeter: FrameMeter,
+  navigation: MapNavigator = createMapNavigator(),
 ): Phaser.Game {
-  return startPhaser(parent, new MapScene(session, frameMeter));
+  return startPhaser(parent, new MapScene(session, frameMeter, navigation));
 }
 
 /** Запускает Phaser с боем внутри указанного элемента страницы. */

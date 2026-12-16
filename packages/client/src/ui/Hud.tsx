@@ -20,7 +20,9 @@ import {
 } from "../game/view.ts";
 import { Dialog, DialogButton } from "./Dialog.tsx";
 import type { Session } from "../game/session.ts";
+import type { MapNavigator } from "../game/mapNavigation.ts";
 import { HudHeroIcon, HudIcon } from "./HudArt.tsx";
+import { MapOverview } from "./MapOverview.tsx";
 import { HeroWindow } from "./HeroWindow.tsx";
 import { LevelWindow } from "./LevelWindow.tsx";
 import { Legend } from "./Legend.tsx";
@@ -33,16 +35,19 @@ import { TownScreen } from "./TownScreen.tsx";
 
 interface HudProps {
   readonly session: Session;
+  readonly navigation: MapNavigator;
   readonly onSettings: () => void;
 }
 
 /** Интерфейс поверх карты: ресурсы, дата, запас хода, подписи, кнопки героя и конца дня. */
-export function Hud({ session, onSettings }: HudProps) {
+export function Hud({ session, navigation, onSettings }: HudProps) {
   const { state, selection, inspected, notice, townId, townList } = useSyncExternalStore(
     session.subscribe,
     session.getSnapshot,
   );
   const [heroOpen, setHeroOpen] = useState(false);
+  const [mapOverviewOpen, setMapOverviewOpen] = useState(false);
+  const mapOverviewButton = useRef<HTMLButtonElement>(null);
   const [legendOpen, setLegendOpen] = useState(false);
   const legendButton = useRef<HTMLButtonElement>(null);
   const [bookOpen, setBookOpen] = useState(false);
@@ -77,33 +82,42 @@ export function Hud({ session, onSettings }: HudProps) {
   const opponentTurn = computerToMove(state);
   const daysLeft = townlessLeft(state);
   const untilLimit = daysUntilLimit(state);
+  const effects = hero === undefined ? [] : dayEffects(hero);
+  const hasCampaignAlerts = effects.length > 0 || daysLeft !== null || untilLimit !== null;
 
   return (
     <>
       <div className="hud hud-info">
         {resources !== undefined && <ResourceBar resources={resources} />}
-        <div className="hud-date">
-          <HudIcon id="calendar" />
-          <span>
-            Месяц {month}, неделя {week}, день {weekday}
-          </span>
-        </div>
-        {hero !== undefined && (
-          <div className="hud-movement hud-movement-main">
-            <HudIcon id="movement" />
+        <div className="hud-meta">
+          <div className="hud-date">
+            <HudIcon id="calendar" />
             <span>
-              Запас хода: {hero.movement} из {DAILY_MOVEMENT}
+              Месяц {month}, неделя {week}, день {weekday}
             </span>
           </div>
-        )}
-        {hero !== undefined &&
-          dayEffects(hero).map((line) => (
-            <div key={line} className="hud-movement">
-              {line}
+          {hero !== undefined && (
+            <div className="hud-movement hud-movement-main">
+              <HudIcon id="movement" />
+              <span>
+                Запас хода: {hero.movement} из {DAILY_MOVEMENT}
+              </span>
             </div>
-          ))}
-        {daysLeft !== null && <div className="hud-townless">{townlessText(daysLeft)}</div>}
-        {untilLimit !== null && <div className="hud-movement">{limitText(untilLimit)}</div>}
+          )}
+        </div>
+        {hasCampaignAlerts && (
+          <div className="hud-alerts">
+            {effects.map((line) => (
+              <div key={line} className="hud-movement">
+                {line}
+              </div>
+            ))}
+            {daysLeft !== null && <div className="hud-townless">{townlessText(daysLeft)}</div>}
+            {untilLimit !== null && (
+              <div className="hud-movement hud-limit">{limitText(untilLimit)}</div>
+            )}
+          </div>
+        )}
       </div>
       {opponentTurn && (
         <div className="hud hud-opponent">
@@ -186,6 +200,32 @@ export function Hud({ session, onSettings }: HudProps) {
           <span>Конец дня</span>
         </button>
       </div>
+      <button
+        type="button"
+        className="hud hud-button hud-map-overview-trigger"
+        ref={mapOverviewButton}
+        aria-haspopup="dialog"
+        aria-expanded={mapOverviewOpen}
+        onClick={() => setMapOverviewOpen(true)}
+      >
+        <svg className="map-overview-trigger-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m3 5 5-2 8 2 5-2v16l-5 2-8-2-5 2z" />
+          <path d="M8 3v16m8-14v16" />
+          <circle cx="12" cy="11" r="1.3" />
+        </svg>
+        <span>Обзор карты</span>
+      </button>
+      {mapOverviewOpen && (
+        <MapOverview
+          key={state.map.id}
+          state={state}
+          navigation={navigation}
+          onClose={() => {
+            setMapOverviewOpen(false);
+            mapOverviewButton.current?.focus();
+          }}
+        />
+      )}
       {legendOpen && (
         <Legend
           state={state}

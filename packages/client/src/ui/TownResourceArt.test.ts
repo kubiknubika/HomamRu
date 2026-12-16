@@ -3,7 +3,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { RESOURCE_NAMES } from "../game/captions.ts";
-import { startGame } from "../game/maps.ts";
+import { mapIndexOf, startGame } from "../game/maps.ts";
 import { createSession } from "../game/session.ts";
 import { amountsText } from "../game/townTexts.ts";
 import { ResourceAmountsView } from "./Resources.tsx";
@@ -28,7 +28,7 @@ describe("ресурсы в ценах и на рынке", () => {
   });
 
   it("на рынке сохраняются 14 названий, выделение, курс и кнопка обмена", () => {
-    const state = startGame(7),
+    const state = startGame(mapIndexOf("test-town")),
       town = townOf(state, 0);
     if (town === undefined) throw new Error("нет города");
     const html = renderToStaticMarkup(
@@ -37,6 +37,8 @@ describe("ресурсы в ценах и на рынке", () => {
     expect(html.match(/class="town-button town-resource-button/g)).toHaveLength(14);
     expect(html.match(/aria-pressed="true"/g)).toHaveLength(2);
     expect(html.match(/aria-pressed="false"/g)).toHaveLength(12);
+    expect(html).toContain('class="town-picker town-picker-give"');
+    expect(html).toContain('class="town-picker town-picker-want"');
     for (const resource of RESOURCES) {
       expect(html.match(new RegExp(`>${RESOURCE_NAMES[resource]}</span>`, "g"))).toHaveLength(2);
     }
@@ -60,7 +62,7 @@ describe("ресурсы в ценах и на рынке", () => {
   });
 
   it("недоступный обмен и покупка книги сохраняют текстовые условия", () => {
-    const initial = startGame(7),
+    const initial = startGame(mapIndexOf("test-town")),
       town = townOf(initial, 0),
       hero = initial.heroes[0];
     if (town === undefined || hero === undefined) throw new Error("нет города или героя");

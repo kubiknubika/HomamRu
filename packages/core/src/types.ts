@@ -25,7 +25,7 @@ import type { SpellDefinition } from "./spells.ts";
 import type { RngState } from "./rng.ts";
 
 /** Номер версии формата состояния. Увеличивается при любом изменении формата. */
-export const STATE_VERSION = 14;
+export const STATE_VERSION = 16;
 
 /** Направления шага в порядке из спецификации перемещения. */
 export const DIRECTIONS = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"] as const;
@@ -202,6 +202,8 @@ export interface PlayerState {
   readonly resources: Resources;
   /** Герои, которые ждут в таверне игрока; у игрока без города — пусто (32-hero-hire.md). */
   readonly tavern: readonly TavernOffer[];
+  /** Изученная местность и последняя информация о замеченных объектах (01-adventure-map.md). */
+  readonly mapKnowledge: PlayerMapKnowledge;
 }
 
 interface PileState {
@@ -297,6 +299,25 @@ export interface HeroState {
   readonly army: readonly ArmyStack[];
   readonly experience: number;
   readonly level: number;
+}
+
+/** Объект, который игрок последний раз видел на карте. */
+export interface RememberedObject {
+  readonly object: ObjectState;
+  readonly seenDay: number;
+}
+
+/** Герой, которого игрок последний раз видел на карте. */
+export interface RememberedHero {
+  readonly hero: HeroState;
+  readonly seenDay: number;
+}
+
+/** Знания игрока о карте; `?` в terrain — ещё не разведанная клетка. */
+export interface PlayerMapKnowledge {
+  readonly exploredTerrain: readonly string[];
+  readonly rememberedObjects: readonly RememberedObject[];
+  readonly rememberedHeroes: readonly RememberedHero[];
 }
 
 /**

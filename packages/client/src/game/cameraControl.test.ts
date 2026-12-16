@@ -111,17 +111,20 @@ describe("жесты карты", () => {
 
   it("перетаскивание двигает камеру, но не выбирает клетку", () => {
     const f = fixture();
+    f.onViewportChange.mockClear();
     f.pointer1.getDistance = () => 30;
     f.pointer1.x = 40;
     f.down();
     f.emit("move", f.pointer1);
     f.up();
     expect(f.camera.setScroll).toHaveBeenLastCalledWith(-30, 0);
+    expect(f.onViewportChange).toHaveBeenCalled();
     expect(f.onTap).not.toHaveBeenCalled();
   });
 
   it("щипок меняет масштаб и не выбирает клетку", () => {
     const f = fixture();
+    f.onViewportChange.mockClear();
     f.pointer2.x = 20;
     f.down(f.pointer1);
     f.down(f.pointer2);
@@ -129,6 +132,7 @@ describe("жесты карты", () => {
     f.pointer2.x = 30;
     f.emit("move", f.pointer2);
     expect(f.camera.setZoom).toHaveBeenLastCalledWith(1.5);
+    expect(f.onViewportChange).toHaveBeenCalled();
     f.up(f.pointer1);
     f.up(f.pointer2);
     expect(f.onTap).not.toHaveBeenCalled();

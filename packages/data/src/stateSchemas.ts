@@ -71,6 +71,8 @@ const playerSchema = z.object({
     .catch(NO_RESOURCES),
   // Таверна сверяется с героями и существами партии при чтении (stateTavern.ts).
   tavern: z.unknown().optional(),
+  // Карта, которую игрок видел; старые записи без этого поля мигрируют как полностью разведанные.
+  mapKnowledge: z.unknown().optional(),
   kind: z.enum(["human", "computer"]).catch(DEFAULTS.playerKind),
   eliminated: z.boolean().catch(DEFAULTS.eliminated),
   // Не больше шести: на седьмом дне игрок уже выбыл (41-victory.md).

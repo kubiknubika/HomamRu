@@ -16,6 +16,8 @@ import { TownNavigation } from "./TownNavigation.tsx";
 import { TownMarket } from "./TownMarket.tsx";
 import { TownGuild } from "./TownGuild.tsx";
 import { TownTavern } from "./TownTavern.tsx";
+import { TownLandmarks } from "./TownLandmarks.tsx";
+import { TownBuildingDetail } from "./TownBuildingDetail.tsx";
 
 interface TownScreenProps {
   readonly session: Session;
@@ -29,6 +31,17 @@ interface SectionProps {
   readonly town: TownState;
 }
 
+/** Панорама ведёт к полному списку, где остаются текст, цена и исходная команда. */
+export function focusTownBuilding(container: HTMLDivElement | null, buildingId: string): void {
+  if (container === null) return;
+  const row = Array.from(container.querySelectorAll<HTMLElement>(".town-building")).find(
+    (candidate) => candidate.dataset.buildingId === buildingId,
+  );
+  if (row === undefined) return;
+  container.scrollTop += row.getBoundingClientRect().top - container.getBoundingClientRect().top;
+  (row.querySelector<HTMLElement>("button") ?? row).focus({ preventScroll: true });
+}
+
 /** Раздел «Здания»: все здания и что с каждым можно сделать. */
 function Buildings({ session, state, town }: SectionProps) {
   const style = useResourceStyle();
@@ -37,8 +50,22 @@ function Buildings({ session, state, town }: SectionProps) {
       <h2 className="town-heading">Здания</h2>
       {state.buildings.map((building) => {
         const status = buildingStatus(state, town, building);
+        const statusLabel =
+          status.kind === "built"
+            ? "Построено"
+            : status.kind === "available"
+              ? "Можно построить"
+              : status.reason;
         return (
-          <div key={building.id} className="town-row town-building">
+          <div
+            key={building.id}
+            id={`town-building-${building.id}`}
+            className="town-row town-building"
+            data-building-id={building.id}
+            data-building-status={status.kind}
+            aria-label={`Здание ${building.name}. ${statusLabel}.`}
+            tabIndex={-1}
+          >
             <BuildingIcon id={building.id} name={building.name} />
             <div className="town-row-text">
               <b>{building.name}</b>
@@ -95,8 +122,8 @@ function RecruitLine({ row, onRecruit }: RecruitLineProps) {
             </span>{" "}
             · прирост: {row.growth} в неделю
           </div>
-          <div>
-            Выбрано: {count} —{" "}
+          <div className="town-recruit-choice">
+            Выбрано: <span className="town-recruit-count">{count}</span> —{" "}
             <span className="town-gold-amount">
               <ResourceIcon key={style} resource="gold" style={style} />
               {count * creature.price} золота
@@ -176,8 +203,18 @@ function Recruitment({ session, state, town }: SectionProps) {
 
 /** Экран города: окно поверх карты (docs/mechanics/33-town-screen.md). */
 export function TownScreen({ session, town, onSettings }: TownScreenProps) {
-  const { state, notice } = useSyncExternalStore(session.subscribe, session.getSnapshot);
+  const { state, notice } = useSyncExternalStore(
+    session.subscribe,
+    session.getSnapshot,
+    session.getSnapshot,
+  );
   const body = useRef<HTMLDivElement>(null);
+  const [selectedBuildingId, setSelectedBuildingId] = useState<string | null>(null);
+  const closeBuildingDetail = () => {
+    const closingId = selectedBuildingId;
+    setSelectedBuildingId(null);
+    if (closingId !== null) focusTownBuilding(body.current, closingId);
+  };
   const resources = state.players[town.owner]?.resources;
   const hasTavern = state.buildings.some(
     (building) => building.tavern === true && town.buildings.includes(building.id),
@@ -185,44 +222,77 @@ export function TownScreen({ session, town, onSettings }: TownScreenProps) {
   const market = hasMarket(state, town);
   const guild = guildLevel(state, town) > 0;
   return (
-    <div className="backdrop">
-      <div className="town">
+    <div className="backdrop town-backdrop">
+      <div
+        className="town"
+        onKeyDown={(event) => {
+          if (event.key === "Escape" && selectedBuildingId !== null) {
+            event.preventDefault();
+            closeBuildingDetail();
+          }
+        }}
+      >
         <div className="town-top" style={townBackdrop(town.faction)}>
-          <TownTitle faction={town.faction} />
-          {resources !== undefined && <ResourceBar resources={resources} />}
-          <button type="button" className="town-button town-settings" onClick={onSettings}>
-            Настройки
-          </button>
-          <button type="button" className="town-button town-close" onClick={session.closeTown}>
-            Закрыть
-          </button>
+          <div className="town-topbar">
+            <TownTitle faction={town.faction} />
+            {resources !== undefined && <ResourceBar resources={resources} />}
+            <div className="town-top-actions">
+              <button type="button" className="town-button town-settings" onClick={onSettings}>
+                Настройки
+              </button>
+              <button type="button" className="town-button town-close" onClick={session.closeTown}>
+                Закрыть
+              </button>
+            </div>
+          </div>
+          <TownLandmarks
+            state={state}
+            town={town}
+            onSelect={(buildingId) => {
+              setSelectedBuildingId(buildingId);
+              focusTownBuilding(body.current, buildingId);
+            }}
+          />
+          {selectedBuildingId !== null && (
+            <TownBuildingDetail
+              session={session}
+              state={state}
+              town={town}
+              buildingId={selectedBuildingId}
+              onClose={closeBuildingDetail}
+            />
+          )}
+          <TownNavigation
+            market={market}
+            guild={guild}
+            tavern={hasTavern}
+            onNavigate={(id) => {
+              const container = body.current;
+              const section = container?.querySelector<HTMLElement>(`[data-town-section="${id}"]`);
+              if (
+                container !== null &&
+                container !== undefined &&
+                section !== null &&
+                section !== undefined
+              ) {
+                container.scrollTop +=
+                  section.getBoundingClientRect().top - container.getBoundingClientRect().top;
+              }
+            }}
+          />
         </div>
-        <TownNavigation
-          market={market}
-          guild={guild}
-          tavern={hasTavern}
-          onNavigate={(id) => {
-            const container = body.current;
-            const section = container?.querySelector<HTMLElement>(`[data-town-section="${id}"]`);
-            if (
-              container !== null &&
-              container !== undefined &&
-              section !== null &&
-              section !== undefined
-            ) {
-              container.scrollTop +=
-                section.getBoundingClientRect().top - container.getBoundingClientRect().top;
-            }
-          }}
-        />
         <div className="town-notice">{notice !== null && <Messages notice={notice} />}</div>
         <div className="town-body" ref={body}>
-          <Buildings session={session} state={state} town={town} />
-          <Recruitment session={session} state={state} town={town} />
-          <TownArmies session={session} state={state} town={town} />
-          {market && <TownMarket session={session} state={state} town={town} />}
-          {guild && <TownGuild session={session} state={state} town={town} />}
-          {hasTavern && <TownTavern session={session} state={state} town={town} />}
+          <div className="town-column town-buildings-column">
+            <Buildings session={session} state={state} town={town} />
+          </div>
+          <div className="town-column town-operations-column">
+            <Recruitment session={session} state={state} town={town} />
+            <TownArmies session={session} state={state} town={town} />
+            {market && <TownMarket session={session} state={state} town={town} />}
+            {guild && <TownGuild session={session} state={state} town={town} />}
+            {hasTavern && <TownTavern session={session} state={state} town={town} />}
+          </div>
         </div>
       </div>
     </div>

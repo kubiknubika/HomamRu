@@ -11,8 +11,13 @@ import firstMapText from "../../../../data/maps/four-corners.yaml?raw";
 import twoPassesText from "../../../../data/maps/two-passes.yaml?raw";
 import openValleyText from "../../../../data/maps/open-valley.yaml?raw";
 import longDetourText from "../../../../data/maps/long-detour.yaml?raw";
+import threeTrailsText from "../../../../data/maps/three-trails.yaml?raw";
 import threeFrontiersText from "../../../../data/maps/three-frontiers.yaml?raw";
 import fourOutpostsText from "../../../../data/maps/four-outposts.yaml?raw";
+import fourGatesText from "../../../../data/maps/four-gates.yaml?raw";
+import fourArcsText from "../../../../data/maps/four-arcs.yaml?raw";
+import fourProvincesText from "../../../../data/maps/four-provinces.yaml?raw";
+import threeApproachesText from "../../../../data/maps/three-approaches.yaml?raw";
 import guardsMapText from "../../../../data/maps/test-guards.yaml?raw";
 import largeMapText from "../../../../data/maps/test-large.yaml?raw";
 import mapSpellsMapText from "../../../../data/maps/test-map-spells.yaml?raw";
@@ -21,6 +26,7 @@ import townGuardMapText from "../../../../data/maps/test-town-guard.yaml?raw";
 import townMapText from "../../../../data/maps/test-town.yaml?raw";
 import gladeMapText from "../../../../data/maps/test-glade.yaml?raw";
 import smallMapText from "../../../../data/maps/test-small.yaml?raw";
+import terrainMapText from "../../../../data/maps/test-terrain.yaml?raw";
 
 const SEED = 1;
 
@@ -29,6 +35,7 @@ const MAP_FILES = [
   { file: "data/maps/two-passes.yaml", text: twoPassesText, label: "Два прохода (пробная)" },
   { file: "data/maps/open-valley.yaml", text: openValleyText, label: "Открытая долина (пробная)" },
   { file: "data/maps/long-detour.yaml", text: longDetourText, label: "Длинный обход (пробная)" },
+  { file: "data/maps/three-trails.yaml", text: threeTrailsText, label: "Три тропы (пробная)" },
   {
     file: "data/maps/three-frontiers.yaml",
     text: threeFrontiersText,
@@ -39,6 +46,26 @@ const MAP_FILES = [
     text: fourOutpostsText,
     label: "Четыре заставы (пробная)",
   },
+  {
+    file: "data/maps/four-gates.yaml",
+    text: fourGatesText,
+    label: "Четыре врата (пробная)",
+  },
+  {
+    file: "data/maps/four-arcs.yaml",
+    text: fourArcsText,
+    label: "Четыре дуги (пробная)",
+  },
+  {
+    file: "data/maps/four-provinces.yaml",
+    text: fourProvincesText,
+    label: "Четыре провинции (пробная)",
+  },
+  {
+    file: "data/maps/three-approaches.yaml",
+    text: threeApproachesText,
+    label: "Три подступа (пробная)",
+  },
   { file: "data/maps/test-opponent.yaml", text: duelMapText, label: "с противником" },
   { file: "data/maps/test-town.yaml", text: townMapText, label: "с городом" },
   { file: "data/maps/test-glade.yaml", text: gladeMapText, label: "с Чащей" },
@@ -48,6 +75,11 @@ const MAP_FILES = [
   { file: "data/maps/test-objects.yaml", text: objectsMapText, label: "с объектами" },
   { file: "data/maps/test-small.yaml", text: smallMapText, label: "маленькая пустая" },
   { file: "data/maps/test-large.yaml", text: largeMapText, label: "большая пустая" },
+  {
+    file: "data/maps/test-terrain.yaml",
+    text: terrainMapText,
+    label: "дороги и трудная местность",
+  },
 ] as const;
 
 export const MAP_COUNT = MAP_FILES.length;

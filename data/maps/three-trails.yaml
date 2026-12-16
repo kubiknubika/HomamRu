@@ -1,0 +1,94 @@
+# Пробная карта без новых правил: три прохода через центральную гряду и спорная самоцветная шахта.
+id: three-trails
+name: Три тропы
+daysLimit: 120
+terrain:
+  - "..............#####.............."
+  - "..............#####.............."
+  - "..............#####.............."
+  - "..............#####.............."
+  - "..............#####.............."
+  - "..............#####.............."
+  - "................................."
+  - "..............#####.............."
+  - "..............#####.............."
+  - "..............#####.............."
+  - "..............#####.............."
+  - "..............#####.............."
+  - "..............#####.............."
+  - "..............#####.............."
+  - "..............#####.............."
+  - "..............#####.............."
+  - "................................."
+  - "..............#####.............."
+  - "..............#####.............."
+  - "..............#####.............."
+  - "..............#####.............."
+  - "..............#####.............."
+  - "..............#####.............."
+  - "..............#####.............."
+  - "..............#####.............."
+  - "..............#####.............."
+  - "................................."
+  - "..............#####.............."
+  - "..............#####.............."
+  - "..............#####.............."
+  - "..............#####.............."
+  - "..............#####.............."
+  - "..............#####.............."
+players:
+  - hero:
+      x: 2
+      y: 16
+      attack: 1
+      defense: 1
+      army:
+        - { creature: militia, count: 20 }
+        - { creature: slinger, count: 8 }
+    resources: { gold: 12000, wood: 15, ore: 15 }
+  - kind: computer
+    hero:
+      x: 30
+      y: 16
+      attack: 1
+      defense: 1
+      army:
+        - { creature: militia, count: 20 }
+        - { creature: slinger, count: 8 }
+    resources: { gold: 12000, wood: 15, ore: 15 }
+objects:
+  - { type: town, x: 4, y: 16, owner: 0, buildings: [tavern, fort, militia-yard] }
+  - { type: town, x: 28, y: 16, owner: 1, buildings: [tavern, fort, militia-yard] }
+  - { type: pile, x: 2, y: 12, resource: gold, amount: 700 }
+  - { type: pile, x: 30, y: 20, resource: gold, amount: 700 }
+  - { type: pile, x: 7, y: 13, resource: wood, amount: 6 }
+  - { type: pile, x: 25, y: 19, resource: wood, amount: 6 }
+  - { type: pile, x: 9, y: 17, resource: ore, amount: 6 }
+  - { type: pile, x: 23, y: 15, resource: ore, amount: 6 }
+  - { type: mine, x: 6, y: 9, kind: gold-mine }
+  - { type: guard, x: 7, y: 9, creature: boar, count: 5 }
+  - { type: mine, x: 26, y: 23, kind: gold-mine }
+  - { type: guard, x: 25, y: 23, creature: boar, count: 5 }
+  - { type: mine, x: 6, y: 23, kind: sawmill }
+  - { type: guard, x: 7, y: 23, creature: halfling, count: 7 }
+  - { type: mine, x: 26, y: 9, kind: sawmill }
+  - { type: guard, x: 25, y: 9, creature: halfling, count: 7 }
+  - { type: mine, x: 10, y: 6, kind: gem-pond }
+  - { type: guard, x: 11, y: 6, creature: sharpshooter, count: 7 }
+  - { type: mine, x: 22, y: 26, kind: gem-pond }
+  - { type: guard, x: 21, y: 26, creature: sharpshooter, count: 7 }
+  - { type: mine, x: 10, y: 26, kind: sulfur-dune }
+  - { type: guard, x: 11, y: 26, creature: mummy, count: 8 }
+  - { type: mine, x: 22, y: 6, kind: sulfur-dune }
+  - { type: guard, x: 21, y: 6, creature: mummy, count: 8 }
+  - { type: guard, x: 13, y: 6, creature: boar, count: 6 }
+  - { type: guard, x: 19, y: 26, creature: boar, count: 6 }
+  - { type: guard, x: 19, y: 6, creature: halfling, count: 8 }
+  - { type: guard, x: 13, y: 26, creature: halfling, count: 8 }
+  - { type: mine, x: 16, y: 16, kind: gem-pond }
+  - { type: guard, x: 15, y: 16, creature: enchanter, count: 4 }
+  - { type: guard, x: 17, y: 16, creature: enchanter, count: 4 }
+  - { type: pile, x: 12, y: 4, resource: gold, amount: 1100 }
+  - { type: pile, x: 20, y: 28, resource: gold, amount: 1100 }
+  - { type: pile, x: 20, y: 4, resource: crystal, amount: 4 }
+  - { type: pile, x: 12, y: 28, resource: crystal, amount: 4 }

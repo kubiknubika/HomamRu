@@ -1,6 +1,6 @@
 // Компьютер замечает прирост противника до опасного конца недели.
 import { describe, expect, it } from "vitest";
-import { army, duel, put } from "./duelKit.ts";
+import { army, duel, fullyKnownTo, put } from "./duelKit.ts";
 import { NO_RESOURCES } from "./objects.ts";
 import { chooseMapCommand } from "./opponent.ts";
 import type { GameState, MapObjectDefinition } from "./types.ts";
@@ -21,7 +21,7 @@ function position(withSafe = false): GameState {
     army("militia:140"),
     army("militia:100"),
   );
-  return put(
+  const positioned = put(
     put(
       {
         ...base,
@@ -57,6 +57,21 @@ function position(withSafe = false): GameState {
     4,
     4,
   );
+  const inSight = {
+    ...positioned,
+    heroes: positioned.heroes.map((hero) =>
+      hero.id === "B"
+        ? {
+            ...hero,
+            skills: [
+              ...hero.skills.filter((skill) => skill.id !== "scouting"),
+              { id: "scouting" as const, level: 1 as const },
+            ],
+          }
+        : hero,
+    ),
+  };
+  return fullyKnownTo(inSight, 1);
 }
 
 const riskyMove = { type: "moveHero", player: 1, heroId: "B", path: ["E", "E", "E"] };
@@ -90,6 +105,7 @@ describe("прирост армии врага на следующей неде�
   });
 
   it("если враг не в своём городе, прирост не даёт ему немедленного усиления", () => {
-    expect(chooseMapCommand(put(position(), "A", 14, 4))).toEqual(riskyMove);
+    const away = fullyKnownTo(put(position(), "A", 14, 4), 1);
+    expect(chooseMapCommand(away)).toEqual(riskyMove);
   });
 });

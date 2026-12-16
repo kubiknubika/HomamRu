@@ -7,6 +7,7 @@ import type { ObjectState } from "@homamru/core";
 import type * as Phaser from "phaser";
 import { TILE } from "./geometry.ts";
 import { objectAsset } from "./mapAssets.ts";
+import { createGroundShadow } from "./mapShadow.ts";
 import { resourceStyleKey } from "./resourceStyle.ts";
 import type { ResourceStyle } from "./resourceStyle.ts";
 import { playerColor } from "./stubs.ts";
@@ -71,6 +72,19 @@ function townParts(scene: Phaser.Scene, owner: number): Phaser.GameObjects.GameO
   return [walls, letter];
 }
 
+/** Восемнадцатый проход: слабый цветной контактный свет поверх общей тени. */
+function groundGlowColor(object: ObjectState): number {
+  if (object.type === "pile") return RESOURCE_COLORS[object.resource];
+  if (object.type === "guard") return GUARD_COLOR;
+  if (object.type === "town") return playerColor(object.owner);
+  return RESOURCE_COLORS[MINE_INCOME[object.kind].resource];
+}
+
+function groundShadow(scene: Phaser.Scene, object: ObjectState): Phaser.GameObjects.Container {
+  const width = object.type === "pile" ? TILE * 0.46 : TILE * 0.74;
+  return createGroundShadow(scene, width, TILE * 0.2, groundGlowColor(object));
+}
+
 /** Шахта: квадрат цвета ресурса; у занятой — флажок цвета владельца. */
 function mineParts(
   scene: Phaser.Scene,
@@ -120,6 +134,7 @@ export function createObjectStub(
     object.type === "pile" && style !== "classic" ? resourceStyleKey(style, object.resource) : null;
   const key =
     styledKey !== null && scene.textures.exists(styledKey) ? styledKey : objectAsset(object);
+  const shadow = groundShadow(scene, object);
   if (scene.textures.exists(key)) {
     const image = scene.add.image(0, 0, key).setDisplaySize(TILE, TILE);
     if ((object.type === "town" || object.type === "mine") && object.owner !== null) {
@@ -132,19 +147,25 @@ export function createObjectStub(
           fontSize: `${TILE * 0.22}px`,
         })
         .setOrigin(0.5);
-      return scene.add.container(0, 0, [image, badge, label]);
+      return scene.add.container(0, 0, [shadow, image, badge, label]);
     }
-    return scene.add.container(0, 0, [image]);
+    return scene.add.container(0, 0, [shadow, image]);
   }
   if (object.type === "pile") {
-    return scene.add.container(0, 0, pileParts(scene, RESOURCE_COLORS[object.resource]));
+    return scene.add.container(0, 0, [
+      shadow,
+      ...pileParts(scene, RESOURCE_COLORS[object.resource]),
+    ]);
   }
   if (object.type === "guard") {
-    return scene.add.container(0, 0, guardParts(scene, creatureName.slice(0, 1).toUpperCase()));
+    return scene.add.container(0, 0, [
+      shadow,
+      ...guardParts(scene, creatureName.slice(0, 1).toUpperCase()),
+    ]);
   }
   if (object.type === "town") {
-    return scene.add.container(0, 0, townParts(scene, object.owner));
+    return scene.add.container(0, 0, [shadow, ...townParts(scene, object.owner)]);
   }
   const color = RESOURCE_COLORS[MINE_INCOME[object.kind].resource];
-  return scene.add.container(0, 0, mineParts(scene, color, object.owner));
+  return scene.add.container(0, 0, [shadow, ...mineParts(scene, color, object.owner)]);
 }

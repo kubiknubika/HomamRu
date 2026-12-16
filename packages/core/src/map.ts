@@ -10,6 +10,20 @@ import type { BuildingDefinition, Direction, MapDefinition, MapState, Position }
 
 export const TERRAIN_LAND = ".";
 export const TERRAIN_OBSTACLE = "#";
+/** Дорога: движение по ней дешевле обычного шага. */
+export const TERRAIN_ROAD = "=";
+/** Трудная местность: движение по ней дороже обычного шага. */
+export const TERRAIN_ROUGH = "~";
+export const TERRAIN_SYMBOLS = [
+  TERRAIN_LAND,
+  TERRAIN_OBSTACLE,
+  TERRAIN_ROAD,
+  TERRAIN_ROUGH,
+] as const;
+
+const PASSABLE_TERRAIN = new Set<string>([TERRAIN_LAND, TERRAIN_ROAD, TERRAIN_ROUGH]);
+const ROAD_STEP_PERCENT = 75;
+const ROUGH_PENALTY_PERCENT = 50;
 
 const MIN_MAP_SIZE = 8;
 const MAX_MAP_SIZE = 144;
@@ -39,14 +53,49 @@ export function deltaOf(direction: string): Delta | undefined {
   return Object.hasOwn(DELTAS, direction) ? DELTAS[direction as Direction] : undefined;
 }
 
-export function stepCost(delta: Delta): number {
-  return delta.dx !== 0 && delta.dy !== 0 ? DIAGONAL_STEP_COST : STRAIGHT_STEP_COST;
+/** Сколько стоит шаг в клетку такого рельефа; скидка «Поиска пути» уменьшает только надбавку. */
+export function stepCost(
+  delta: Delta,
+  terrain: string = TERRAIN_LAND,
+  pathfindingReductionPercent = 0,
+): number {
+  const base = delta.dx !== 0 && delta.dy !== 0 ? DIAGONAL_STEP_COST : STRAIGHT_STEP_COST;
+  if (terrain === TERRAIN_ROAD) {
+    return Math.floor((base * ROAD_STEP_PERCENT) / 100);
+  }
+  if (terrain === TERRAIN_ROUGH) {
+    const remainingPenalty = 100 - Math.max(0, Math.min(100, pathfindingReductionPercent));
+    const surcharge = Math.floor((base * ROUGH_PENALTY_PERCENT * remainingPenalty) / 10_000);
+    return base + surcharge;
+  }
+  return base;
 }
 
-/** Клетка на карте, и в ней земля. */
+/** Стоимость шага из (x, y) в соседнюю клетку; штраф берётся с клетки назначения. */
+export function stepCostAt(
+  map: MapState,
+  x: number,
+  y: number,
+  delta: Delta,
+  pathfindingReductionPercent = 0,
+): number {
+  const destination = map.terrain[y + delta.dy]?.[x + delta.dx] ?? TERRAIN_OBSTACLE;
+  return stepCost(delta, destination, pathfindingReductionPercent);
+}
+
+/** Может ли герой встать на клетку рельефа. */
+export function isPassableTerrain(symbol: string): boolean {
+  return PASSABLE_TERRAIN.has(symbol);
+}
+
+/** Клетка на карте и проходимая местность (равнина, дорога или трудная местность). */
 export function isLand(map: MapState, x: number, y: number): boolean {
   return (
-    x >= 0 && y >= 0 && x < map.width && y < map.height && map.terrain[y]?.[x] === TERRAIN_LAND
+    x >= 0 &&
+    y >= 0 &&
+    x < map.width &&
+    y < map.height &&
+    isPassableTerrain(map.terrain[y]?.[x] ?? "")
   );
 }
 
@@ -94,7 +143,7 @@ function terrainErrors(terrain: readonly string[]): MapError[] {
       });
     }
     [...row].forEach((symbol, x) => {
-      if (symbol !== TERRAIN_LAND && symbol !== TERRAIN_OBSTACLE) {
+      if (!TERRAIN_SYMBOLS.includes(symbol as (typeof TERRAIN_SYMBOLS)[number])) {
         errors.push({
           field: `terrain.${y}`,
           message: `Неизвестный символ «${symbol}»: строка ${y + 1}, столбец ${x + 1}.`,
@@ -128,7 +177,7 @@ export function validateMap(
       errors.push({ field, message: `Герой стоит вне карты: клетка (${x}, ${y}).` });
       return;
     }
-    if (symbol !== TERRAIN_LAND) {
+    if (!isPassableTerrain(symbol)) {
       errors.push({ field, message: `Герой стоит не на земле: клетка (${x}, ${y}).` });
     }
     const key = `${x},${y}`;
@@ -156,7 +205,7 @@ function objectErrors(map: MapDefinition, taken: Set<string>): MapError[] {
       errors.push({ field, message: `Объект стоит вне карты: клетка (${x}, ${y}).` });
       return;
     }
-    if (symbol !== TERRAIN_LAND) {
+    if (!isPassableTerrain(symbol)) {
       errors.push({ field, message: `Объект стоит не на земле: клетка (${x}, ${y}).` });
     }
     const key = `${x},${y}`;

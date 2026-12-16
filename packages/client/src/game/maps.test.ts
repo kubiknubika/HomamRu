@@ -29,6 +29,7 @@ describe("карты экрана", () => {
     ["two-passes", "Два прохода (пробная)"],
     ["open-valley", "Открытая долина (пробная)"],
     ["long-detour", "Длинный обход (пробная)"],
+    ["three-trails", "Три тропы (пробная)"],
   ])("новая карта %s доступна человеку против компьютера", (id, label) => {
     const index = mapIndexOf(id);
     const state = startGame(index);
@@ -39,8 +40,71 @@ describe("карты экрана", () => {
     expect(state.map.daysLimit).toBe(120);
   });
 
+  it("four-arcs доступна для четырёх игроков", () => {
+    const index = mapIndexOf("four-arcs");
+    const state = startGame(index);
+    expect(index).not.toBe(0);
+    expect(mapLabel(index)).toBe("Четыре дуги (пробная)");
+    expect(state.map.id).toBe("four-arcs");
+    expect(state.players.map((player) => player.kind)).toEqual([
+      "human",
+      "computer",
+      "computer",
+      "computer",
+    ]);
+    expect(state.map.daysLimit).toBe(120);
+  });
+
+  it("four-provinces доступна для четырёх игроков", () => {
+    const index = mapIndexOf("four-provinces");
+    const state = startGame(index);
+    expect(index).not.toBe(0);
+    expect(mapLabel(index)).toBe("Четыре провинции (пробная)");
+    expect(state.map.id).toBe("four-provinces");
+    expect(state.players.map((player) => player.kind)).toEqual([
+      "human",
+      "computer",
+      "computer",
+      "computer",
+    ]);
+    expect(state.map.daysLimit).toBe(120);
+  });
+
+  it("three-approaches доступна для трёх игроков", () => {
+    const index = mapIndexOf("three-approaches");
+    const state = startGame(index);
+    expect(index).not.toBe(0);
+    expect(mapLabel(index)).toBe("Три подступа (пробная)");
+    expect(state.map.id).toBe("three-approaches");
+    expect(state.players.map((player) => player.kind)).toEqual(["human", "computer", "computer"]);
+    expect(state.map.daysLimit).toBe(120);
+  });
+
+  it("four-gates доступна для четырёх игроков", () => {
+    const index = mapIndexOf("four-gates");
+    const state = startGame(index);
+    expect(index).not.toBe(0);
+    expect(mapLabel(index)).toBe("Четыре врата (пробная)");
+    expect(state.map.id).toBe("four-gates");
+    expect(state.players.map((player) => player.kind)).toEqual([
+      "human",
+      "computer",
+      "computer",
+      "computer",
+    ]);
+    expect(state.map.daysLimit).toBe(120);
+  });
+
   it("неизвестный номер карты — ошибка, а не молчаливая партия", () => {
     expect(() => startGame(MAP_COUNT)).toThrow(/Карты с номером/);
+  });
+
+  it("проверочная карта дороги и трудной местности доступна для игры", () => {
+    const index = mapIndexOf("test-terrain");
+    const state = startGame(index);
+    expect(state.map.terrain[1]).toBe(".===~~..");
+    expect(state.players.map((player) => player.kind)).toEqual(["human"]);
+    expect(mapLabel(index)).toBe("дороги и трудная местность");
   });
 
   it("карты соперников и первая карта знают предел времени", () => {

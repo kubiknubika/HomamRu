@@ -36,6 +36,7 @@ function fakeField(towerAvailable: boolean, walls: readonly string[] = []) {
     lineStyle: vi.fn<(...args: unknown[]) => void>(),
     fillStyle: vi.fn<(...args: unknown[]) => void>(),
     fillPath: vi.fn<(...args: unknown[]) => void>(),
+    fillEllipse: vi.fn<(...args: unknown[]) => void>(),
     strokePath: vi.fn<(...args: unknown[]) => void>(),
     beginPath: vi.fn<(...args: unknown[]) => void>(),
     moveTo: vi.fn<(...args: unknown[]) => void>(),

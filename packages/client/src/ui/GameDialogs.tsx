@@ -39,7 +39,7 @@ export function GameDialogs(props: GameDialogsProps) {
   }
   if (overlay.kind === "menu") {
     return (
-      <Dialog title="Меню">
+      <Dialog title="Меню" className="game-menu-dialog">
         <SceneBanner kind="menu" />
         <div className="game-menu-actions">
           <DialogButton label="Вернуться в игру" onClick={close} />
@@ -75,7 +75,7 @@ export function GameDialogs(props: GameDialogsProps) {
   }
   if (overlay.kind === "confirmNew") {
     return (
-      <Dialog title="Новая игра">
+      <Dialog title="Новая игра" className="new-game-confirmation-dialog">
         <div className="dialog-text">
           {TEXT.confirm} Карта: {mapLabel(overlay.mapIndex)}.
         </div>
@@ -105,7 +105,7 @@ export function GameDialogs(props: GameDialogsProps) {
           ? TEXT.defeatTownless
           : TEXT.defeatNothing;
   return (
-    <Dialog title={ending.kind === "victory" ? "Победа" : "Поражение"}>
+    <Dialog title={ending.kind === "victory" ? "Победа" : "Поражение"} className={ending.kind}>
       <SceneBanner kind={ending.kind} />
       <div className="dialog-text">{reason}</div>
       {ending.kind === "defeat" && ending.winner !== undefined && (

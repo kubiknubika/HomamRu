@@ -4,7 +4,8 @@
  */
 import {
   MINE_INCOME,
-  objectAt,
+  heroObservationsFor,
+  objectObservationsFor,
   quantityRange,
   quantityWord,
   RESOURCES,
@@ -210,16 +211,29 @@ function describeObject(state: GameState, object: ObjectState): string {
   return `${MINE_NAMES[object.kind]}, ${owner}. В день: ${RESOURCE_NAMES[resource]} +${amount}`;
 }
 
+function observationPrefix(current: boolean, seenDay: number): string {
+  return current ? "" : `Последнее наблюдение: день ${seenDay}. `;
+}
+
 /** Подпись клетки по удержанию пальца: объект и герой противника, если они там есть. */
 export function describeCell(state: GameState, cell: Position): string | null {
   const me = humanOf(state);
-  const object = objectAt(state, cell.x, cell.y);
-  const enemy = state.heroes.find(
-    (hero) => hero.owner !== me && hero.x === cell.x && hero.y === cell.y,
+  const object = objectObservationsFor(state, me).find(
+    (observation) => observation.object.x === cell.x && observation.object.y === cell.y,
+  );
+  const enemy = heroObservationsFor(state, me).find(
+    (observation) =>
+      observation.hero.owner !== me &&
+      observation.hero.x === cell.x &&
+      observation.hero.y === cell.y,
   );
   const parts = [
-    object === undefined ? null : describeObject(state, object),
-    enemy === undefined ? null : describeEnemyHero(state, enemy),
+    object === undefined
+      ? null
+      : `${observationPrefix(object.current, object.seenDay)}${describeObject(state, object.object)}`,
+    enemy === undefined
+      ? null
+      : `${observationPrefix(enemy.current, enemy.seenDay)}${describeEnemyHero(state, enemy.hero)}`,
   ].filter((part) => part !== null);
   return parts.length === 0 ? null : parts.join(". ");
 }

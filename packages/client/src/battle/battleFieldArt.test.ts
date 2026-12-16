@@ -1,3 +1,4 @@
+import { BATTLE_HEIGHT, BATTLE_WIDTH } from "@homamru/core";
 import type { BattleState } from "@homamru/core";
 import type * as Phaser from "phaser";
 import { describe, expect, it, vi } from "vitest";
@@ -5,6 +6,7 @@ import { battleAssetKey } from "./battleAssets.ts";
 import { drawBattleField, fieldArtKey } from "./battleFieldView.ts";
 import { cellCenter, layoutOf } from "./battleGeometry.ts";
 import { createBattleSession } from "./battleSession.ts";
+import { FIELD_LINE_COLOR } from "./battleStubs.ts";
 import { startTrialBattle } from "./trialBattle.ts";
 
 const layout = layoutOf({ x: 0, y: 0, width: 900, height: 450 });
@@ -23,6 +25,9 @@ function renderer(available: string[]) {
     lineStyle: vi.fn<(...args: unknown[]) => void>(),
     fillStyle: vi.fn<(...args: unknown[]) => void>(),
     fillPath: vi.fn<(...args: unknown[]) => void>(),
+    fillEllipse: vi.fn<(...args: unknown[]) => void>(),
+    fillRect: vi.fn<(...args: unknown[]) => void>(),
+    fillTriangle: vi.fn<(...args: unknown[]) => void>(),
     strokePath: vi.fn<(...args: unknown[]) => void>(),
     beginPath: vi.fn<(...args: unknown[]) => void>(),
     moveTo: vi.fn<(...args: unknown[]) => void>(),
@@ -33,13 +38,13 @@ function renderer(available: string[]) {
     add: vi.fn<(...args: unknown[]) => void>(),
     removeAll: vi.fn<(...args: unknown[]) => void>(),
   };
-  const draw = (state: BattleState, side: 0 | 1 = 0, useLayer = true) =>
+  const draw = (state: BattleState, side: 0 | 1 = 0, useLayer = true, textured = false) =>
     drawBattleField(
       graphics as unknown as Phaser.GameObjects.Graphics,
       layout,
       state,
       side,
-      false,
+      textured,
       useLayer ? (layer as unknown as Phaser.GameObjects.Container) : undefined,
     );
   return { graphics, scene, layer, draw };
@@ -65,6 +70,50 @@ describe("рисунки объектов поля", () => {
     ]);
     expect(fieldArtKey("field")).toBeUndefined();
     expect(fieldArtKey("wall")).toBeUndefined();
+  });
+
+  it("приглушает сетку только на текстурной земле", () => {
+    const textured = renderer([]);
+    textured.draw(base, 0, true, true);
+    expect(textured.graphics.lineStyle).toHaveBeenCalledTimes(BATTLE_WIDTH * BATTLE_HEIGHT);
+    expect(textured.graphics.lineStyle).toHaveBeenCalledWith(1.5, FIELD_LINE_COLOR, 0.58);
+    const tintAlphas = textured.graphics.fillStyle.mock.calls.map(([, alpha]) => Number(alpha));
+    expect(new Set(tintAlphas).size).toBeGreaterThan(1);
+    expect(Math.min(...tintAlphas)).toBeGreaterThanOrEqual(0.14);
+    expect(Math.max(...tintAlphas)).toBeLessThan(0.177);
+
+    const fallback = renderer([]);
+    fallback.draw(base);
+    expect(fallback.graphics.lineStyle).toHaveBeenCalledWith(1.5, FIELD_LINE_COLOR, 0.9);
+
+    const obstacle = renderer([]);
+    obstacle.draw({ ...base, obstacles: [cell] }, 0, true, true);
+    expect(obstacle.graphics.lineStyle).toHaveBeenCalledWith(1.5, FIELD_LINE_COLOR, 0.9);
+  });
+
+  it("добавляет редкие детерминированные блики только на текстурной траве", () => {
+    const textured = renderer([]);
+    textured.draw(base, 0, true, true);
+    const firstDraw = [...textured.graphics.fillEllipse.mock.calls];
+    expect(firstDraw.length).toBeGreaterThan(0);
+    expect(firstDraw.length).toBeLessThan((BATTLE_WIDTH * BATTLE_HEIGHT) / 2);
+    expect(textured.graphics.fillStyle).toHaveBeenCalledWith(0xd6cb81, 0.14);
+
+    textured.graphics.fillEllipse.mockClear();
+    textured.draw(base, 0, true, true);
+    expect(textured.graphics.fillEllipse.mock.calls).toEqual(firstDraw);
+
+    const plain = renderer([]);
+    plain.draw(base);
+    expect(plain.graphics.fillEllipse).not.toHaveBeenCalled();
+
+    const siege = renderer([]);
+    siege.draw(startTrialBattle(1, "siege").state, 0, true, true);
+    expect(siege.graphics.fillEllipse).not.toHaveBeenCalled();
+
+    const obstacle = renderer([]);
+    obstacle.draw({ ...base, obstacles: [{ col: 1, row: 0 }] }, 0, true, true);
+    expect(obstacle.graphics.fillEllipse).toHaveBeenCalledTimes(firstDraw.length - 1);
   });
 
   it("рисует препятствие и каждую видимую клетку настоящих сооружений", () => {

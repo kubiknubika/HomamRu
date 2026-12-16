@@ -177,8 +177,9 @@ describe("сообщения игроку", () => {
       ["eye", "глаз", "глаза"],
       ["eye-evil", "злых глаз", "злые глаза"],
     ] as const) {
-      const state = newGame([{ type: "guard", x: 4, y: 3, creature, count: 12 }]);
-      expect(describeCell(state, { x: 4, y: 3 })).toContain(`группа ${many} (10–19)`);
+      // В пределах базового обзора героя: подпись проверяет слова, а не утечку из тумана.
+      const state = newGame([{ type: "guard", x: 4, y: 0, creature, count: 12 }]);
+      expect(describeCell(state, { x: 4, y: 0 })).toContain(`группа ${many} (10–19)`);
       const before = { ...state, currentPlayer: 1 };
       expect(
         messagesOf([{ type: "guardDefeated", objectId: "o1" }], { before, after: state }),

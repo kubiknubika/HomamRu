@@ -12,6 +12,7 @@ describe("подробности долгого сохранения", () => {
     const shown = renderToStaticMarkup(
       createElement(SaveSlowNotice, { detailsEnabled: true, onDetails: noop }),
     );
+    expect(shown).toContain('class="save-slow"');
     expect(shown).toContain('role="status"');
     expect(shown).toContain(TEXT.storageSlow);
     expect(shown).toContain('aria-label="Подробнее о сохранении"');
@@ -27,6 +28,7 @@ describe("подробности долгого сохранения", () => {
     const open = renderToStaticMarkup(
       createElement(NoticeDialog, { overlay, setOverlay: noop, slowSave: true }),
     );
+    expect(open).toContain('class="dialog notice-dialog"');
     expect(open).toContain(TEXT.storageSlow);
     expect(open).toContain("Сохранить дамп");
     const done = renderToStaticMarkup(

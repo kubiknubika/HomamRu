@@ -2,6 +2,7 @@ import type * as Phaser from "phaser";
 
 export function sceneWith(keys: string[]) {
   const parts: string[] = [];
+  const ellipses: Array<{ color: number | undefined; alpha: number | undefined }> = [];
   const make = (name: string) => {
     parts.push(name);
     const node = {
@@ -19,6 +20,17 @@ export function sceneWith(keys: string[]) {
     textures: { exists: (key: string) => keys.includes(key) },
     add: {
       image: (_x: number, _y: number, key: string) => make(key),
+      ellipse: (
+        _x: number,
+        _y: number,
+        _width: number,
+        _height: number,
+        color?: number,
+        alpha?: number,
+      ) => {
+        ellipses.push({ color, alpha });
+        return make("ellipse");
+      },
       rectangle: () => make("rectangle"),
       circle: () => make("circle"),
       triangle: () => make("triangle"),
@@ -26,5 +38,5 @@ export function sceneWith(keys: string[]) {
       container: () => make("container"),
     },
   } as unknown as Phaser.Scene;
-  return { scene, parts };
+  return { scene, parts, ellipses };
 }

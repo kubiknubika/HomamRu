@@ -4,26 +4,26 @@
  * Правила и таблица начальных значений: docs/mechanics/04-save.md, «Сохранения других версий».
  * Описание полей: docs/mechanics/00-state-and-commands.md.
  */
-import { defenderArmy, readFate, readOutcome } from "./statePlayers.ts";
+import { readFate, readOutcome } from "./statePlayers.ts";
 import {
   heroIdOf,
-  isMachine,
   levelOf,
   MAX_PLAYERS,
   MAX_STACKS,
   POWER_PER_CREATURE,
   STATE_VERSION,
+  isPassableTerrain,
   TERRAIN_LAND,
-  TERRAIN_OBSTACLE,
+  TERRAIN_SYMBOLS,
+  updateMapKnowledge,
 } from "@homamru/core";
 import type {
   ArmyStack,
   BuildingDefinition,
-  CreatureDefinition,
   GameState,
   HeroKind,
   HeroState,
-  MapBattle,
+  MapState,
   ObjectState,
   Position,
   SpellDefinition,
@@ -31,13 +31,14 @@ import type {
 import { z } from "zod";
 import type { SaveDefaults } from "./defaults.ts";
 import { readHeroMagic, readSpells } from "./spells.ts";
+import { readBattle } from "./stateBattle.ts";
+import { readPlayerMapKnowledge } from "./stateMapKnowledge.ts";
 import {
   armyStackSchema,
   cellSchema,
   DEFAULTS,
   heroSchema,
   looseStateSchema,
-  mapBattleSchema,
   NO_HERO,
   NO_RESOURCES,
   objectSchema,
@@ -68,7 +69,11 @@ function readTerrain(rows: readonly string[]): string[] | null {
   }
   return rows.map((row) =>
     [...row]
-      .map((symbol) => (symbol === TERRAIN_OBSTACLE ? TERRAIN_OBSTACLE : TERRAIN_LAND))
+      .map((symbol) =>
+        TERRAIN_SYMBOLS.includes(symbol as (typeof TERRAIN_SYMBOLS)[number])
+          ? symbol
+          : TERRAIN_LAND,
+      )
       .join(""),
   );
 }
@@ -76,7 +81,7 @@ function readTerrain(rows: readonly string[]): string[] | null {
 /** Первая клетка земли, если читать карту по строкам. На ней стоит тот, кому больше негде. */
 function firstLand(terrain: readonly string[]): Position | null {
   for (const [y, row] of terrain.entries()) {
-    const x = row.indexOf(TERRAIN_LAND);
+    const x = [...row].findIndex(isPassableTerrain);
     if (x >= 0) {
       return { x, y };
     }
@@ -87,7 +92,7 @@ function firstLand(terrain: readonly string[]): Position | null {
 /** Клетка земли из записи; иначе запасная. */
 function landCell(raw: unknown, terrain: readonly string[], fallback: Position): Position {
   const cell = cellSchema.safeParse(raw);
-  return cell.success && terrain[cell.data.y]?.[cell.data.x] === TERRAIN_LAND
+  return cell.success && isPassableTerrain(terrain[cell.data.y]?.[cell.data.x] ?? "")
     ? cell.data
     : fallback;
 }
@@ -175,62 +180,6 @@ function readHero(hero: LooseHero, index: number, context: HeroContext): HeroSta
   };
 }
 
-/**
- * Идущий бой: цел и сходится с партией — нападает герой с его армией, обороняется охранник
- * в его числе. Иначе боя нет: конец такого боя нельзя было бы перенести на карту.
- */
-function readBattle(
-  raw: unknown,
-  heroes: readonly HeroState[],
-  objects: readonly ObjectState[],
-  creatures: readonly CreatureDefinition[],
-): MapBattle | null {
-  const battle = mapBattleSchema.safeParse(raw);
-  if (!battle.success) {
-    return DEFAULTS.battle;
-  }
-  const { heroId, state } = battle.data;
-  const hero = heroes.find((candidate) => candidate.id === heroId);
-  const defender = defenderArmy(battle.data, heroes, objects);
-  if (hero === undefined || defender === null) {
-    return DEFAULTS.battle;
-  }
-  const expected = [
-    ...hero.army.map((stack) => ({ side: 0, ...stack })),
-    ...defender.map((stack) => ({ side: 1, ...stack })),
-  ];
-  // Катапульта осады и клоны (71-spells-life.md) — не из армии героя: в сверку не входят.
-  const fighters = state.stacks.filter((stack) => !isMachine(stack) && stack.cloneOf === undefined);
-  const fits =
-    fighters.length === expected.length &&
-    fighters.every((stack, index) => {
-      const want = expected[index];
-      return (
-        stack.side === want?.side &&
-        stack.creature.id === want.creature &&
-        stack.initialCount === want.count
-      );
-    });
-  if (!fits) {
-    return DEFAULTS.battle;
-  }
-  // Цена, прирост и уровень существ боя — те же, что у существ партии: в старых записях их нет.
-  const stacks = state.stacks.map((stack) => {
-    const ours = creatures.find((creature) => creature.id === stack.creature.id);
-    const { price = stack.creature.price, growth = stack.creature.growth } = ours ?? {};
-    // Уровня существа в старых записях тоже нет (71-spells-life.md).
-    const level = ours?.level ?? stack.creature.level;
-    const creature = {
-      ...stack.creature,
-      price,
-      growth,
-      ...(level === undefined ? {} : { level }),
-    };
-    return { ...stack, creature };
-  });
-  return { ...battle.data, state: { ...state, stacks } };
-}
-
 /** Второй проход: значения, зависящие друг от друга. `null` — партию продолжить нельзя. */
 function finishState(loose: LooseState, defaults: SaveDefaults): GameState | null {
   const terrain = readTerrain(loose.map.terrain);
@@ -273,31 +222,48 @@ function finishState(loose: LooseState, defaults: SaveDefaults): GameState | nul
   const fates = Array.from({ length: playerCount }, (_, id) =>
     readFate(loose.players[id], id, heroes, objects),
   );
-  return {
+  const mapState: MapState = {
+    id: loose.map.id,
+    name: loose.map.name,
+    width: terrain[0]?.length ?? 0,
+    height: terrain.length,
+    terrain,
+    starts,
+    ...(loose.map.daysLimit === undefined ? {} : { daysLimit: loose.map.daysLimit }),
+  };
+  const readRememberedObject = (raw: unknown) =>
+    readObjects([raw], terrain, known, buildings, spells)[0];
+  const readRememberedHero = (hero: z.infer<typeof heroSchema>, index: number) =>
+    readHero(hero, index, context);
+  const players = Array.from({ length: playerCount }, (_, id) => ({
+    id,
+    kind: loose.players[id]?.kind ?? DEFAULTS.playerKind,
+    eliminated: fates[id]?.eliminated ?? DEFAULTS.eliminated,
+    townlessDays: fates[id]?.townlessDays ?? DEFAULTS.townlessDays,
+    resources: loose.players[id]?.resources ?? NO_RESOURCES,
+    tavern: readTavern(
+      loose.players[id]?.tavern,
+      objects.some((object) => object.type === "town" && object.owner === id),
+      heroes.find((hero) => hero.owner === id)?.kind,
+      { kinds, rules, known, defaults },
+    ),
+    mapKnowledge: readPlayerMapKnowledge({
+      raw: loose.players[id]?.mapKnowledge,
+      map: mapState,
+      objects,
+      heroes,
+      day: loose.day,
+      playerId: id,
+      playerCount,
+      readObject: readRememberedObject,
+      readHero: readRememberedHero,
+    }),
+  }));
+  const state: GameState = {
     version: STATE_VERSION,
     rng: loose.rng,
-    map: {
-      id: loose.map.id,
-      name: loose.map.name,
-      width: terrain[0]?.length ?? 0,
-      height: terrain.length,
-      terrain,
-      starts,
-      ...(loose.map.daysLimit === undefined ? {} : { daysLimit: loose.map.daysLimit }),
-    },
-    players: Array.from({ length: playerCount }, (_, id) => ({
-      id,
-      kind: loose.players[id]?.kind ?? DEFAULTS.playerKind,
-      eliminated: fates[id]?.eliminated ?? DEFAULTS.eliminated,
-      townlessDays: fates[id]?.townlessDays ?? DEFAULTS.townlessDays,
-      resources: loose.players[id]?.resources ?? NO_RESOURCES,
-      tavern: readTavern(
-        loose.players[id]?.tavern,
-        objects.some((object) => object.type === "town" && object.owner === id),
-        heroes.find((hero) => hero.owner === id)?.kind,
-        { kinds, rules, known, defaults },
-      ),
-    })),
+    map: mapState,
+    players,
     heroes,
     objects,
     day: loose.day,
@@ -311,6 +277,7 @@ function finishState(loose: LooseState, defaults: SaveDefaults): GameState | nul
     battle: readBattle(loose.battle, heroes, objects, creatures),
     ...readOutcome(loose, fates),
   };
+  return updateMapKnowledge(state);
 }
 
 /**

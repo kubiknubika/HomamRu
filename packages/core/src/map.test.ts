@@ -47,6 +47,16 @@ describe("проверка карты", () => {
     expect(validateMap(mapOf(), CREATURES)).toEqual([]);
   });
 
+  it("дорога и трудная местность проходимы для стартовых героев", () => {
+    const terrain = rows(8, 8);
+    terrain[1] = ".=~#....";
+    const players = [
+      { hero: { x: 1, y: 1, army: TEST_ARMY } },
+      { hero: { x: 2, y: 1, army: TEST_ARMY } },
+    ];
+    expect(validateMap(mapOf({ terrain, players }), CREATURES)).toEqual([]);
+  });
+
   it("принимает наименьший и наибольший размер", () => {
     expect(validateMap(mapOf({ terrain: rows(8, 8) }), CREATURES)).toEqual([]);
     expect(validateMap(mapOf({ terrain: rows(144, 144) }), CREATURES)).toEqual([]);
@@ -74,10 +84,10 @@ describe("проверка карты", () => {
 
   it("отвергает неизвестный символ и называет строку и столбец", () => {
     const terrain = rows(8, 8);
-    terrain[2] = "....~...";
+    terrain[2] = "....?...";
     const errors = validateMap(mapOf({ terrain }), CREATURES);
     expect(errors).toHaveLength(1);
-    expect(errors[0]?.message).toContain("«~»");
+    expect(errors[0]?.message).toContain("«?»");
     expect(errors[0]?.message).toContain("строка 3, столбец 5");
   });
 
@@ -140,7 +150,7 @@ describe("создание партии", () => {
     expect(createGame(mapOf({ players }), 42, CONTENT)).toEqual({
       ok: true,
       state: {
-        version: 14,
+        version: 16,
         rng: { s: 42 },
         map: {
           id: "test",
@@ -161,6 +171,20 @@ describe("создание партии", () => {
             townlessDays: null,
             resources: { gold: 0, wood: 0, ore: 0, mercury: 0, sulfur: 0, crystal: 0, gems: 0 },
             tavern: [],
+            mapKnowledge: {
+              exploredTerrain: [
+                ".....???",
+                "......??",
+                ".....???",
+                ".....???",
+                "....????",
+                "?.??????",
+                "????????",
+                "????????",
+              ],
+              rememberedObjects: [],
+              rememberedHeroes: [],
+            },
           },
           {
             id: 1,
@@ -169,6 +193,20 @@ describe("создание партии", () => {
             townlessDays: null,
             resources: { gold: 0, wood: 0, ore: 0, mercury: 0, sulfur: 0, crystal: 0, gems: 0 },
             tavern: [],
+            mapKnowledge: {
+              exploredTerrain: [
+                "????????",
+                "????????",
+                "??????.?",
+                "????....",
+                "???.....",
+                "???.....",
+                "??......",
+                "???.....",
+              ],
+              rememberedObjects: [],
+              rememberedHeroes: [],
+            },
           },
         ],
         heroes: [

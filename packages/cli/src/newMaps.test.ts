@@ -3,9 +3,21 @@ import { createGame, findPath, playComputerGame } from "@homamru/core";
 import { describe, expect, it } from "vitest";
 import { loadDefaults, loadRivalsMap } from "./files.ts";
 
-const MAPS = ["two-passes", "open-valley", "long-detour"] as const;
+const MAPS = ["two-passes", "open-valley", "long-detour", "three-trails"] as const;
 
 describe("новые карты соперников", () => {
+  it("three-trails: три разных прохода ведут к центральной самоцветной шахте", () => {
+    const map = loadRivalsMap("three-trails");
+    expect(map.terrain).toHaveLength(33);
+    for (const row of [6, 16, 26]) {
+      expect(map.terrain[row]?.slice(14, 19)).toBe(".....");
+    }
+    expect(map.objects).toContainEqual({ type: "mine", x: 16, y: 16, kind: "gem-pond" });
+    expect(
+      map.objects?.filter((object) => object.type === "guard" && object.creature === "enchanter"),
+    ).toHaveLength(2);
+  });
+
   it.each(MAPS)("%s: обе стороны и объекты симметричны, местность связана", (id) => {
     const map = loadRivalsMap(id);
     const height = map.terrain.length;

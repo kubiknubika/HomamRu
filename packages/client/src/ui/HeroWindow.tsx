@@ -24,7 +24,14 @@ export function HeroWindow({ state, hero, onClose }: HeroWindowProps) {
   const dialog = useRef<HTMLDivElement>(null);
   const navigation = useRef<HTMLElement>(null);
   const next = hero.level >= MAX_LEVEL ? undefined : experienceForLevel(hero.level + 1);
+  const levelStart = experienceForLevel(hero.level);
   const left = next === undefined ? null : next - hero.experience;
+  const progress =
+    next === undefined || levelStart === undefined
+      ? undefined
+      : Math.floor(
+          Math.max(0, Math.min(100, ((hero.experience - levelStart) / (next - levelStart)) * 100)),
+        );
   return (
     <Dialog ref={dialog} title={`Герой: ${heroName(state, hero.kind)}`} className="hero-dialog">
       <nav ref={navigation} className="hero-navigation" aria-label="Разделы героя">
@@ -81,6 +88,23 @@ export function HeroWindow({ state, hero, onClose }: HeroWindowProps) {
             Мана: {hero.mana} из {maxMana(hero)}
           </HeroStat>
         </div>
+        {progress !== undefined && (
+          <div
+            className="hero-xp-progress"
+            role="progressbar"
+            aria-label="Прогресс до следующего уровня"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={progress}
+            aria-valuetext={`Опыт: ${hero.experience}; до следующего уровня осталось ${left ?? 0}`}
+          >
+            <span
+              className="hero-xp-progress-fill"
+              aria-hidden="true"
+              style={{ width: `${progress}%` }}
+            />
+          </div>
+        )}
       </div>
       <div className="hero-details">
         <div className="dialog-text hero-card" data-hero-section="skills">

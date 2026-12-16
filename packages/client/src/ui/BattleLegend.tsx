@@ -181,7 +181,7 @@ export function BattleLegend({ onClose }: { readonly onClose: () => void }) {
   return (
     <Dialog
       title="Обозначения боя"
-      className="battle-legend-dialog"
+      className="battle-legend-dialog battle-field-dialog"
       ref={dialog}
       modal
       onKeyDown={keyDown}

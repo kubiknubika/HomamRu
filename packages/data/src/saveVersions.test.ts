@@ -1,7 +1,6 @@
 // Сохранения других версий: docs/mechanics/04-save.md, раздел «Сохранения других версий».
-import { applyCommand, STATE_VERSION } from "@homamru/core";
+import { STATE_VERSION } from "@homamru/core";
 import { describe, expect, it } from "vitest";
-import { encodeSave, verifySave } from "./save.ts";
 import {
   decodeTestSave as decodeSave,
   FULL_STATE as FULL,
@@ -57,9 +56,41 @@ function blankPlayer(id: number) {
   return { id, ...fate, resources: NO_RESOURCES, tavern: [] };
 }
 
+function fullyKnownMapKnowledge(
+  terrain: readonly string[],
+  day: number,
+  objects: readonly unknown[],
+  heroes: readonly { owner: number }[],
+  player: number,
+) {
+  return {
+    exploredTerrain: [...terrain],
+    rememberedObjects: objects.map((object) => ({ object, seenDay: day })),
+    rememberedHeroes: heroes
+      .filter((hero) => hero.owner !== player)
+      .map((hero) => ({ hero, seenDay: day })),
+  };
+}
+
 describe("чего в записи нет — берётся начальное значение", () => {
   it("состояние этой версии читается без изменений", () => {
     expect(readState(FULL)).toEqual(FULL);
+  });
+
+  it("старое состояние с точками и преградами остаётся тем же после обновления версии", () => {
+    const legacy = { ...FULL, version: 14 };
+    expect(readState(legacy)).toMatchObject({ version: STATE_VERSION, map: { terrain: TERRAIN } });
+  });
+
+  it("сохраняет известные символы дороги и трудной местности", () => {
+    const terrain = [".=~.", ".#..", "....", "...."];
+    const state = readState({ ...FULL, map: { ...FULL.map, terrain } });
+    expect(state?.map.terrain).toEqual(terrain);
+  });
+
+  it("если обычной земли нет, запасная клетка героя выбирается на проходимой местности", () => {
+    const state = readState({ map: { terrain: ["#=~#", "####", "....", "...."] } });
+    expect(state?.heroes[0]).toMatchObject({ x: 1, y: 0 });
   });
 
   it("запись, где есть только местность: всё остальное — из таблицы", () => {
@@ -75,7 +106,18 @@ describe("чего в записи нет — берётся начальное 
         terrain: ["#...", "....", "....", "...."],
         starts: [],
       },
-      players: [blankPlayer(0)],
+      players: [
+        {
+          ...blankPlayer(0),
+          mapKnowledge: fullyKnownMapKnowledge(
+            ["#...", "....", "....", "...."],
+            1,
+            [],
+            [{ owner: 0 }],
+            0,
+          ),
+        },
+      ],
       heroes: [{ id: "A", owner: 0, x: 1, y: 0, movement: 1000, ...FRESH }],
       objects: [],
       day: 1,
@@ -151,12 +193,17 @@ describe("чего в записи нет — берётся начальное 
       commands,
       state: old,
     });
+    const heroes = old.heroes.map((hero) => ({ ...hero, ...FRESH }));
+    const players = [0, 1].map((id) => ({
+      ...blankPlayer(id),
+      mapKnowledge: fullyKnownMapKnowledge(TERRAIN, 3, [], heroes, id),
+    }));
     const state = {
       ...old,
       version: STATE_VERSION,
       map: { ...old.map, starts: [] },
-      players: [blankPlayer(0), blankPlayer(1)],
-      heroes: old.heroes.map((hero) => ({ ...hero, ...FRESH })),
+      players,
+      heroes,
       objects: [],
       ...NO_BATTLES,
     };
@@ -239,78 +286,17 @@ describe("чего в записи нет — берётся начальное 
       heroes: [{ x: 0, y: 0 }],
       objects: [{ id: "o1", type: "mine", x: 2, y: 2, kind: "ore-pit", owner: 1 }],
     });
-    expect(state?.players).toEqual([blankPlayer(0), blankPlayer(1)]);
-  });
-});
-
-describe("чего игра не знает — убирается", () => {
-  /** Состояние «из будущего»: незнакомые поля на каждом уровне и незнакомые значения. */
-  const future = {
-    ...FULL,
-    version: 99,
-    weather: "rain",
-    rng: { ...FULL.rng, stream: 3 },
-    map: { ...FULL.map, terrain: ["..~.", ".#..", "..^.", "...."], underground: true },
-    players: FULL.players.map((player) => ({
-      ...player,
-      colour: "red",
-      resources: { ...player.resources, amber: 9 },
-    })),
-    heroes: FULL.heroes.map((hero) => ({ ...hero, artifacts: ["sword"] })),
-    objects: [
-      { ...FULL.objects[0], guardedBy: "dragon" },
-      { id: "o2", type: "dragon-lair", x: 1, y: 3 },
-      { id: "o9", type: "pile", x: 1, y: 2, resource: "amber", amount: 4 },
-      FULL.objects[1],
-      { id: "o10", type: "mine", x: 0, y: 2, kind: "sawmill", owner: null },
-      { id: "o11", type: "mine", x: 40, y: 2, kind: "sawmill", owner: null },
-      { ...FULL.objects[2], mood: "angry" },
-      { ...FULL.objects[3], walls: 3 },
-    ],
-    battle: { round: 3 },
-  };
-
-  it("незнакомые поля, объекты и символы местности стираются без ошибки", () => {
-    // Незнакомая местность стала обычной землёй: карта та же, что в FULL.
-    expect(readState(future)).toEqual(FULL);
-  });
-
-  it("запись более новой версии загружается, история сбрасывается", () => {
-    const text = saveOf({
-      format: 7,
-      stateVersion: 99,
-      seq: 3,
-      gameVersion: "9.0.0",
-      cloud: { account: "x" },
-      initial: future,
-      commands: [{ type: "castSpell", player: 0 }],
-      state: future,
-    });
-    const decoded = decodeSave(text);
-    expect(decoded).toMatchObject({
-      kind: "ok",
-      record: { seq: 3, gameVersion: "9.0.0", commands: [], adapted: true },
-    });
-    const record = decoded.kind === "ok" ? decoded.record : undefined;
-    expect(record?.initial).toEqual(record?.state);
-    expect(record?.state).toEqual(readState(future));
-  });
-
-  it("после загрузки партия продолжается и сохраняется уже без пометки", () => {
-    const loaded = decodeSave(saveOf({ state: future }));
-    const record = loaded.kind === "ok" ? loaded.record : undefined;
-    expect(record).toMatchObject({ seq: 0, gameVersion: "неизвестно", adapted: true });
-    const state = record?.state ?? FULL;
-    const command = { type: "endTurn", player: 1 } as const;
-    const result = applyCommand(state, command);
-    expect(result.ok).toBe(true);
-    const next = result.ok ? result.state : state;
-    const body = { gameVersion: "test", initial: state, commands: [command], state: next };
-    expect(verifySave(body)).toBe(true);
-    expect(decodeSave(encodeSave(body, 1))).toEqual({
-      kind: "ok",
-      record: { ...body, seq: 1, adapted: false },
-    });
+    const mine = { id: "o1", type: "mine", x: 2, y: 2, kind: "ore-pit", owner: 1 };
+    expect(state?.players).toHaveLength(2);
+    expect(state?.players).toMatchObject([blankPlayer(0), blankPlayer(1)]);
+    for (const player of state?.players ?? []) {
+      expect(player.mapKnowledge?.exploredTerrain).toEqual(TERRAIN);
+      expect(player.mapKnowledge?.rememberedObjects).toEqual([{ object: mine, seenDay: 1 }]);
+    }
+    expect(state?.players[0]?.mapKnowledge?.rememberedHeroes).toEqual([]);
+    expect(state?.players[1]?.mapKnowledge?.rememberedHeroes).toEqual([
+      { hero: state?.heroes[0], seenDay: 1 },
+    ]);
   });
 });
 

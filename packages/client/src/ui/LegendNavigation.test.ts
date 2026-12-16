@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { startGame } from "../game/maps.ts";
+import { mapIndexOf, startGame } from "../game/maps.ts";
 import { Legend, legendCreatures } from "./Legend.tsx";
 
 const state = startGame(0);
@@ -16,7 +16,7 @@ describe("справка карты и поиск", () => {
     expect(html).toContain('aria-label="Разделы обозначений карты"');
     for (const heading of [
       "Герои, города и шахты",
-      "Ресурсы и препятствие",
+      "Ресурсы и местность",
       "Путь и зона охранника",
       "Сколько охранников",
       "Буквы охранников",
@@ -26,7 +26,7 @@ describe("справка карты и поиск", () => {
     for (const text of [
       "Ваш герой",
       "Кучка золота",
-      "Препятствие: пройти нельзя",
+      "Преграда (#): пройти нельзя",
       "Сюда дойти нельзя",
       "Зона охранника",
       "Первое касание показывает путь",
@@ -38,7 +38,7 @@ describe("справка карты и поиск", () => {
   });
 
   it("показывает раздел и метки игроков только в многопользовательской партии", () => {
-    const multi = startGame(5);
+    const multi = startGame(mapIndexOf("four-outposts"));
     const html = renderToStaticMarkup(createElement(Legend, { state: multi, onClose: () => {} }));
     expect(multi.players.length).toBeGreaterThan(2);
     expect(html).toContain('id="map-legend-players"');

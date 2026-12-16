@@ -30,18 +30,14 @@ function played(count: number): { initial: GameState; state: GameState; commands
   if (!created.ok) {
     throw new Error("карта не создалась");
   }
-  const commands: Command[] = [];
-  let state = created.state;
-  for (let index = 0; index < count; index += 1) {
-    const command: Command = { type: "endTurn", player: 0 };
-    const next = replay(created.state, [...commands, command]);
-    if (!next.ok) {
-      break;
-    }
-    commands.push(command);
-    state = next.state;
+  const commands: Command[] = Array.from({ length: count }, () => ({ type: "endTurn", player: 0 }));
+  const result = replay(created.state, commands);
+  if (!result.ok) {
+    throw new Error(
+      `Команда ${String(result.commandIndex + 1)} не принята: ${result.rejection.code}`,
+    );
   }
-  return { initial: created.state, state, commands };
+  return { initial: created.state, state: result.state, commands };
 }
 
 function measure(count: number): {

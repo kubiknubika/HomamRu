@@ -14,6 +14,7 @@ interface TownMarketProps {
 }
 
 interface PickerProps {
+  readonly kind: "give" | "want";
   readonly label: string;
   readonly chosen: Resource;
   readonly style: ResourceStyle;
@@ -21,9 +22,9 @@ interface PickerProps {
 }
 
 /** Ряд из семи кнопок ресурсов; выбранная выделена. */
-function Picker({ label, chosen, onChoose, style }: PickerProps) {
+function Picker({ kind, label, chosen, onChoose, style }: PickerProps) {
   return (
-    <div>
+    <div className={`town-picker town-picker-${kind}`}>
       <div className="town-dim">{label}</div>
       <div className="town-controls">
         {RESOURCES.map((resource) => (
@@ -58,8 +59,8 @@ export function TownMarket({ session, state, town }: TownMarketProps) {
   return (
     <section className="town-section" data-town-section="market">
       <h2 className="town-heading">Рынок</h2>
-      <Picker label="Отдаю" style={style} chosen={give} onChoose={setGive} />
-      <Picker label="Хочу" style={style} chosen={want} onChoose={setWant} />
+      <Picker kind="give" label="Отдаю" style={style} chosen={give} onChoose={setGive} />
+      <Picker kind="want" label="Хочу" style={style} chosen={want} onChoose={setWant} />
       {offer.reason === null ? (
         <div className="town-chooser">
           <div>Курс: {offer.rate}</div>

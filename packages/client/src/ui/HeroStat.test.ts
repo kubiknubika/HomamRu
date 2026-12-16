@@ -54,7 +54,10 @@ describe("декоративные значки показателей геро�
         }),
       ).replaceAll("<!-- -->", "");
     const html = render(hero.level);
-    for (const id of ids) expect(html).toContain(`assets/ui/stat-${id}.png`);
+    for (const id of ids) {
+      expect(html).toContain(`assets/ui/stat-${id}.png`);
+      expect(html).toContain(`data-stat="${id}"`);
+    }
     for (const label of [
       "Уровень:",
       "Опыт:",
@@ -70,4 +73,32 @@ describe("декоративные значки показателей геро�
     expect(html).toContain(`Мана: ${hero.mana} из`);
     expect(render(MAX_LEVEL)).toContain("Уровень наибольший");
   });
+});
+
+it("показывает шкалу доли опыта и убирает её на максимальном уровне", () => {
+  const state = startGame(0),
+    hero = state.heroes[0];
+  if (hero === undefined) throw new Error("нет героя");
+  const html = renderToStaticMarkup(
+    createElement(HeroWindow, {
+      state,
+      hero: { ...hero, level: 2, experience: 1500 },
+      onClose: () => {},
+    }),
+  );
+  expect(html).toContain('role="progressbar"');
+  expect(html).toContain('aria-valuenow="50"');
+  expect(html).toContain('aria-valuetext="Опыт: 1500; до следующего уровня осталось 500"');
+  expect(html).toContain('style="width:50%"');
+  expect(html).toContain("До следующего уровня: 500");
+
+  const maximum = renderToStaticMarkup(
+    createElement(HeroWindow, {
+      state,
+      hero: { ...hero, level: MAX_LEVEL },
+      onClose: () => {},
+    }),
+  );
+  expect(maximum).not.toContain('role="progressbar"');
+  expect(maximum).toContain("Уровень наибольший");
 });

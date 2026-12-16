@@ -2,11 +2,26 @@
  * Кто на экране игрок, чей ход и что будет в конце пути: вопросы к состоянию партии.
  * Правил игры здесь нет. Спецификация: docs/mechanics/43-opponent-screen.md.
  */
-import { cellsAlong, findPath, guardWatching, objectAt, TOWNLESS_DAYS } from "@homamru/core";
+import {
+  cellsAlong,
+  findPath,
+  guardWatching,
+  heroObservationsFor,
+  mapKnowledgeView,
+  objectAt,
+  objectObservationsFor,
+  TERRAIN_LAND,
+  terrainKnownTo,
+  terrainVisibleTo,
+  TOWNLESS_DAYS,
+  UNKNOWN_TERRAIN,
+} from "@homamru/core";
 import type {
   GameState,
   GuardState,
   HeroState,
+  HeroObservation,
+  ObjectObservation,
   PathResult,
   Position,
   TownState,
@@ -15,6 +30,23 @@ import type {
 /** Игрок, который сидит за экраном: первый человек в списке; на карте без людей — первый. */
 export function humanOf(state: GameState): number {
   return state.players.find((player) => player.kind === "human")?.id ?? 0;
+}
+
+/** Только видимые сейчас и последние известные данные, предназначенные для карты игрока. */
+export interface MapPresentation {
+  readonly terrain: readonly string[];
+  readonly visibleTerrain: readonly (readonly boolean[])[];
+  readonly objects: readonly ObjectObservation[];
+  readonly heroes: readonly HeroObservation[];
+}
+
+export function mapPresentation(state: GameState, player = humanOf(state)): MapPresentation {
+  return {
+    terrain: terrainKnownTo(state, player, UNKNOWN_TERRAIN),
+    visibleTerrain: terrainVisibleTo(state, player),
+    objects: objectObservationsFor(state, player),
+    heroes: heroObservationsFor(state, player),
+  };
 }
 
 /** Герой игрока за экраном. */
@@ -100,8 +132,17 @@ export function select(state: GameState, target: Position): Selection | null {
   if (hero === undefined || sameCell(hero, target)) {
     return null;
   }
-  const path = findPath(state, hero.id, target);
-  return { target, path, fight: fightAhead(state, hero, target, path) };
+  const known = mapKnowledgeView(state, hero.owner, TERRAIN_LAND);
+  const visibleObjects = objectObservationsFor(state, hero.owner)
+    .filter((observation) => observation.current)
+    .map(({ object }) => object);
+  const visibleHeroes = heroObservationsFor(state, hero.owner)
+    .filter((observation) => observation.current)
+    .map(({ hero: observed }) => observed);
+  const current = { ...known, objects: visibleObjects, heroes: visibleHeroes };
+  const knownHero = current.heroes.find((candidate) => candidate.id === hero.id) ?? hero;
+  const path = findPath(current, hero.id, target);
+  return { target, path, fight: fightAhead(current, knownHero, target, path) };
 }
 
 /** Чем кончилась партия для игрока за экраном. */

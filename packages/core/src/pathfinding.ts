@@ -4,7 +4,8 @@
  */
 import { movementFor } from "./heroIds.ts";
 import { MinHeap } from "./heap.ts";
-import { deltaOf, isLand, stepCost, terrainAllowsStep } from "./map.ts";
+import { pathfindingReductionPercent } from "./skills.ts";
+import { deltaOf, isLand, stepCostAt, terrainAllowsStep } from "./map.ts";
 import { DIRECTIONS } from "./types.ts";
 import type { Direction, GameState, MapState, Position } from "./types.ts";
 
@@ -28,7 +29,7 @@ const UNREACHED = 0x7fff_ffff;
 
 const STEPS = DIRECTIONS.flatMap((direction) => {
   const delta = deltaOf(direction);
-  return delta === undefined ? [] : [{ direction, delta, cost: stepCost(delta) }];
+  return delta === undefined ? [] : [{ direction, delta }];
 });
 
 /**
@@ -116,6 +117,7 @@ function costsToTarget(
   blocked: Uint8Array,
   start: number,
   targets: readonly number[],
+  pathfindingReduction: number,
 ): Int32Array {
   const cells = map.width * map.height;
   const costs = new Int32Array(cells).fill(UNREACHED);
@@ -149,7 +151,8 @@ function costsToTarget(
       if (closed || !terrainAllowsStep(map, px, py, step.delta)) {
         continue;
       }
-      const total = cost + step.cost;
+      // Движение платит за клетку назначения: при поиске назад это текущая клетка.
+      const total = cost + stepCostAt(map, px, py, step.delta, pathfindingReduction);
       if (total < (costs[previous] ?? UNREACHED)) {
         costs[previous] = total;
         heap.push(total * cells + previous);
@@ -160,13 +163,23 @@ function costsToTarget(
 }
 
 /** Считает, как путь ляжет на дни при заданном остатке запаса хода. */
-function schedule(steps: readonly Direction[], movement: number, daily: number) {
+function schedule(
+  steps: readonly Direction[],
+  movement: number,
+  daily: number,
+  map: MapState,
+  start: Position,
+  pathfindingReduction: number,
+) {
   let left = movement;
   let days = 1;
   let stepsToday = 0;
+  let { x, y } = start;
   for (const direction of steps) {
     const delta = deltaOf(direction);
-    const cost = delta === undefined ? 0 : stepCost(delta);
+    const destinationX = x + (delta?.dx ?? 0);
+    const destinationY = y + (delta?.dy ?? 0);
+    const cost = delta === undefined ? 0 : stepCostAt(map, x, y, delta, pathfindingReduction);
     if (left < cost) {
       days += 1;
       left = daily;
@@ -175,6 +188,8 @@ function schedule(steps: readonly Direction[], movement: number, daily: number) 
     if (days === 1) {
       stepsToday += 1;
     }
+    x = destinationX;
+    y = destinationY;
   }
   return { days, stepsToday, movementLeft: left };
 }
@@ -204,12 +219,13 @@ function searchPath(
     return NOT_FOUND;
   }
   const blocked = blockedCells(state, heroId);
+  const pathfindingReduction = pathfindingReductionPercent(hero);
   const start = hero.y * map.width + hero.x;
   if (blocked[target.y * map.width + target.x] === BLOCKED) {
     return NOT_FOUND;
   }
   const ends = endsFor(state, blocked, start, target);
-  const costs = costsToTarget(map, blocked, start, ends);
+  const costs = costsToTarget(map, blocked, start, ends, pathfindingReduction);
   const cost = costs[start] ?? UNREACHED;
   if (cost === UNREACHED) {
     return NOT_FOUND;
@@ -240,16 +256,28 @@ function searchPath(
         terrainAllowsStep(map, x, y, step.delta) &&
         blocked[cell] !== BLOCKED &&
         (blocked[cell] !== END_ONLY || ends.includes(cell)) &&
-        costs[cell] === left - step.cost
+        costs[cell] === left - stepCostAt(map, x, y, step.delta, pathfindingReduction)
       );
     });
     if (next === undefined) {
       throw new Error(`Поиск пути: путь оборвался в клетке (${x}, ${y}).`);
     }
     steps.push(next.direction);
+    left -= stepCostAt(map, x, y, next.delta, pathfindingReduction);
     x += next.delta.dx;
     y += next.delta.dy;
-    left -= next.cost;
   }
-  return { found: true, steps, cost, ...schedule(steps, hero.movement, movementFor(hero.skills)) };
+  return {
+    found: true,
+    steps,
+    cost,
+    ...schedule(
+      steps,
+      hero.movement,
+      movementFor(hero.skills),
+      map,
+      { x: hero.x, y: hero.y },
+      pathfindingReduction,
+    ),
+  };
 }

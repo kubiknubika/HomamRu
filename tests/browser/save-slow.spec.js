@@ -88,3 +88,63 @@ test("долгое сохранение видно в бою, а его позд
   await alert.getByRole("button", { name: "Закрыть", exact: true }).click();
   await expect(journal).toBeVisible();
 });
+
+test("возвращение в игру немедленно показывает риск, если фоновый таймер задержался", async ({
+  page,
+}) => {
+  test.setTimeout(90_000);
+  await installNativeStorage(page);
+  await page.goto("", { waitUntil: "networkidle" });
+  await expect.poll(async () => (await nativeCopies(page))[0]).not.toBeNull();
+  await page.evaluate(() => {
+    const set = window.setTimeout.bind(window);
+    const clear = window.clearTimeout.bind(window);
+    window.holdSaveSlowTimer = false;
+    window.delayedSaveSlowTimer = null;
+    window.setTimeout = (callback, delay, ...args) => {
+      if (window.holdSaveSlowTimer && delay === 10_000) {
+        window.delayedSaveSlowTimer = { callback, args };
+        return 2_147_483_000;
+      }
+      return set(callback, delay, ...args);
+    };
+    window.clearTimeout = (id) => {
+      if (id === 2_147_483_000) {
+        window.delayedSaveSlowTimer = null;
+        return;
+      }
+      clear(id);
+    };
+  });
+  await page.evaluate(() => {
+    window.deferNativeSaveWrites = true;
+    window.holdSaveSlowTimer = true;
+  });
+  await page.getByRole("button", { name: "Город", exact: true }).click();
+  const recruit = page.locator(".town-recruit").first();
+  await recruit.getByRole("button", { name: "Больше", exact: true }).click();
+  await recruit.getByRole("button", { name: "Нанять", exact: true }).click();
+  await expect.poll(() => page.evaluate(() => window.pendingNativeSaveWrites.length)).toBe(1);
+  const startedAt = await page.evaluate(() => Date.now());
+  await expect.poll(() => page.evaluate(() => window.delayedSaveSlowTimer !== null)).toBe(true);
+  await expect
+    .poll(() => page.evaluate((start) => Date.now() - start, startedAt), { timeout: 15_000 })
+    .toBeGreaterThanOrEqual(10_000);
+  const status = page.getByRole("status").filter({ hasText: /Сохранение долго не завершается/ });
+  await expect(status).toHaveCount(0);
+  await page.evaluate(() => {
+    Object.defineProperty(document, "visibilityState", { configurable: true, value: "hidden" });
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+  await expect(status).toHaveCount(0);
+  await page.evaluate(() => {
+    Object.defineProperty(document, "visibilityState", { configurable: true, value: "visible" });
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+  await expect(status).toBeVisible();
+  await page.evaluate(() => {
+    window.deferNativeSaveWrites = false;
+    window.pendingNativeSaveWrites.shift().resolve();
+  });
+  await expect(status).toHaveCount(0);
+});

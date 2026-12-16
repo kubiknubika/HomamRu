@@ -7,6 +7,6 @@ export function townBackdrop(
 ): { backgroundImage: string } | undefined {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(faction) || !available.includes(faction)) return undefined;
   return {
-    backgroundImage: `linear-gradient(90deg, rgb(20 25 22 / 97%) 0%, rgb(20 25 22 / 88%) 60%, rgb(20 25 22 / 65%) 100%), url("${import.meta.env.BASE_URL}assets/ui/${faction}-town.jpg")`,
+    backgroundImage: `url("${import.meta.env.BASE_URL}assets/ui/${faction}-town.jpg")`,
   };
 }

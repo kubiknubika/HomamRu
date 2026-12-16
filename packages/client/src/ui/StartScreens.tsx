@@ -23,7 +23,7 @@ export function ConfirmNewScreen({
   readonly onCancel: () => void;
 }) {
   return (
-    <Dialog title="Новая игра">
+    <Dialog title="Новая игра" className="new-game-confirmation-dialog">
       <div className="dialog-text">{TEXT.confirm}</div>
       <DialogButton label="Начать заново" onClick={onNew} />
       <DialogButton label="Отмена" onClick={onCancel} />
@@ -36,7 +36,7 @@ export function StartScreen(props: StartScreenProps) {
   return props.confirming ? (
     <ConfirmNewScreen onNew={props.onNew} onCancel={props.onCancel} />
   ) : (
-    <Dialog title="Герои Ру">
+    <Dialog title="Герои Ру" className="start-screen-dialog">
       <SceneBanner kind="menu" />
       {props.adapted && <div className="dialog-text">{TEXT.adapted}</div>}
       <div className="game-menu-actions">
@@ -72,7 +72,7 @@ export function UnreadableScreen({
   readonly onRetry: () => void;
 }) {
   return (
-    <Dialog title="Герои Ру">
+    <Dialog title="Герои Ру" className="save-recovery-dialog">
       <div className="dialog-text">{TEXT.unreadable}</div>
       <DialogButton label="Прочитать ещё раз" onClick={onRetry} />
       <DialogButton label="Новая игра" onClick={onNew} />
@@ -89,7 +89,7 @@ export function UnreadableScreen({
 /** Окно запуска, когда сохранение повреждено. */
 export function ProblemScreen({ note, onNew, onDump }: ProblemScreenProps) {
   return (
-    <Dialog title="Герои Ру">
+    <Dialog title="Герои Ру" className="save-recovery-dialog">
       <div className="dialog-text">{TEXT.corrupt}</div>
       <DialogButton label="Новая игра" onClick={onNew} />
       <DialogButton label="Сохранить дамп" onClick={onDump} />

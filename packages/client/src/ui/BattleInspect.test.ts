@@ -47,8 +47,15 @@ describe("подробности отряда", () => {
     expect(html).toContain("assets/battle/units/slinger.png");
     expect(html).toContain('aria-hidden="true"');
     const card = renderToStaticMarkup(createElement(BattleInspect, { state, stack }));
+    expect(card).toContain('class="battle-inspected battle-inspected-0"');
     expect(card).toContain("Подробнее");
     expect(card).not.toContain("Отряд в бою");
+    const opponent = state.stacks.find((candidate) => candidate.side === 1);
+    if (opponent === undefined) throw new Error("нет отряда противника");
+    const opponentCard = renderToStaticMarkup(
+      createElement(BattleInspect, { state, stack: opponent }),
+    );
+    expect(opponentCard).toContain('class="battle-inspected battle-inspected-1"');
   });
 
   it("сохраняют характеристики и буквенный портрет без картинок, в том числе катапульты", () => {

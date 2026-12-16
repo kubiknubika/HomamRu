@@ -47,6 +47,7 @@ describe("декоративные сцены меню и исходов", () =>
     vi.stubGlobal("SCENE_PICTURES", ["menu", "victory", "defeat"]);
     const html = renderToStaticMarkup(createElement(StartScreen, { ...start, adapted: true }));
     expect(html).toContain("assets/ui/scene-menu.jpg");
+    expect(html).toContain('class="dialog start-screen-dialog"');
     for (const text of [
       "Продолжить",
       "Новая игра",
@@ -56,6 +57,7 @@ describe("декоративные сцены меню и исходов", () =>
       expect(html).toContain(text);
     const menu = game(null, true);
     expect(menu).toContain("assets/ui/scene-menu.jpg");
+    expect(menu).toContain('class="dialog game-menu-dialog"');
     for (const text of [
       "Вернуться в игру",
       "Новая игра",
@@ -80,6 +82,9 @@ describe("декоративные сцены меню и исходов", () =>
       createElement(UnreadableScreen, { note: null, onNew: noop, onDump: noop, onRetry: noop }),
     );
     for (const html of [confirm, corrupt, unreadable]) expect(html).not.toContain("scene-menu.jpg");
+    expect(confirm).toContain('class="dialog new-game-confirmation-dialog"');
+    expect(corrupt).toContain('class="dialog save-recovery-dialog"');
+    expect(unreadable).toContain('class="dialog save-recovery-dialog"');
     expect(confirm).toContain("Текущая партия будет потеряна");
     expect(corrupt).toContain("Сохранение повреждено");
     expect(unreadable).toContain("прочитать его не удалось");
@@ -104,10 +109,12 @@ describe("декоративные сцены меню и исходов", () =>
     const victory = game({ kind: "victory", days: 8, reason: "time" });
     const defeat = game({ kind: "defeat", reason: "nothing", winner: 2 });
     expect(victory).toContain("scene-victory.jpg");
+    expect(victory).toContain('class="dialog victory"');
     expect(victory).not.toContain("scene-defeat.jpg");
     expect(victory).toContain("Срок карты вышел.");
     expect(victory).toContain("Дней в партии: 8");
     expect(defeat).toContain("scene-defeat.jpg");
+    expect(defeat).toContain('class="dialog defeat"');
     expect(defeat).not.toContain("scene-victory.jpg");
     expect(defeat).toContain("Победил игрок 3");
     expect(defeat).toContain("Новая игра");

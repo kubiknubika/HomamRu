@@ -39,6 +39,29 @@ describe("управление героем", () => {
     });
   });
 
+  it("прогноз и команда одинаково считают дорогу и трудную местность", () => {
+    const terrain = Array.from({ length: 12 }, () => "............");
+    terrain[0] = ".=~.........";
+    const session = createSession(newGame(terrain));
+    const costs: number[] = [];
+    session.subscribe((_snapshot, events) => {
+      for (const event of events) {
+        if (event.type === "heroStepped") costs.push(event.cost);
+      }
+    });
+
+    session.tapCell({ x: 3, y: 0 });
+    expect(session.getSnapshot().selection?.path).toMatchObject({
+      found: true,
+      steps: ["E", "E", "E"],
+      cost: 325,
+      movementLeft: 675,
+    });
+    session.tapCell({ x: 3, y: 0 });
+    expect(heroOf(session.getSnapshot())).toMatchObject({ x: 3, y: 0, movement: 675 });
+    expect(costs).toEqual([75, 150, 100]);
+  });
+
   it("второе касание той же клетки отправляет героя", () => {
     const session = createSession(newGame());
     session.tapCell({ x: 3, y: 0 });

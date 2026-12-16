@@ -1,6 +1,6 @@
 // Враг ещё может нанять подкрепление после боя героя с охраной.
 import { describe, expect, it } from "vitest";
-import { army, duel, put } from "./duelKit.ts";
+import { army, duel, fullyKnownTo, put } from "./duelKit.ts";
 import { NO_RESOURCES } from "./objects.ts";
 import { chooseMapCommand } from "./opponent.ts";
 import type { GameState, MapObjectDefinition } from "./types.ts";
@@ -37,9 +37,10 @@ function position(attacker: 0 | 1 = 0): GameState {
       object.type === "town" ? { ...object, available: army("militia:30"), garrison: [] } : object,
     ),
   };
-  return attacker === 0
-    ? put(put(state, "A", 4, 2), "B", 1, 2)
-    : put(put(state, "B", 4, 2), "A", 1, 2);
+  const positioned =
+    attacker === 0 ? put(put(state, "A", 4, 2), "B", 1, 2) : put(put(state, "B", 4, 2), "A", 1, 2);
+  // Эти проверки изолируют прогноз найма; разведка полного рельефа исключает исследование края.
+  return fullyKnownTo(positioned, attacker);
 }
 
 const guardMove = { type: "moveHero", player: 0, heroId: "A", path: ["S", "S", "S"] };

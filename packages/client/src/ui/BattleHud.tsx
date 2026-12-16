@@ -1,6 +1,6 @@
 import { HudIcon } from "./HudArt.tsx";
 import type { BattleSummary } from "../game/messages.ts";
-import { activeStackOf, canShoot, commanderOf, findStack, turnQueue } from "@homamru/core";
+import { activeStackOf, canShoot, findStack, turnQueue } from "@homamru/core";
 import type { BattleResult } from "@homamru/core";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { describeStack } from "../battle/battleLog.ts";
@@ -9,6 +9,7 @@ import { playerStack } from "../battle/battleSession.ts";
 import type { BattleSelection, BattleSession } from "../battle/battleSession.ts";
 import { BattleBook } from "./BattleBook.tsx";
 import { BattleQueueChip } from "./BattleQueueChip.tsx";
+import { BattleTurnLabel } from "./BattleTurn.tsx";
 import { BattleLosses, BattleRewards } from "./BattleResults.tsx";
 import { BattleLegend } from "./BattleLegend.tsx";
 import { BattleInspect } from "./BattleInspect.tsx";
@@ -144,11 +145,7 @@ export function BattleHud(props: BattleHudProps) {
       <div className="battle-bar">
         <div className="battle-round">
           Раунд {state.round}
-          {active !== undefined && (
-            <div className="battle-turn" title={active.creature.name}>
-              {commanderOf(active) === playerSide ? "Ваш ход" : "Ход врага"}: {active.creature.name}
-            </div>
-          )}
+          {active !== undefined && <BattleTurnLabel active={active} playerSide={playerSide} />}
         </div>
         <div className="battle-queue">
           {queue.map((id, index) => {
@@ -249,7 +246,7 @@ export function BattleHud(props: BattleHudProps) {
         </button>
       </div>
       {selection?.kind === "spell" && selection.confirm === true && (
-        <Dialog title={selection.confirmTitle ?? "Заденет ваши отряды"}>
+        <Dialog title={selection.confirmTitle ?? "Заденет ваши отряды"} className="battle-danger">
           <div className="dialog-text spell-content">
             <SpellIcon key={selection.spell} id={selection.spell} name={selection.name} />
             <span>
@@ -261,7 +258,7 @@ export function BattleHud(props: BattleHudProps) {
         </Dialog>
       )}
       {confirmFlee && (
-        <Dialog title="Бежать?">
+        <Dialog title="Бежать?" className="battle-danger">
           <div className="dialog-text">Бой будет проигран, армия потеряна.</div>
           <DialogButton
             label="Бежать"
@@ -287,7 +284,7 @@ export function BattleHud(props: BattleHudProps) {
         />
       )}
       {journal && (
-        <Dialog title="Журнал боя">
+        <Dialog title="Журнал боя" className="battle-field-dialog">
           <div className="dialog-text battle-journal">
             {history.length === 0 && "Ходов ещё не было."}
             {history.map((line, index) => (
@@ -304,7 +301,7 @@ export function BattleHud(props: BattleHudProps) {
         </Dialog>
       )}
       {state.result !== null && !locked && (
-        <Dialog title={won ? "Победа" : "Поражение"}>
+        <Dialog title={won ? "Победа" : "Поражение"} className={won ? "victory" : "defeat"}>
           <SceneBanner kind={won ? "victory" : "defeat"} />
           <div className="dialog-text">{reasonOf(state.result, playerSide)}</div>
           <BattleLosses state={state} side={playerSide} mine />

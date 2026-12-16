@@ -2,7 +2,17 @@ export { applyCommand, replay } from "./commands.ts";
 export type { ReplayResult } from "./commands.ts";
 export { createGame, DAILY_MOVEMENT, heroIdOf } from "./game.ts";
 export type { CreateGameResult } from "./game.ts";
-export { cellsAlong, MAX_PLAYERS, TERRAIN_LAND, TERRAIN_OBSTACLE, validateMap } from "./map.ts";
+export {
+  cellsAlong,
+  isPassableTerrain,
+  MAX_PLAYERS,
+  TERRAIN_LAND,
+  TERRAIN_OBSTACLE,
+  TERRAIN_ROAD,
+  TERRAIN_ROUGH,
+  TERRAIN_SYMBOLS,
+  validateMap,
+} from "./map.ts";
 export type { MapError } from "./map.ts";
 export { findPath } from "./pathfinding.ts";
 export type { PathResult } from "./pathfinding.ts";
@@ -60,7 +70,11 @@ export type {
   MapBattle,
   MapDefinition,
   MapObjectDefinition,
+  MapState,
   ObjectState,
+  PlayerMapKnowledge,
+  RememberedHero,
+  RememberedObject,
   Position,
   RejectCode,
   ResourceAmounts,
@@ -128,6 +142,7 @@ export {
   SKILL_LEVEL_NAMES,
   SKILL_NAMES,
   skillLevel,
+  scoutingBonus,
   sorceryPercent,
 } from "./skills.ts";
 export type { HeroSkill, SkillId } from "./skills.ts";
@@ -135,6 +150,25 @@ export { heroChoosingSkill } from "./hero.ts";
 export type { SpellDefinition } from "./spells.ts";
 export { BOOK_PRICE, guildLevel, guildSpells, maxMana } from "./magic.ts";
 export { marketCount, marketRate } from "./market.ts";
+export {
+  emptyMapKnowledge,
+  fullyRevealedMapKnowledge,
+  HERO_VIEW_RADIUS,
+  heroObservationsFor,
+  heroViewRadius,
+  isCellVisible,
+  mapKnowledgeView,
+  objectObservationsFor,
+  surveyAir,
+  surveyEarth,
+  terrainKnownTo,
+  terrainVisibleTo,
+  TOWN_VIEW_RADIUS,
+  UNKNOWN_TERRAIN,
+  updateMapKnowledge,
+  visionsRange,
+} from "./vision.ts";
+export type { HeroObservation, ObjectObservation } from "./vision.ts";
 export {
   isMapSpell,
   mapSpellProblem,

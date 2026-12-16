@@ -1,4 +1,4 @@
-// Выбор навыка при новом уровне: docs/mechanics/65-hero-skills.md.
+// Выбор навыка при новом уровне: docs/mechanics/65-hero-skills.md и поведение компьютера в 42.
 import { describe, expect, it } from "vitest";
 import { applyCommand } from "./commands.ts";
 import { gainExperience } from "./hero.ts";
@@ -102,19 +102,24 @@ describe("выбор навыка при новом уровне", () => {
     expect(done).toMatchObject({ skills: [{ id: first, level: 2 }], skillOffer: [] });
   });
 
-  it("компьютер берёт первое предложение, и в чужой ход тоже", () => {
+  it("компьютер выбирает лучший навык, и в чужой ход тоже", () => {
     const state = afterVictory(100);
-    const [first] = heroOf(state).skillOffer;
-    const computer: GameState = {
+    const offered: GameState = {
       ...state,
-      players: state.players.map((player) => ({ ...player, kind: "computer" as const })),
+      heroes: state.heroes.map((hero) =>
+        hero.id === "A" ? { ...hero, skillOffer: ["logistics", "estates"] } : hero,
+      ),
+    };
+    const computer: GameState = {
+      ...offered,
+      players: offered.players.map((player) => ({ ...player, kind: "computer" as const })),
     };
     expect(computerCommand(computer)).toEqual({
       type: "chooseSkill",
       player: 0,
       heroId: "A",
-      skill: first,
+      skill: "logistics",
     });
-    expect(computerCommand(state)).toBeUndefined();
+    expect(computerCommand(offered)).toBeUndefined();
   });
 });

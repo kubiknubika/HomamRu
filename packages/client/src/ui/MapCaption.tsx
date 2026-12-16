@@ -1,4 +1,4 @@
-import { objectAt } from "@homamru/core";
+import { heroObservationsFor, objectObservationsFor } from "@homamru/core";
 import type { GameState, ObjectState, Position, Resource } from "@homamru/core";
 import { useState } from "react";
 import { describeCell, mapCaption } from "../game/captions.ts";
@@ -33,13 +33,19 @@ export function captionPictures(
   inspected: Position | null,
 ): readonly CaptionPicture[] {
   function cellPictures(cell: Position): CaptionPicture[] {
-    const object = objectAt(state, cell.x, cell.y);
-    const enemy = state.heroes.find(
-      (hero) => hero.owner !== humanOf(state) && hero.x === cell.x && hero.y === cell.y,
+    const human = humanOf(state);
+    const object = objectObservationsFor(state, human).find(
+      (observation) => observation.object.x === cell.x && observation.object.y === cell.y,
+    );
+    const enemy = heroObservationsFor(state, human).find(
+      (observation) =>
+        observation.hero.owner !== human &&
+        observation.hero.x === cell.x &&
+        observation.hero.y === cell.y,
     );
     return [
-      ...(object === undefined ? [] : [pictureOf(object)]),
-      ...(enemy === undefined ? [] : [{ group: "heroes" as const, id: enemy.kind }]),
+      ...(object === undefined ? [] : [pictureOf(object.object)]),
+      ...(enemy === undefined ? [] : [{ group: "heroes" as const, id: enemy.hero.kind }]),
     ];
   }
   if (inspected !== null && describeCell(state, inspected) !== null) return cellPictures(inspected);
