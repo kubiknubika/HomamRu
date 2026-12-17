@@ -1,5 +1,5 @@
-import { findStack } from "@homamru/core";
-import type { BattleEvent } from "@homamru/core";
+import { applyBattleCommand, findStack } from "@homamru/core";
+import type { BattleCommand, BattleEvent } from "@homamru/core";
 import { describe, expect, it } from "vitest";
 import { createBattleSession, playerStack } from "./battleSession.ts";
 import { battle, place, ready } from "./testkit.ts";
@@ -132,6 +132,39 @@ describe("управление в бою — 16-battle-screen.md", () => {
     expect(session.getSnapshot().inspected).toBeNull();
     session.inspectCell({ col: 7, row: 7 });
     expect(session.getSnapshot().inspected).toBeNull();
+  });
+});
+
+describe("сетевой бой", () => {
+  it("ждёт серверную команду и подтверждает готовность после показа чужого хода", () => {
+    const initial = battle(["falcon:5"], ["militia:5"]);
+    const endedPlayerTurn = applyBattleCommand(initial, { type: "battleWait", side: 0 });
+    if (!endedPlayerTurn.ok) throw new Error(endedPlayerTurn.message);
+    const sent: BattleCommand[] = [];
+    let readyCalls = 0;
+    const remote = {
+      submitCommand: (command: BattleCommand) => {
+        sent.push(command);
+        return true;
+      },
+      battleReady: () => {
+        readyCalls += 1;
+        return true;
+      },
+    };
+
+    const waiting = createBattleSession(endedPlayerTurn.state, undefined, 0, [], remote);
+    waiting.animationDone();
+    expect(readyCalls).toBe(1);
+    expect(waiting.getSnapshot().state).toBe(endedPlayerTurn.state);
+
+    const player = createBattleSession(initial, undefined, 0, [], remote);
+    player.animationDone();
+    const before = player.getSnapshot().state;
+    player.wait();
+    expect(sent).toEqual([{ type: "battleWait", side: 0 }]);
+    expect(player.getSnapshot().state).toBe(before);
+    expect(player.getSnapshot().locked).toBe(true);
   });
 });
 

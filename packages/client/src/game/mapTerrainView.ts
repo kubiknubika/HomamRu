@@ -4,6 +4,7 @@ import type { GameState } from "@homamru/core";
 import type * as Phaser from "phaser";
 import { TILE } from "./geometry.ts";
 import { mapPresentation } from "./view.ts";
+import { drawTerrainFogEdges, terrainFogEdges } from "./terrainFog.ts";
 import { drawTerrainRims } from "./terrainRims.ts";
 import { TERRAIN_TEXTURE, terrainTileIndex } from "./terrainTiles.ts";
 import { createTerrainTexture } from "./terrainTexture.ts";
@@ -61,7 +62,7 @@ export class MapTerrainView {
 
     const fog = this.terrainFog;
     fog?.clear();
-    fog?.fillStyle(0x111820, 0.43);
+    fog?.fillStyle(0x111820, 0.3);
     for (let y = 0; y < terrain.length; y += 1) {
       const row = terrain[y] ?? "";
       for (let x = 0; x < row.length; x += 1) {
@@ -69,6 +70,9 @@ export class MapTerrainView {
           fog?.fillRect(x * TILE, y * TILE, TILE, TILE);
         }
       }
+    }
+    if (fog !== undefined) {
+      drawTerrainFogEdges(fog, terrainFogEdges(terrain, visibleTerrain));
     }
   }
 }

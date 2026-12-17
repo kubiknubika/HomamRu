@@ -90,9 +90,16 @@ export function mapIndexOf(id: string): number {
   return Math.max(index, 0);
 }
 
-/** Короткое название карты для отладочной кнопки. */
+/** Полное название карты для подтверждения новой партии. */
 export function mapLabel(index: number): string {
   return MAP_FILES[index]?.label ?? "";
+}
+
+/** Короткая подпись поля выбора карты; полное имя остаётся доступно отдельно. */
+export function mapPickerLabel(index: number): string {
+  const label = mapLabel(index);
+  if (label === "дороги и трудная местность") return "Пути/рельеф";
+  return label.replace(/^./u, (first) => first.toUpperCase());
 }
 
 /** Начинает новую партию на карте с данным номером. Ошибка в файле карты — исключение. */

@@ -16,6 +16,7 @@ function dialog(ending: Ending): string {
       onTrial: () => {},
       onDump: () => {},
       onUpdates: () => {},
+      onMultiplayer: () => {},
     }),
   );
 }

@@ -25,10 +25,13 @@ it("панорама берёт фактические постройки, по�
   expect(empty.match(/class="town-landmark town-landmark-/g)).toHaveLength(featured.length);
   expect(empty).toContain('role="group"');
   expect(empty).toContain("выберите, чтобы перейти к управлению");
+  expect(town.faction).toBe("castle");
+  expect(empty).toContain('data-city-scene="castle-prototype"');
   expect(empty.match(/data-building-status="(?:built|available)"/g)).toHaveLength(featured.length);
-  for (const { building, status } of featured) {
+  for (const [index, { building, status }] of featured.entries()) {
     expect(empty).toContain(`town-landmark-${status.kind}`);
     expect(empty).toContain(`data-building-id="${building.id}"`);
+    expect(empty).toContain(`data-landmark-index="${index}"`);
     const label = status.kind === "built" ? "Построено" : "Доступно для постройки";
     expect(empty).toContain(
       `aria-label="${building.name}. ${label}. Перейти к управлению зданием."`,
@@ -36,6 +39,15 @@ it("панорама берёт фактические постройки, по�
   }
   expect(empty).not.toContain("<img");
   expect(empty).toContain(featured[0]?.building.name ?? "");
+
+  const otherFaction = renderToStaticMarkup(
+    createElement(TownLandmarks, {
+      state,
+      town: { ...town, faction: "tower" },
+      onSelect,
+    }),
+  );
+  expect(otherFaction).not.toContain('data-city-scene="castle-prototype"');
 
   const first = featured[0]?.building;
   if (first === undefined) throw new Error("Нет заметного здания");

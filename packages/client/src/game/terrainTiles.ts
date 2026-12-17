@@ -3,12 +3,15 @@ import { TILE } from "./geometry.ts";
 
 export const LAND_COLOR = 0x526f43;
 export const OBSTACLE_COLOR = 0x4a514d;
+/** Сдержанный сланцевый тон: туман читается, но не сливается с чёрным фоном. */
+export const UNKNOWN_COLOR = 0x3d4b58;
 /** Набор небольших оригинальных вариантов скрывает повтор текстуры между клетками. */
-export const TERRAIN_VARIANT_COUNT = 16;
+export const TERRAIN_VARIANT_COUNT = 24;
 export const TERRAIN_KINDS = ["land", "obstacle", "road", "rough", "unknown"] as const;
 export type TerrainTileKind = (typeof TERRAIN_KINDS)[number];
 export const TERRAIN_TILE_COUNT = TERRAIN_VARIANT_COUNT * TERRAIN_KINDS.length;
-export const TERRAIN_ATLAS_COLUMNS = TERRAIN_VARIANT_COUNT * 2;
+/** Степень двойки по ширине атласа держит текстуру компактной на мобильных GPU. */
+export const TERRAIN_ATLAS_COLUMNS = 32;
 export const TERRAIN_ATLAS_ROWS = Math.ceil(TERRAIN_TILE_COUNT / TERRAIN_ATLAS_COLUMNS);
 
 export function terrainAtlasOrigin(tile: number): { x: number; y: number } {
@@ -49,7 +52,7 @@ export function terrainLightOrigin(variant: number): { x: number; y: number } {
   const stableVariant =
     ((variant % TERRAIN_VARIANT_COUNT) + TERRAIN_VARIANT_COUNT) % TERRAIN_VARIANT_COUNT;
   return {
-    x: TILE * (0.22 + (stableVariant % 4) * 0.18),
-    y: TILE * (0.22 + Math.floor(stableVariant / 4) * 0.18),
+    x: TILE * (0.16 + (stableVariant % 6) * 0.136),
+    y: TILE * (0.2 + Math.floor(stableVariant / 6) * 0.2),
   };
 }

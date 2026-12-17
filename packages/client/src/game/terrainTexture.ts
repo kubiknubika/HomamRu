@@ -14,6 +14,7 @@ import {
   TERRAIN_KINDS,
   TERRAIN_TEXTURE,
   TERRAIN_TILE_COUNT,
+  UNKNOWN_COLOR,
   TERRAIN_VARIANT_COUNT,
   UNKNOWN_TILE,
   terrainAtlasOrigin,
@@ -27,11 +28,13 @@ export function createTerrainTexture(scene: Phaser.Scene): void {
   const graphics = scene.add.graphics();
   const landTints = [
     0x526f43, 0x587747, 0x4e7045, 0x5a7849, 0x537247, 0x607c4b, 0x4b6a40, 0x5a7045, 0x62794a,
-    0x4f7146, 0x566f43, 0x5c7d4e, 0x4c6f46, 0x627643, 0x547b49, 0x516a40,
+    0x4f7146, 0x566f43, 0x5c7d4e, 0x4c6f46, 0x627643, 0x547b49, 0x516a40, 0x526c3f, 0x5d7847,
+    0x4f6b3c, 0x647b4a, 0x557143, 0x596e40, 0x4e7344, 0x607646,
   ];
   const rockTints = [
     0x4a514d, 0x515752, 0x484f4c, 0x565a54, 0x4c5550, 0x535852, 0x464d49, 0x585c56, 0x4c534f,
-    0x50554f, 0x5b5e57, 0x454d4a, 0x55584f, 0x4a504a, 0x5d6058, 0x49514c,
+    0x50554f, 0x5b5e57, 0x454d4a, 0x55584f, 0x4a504a, 0x5d6058, 0x49514c, 0x4e5553, 0x5a5e57,
+    0x444b49, 0x535850, 0x5b5d56, 0x464e4c, 0x555a54, 0x4b514d,
   ];
   for (let variant = 0; variant < TERRAIN_VARIANT_COUNT; variant += 1) {
     const landX = variant * TILE;
@@ -73,42 +76,37 @@ export function createTerrainTexture(scene: Phaser.Scene): void {
       12,
     );
 
-    const rockX = OBSTACLE_TILE * TILE + variant * TILE;
+    const rock = terrainAtlasOrigin(OBSTACLE_TILE + variant);
     graphics.fillStyle(rockTints[variant] ?? OBSTACLE_COLOR, 1);
-    graphics.fillRect(rockX, 0, TILE, TILE);
+    graphics.fillRect(rock.x, rock.y, TILE, TILE);
     // Несколько перекрывающихся граней вместо квадратной «плитки-преграды».
     graphics.fillStyle(0x68706a, 0.62);
-    graphics.fillEllipse(rockX + 25, 38, 36, 39);
-    graphics.fillEllipse(rockX + 43, 32, 31, 46);
+    graphics.fillEllipse(rock.x + 25, rock.y + 38, 36, 39);
+    graphics.fillEllipse(rock.x + 43, rock.y + 32, 31, 46);
     graphics.fillStyle(0x38413e, 0.66);
-    graphics.fillEllipse(rockX + 19, 43, 27, 25);
+    graphics.fillEllipse(rock.x + 19, rock.y + 43, 27, 25);
     graphics.fillStyle(0x8b8c78, 0.45);
-    graphics.fillTriangle(rockX + 7, 39, rockX + 23, 13 + (variant % 5), rockX + 35, 42);
-    graphics.fillTriangle(rockX + 29, 43, rockX + 47, 16 + (variant % 7), rockX + 60, 46);
+    graphics.fillTriangle(
+      rock.x + 7,
+      rock.y + 39,
+      rock.x + 23,
+      rock.y + 13 + (variant % 5),
+      rock.x + 35,
+      rock.y + 42,
+    );
+    graphics.fillTriangle(
+      rock.x + 29,
+      rock.y + 43,
+      rock.x + 47,
+      rock.y + 16 + (variant % 7),
+      rock.x + 60,
+      rock.y + 46,
+    );
 
     const unknown = terrainAtlasOrigin(UNKNOWN_TILE + variant);
-    graphics.fillStyle(variant % 2 === 0 ? 0x202a34 : 0x252d36, 1);
+    // Неразведённая карта — спокойная дымка без повторяющихся «пузырей» и псевдосетки.
+    graphics.fillStyle(UNKNOWN_COLOR, 1);
     graphics.fillRect(unknown.x, unknown.y, TILE, TILE);
-    graphics.fillStyle(0x46515d, 0.34);
-    graphics.fillEllipse(
-      unknown.x + 18 + ((variant * 9) % 30),
-      unknown.y + 20 + ((variant * 7) % 24),
-      28,
-      18,
-    );
-    graphics.fillStyle(0x111820, 0.48);
-    graphics.fillEllipse(
-      unknown.x + 47 - ((variant * 5) % 24),
-      unknown.y + 42 - ((variant * 3) % 22),
-      24,
-      20,
-    );
-    graphics.fillStyle(0x687481, 0.16);
-    for (let fleck = 0; fleck < 5; fleck += 1) {
-      const x = unknown.x + 8 + ((variant * 17 + fleck * 23) % (TILE - 16));
-      const y = unknown.y + 7 + ((variant * 11 + fleck * 19) % (TILE - 14));
-      graphics.fillEllipse(x, y, 3 + (fleck % 2), 2);
-    }
   }
   graphics.generateTexture(
     TERRAIN_TEXTURE,
@@ -153,14 +151,23 @@ export function createTerrainTexture(scene: Phaser.Scene): void {
         TILE,
       );
       context.restore();
+      // Слегка тонируем исходный спрайт, чтобы клетки не повторялись одинаковыми блоками.
+      const tint = (obstacle ? rockTints : landTints)[variant] ?? LAND_COLOR;
+      context.save();
+      context.globalAlpha = 0.09;
+      context.fillStyle = `#${tint.toString(16).padStart(6, "0")}`;
+      context.fillRect(target.x, target.y, TILE, TILE);
+      context.restore();
     }
 
     // Разные оттенки и оригинальные детали различают четыре типа местности.
     drawTerrainDetails(context, target, variant, kind);
-    // Сетка остаётся ориентиром, но уступает фактуре земли.
-    context.strokeStyle = "rgba(8,14,11,0.08)";
-    context.lineWidth = 1;
-    context.strokeRect(target.x + 0.5, target.y + 0.5, TILE - 1, TILE - 1);
+    // Разведённая местность сохраняет еле заметный ориентир; скрытый туман остаётся цельным.
+    if (kind !== "unknown") {
+      context.strokeStyle = "rgba(8,14,11,0.02)";
+      context.lineWidth = 0.6;
+      context.strokeRect(target.x + 0.5, target.y + 0.5, TILE - 1, TILE - 1);
+    }
   }
   canvas.refresh();
 }

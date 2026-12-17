@@ -28,12 +28,23 @@ interface GameDialogsProps {
   readonly onTrial: (kind: TrialKind) => void;
   readonly onDump: () => void;
   readonly onUpdates: () => void;
+  readonly onMultiplayer: () => void;
 }
 
 /** Окна поверх карты: меню, подтверждение новой игры, сообщение, «Победа» и «Поражение». */
 export function GameDialogs(props: GameDialogsProps) {
-  const { overlay, slowSave, ending, mapIndex, setOverlay, onNew, onTrial, onDump, onUpdates } =
-    props;
+  const {
+    overlay,
+    slowSave,
+    ending,
+    mapIndex,
+    setOverlay,
+    onNew,
+    onTrial,
+    onDump,
+    onUpdates,
+    onMultiplayer,
+  } = props;
   function close(): void {
     setOverlay(NO_OVERLAY);
   }
@@ -61,6 +72,7 @@ export function GameDialogs(props: GameDialogsProps) {
               onTrial("siege");
             }}
           />
+          <DialogButton label="Сетевая игра" onClick={onMultiplayer} />
           <DialogButton label="Настройки игры" onClick={onUpdates} />
           <DialogButton
             label="Сохранить дамп"

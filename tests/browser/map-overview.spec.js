@@ -40,6 +40,12 @@ for (const viewport of sizes) {
         height: element.viewBox.baseVal.height,
       }));
       await expect(dialog.locator("[data-terrain]")).toHaveCount(mapSize.width * mapSize.height);
+      const unknownTerrain = svg.locator('[data-terrain="unknown"]').first();
+      await expect(unknownTerrain).toHaveCSS("fill", "rgb(61, 75, 88)");
+      if (viewport.width <= 560 && viewport.height <= 400) {
+        await expect(unknownTerrain).toHaveCSS("stroke", "rgb(53, 65, 75)");
+        await expect(unknownTerrain).toHaveCSS("stroke-width", "0.035px");
+      }
 
       const layout = await dialog.evaluate((element) => {
         const map = element.querySelector(".map-overview-svg").getBoundingClientRect();
@@ -48,12 +54,16 @@ for (const viewport of sizes) {
           mapWidth: map.width,
           mapHeight: map.height,
           stageWidth: stage.width,
+          stageHeight: stage.height,
+          stageScrollHeight: element.querySelector(".map-overview-stage").scrollHeight,
           dialogWidth: element.clientWidth,
           dialogScrollWidth: element.scrollWidth,
         };
       });
       expect(layout.mapWidth).toBeGreaterThan(100);
       expect(layout.mapWidth).toBeLessThanOrEqual(layout.stageWidth);
+      expect(layout.mapHeight).toBeLessThanOrEqual(layout.stageHeight + 1);
+      expect(layout.stageScrollHeight).toBeLessThanOrEqual(layout.stageHeight + 1);
       expect(layout.dialogScrollWidth).toBeLessThanOrEqual(layout.dialogWidth + 1);
 
       await svg.focus();

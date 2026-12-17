@@ -142,16 +142,29 @@ export function ResourceAmountsView({
 }
 
 /** Одинаковые подписи ресурсов в карте и городе; без файлов ассетов не исчезают. */
-export function ResourceBar({ resources }: { readonly resources: Resources }) {
+export function ResourceBar({
+  resources,
+  variant = "town",
+}: {
+  readonly resources: Resources;
+  readonly variant?: "map" | "town";
+}) {
   const style = useResourceStyle();
   return (
-    <div className="hud-resources">
+    <div className={`hud-resources${variant === "map" ? " hud-resources-map" : ""}`}>
       {RESOURCES.map((resource) => (
         <span key={resource} className={`hud-resource hud-resource-${resource}`}>
           <ResourceIcon key={`${style}-${resource}`} resource={resource} style={style} />
-          <span>
-            {RESOURCE_NAMES[resource]} {resources[resource]}
-          </span>
+          {variant === "map" ? (
+            <span className="hud-resource-data">
+              <span className="hud-resource-name">{RESOURCE_NAMES[resource]}</span>
+              <strong className="hud-resource-amount">{resources[resource]}</strong>
+            </span>
+          ) : (
+            <span>
+              {RESOURCE_NAMES[resource]} {resources[resource]}
+            </span>
+          )}
         </span>
       ))}
     </div>

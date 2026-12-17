@@ -232,7 +232,11 @@ export function TownScreen({ session, town, onSettings }: TownScreenProps) {
           }
         }}
       >
-        <div className="town-top" style={townBackdrop(town.faction)}>
+        <div
+          className="town-top"
+          data-town-faction={town.faction}
+          style={townBackdrop(town.faction)}
+        >
           <div className="town-topbar">
             <TownTitle faction={town.faction} />
             {resources !== undefined && <ResourceBar resources={resources} />}

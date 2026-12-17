@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { TILE } from "./geometry.ts";
-import { TERRAIN_VARIANT_COUNT, terrainLightOrigin, terrainTileIndex } from "./terrainTiles.ts";
+import {
+  TERRAIN_ATLAS_COLUMNS,
+  TERRAIN_ATLAS_ROWS,
+  TERRAIN_TILE_COUNT,
+  TERRAIN_VARIANT_COUNT,
+  terrainAtlasOrigin,
+  terrainLightOrigin,
+  terrainTileIndex,
+} from "./terrainTiles.ts";
 
 describe("декоративные варианты местности", () => {
   it("выбирает вариант устойчиво по координатам", () => {
@@ -26,6 +34,18 @@ describe("декоративные варианты местности", () => {
     expect(rock.size).toBe(TERRAIN_VARIANT_COUNT);
   });
 
+  it("размещает каждый вид и вариант внутри атласа без наложения ячеек", () => {
+    const origins = Array.from({ length: TERRAIN_TILE_COUNT }, (_, tile) =>
+      terrainAtlasOrigin(tile),
+    );
+    expect(new Set(origins.map(({ x, y }) => `${x}:${y}`)).size).toBe(TERRAIN_TILE_COUNT);
+    for (const origin of origins) {
+      expect(origin.x).toBeGreaterThanOrEqual(0);
+      expect(origin.y).toBeGreaterThanOrEqual(0);
+      expect(origin.x + TILE).toBeLessThanOrEqual(TILE * TERRAIN_ATLAS_COLUMNS);
+      expect(origin.y + TILE).toBeLessThanOrEqual(TILE * TERRAIN_ATLAS_ROWS);
+    }
+  });
   it("держит дороги и трудную местность в отдельных блоках атласа", () => {
     for (let y = 0; y < 12; y += 1) {
       for (let x = 0; x < 12; x += 1) {

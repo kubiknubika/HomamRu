@@ -41,10 +41,8 @@ interface HudProps {
 
 /** Интерфейс поверх карты: ресурсы, дата, запас хода, подписи, кнопки героя и конца дня. */
 export function Hud({ session, navigation, onSettings }: HudProps) {
-  const { state, selection, inspected, notice, townId, townList } = useSyncExternalStore(
-    session.subscribe,
-    session.getSnapshot,
-  );
+  const { state, selection, inspected, notice, townId, townList, multiplayer } =
+    useSyncExternalStore(session.subscribe, session.getSnapshot);
   const [heroOpen, setHeroOpen] = useState(false);
   const [mapOverviewOpen, setMapOverviewOpen] = useState(false);
   const mapOverviewButton = useRef<HTMLButtonElement>(null);
@@ -88,7 +86,7 @@ export function Hud({ session, navigation, onSettings }: HudProps) {
   return (
     <>
       <div className="hud hud-info">
-        {resources !== undefined && <ResourceBar resources={resources} />}
+        {resources !== undefined && <ResourceBar resources={resources} variant="map" />}
         <div className="hud-meta">
           <div className="hud-date">
             <HudIcon id="calendar" />
@@ -123,9 +121,13 @@ export function Hud({ session, navigation, onSettings }: HudProps) {
         <div className="hud hud-opponent">
           {state.players[me]?.eliminated === true && "Вы выбыли — наблюдение. "}
           {state.players.length > 2 ? `Ход игрока ${state.currentPlayer + 1}` : "Ход противника"}
-          <button type="button" className="hud-button" onClick={session.skipOpponent}>
-            Пропустить
-          </button>
+          {multiplayer === undefined ? (
+            <button type="button" className="hud-button" onClick={session.skipOpponent}>
+              Пропустить
+            </button>
+          ) : (
+            <span className="hud-opponent-wait">Ожидаем ход другого игрока</span>
+          )}
         </div>
       )}
       <div

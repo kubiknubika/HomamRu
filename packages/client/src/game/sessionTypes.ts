@@ -1,11 +1,21 @@
 /** Партия на экране: что видят сцена и интерфейс и что они могут попросить. */
 import type { GameEvent, GameState, Position, Resource, SkillId } from "@homamru/core";
+import type { MultiplayerGameSync } from "@homamru/data";
 import type { BattleSession } from "../battle/battleSession.ts";
 import type { BattleSummary } from "./messages.ts";
 import type { Selection } from "./view.ts";
 
+interface MultiplayerSessionStatus {
+  readonly seat: 0 | 1;
+  /** A command was sent and is awaiting an authoritative result. */
+  readonly pending: boolean;
+  /** A different player's battle currently pauses this map view. */
+  readonly waitingForBattle: boolean;
+}
+
 export interface SessionSnapshot {
   readonly state: GameState;
+  readonly multiplayer?: MultiplayerSessionStatus;
   readonly selection: Selection | null;
   /** Клетка, которую игрок рассматривает (удержание пальца): видна её подпись. */
   readonly inspected: Position | null;
@@ -89,4 +99,11 @@ export interface Session {
   opponentStep(): void;
   /** «Пропустить»: ход противника доигрывается сразу — до конца или до нападения на игрока. */
   skipOpponent(): void;
+}
+
+export interface MultiplayerSession extends Session {
+  /** Apply an ordered, server-authoritative state update. */
+  applyServerUpdate(update: MultiplayerGameSync): void;
+  /** Release a command lock after the server rejects that request. */
+  rejectCommand(requestId: string): void;
 }

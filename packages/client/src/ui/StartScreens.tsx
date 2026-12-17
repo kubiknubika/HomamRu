@@ -8,6 +8,7 @@ interface StartScreenProps {
   /** Игрок выбрал «Новая игра» и ещё не подтвердил. */
   readonly confirming: boolean;
   readonly onUpdates: () => void;
+  readonly onMultiplayer: () => void;
   readonly onContinue: () => void;
   readonly onAskNew: () => void;
   readonly onNew: () => void;
@@ -42,6 +43,7 @@ export function StartScreen(props: StartScreenProps) {
       <div className="game-menu-actions">
         <DialogButton label="Продолжить" onClick={props.onContinue} />
         <DialogButton label="Новая игра" onClick={props.onAskNew} />
+        <DialogButton label="Сетевая игра" onClick={props.onMultiplayer} />
         <DialogButton label="Настройки игры" onClick={props.onUpdates} />
       </div>
     </Dialog>

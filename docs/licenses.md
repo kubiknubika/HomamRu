@@ -72,6 +72,8 @@
 
 Снимки `docs/visual/map-caption-*-browser.png` содержат изображения проекта (CC BY-SA 4.0) и значки FiveM (CC0), источники указаны в таблице выше.
 
+Снимки `docs/visual/map-hud-art-after-polish-*-browser.png`, `docs/visual/map-overview-after-polish-*-browser.png` и `docs/visual/map-land-v4-*-browser.png` показывают интерфейс карты, изображения проекта (CC BY-SA 4.0) и значки FiveM (CC0); источники указаны в таблице выше.
+
 Снимки `docs/visual/battle-losses-*-browser.png`, `docs/visual/battle-victory-reward-browser.png` и `docs/visual/level-progression-*-browser.png` показывают изображения проекта (CC BY-SA 4.0), источники указаны в таблице выше.
 
 Снимки `docs/visual/town-prices-*-browser.png` и `docs/visual/town-market-resources-*-browser.png` содержат изображения проекта (CC BY-SA 4.0) и значки FiveM (CC0); источники указаны в таблице выше.

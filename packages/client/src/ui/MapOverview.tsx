@@ -64,7 +64,7 @@ export function MapOverview({ state, navigation, onClose }: MapOverviewProps) {
   const aspect = map.width / map.height;
   const mapStyle = {
     "--map-aspect": String(aspect),
-    "--map-max-width": `${aspect * 62}dvh`,
+    "--map-max-width": `${aspect * 54}dvh`,
     "--map-max-width-px": `${aspect * 560}px`,
     "--map-short-max-width": `${aspect * 43}dvh`,
     "--map-short-max-width-px": `${aspect * 260}px`,

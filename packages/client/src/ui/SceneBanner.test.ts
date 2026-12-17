@@ -11,6 +11,7 @@ const start = {
   adapted: false,
   confirming: false,
   onUpdates: noop,
+  onMultiplayer: noop,
   onContinue: noop,
   onAskNew: noop,
   onNew: noop,
@@ -28,6 +29,7 @@ function game(ending: Ending | null, menu = false): string {
       onTrial: noop,
       onDump: noop,
       onUpdates: noop,
+      onMultiplayer: noop,
     }),
   );
 }
@@ -51,6 +53,7 @@ describe("декоративные сцены меню и исходов", () =>
     for (const text of [
       "Продолжить",
       "Новая игра",
+      "Сетевая игра",
       "Настройки игры",
       "Сохранение сделано другой версией",
     ])
@@ -63,6 +66,7 @@ describe("декоративные сцены меню и исходов", () =>
       "Новая игра",
       "Проверочный бой",
       "Проверочная осада",
+      "Сетевая игра",
       "Настройки игры",
       "Сохранить дамп",
     ])
