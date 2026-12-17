@@ -4,26 +4,38 @@
  * Спецификации: docs/mechanics/02-hero-movement.md («Как игрок управляет героем»),
  * 24-map-screen.md, 43-opponent-screen.md.
  */
-import { applyCommand, computerCommand, heroChoosingSkill, townsOf } from "@homamru/core";
-import type { BattleEvent, Command, GameEvent, GameState, TownState } from "@homamru/core";
+import { applyCommand, heroChoosingSkill } from "@homamru/core";
+import type { BattleEvent, Command, GameEvent, GameState } from "@homamru/core";
+import type { MultiplayerGameSync } from "@homamru/data";
 import { createBattleSession } from "../battle/battleSession.ts";
+import type { RemoteBattleControl } from "../battle/battleSession.ts";
+import { MultiplayerSessionSync, type MultiplayerSessionControl } from "../network/sessionSync.ts";
+import { createOpponentActions } from "./sessionOpponent.ts";
+import { createTownActions } from "./sessionTown.ts";
 import { describeCell } from "./captions.ts";
 import { messagesOf, summaryOf } from "./messages.ts";
 import type { Listener, Session, SessionSnapshot } from "./sessionTypes.ts";
 import { activeHero, battleSideOf, computerToMove, humanOf, sameCell, select } from "./view.ts";
 
-export type { Notice, Session, SessionSnapshot } from "./sessionTypes.ts";
+export type { MultiplayerSession, Notice, Session, SessionSnapshot } from "./sessionTypes.ts";
+export type { MultiplayerSessionControl } from "../network/sessionSync.ts";
 
 /** Сколько последних строк о ходе противника остаётся в сообщении. */
 const OPPONENT_LINES = 6;
 /** Сколько сообщение висит на экране. */
 export const MESSAGE_MS = 4000;
-/** Страховка: больше команд за один пропуск хода компьютер отдать не может. */
-const SKIP_LIMIT = 10_000;
 /** Вызывается после каждой принятой команды: по нему партия сохраняется. */
 type OnAccepted = (command: Command, state: GameState) => void;
 
 export function createSession(initial: GameState, onAccepted?: OnAccepted): Session {
+  return createSessionWithControl(initial, onAccepted);
+}
+
+export function createSessionWithControl(
+  initial: GameState,
+  onAccepted?: OnAccepted,
+  control?: MultiplayerSessionControl,
+): Session {
   let snapshot: SessionSnapshot = {
     state: initial,
     selection: null,
@@ -34,6 +46,15 @@ export function createSession(initial: GameState, onAccepted?: OnAccepted): Sess
     townId: null,
     townList: false,
     levelUps: [],
+    ...(control === undefined
+      ? {}
+      : {
+          multiplayer: {
+            seat: control.seat,
+            pending: false,
+            waitingForBattle: false,
+          },
+        }),
   };
   /** События команды, закончившей бой: карта узнаёт о них, когда игрок вернулся на неё. */
   let opening: BattleEvent[] = [];
@@ -78,6 +99,24 @@ export function createSession(initial: GameState, onAccepted?: OnAccepted): Sess
     }
   }
 
+  const networkSync =
+    control === undefined
+      ? null
+      : new MultiplayerSessionSync(control, {
+          getSnapshot: () => snapshot,
+          publish,
+          setOpening: (events) => {
+            opening = [...events];
+          },
+          setAfterBattle: (value) => {
+            afterBattle = value;
+          },
+        });
+
+  function sendMultiplayer(command: Command): boolean {
+    return networkSync?.send(command) ?? false;
+  }
+
   /** Применяет команду; `null` — команда отклонена. */
   function accept(command: Command): { state: GameState; events: readonly GameEvent[] } | null {
     const result = applyCommand(snapshot.state, command);
@@ -102,6 +141,10 @@ export function createSession(initial: GameState, onAccepted?: OnAccepted): Sess
 
   /** Отправляет команду игрока; после принятой заново считает путь до выбранной клетки. */
   function send(command: Command): void {
+    if (control !== undefined) {
+      if (sendMultiplayer(command)) publish({ selection: null, inspected: null });
+      return;
+    }
     const before = snapshot.state;
     const result = accept(command);
     if (result === null) {
@@ -118,6 +161,10 @@ export function createSession(initial: GameState, onAccepted?: OnAccepted): Sess
 
   /** Команда боя, уже принятая экраном боя: партия обязана принять её так же. */
   function sendBattle(command: Command): void {
+    if (control !== undefined) {
+      sendMultiplayer(command);
+      return;
+    }
     const before = snapshot.state;
     const result = accept(command);
     if (result === null) {
@@ -136,7 +183,17 @@ export function createSession(initial: GameState, onAccepted?: OnAccepted): Sess
     const side = battleSideOf(snapshot.state);
     const battle = snapshot.state.battle;
     if (battle !== null && side !== null && snapshot.battle === null) {
-      const screen = createBattleSession(battle.state, sendBattle, side, opening);
+      const remote: RemoteBattleControl | undefined =
+        control === undefined
+          ? undefined
+          : {
+              submitCommand: (command) => sendMultiplayer(command),
+              battleReady: control.battleReady,
+            };
+      const screen =
+        remote === undefined
+          ? createBattleSession(battle.state, sendBattle, side, opening)
+          : createBattleSession(battle.state, undefined, side, opening, remote);
       opening = [];
       publish({ ...closed, battle: screen, summary: null });
     }
@@ -144,54 +201,49 @@ export function createSession(initial: GameState, onAccepted?: OnAccepted): Sess
 
   /** На карте может действовать игрок: его ход, нет ни боя, ни конца партии. */
   function mapOpen(): boolean {
-    const { state, battle } = snapshot;
+    const { state, battle, multiplayer } = snapshot;
     const mine = state.currentPlayer === humanOf(state);
-    return mine && state.battle === null && battle === null && state.outcome === null;
+    return (
+      mine &&
+      state.battle === null &&
+      battle === null &&
+      state.outcome === null &&
+      multiplayer?.pending !== true &&
+      multiplayer?.waitingForBattle !== true
+    );
   }
 
-  function myTowns(): TownState[] {
-    return townsOf(snapshot.state, humanOf(snapshot.state));
+  function applyServerUpdate(update: MultiplayerGameSync): void {
+    networkSync?.apply(update);
+    openBattle();
   }
 
-  /** Команда городу игрока, чей экран открыт. Отклонённая ничего не меняет. */
-  function sendTown(make: (base: { player: number; townId: string }) => Command): void {
-    // Экран города закрыт — команда идёт первому городу игрока.
-    const townId = snapshot.townId ?? myTowns()[0]?.id;
-    if (townId !== undefined && mapOpen()) {
-      send(make({ player: humanOf(snapshot.state), townId }));
-    }
+  function rejectCommand(requestId: string): void {
+    networkSync?.reject(requestId);
   }
 
-  /** Герой игрока стоит на своём городе — открывается экран этого города. */
-  function openTownUnderHero(): void {
-    const hero = activeHero(snapshot.state);
-    const town = myTowns().find((candidate) => hero !== undefined && sameCell(hero, candidate));
-    if (town !== undefined && mapOpen()) {
-      publish({ ...closed, townId: town.id });
-    }
-  }
-
-  // Одно действие компьютера без показа: команда и, если начался бой не с игроком, весь этот бой.
-  // Возвращает события; `null` — действовать нечем (не его ход, конец партии, бой игрока).
-  function computerAct(): GameEvent[] | null {
-    const events: GameEvent[] = [];
-    do {
-      const { state } = snapshot;
-      const blocked = !computerToMove(state) || battleSideOf(state) !== null;
-      const command = blocked ? undefined : computerCommand(state);
-      const result = command === undefined ? null : accept(command);
-      if (result === null) {
-        return events.length > 0 ? events : null;
-      }
-      snapshot = { ...snapshot, state: result.state };
-      events.push(...result.events.filter((event) => event.type !== "battle"));
-    } while (snapshot.state.battle !== null);
-    return events;
-  }
-
+  const townActions = createTownActions({
+    getSnapshot: () => snapshot,
+    mapOpen,
+    send,
+    publish,
+    closed,
+  });
   // Сохранение сделано посреди боя игрока — сразу экран боя.
   openBattle();
+  const opponent = createOpponentActions({
+    enabled: control === undefined,
+    getSnapshot: () => snapshot,
+    apply: accept,
+    setState: (state) => {
+      snapshot = { ...snapshot, state };
+    },
+    publish,
+    closed,
+  });
   return {
+    ...(control === undefined ? {} : { applyServerUpdate, rejectCommand }),
+    ...opponent,
     getSnapshot: () => snapshot,
     subscribe: (listener) => {
       listeners.add(listener);
@@ -230,39 +282,26 @@ export function createSession(initial: GameState, onAccepted?: OnAccepted): Sess
       }
     },
     enterBattle: openBattle,
-    heroArrived: openTownUnderHero,
-    openTown: () => {
-      const towns = myTowns();
-      if (towns.length > 0 && mapOpen()) {
-        publish(
-          towns.length === 1
-            ? { townId: towns[0]?.id ?? null, inspected: null }
-            : { townList: true, inspected: null },
-        );
-      }
-    },
-    chooseTown: (townId) => {
-      if (myTowns().some((town) => town.id === townId) && mapOpen()) {
-        publish({ townId, townList: false });
-      }
-    },
+    heroArrived: townActions.openTownUnderHero,
+    openTown: townActions.openTown,
+    chooseTown: townActions.chooseTown,
     closeTown: () => {
       publish({ townId: null, townList: false });
     },
     build: (building) => {
-      sendTown((base) => ({ type: "build", ...base, building }));
+      townActions.sendTown((base) => ({ type: "build", ...base, building }));
     },
     recruit: (creature, count) => {
-      sendTown((base) => ({ type: "recruit", ...base, creature, count }));
+      townActions.sendTown((base) => ({ type: "recruit", ...base, creature, count }));
     },
     transfer: (from, creature, count) => {
-      sendTown((base) => ({ type: "transfer", ...base, from, creature, count }));
+      townActions.sendTown((base) => ({ type: "transfer", ...base, from, creature, count }));
     },
     trade: (give, want, count) => {
-      sendTown((base) => ({ type: "trade", ...base, give, want, count }));
+      townActions.sendTown((base) => ({ type: "trade", ...base, give, want, count }));
     },
     buyBook: () => {
-      sendTown((base) => ({ type: "buyBook", ...base }));
+      townActions.sendTown((base) => ({ type: "buyBook", ...base }));
     },
     castMap: (spell, townId) => {
       const hero = activeHero(snapshot.state);
@@ -280,7 +319,7 @@ export function createSession(initial: GameState, onAccepted?: OnAccepted): Sess
       }
     },
     hireHero: (offer) => {
-      sendTown((base) => ({ type: "hireHero", ...base, offer }));
+      townActions.sendTown((base) => ({ type: "hireHero", ...base, offer }));
     },
     leaveBattle: () => {
       if (snapshot.battle !== null && snapshot.state.battle === null) {
@@ -291,32 +330,8 @@ export function createSession(initial: GameState, onAccepted?: OnAccepted): Sess
         }
         publish({ battle: null }, after?.events ?? [], after?.before);
         // Город взят с боем — экран города открывается сразу.
-        openTownUnderHero();
+        townActions.openTownUnderHero();
       }
-    },
-    opponentStep: () => {
-      const before = snapshot.state;
-      const events = snapshot.battle === null ? computerAct() : null;
-      if (events !== null) {
-        publish(closed, events, before);
-      }
-    },
-    skipOpponent: () => {
-      const before = snapshot.state;
-      const all: GameEvent[] = [];
-      for (let count = 0; count < SKIP_LIMIT && snapshot.battle === null; count += 1) {
-        const events = computerAct();
-        if (events === null) {
-          break;
-        }
-        all.push(...events);
-      }
-      // Шаги героя не показываются: он сразу там, куда шёл.
-      publish(
-        closed,
-        all.filter((event) => event.type !== "heroStepped"),
-        before,
-      );
     },
   };
 }

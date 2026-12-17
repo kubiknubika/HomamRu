@@ -19,6 +19,6 @@ describe("мягкая тень карты", () => {
     createGroundShadow(scene, TILE * 0.74, TILE * 0.2, 0xd7b66f);
 
     expect(ellipses).toHaveLength(4);
-    expect(ellipses.at(-1)).toEqual({ color: 0xd7b66f, alpha: 0.1 });
+    expect(ellipses.at(-1)).toEqual({ color: 0xd7b66f, alpha: 0.045 });
   });
 });

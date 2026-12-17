@@ -30,9 +30,9 @@ export function createHeroStub(
   kind: string,
 ): Phaser.GameObjects.Container {
   const key = assetKey("heroes", kind);
-  const shadow = createGroundShadow(scene, TILE * 0.7, TILE * 0.2, playerColor(owner));
+  const shadow = createGroundShadow(scene, TILE * 0.76, TILE * 0.21, playerColor(owner));
   if (scene.textures.exists(key)) {
-    const image = scene.add.image(0, 0, key).setDisplaySize(TILE, TILE);
+    const image = scene.add.image(0, 0, key).setDisplaySize(TILE + 4, TILE + 4);
     const badge = scene.add
       .circle(TILE * 0.3, -TILE * 0.3, TILE * 0.16, playerColor(owner))
       .setStrokeStyle(2, HERO_OUTLINE_COLOR);

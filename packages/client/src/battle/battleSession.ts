@@ -5,14 +5,10 @@
  */
 import { beforeOpening, cellNote, isSiegeShot, openingLine } from "./battleSiege.ts";
 import {
-  activeStackOf,
   commanderOf,
   commandingSide,
   applyBattleCommand,
-  attackCells,
-  canShoot,
   chooseBattleCommand,
-  damageRange,
   reachableCells,
 } from "@homamru/core";
 import type { BattleCommand, BattleEvent, BattleState, Cell, StackState } from "@homamru/core";
@@ -21,80 +17,24 @@ import { spellStart, spellTap } from "./battleCasting.ts";
 import type { SpellSelection } from "./battleCasting.ts";
 import { routeOf } from "./battleRoute.ts";
 
-type Side = 0 | 1;
+import { HISTORY_LENGTH } from "./battleSessionTypes.ts";
+import type {
+  BattleListener,
+  BattleSession,
+  BattleSide,
+  BattleSnapshot,
+  RemoteBattleControl,
+} from "./battleSessionTypes.ts";
+import { playerStack, selectEnemy } from "./battleSessionView.ts";
 
-interface DamageRange {
-  readonly min: number;
-  readonly max: number;
-}
-
-/** Что выбрал игрок первым касанием. */
-export type BattleSelection =
-  | { readonly kind: "move"; readonly cell: Cell }
-  | SpellSelection
-  | { readonly kind: "shoot"; readonly targetId: string; readonly damage: DamageRange }
-  | {
-      readonly kind: "attack";
-      readonly targetId: string;
-      /** Клетки, с которых можно ударить эту цель. */
-      readonly cells: readonly Cell[];
-      /** Клетка, выбранная для удара; повторное касание её или врага — удар. */
-      readonly from: Cell | null;
-      readonly damage: DamageRange;
-    };
-
-export interface BattleSnapshot {
-  readonly state: BattleState;
-  readonly selection: BattleSelection | null;
-  /** Идёт показ событий или ходит компьютер: действия игрока не принимаются. */
-  readonly locked: boolean;
-  /** Последняя строка журнала боя. */
-  readonly log: string;
-  /** Журнал боя: по строке на каждый из последних ходов, старые сверху. */
-  readonly history: readonly string[];
-  /** Отряд, который игрок рассматривает: видны его характеристики и клетки хода. */
-  readonly inspected: string | null;
-  /** Что сказано про клетку осады, на которой игрок держит палец: стена, ров, ворота, башня. */
-  readonly note: string | null;
-  /** Сторона игрока: 0 — он напал, 1 — напали на него. За другую ходит компьютер. */
-  readonly playerSide: Side;
-}
-
-/** Сколько последних ходов хранит журнал боя. */
-export const HISTORY_LENGTH = 20;
-
-/**
- * Слушатель получает новый снимок, события команды, если она была,
- * и клетки, по которым отряд прошёл в этой команде.
- */
-type Listener = (
-  snapshot: BattleSnapshot,
-  events: readonly BattleEvent[],
-  route: readonly Cell[],
-) => void;
-
-export interface BattleSession {
-  getSnapshot(): BattleSnapshot;
-  subscribe(listener: Listener): () => void;
-  /** Касание клетки: первое выбирает, второе подтверждает. */
-  tapCell(cell: Cell): void;
-  /** Удержание пальца на клетке: показывает характеристики отряда и клетки его хода. */
-  inspectCell(cell: Cell): void;
-  /** Игрок выбрал заклинание в книге: дальше касанием выбирается цель. */
-  chooseSpell(spell: string): void;
-  /** Снять выбор — заклинания или обычный. */
-  cancel(): void;
-  /** «Колдовать» в окне подтверждения: заклинание заденет своих (68-spells-area.md). */
-  confirmCast(): void;
-  wait(): void;
-  defend(): void;
-  flee(): void;
-  /**
-   * Экран показал события. Если теперь ход компьютера — он ходит,
-   * иначе управление возвращается игроку.
-   */
-  animationDone(): void;
-}
+export { HISTORY_LENGTH } from "./battleSessionTypes.ts";
+export { attackableTargets, playerStack } from "./battleSessionView.ts";
+export type {
+  BattleSelection,
+  BattleSession,
+  BattleSnapshot,
+  RemoteBattleControl,
+} from "./battleSessionTypes.ts";
 
 function sameCell(a: Cell, b: Cell): boolean {
   return a.col === b.col && a.row === b.row;
@@ -102,49 +42,6 @@ function sameCell(a: Cell, b: Cell): boolean {
 
 function stackAt(state: BattleState, cell: Cell): StackState | undefined {
   return state.stacks.find((stack) => stack.count > 0 && sameCell(stack, cell));
-}
-
-/** Отряд игрока, которым он сейчас может управлять. */
-export function playerStack(snapshot: BattleSnapshot): StackState | undefined {
-  const active = activeStackOf(snapshot.state);
-  return snapshot.locked || commandingSide(snapshot.state) !== snapshot.playerSide
-    ? undefined
-    : active;
-}
-
-/** Выбор по первому касанию врага. */
-function selectEnemy(
-  state: BattleState,
-  me: StackState,
-  enemy: StackState,
-): BattleSelection | null {
-  if (canShoot(state, me)) {
-    const damage = damageRange(state, me, enemy, "shot");
-    return { kind: "shoot", targetId: enemy.id, damage };
-  }
-  const cells = attackCells(state, me, enemy);
-  if (cells.length === 0) {
-    return null;
-  }
-  const damage = damageRange(state, me, enemy, "melee");
-  // Клетка одна — она сразу выбрана.
-  const from = cells.length === 1 ? (cells[0] ?? null) : null;
-  return { kind: "attack", targetId: enemy.id, cells, from, damage };
-}
-
-/** Враги, которых отряд игрока может сейчас ударить или обстрелять. */
-export function attackableTargets(snapshot: BattleSnapshot): StackState[] {
-  const me = playerStack(snapshot);
-  if (me === undefined) {
-    return [];
-  }
-  const { state } = snapshot;
-  const enemies = state.stacks.filter(
-    (stack) => stack.count > 0 && commanderOf(stack) !== snapshot.playerSide,
-  );
-  return canShoot(state, me)
-    ? enemies
-    : enemies.filter((enemy) => attackCells(state, me, enemy).length > 0);
 }
 
 /**
@@ -156,8 +53,9 @@ type OnBattleCommand = (command: BattleCommand) => void;
 export function createBattleSession(
   initial: BattleState,
   onCommand?: OnBattleCommand,
-  playerSide: Side = 0,
+  playerSide: BattleSide = 0,
   opening: readonly BattleEvent[] = [],
+  remote?: RemoteBattleControl,
 ): BattleSession {
   // Выстрелы до первого хода: сначала поле показано как до них, потом они проигрываются.
   let pending = opening.filter(isSiegeShot);
@@ -171,7 +69,7 @@ export function createBattleSession(
     note: null,
     playerSide,
   };
-  const listeners = new Set<Listener>();
+  const listeners = new Set<BattleListener>();
 
   function publish(
     changes: Partial<BattleSnapshot>,
@@ -186,6 +84,12 @@ export function createBattleSession(
 
   /** Отправляет команду; принятая запирает управление, пока экран показывает события. */
   function send(command: BattleCommand): void {
+    if (remote !== undefined) {
+      if (remote.submitCommand(command)) {
+        publish({ selection: null, locked: true, inspected: null, note: null });
+      }
+      return;
+    }
     const result = applyBattleCommand(snapshot.state, command);
     if (!result.ok) {
       publish({ selection: null });
@@ -263,7 +167,38 @@ export function createBattleSession(
     }
   }
 
+  function applyServerUpdate(
+    state: BattleState,
+    events: readonly BattleEvent[],
+    route: readonly Cell[] = [],
+  ): void {
+    if (remote === undefined) return;
+    const line = describeEvents(events, state, playerSide);
+    const history = line === "" ? snapshot.history : [...snapshot.history, line];
+    publish(
+      {
+        state,
+        selection: null,
+        locked: events.length > 0,
+        inspected: null,
+        note: null,
+        log: line || snapshot.log,
+        history: history.slice(-HISTORY_LENGTH),
+      },
+      events,
+      route,
+    );
+    if (events.length === 0) {
+      if (state.result !== null || commandingSide(state) === playerSide) {
+        publish({ locked: false });
+      } else {
+        remote.battleReady();
+      }
+    }
+  }
+
   return {
+    ...(remote === undefined ? {} : { applyServerUpdate }),
     getSnapshot: () => snapshot,
     subscribe: (listener) => {
       listeners.add(listener);
@@ -335,6 +270,14 @@ export function createBattleSession(
         return;
       }
       const { state } = snapshot;
+      if (remote !== undefined) {
+        if (state.result !== null || commandingSide(state) === playerSide) {
+          publish({ locked: false });
+        } else {
+          remote.battleReady();
+        }
+        return;
+      }
       const command = commandingSide(state) === playerSide ? undefined : chooseBattleCommand(state);
       if (command === undefined) {
         // Ход игрока или бой окончен.

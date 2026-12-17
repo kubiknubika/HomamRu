@@ -11,7 +11,13 @@ test("проверочная карта дорог и трудной местн�
 
   await page.goto("", { waitUntil: "networkidle" });
   const mapPicker = page.getByRole("combobox", { name: "Карта" });
-  await mapPicker.selectOption({ label: "Карта: дороги и трудная местность" });
+  await mapPicker.selectOption({ label: "Пути/рельеф" });
+  const terrainOption = mapPicker.locator('option[value="20"]');
+  await expect(terrainOption).toHaveText("Пути/рельеф");
+  await expect(terrainOption).toHaveAttribute("aria-label", "дороги и трудная местность");
+  await expect(page.locator(".new-game-confirmation-dialog .dialog-text")).toContainText(
+    "Карта: дороги и трудная местность",
+  );
   await page.getByRole("button", { name: "Начать заново", exact: true }).click();
 
   await expect(mapPicker).toHaveValue("20");

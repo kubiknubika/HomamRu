@@ -2,7 +2,7 @@
 // и отдаёт партию — проверка ловит и испорченный файл, и новое поле, которое карта
 // перестала понимать (так было с пределом времени daysLimit).
 import { describe, expect, it } from "vitest";
-import { MAP_COUNT, mapIndexOf, mapLabel, startGame } from "./maps.ts";
+import { MAP_COUNT, mapIndexOf, mapLabel, mapPickerLabel, startGame } from "./maps.ts";
 
 describe("карты экрана", () => {
   it("каждая карта начинается и отдаёт партию", () => {
@@ -105,6 +105,7 @@ describe("карты экрана", () => {
     expect(state.map.terrain[1]).toBe(".===~~..");
     expect(state.players.map((player) => player.kind)).toEqual(["human"]);
     expect(mapLabel(index)).toBe("дороги и трудная местность");
+    expect(mapPickerLabel(index)).toBe("Пути/рельеф");
   });
 
   it("карты соперников и первая карта знают предел времени", () => {

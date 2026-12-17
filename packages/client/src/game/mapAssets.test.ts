@@ -2,7 +2,7 @@ import type { ObjectState } from "@homamru/core";
 import type * as Phaser from "phaser";
 import { describe, expect, it, vi } from "vitest";
 import { assetEntries, assetKey, objectAsset, preloadMapAssets } from "./mapAssets.ts";
-import { createObjectStub } from "./objectStubs.ts";
+import { createObjectStub, mapObjectDisplaySize } from "./objectStubs.ts";
 import { sceneWith } from "./mapAssetsTestKit.ts";
 import { createHeroStub } from "./stubs.ts";
 
@@ -21,6 +21,10 @@ describe("необязательные изображения карты", () =>
       "map-art:piles:gold",
       "map-art:mines:sawmill",
     ]);
+    expect(mapObjectDisplaySize("pile")).toBe(56);
+    expect(mapObjectDisplaySize("guard")).toBe(64);
+    expect(mapObjectDisplaySize("mine")).toBe(68);
+    expect(mapObjectDisplaySize("town")).toBe(72);
   });
   it("обнаруживает только допустимые файлы и формирует относительные URL", () => {
     expect(
@@ -227,7 +231,9 @@ describe("необязательные изображения карты", () =>
     const { scene, parts } = sceneWith(objects.map(objectAsset));
     for (const object of objects) createObjectStub(scene, object, "Вепрь");
     expect(parts).toContain("map-art:guards:boar");
+    expect(parts).toContain("size:56x56");
     expect(parts).toContain("size:64x64");
+    expect(parts).toContain("size:68x68");
     expect(parts).toContain("map-art:mines:sawmill");
     expect(parts).toContain("text:1");
     expect(parts).not.toContain("triangle");

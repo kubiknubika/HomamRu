@@ -9,7 +9,7 @@ import { createBattleGame, createGame, createMenuGame } from "../game/createGame
 import { loadDefaults } from "../game/content.ts";
 import { createFrameMeter } from "../game/frameMeter.ts";
 import { createMapNavigator } from "../game/mapNavigation.ts";
-import { MAP_COUNT, mapLabel } from "../game/maps.ts";
+import { mapIndexOf } from "../game/maps.ts";
 import { endingOf } from "../game/view.ts";
 import { readSaveCopies } from "../save/readSaveCopies.ts";
 import { createSaver } from "../save/saver.ts";
@@ -24,9 +24,13 @@ import { NoticeDialog } from "./NoticeDialog.tsx";
 import { SaveSlowNotice } from "./SaveSlowNotice.tsx";
 import type { Overlay } from "./GameDialogs.tsx";
 import { Hud } from "./Hud.tsx";
-import { ConfirmNewScreen, ProblemScreen, StartScreen, UnreadableScreen } from "./StartScreens.tsx";
+import { StartupFlow } from "./StartupFlow.tsx";
 import { TEXT } from "./texts.ts";
 import { useUpdateSettings } from "./UpdateProvider.tsx";
+import { MultiplayerStatus } from "./MultiplayerLobby.tsx";
+import { MapPicker } from "./MapPicker.tsx";
+import { MultiplayerDialog } from "./MultiplayerDialog.tsx";
+import { useMultiplayer } from "./useMultiplayer.ts";
 
 interface AppProps {
   /** Элемент страницы, в котором Phaser рисует карту. */
@@ -48,8 +52,6 @@ type Phase =
   | { readonly kind: "unreadable"; readonly raw: readonly [string | null, string | null] }
   | Playing;
 
-const MAP_INDEXES = Array.from({ length: MAP_COUNT }, (_, index) => index);
-
 const subscribeToNothing = (): (() => void) => doNothing;
 const doNothing = (): void => {};
 const noSnapshot = (): null => null;
@@ -69,6 +71,8 @@ export function App({ gameParent, storage }: AppProps) {
   const [attempt, setAttempt] = useState(0);
   /** Проверочный бой поверх карты; партия на карте при этом не меняется. */
   const [trial, setTrial] = useState<BattleSession | null>(null);
+  const [multiplayerOpen, setMultiplayerOpen] = useState(false);
+  const multiplayer = useMultiplayer();
   const frameMeter = useMemo(() => createFrameMeter(), []);
   const mapNavigator = useMemo(() => createMapNavigator(), []);
   // Отложенный ответ экспорта не должен отменять более новый выбор игрока.
@@ -126,13 +130,22 @@ export function App({ gameParent, storage }: AppProps) {
     };
   }, [storage, notice, attempt]);
 
-  const session = phase.kind === "playing" ? phase.session : null;
+  const session = multiplayer.session ?? (phase.kind === "playing" ? phase.session : null);
   const played = useSyncExternalStore(
     session?.subscribe ?? subscribeToNothing,
     session?.getSnapshot ?? noSnapshot,
   );
   // На экране один бой: проверочный или бой партии.
   const battle = trial ?? played?.battle ?? null;
+  const activeMapIndex = played === null ? 0 : mapIndexOf(played.state.map.id);
+  const multiplayerDialog = (
+    <MultiplayerDialog
+      connection={multiplayer.connection}
+      snapshot={multiplayer.snapshot}
+      open={multiplayerOpen}
+      onClose={() => setMultiplayerOpen(false)}
+    />
+  );
   useEffect(() => {
     if (session === null && phase.kind === "loading") return undefined;
     const game =
@@ -159,8 +172,35 @@ export function App({ gameParent, storage }: AppProps) {
     });
   }
 
+  function openMultiplayer(): void {
+    setOverlay(NO_OVERLAY);
+    setMultiplayerOpen(true);
+  }
+
+  function confirmUnreadableNew(): void {
+    const replacement = createSaver(
+      storage,
+      { seq: -1, slot: null, resetUnknown: true },
+      (resetPending) => {
+        notice(resetPending ? TEXT.storageReset : TEXT.storage, true);
+      },
+      setSlowSave,
+    );
+    setSaver(replacement);
+    setOverlay(NO_OVERLAY);
+    setPhase(beginNew(replacement, 0));
+  }
+
+  function retryUnreadable(): void {
+    dumpAttempt.current += 1;
+    setOverlay(NO_OVERLAY);
+    setPhase({ kind: "loading" });
+    setAttempt((value) => value + 1);
+  }
+
   function newGame(mapIndex: number): void {
     if (saver !== null) {
+      if (multiplayer.session !== null) multiplayer.connection.forgetRoom();
       dumpAttempt.current += 1;
       setOverlay(NO_OVERLAY);
       setPhase(beginNew(saver, mapIndex));
@@ -184,84 +224,43 @@ export function App({ gameParent, storage }: AppProps) {
       />
     );
 
-  if (phase.kind === "loading") {
+  if (phase.kind === "loading" && multiplayer.session === null) {
     return null;
   }
 
-  if (phase.kind === "start") {
+  if (
+    multiplayer.session === null &&
+    (phase.kind === "start" || phase.kind === "problem" || phase.kind === "unreadable")
+  ) {
+    const kind = phase.kind;
+    const save = kind === "start" ? phase.save : null;
     return (
-      <StartScreen
-        onUpdates={() => setSettingsOpen(true)}
-        adapted={phase.adapted}
+      <StartupFlow
+        kind={kind}
+        adapted={kind === "start" ? phase.adapted : false}
         confirming={overlay.kind === "confirmNew"}
+        note={overlay.kind === "notice" ? overlay.text : null}
+        content={multiplayerDialog}
         onContinue={() => {
-          continueGame(phase.save);
+          if (save !== null) continueGame(save);
         }}
         onAskNew={() => {
+          if (kind === "unreadable") dumpAttempt.current += 1;
           setOverlay({ kind: "confirmNew", mapIndex: 0 });
         }}
-        onNew={() => {
-          newGame(0);
-        }}
-        onCancel={() => {
-          setOverlay(NO_OVERLAY);
-        }}
+        onNew={() => newGame(0)}
+        onConfirmNew={confirmUnreadableNew}
+        onCancel={() => setOverlay(NO_OVERLAY)}
+        onDump={exportDump}
+        onRetry={retryUnreadable}
+        onUpdates={() => setSettingsOpen(true)}
+        onMultiplayer={openMultiplayer}
       />
     );
   }
 
-  if (phase.kind === "problem") {
-    return (
-      <ProblemScreen
-        note={overlay.kind === "notice" ? overlay.text : null}
-        onNew={() => {
-          newGame(0);
-        }}
-        onDump={exportDump}
-      />
-    );
-  }
-
-  if (phase.kind === "unreadable") {
-    if (overlay.kind === "confirmNew") {
-      return (
-        <ConfirmNewScreen
-          onNew={() => {
-            // Номера обеих копий неизвестны: после подтверждения заменить обе.
-            const replacement = createSaver(
-              storage,
-              { seq: -1, slot: null, resetUnknown: true },
-              (resetPending) => {
-                notice(resetPending ? TEXT.storageReset : TEXT.storage, true);
-              },
-              setSlowSave,
-            );
-            setSaver(replacement);
-            setOverlay(NO_OVERLAY);
-            setPhase(beginNew(replacement, 0));
-          }}
-          onCancel={() => setOverlay(NO_OVERLAY)}
-        />
-      );
-    }
-    return (
-      <UnreadableScreen
-        note={overlay.kind === "notice" ? overlay.text : null}
-        onNew={() => {
-          dumpAttempt.current += 1;
-          setOverlay({ kind: "confirmNew", mapIndex: 0 });
-        }}
-        onDump={exportDump}
-        onRetry={() => {
-          // Ещё одна попытка прочитать то же хранилище: отказ мог быть случайным.
-          dumpAttempt.current += 1;
-          setOverlay(NO_OVERLAY);
-          setPhase({ kind: "loading" });
-          setAttempt((value) => value + 1);
-        }}
-      />
-    );
-  }
+  const activeSession = session;
+  if (activeSession === null) return null;
 
   if (battle !== null) {
     return (
@@ -279,13 +278,15 @@ export function App({ gameParent, storage }: AppProps) {
               setTrial(null);
             } else {
               // Если партия на этом кончилась, окно «Победа» или «Поражение» покажет карта.
-              phase.session.leaveBattle();
+              activeSession.leaveBattle();
             }
           }}
         />
         {overlay.kind === "notice" && (
           <NoticeDialog overlay={overlay} setOverlay={setOverlay} slowSave={slowSave} />
         )}
+        <MultiplayerStatus snapshot={multiplayer.snapshot} session={multiplayer.session} />
+        {multiplayerDialog}
         {slowBanner}
       </>
     );
@@ -293,7 +294,7 @@ export function App({ gameParent, storage }: AppProps) {
 
   return (
     <>
-      <Hud session={phase.session} navigation={mapNavigator} onSettings={openSettings} />
+      <Hud session={activeSession} navigation={mapNavigator} onSettings={openSettings} />
       {slowBanner}
       <button
         type="button"
@@ -306,27 +307,19 @@ export function App({ gameParent, storage }: AppProps) {
       </button>
       <div className="hud-debug">
         <FrameCounter frameMeter={frameMeter} />
-        <select
-          className="hud hud-map-switch"
-          aria-label="Карта"
-          value={phase.mapIndex}
-          onChange={(event) => {
+        <MapPicker
+          activeMapIndex={activeMapIndex}
+          onSelect={(mapIndex) => {
             // Список остаётся на текущей карте, пока игрок не подтвердил новую игру.
-            setOverlay({ kind: "confirmNew", mapIndex: Number(event.target.value) });
+            setOverlay({ kind: "confirmNew", mapIndex });
           }}
-        >
-          {MAP_INDEXES.map((index) => (
-            <option key={index} value={index}>
-              Карта: {mapLabel(index)}
-            </option>
-          ))}
-        </select>
+        />
       </div>
       <GameDialogs
         overlay={overlay}
         slowSave={slowSave}
         ending={played === null ? null : endingOf(played.state)}
-        mapIndex={phase.mapIndex}
+        mapIndex={activeMapIndex}
         setOverlay={setOverlay}
         onNew={newGame}
         onTrial={(kind) => {
@@ -337,7 +330,10 @@ export function App({ gameParent, storage }: AppProps) {
         }}
         onDump={exportDump}
         onUpdates={() => setSettingsOpen(true)}
+        onMultiplayer={() => setMultiplayerOpen(true)}
       />
+      <MultiplayerStatus snapshot={multiplayer.snapshot} session={multiplayer.session} />
+      {multiplayerDialog}
     </>
   );
 }

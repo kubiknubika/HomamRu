@@ -26,10 +26,11 @@ export function TownLandmarks({
   return (
     <div
       className="town-landmarks"
+      data-city-scene={town.faction === "castle" ? "castle-prototype" : undefined}
       role="group"
       aria-label="Построенные и доступные здания; выберите, чтобы перейти к управлению"
     >
-      {featuredTownBuildings(state, town).map(({ building, status }) => {
+      {featuredTownBuildings(state, town).map(({ building, status }, index) => {
         const image = buildingIcon(building.id);
         const stateLabel =
           status.kind === "built"
@@ -43,6 +44,7 @@ export function TownLandmarks({
             className={`town-landmark town-landmark-${status.kind}`}
             data-building-id={building.id}
             data-building-status={status.kind}
+            data-landmark-index={index}
             key={building.id}
             aria-controls={`town-building-${building.id}`}
             aria-label={`${building.name}. ${stateLabel}. Перейти к управлению зданием.`}

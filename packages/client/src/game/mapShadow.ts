@@ -4,7 +4,7 @@ import { TILE } from "./geometry.ts";
 
 const SHADOW_COLOR = 0x111713;
 
-/** Три тёмных овала дают мягкий край; заданный цвет добавляет приглушённый отблеск. */
+/** Широкая мягкая тень и плотный контактный слой дают спрайту опору на земле. */
 export function createGroundShadow(
   scene: Phaser.Scene,
   width: number,
@@ -12,12 +12,12 @@ export function createGroundShadow(
   glowColor?: number,
 ): Phaser.GameObjects.Container {
   const layers = [
-    scene.add.ellipse(TILE * 0.04, TILE * 0.33, width * 1.26, height * 1.55, SHADOW_COLOR, 0.09),
-    scene.add.ellipse(TILE * 0.025, TILE * 0.31, width * 0.96, height * 1.2, SHADOW_COLOR, 0.14),
-    scene.add.ellipse(0, TILE * 0.29, width * 0.68, height * 0.78, SHADOW_COLOR, 0.22),
+    scene.add.ellipse(TILE * 0.055, TILE * 0.34, width * 1.32, height * 1.62, SHADOW_COLOR, 0.12),
+    scene.add.ellipse(TILE * 0.025, TILE * 0.31, width * 1.02, height * 1.22, SHADOW_COLOR, 0.17),
+    scene.add.ellipse(0, TILE * 0.29, width * 0.7, height * 0.78, SHADOW_COLOR, 0.25),
   ];
   if (glowColor !== undefined) {
-    layers.push(scene.add.ellipse(0, TILE * 0.3, width * 0.92, height, glowColor, 0.1));
+    layers.push(scene.add.ellipse(0, TILE * 0.3, width * 0.76, height * 0.9, glowColor, 0.045));
   }
   return scene.add.container(0, 0, layers);
 }

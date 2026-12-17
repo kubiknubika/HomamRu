@@ -53,9 +53,23 @@ export function objectStubKey(object: ObjectState): string {
     : object.type;
 }
 
-/** Кучка: маленький ромб цвета ресурса. */
+/** Размеры рисунков сохраняют сетку, но задают масштабную иерархию объектов. */
+export function mapObjectDisplaySize(type: ObjectState["type"]): number {
+  switch (type) {
+    case "pile":
+      return TILE * 0.875;
+    case "guard":
+      return TILE;
+    case "mine":
+      return TILE * 1.0625;
+    case "town":
+      return TILE * 1.125;
+  }
+}
+
+/** Кучка: небольшой ромб цвета ресурса. */
 function pileParts(scene: Phaser.Scene, color: number): Phaser.GameObjects.GameObject[] {
-  const size = TILE * 0.34;
+  const size = mapObjectDisplaySize("pile") * 0.52;
   const diamond = scene.add.rectangle(0, 0, size, size, color).setAngle(45);
   diamond.setStrokeStyle(3, OUTLINE_COLOR);
   return [diamond];
@@ -63,7 +77,7 @@ function pileParts(scene: Phaser.Scene, color: number): Phaser.GameObjects.GameO
 
 /** Город: крупный значок цвета владельца с буквой «Г» (33-town-screen.md). */
 function townParts(scene: Phaser.Scene, owner: number): Phaser.GameObjects.GameObject[] {
-  const size = TILE * 0.9;
+  const size = mapObjectDisplaySize("town") * 0.9;
   const walls = scene.add.rectangle(0, 0, size, size, playerColor(owner));
   walls.setStrokeStyle(5, TOWN_OUTLINE_COLOR);
   const letter = scene.add
@@ -81,8 +95,17 @@ function groundGlowColor(object: ObjectState): number {
 }
 
 function groundShadow(scene: Phaser.Scene, object: ObjectState): Phaser.GameObjects.Container {
-  const width = object.type === "pile" ? TILE * 0.46 : TILE * 0.74;
-  return createGroundShadow(scene, width, TILE * 0.2, groundGlowColor(object));
+  const width =
+    object.type === "pile"
+      ? TILE * 0.42
+      : object.type === "town"
+        ? TILE * 0.96
+        : object.type === "mine"
+          ? TILE * 0.84
+          : TILE * 0.72;
+  const height =
+    object.type === "pile" ? TILE * 0.14 : object.type === "town" ? TILE * 0.23 : TILE * 0.19;
+  return createGroundShadow(scene, width, height, groundGlowColor(object));
 }
 
 /** Шахта: квадрат цвета ресурса; у занятой — флажок цвета владельца. */
@@ -91,7 +114,7 @@ function mineParts(
   color: number,
   owner: number | null,
 ): Phaser.GameObjects.GameObject[] {
-  const size = TILE * 0.7;
+  const size = mapObjectDisplaySize("mine") * 0.76;
   const square = scene.add.rectangle(0, 0, size, size, color);
   square.setStrokeStyle(4, OUTLINE_COLOR);
   if (owner === null) {
@@ -116,7 +139,7 @@ function mineParts(
 
 /** Охранник: фигура нейтрального цвета с буквой существа. Числа на ней нет. */
 function guardParts(scene: Phaser.Scene, letter: string): Phaser.GameObjects.GameObject[] {
-  const size = TILE * 0.62;
+  const size = mapObjectDisplaySize("guard") * 0.7;
   const body = scene.add.rectangle(0, 0, size, size, GUARD_COLOR).setAngle(45);
   body.setStrokeStyle(4, GUARD_OUTLINE_COLOR);
   const text = scene.add.text(0, 0, letter, LETTER_STYLE).setOrigin(0.5);
@@ -136,13 +159,15 @@ export function createObjectStub(
     styledKey !== null && scene.textures.exists(styledKey) ? styledKey : objectAsset(object);
   const shadow = groundShadow(scene, object);
   if (scene.textures.exists(key)) {
-    const image = scene.add.image(0, 0, key).setDisplaySize(TILE, TILE);
+    const size = mapObjectDisplaySize(object.type);
+    const scale = size / TILE;
+    const image = scene.add.image(0, 0, key).setDisplaySize(size, size);
     if ((object.type === "town" || object.type === "mine") && object.owner !== null) {
       const badge = scene.add
-        .circle(TILE * 0.31, -TILE * 0.3, TILE * 0.16, playerColor(object.owner))
+        .circle(TILE * 0.31 * scale, -TILE * 0.3 * scale, TILE * 0.16, playerColor(object.owner))
         .setStrokeStyle(2, TOWN_OUTLINE_COLOR);
       const label = scene.add
-        .text(TILE * 0.31, -TILE * 0.3, String(object.owner + 1), {
+        .text(TILE * 0.31 * scale, -TILE * 0.3 * scale, String(object.owner + 1), {
           ...LETTER_STYLE,
           fontSize: `${TILE * 0.22}px`,
         })

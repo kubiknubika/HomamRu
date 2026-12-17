@@ -116,6 +116,10 @@ export default defineConfig({
     strictPort: true,
     // Адрес живого превью в песочнице агента.
     allowedHosts: [".e2b.app"],
+    proxy: {
+      "/multiplayer": { target: "ws://127.0.0.1:8787", ws: true },
+      "/health": { target: "http://127.0.0.1:8787" },
+    },
   },
   build: {
     // Phaser целиком весит больше стандартного порога предупреждения.

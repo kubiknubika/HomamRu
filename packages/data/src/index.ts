@@ -1,4 +1,13 @@
 export { parseMapFile } from "./map.ts";
+export { commandSchema } from "./commandSchemas.ts";
+export { multiplayerRequestSchema } from "./multiplayer.ts";
+export type {
+  MultiplayerGameSync,
+  MultiplayerRequest,
+  MultiplayerRoomView,
+  MultiplayerSeatView,
+  MultiplayerServerMessage,
+} from "./multiplayer.ts";
 export { parseDefaultsFile } from "./defaults.ts";
 export { parseSpellsFile } from "./spells.ts";
 export type { SaveDefaults } from "./defaults.ts";

@@ -18,6 +18,7 @@
     "knip": "KNIP_DISABLE_RAW_TRANSFER=1 knip",
     "build": "pnpm --filter @homamru/client run build",
     "dev": "pnpm --filter @homamru/client run dev",
+    "multiplayer": "pnpm --filter @homamru/server run dev",
     "play": "pnpm --filter @homamru/cli run play",
     "test:browser": "pnpm --filter @homamru/client exec vite build --base /demo/ && playwright test",
     "test:browser:empty": "node scripts/test-browser-empty.mjs"

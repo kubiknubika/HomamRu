@@ -1,10 +1,10 @@
 import type * as Phaser from "phaser";
 import { describe, expect, it } from "vitest";
 import { TILE } from "./geometry.ts";
-import { drawTerrainRims, terrainRimSegments } from "./terrainRims.ts";
+import { drawTerrainRims, terrainEdgeGrassStrokes, terrainRimSegments } from "./terrainRims.ts";
 
-describe("фаски границ скальных тайлов", () => {
-  it("выводит четыре грани одиночной скалы, обращённые к земле", () => {
+describe("мягкие переходы земли в скалы", () => {
+  it("выводит только четыре внешние грани одиночной скалы", () => {
     expect(terrainRimSegments(["...", ".#.", "..."])).toEqual([
       { x: 1, y: 1, side: "north" },
       { x: 1, y: 1, side: "east" },
@@ -22,7 +22,7 @@ describe("фаски границ скальных тайлов", () => {
     ]);
   });
 
-  it("не рисует внутренние швы между соприкасающимися скалами", () => {
+  it("не рисует внутренние швы между соседними скалами", () => {
     expect(terrainRimSegments(["....", "##..", "...."])).toEqual([
       { x: 0, y: 1, side: "north" },
       { x: 0, y: 1, side: "south" },
@@ -32,7 +32,18 @@ describe("фаски границ скальных тайлов", () => {
     ]);
   });
 
-  it("рисует травяную кайму и фаски одним Graphics-слоем нужной глубины", () => {
+  it("располагает постоянные травинки на стороне земли, а не меняет клетку скалы", () => {
+    const north = { x: 1, y: 1, side: "north" } as const;
+    const strokes = terrainEdgeGrassStrokes(north);
+    expect(strokes).toHaveLength(8);
+    expect(terrainEdgeGrassStrokes(north)).toEqual(strokes);
+    expect(strokes.every((stroke) => stroke.x1 >= TILE && stroke.x1 <= TILE * 2)).toBe(true);
+    expect(strokes.every((stroke) => stroke.y1 < TILE && stroke.y2 < TILE)).toBe(true);
+    expect(strokes.some((stroke) => stroke.tone === "dark")).toBe(true);
+    expect(strokes.some((stroke) => stroke.tone === "light")).toBe(true);
+  });
+
+  it("рисует тонкую фаску и естественные травинки одним декоративным слоем", () => {
     const styles: Array<[number, number, number]> = [];
     const starts: Array<[number, number]> = [];
     let depth = 0;
@@ -64,23 +75,25 @@ describe("фаски границ скальных тайлов", () => {
     expect(drawTerrainRims(scene, ["...", ".#.", "..."])).toBe(graphics);
     expect(depth).toBe(0.18);
     expect(styles).toEqual([
-      [12, 0x68784f, 0.11],
-      [6, 0x9aa474, 0.08],
-      [2.4, 0x101914, 0.28],
-      [0.9, 0xe0d0a0, 0.22],
+      [15, 0x68784f, 0.08],
+      [8, 0x9aa474, 0.06],
+      [1.8, 0x101914, 0.19],
+      [0.75, 0xe0d0a0, 0.12],
+      [0.85, 0x344a2d, 0.32],
+      [0.85, 0xb2a264, 0.24],
     ]);
     expect(starts.slice(0, 4)).toEqual([
-      [TILE + 5, TILE - 3.5],
-      [TILE * 2 + 3.5, TILE + 5],
-      [TILE + 5, TILE * 2 + 3.5],
-      [TILE - 3.5, TILE + 5],
+      [TILE + 5, TILE - 7],
+      [TILE * 2 + 7, TILE + 5],
+      [TILE + 5, TILE * 2 + 7],
+      [TILE - 7, TILE + 5],
     ]);
-    expect(moves).toBe(16);
-    expect(lines).toBe(16);
-    expect(strokes).toBe(4);
+    expect(moves).toBe(48);
+    expect(lines).toBe(48);
+    expect(strokes).toBe(6);
   });
 
-  it("не обводит границы карты и не меняет исходное описание местности", () => {
+  it("не обводит край карты и не меняет описание местности", () => {
     const terrain = ["##", "##"];
     const before = [...terrain];
     expect(terrainRimSegments(terrain)).toEqual([]);
