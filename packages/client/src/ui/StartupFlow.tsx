@@ -16,6 +16,8 @@ interface StartupFlowProps {
   readonly onRetry: () => void;
   readonly onUpdates: () => void;
   readonly onMultiplayer: () => void;
+  readonly onBugReport?: () => void;
+  readonly onBugTracker?: () => void;
 }
 
 /** Собирает стартовые и восстановительные экраны, не смешивая их с партией на карте. */
@@ -32,10 +34,19 @@ export function StartupFlow(props: StartupFlowProps) {
         onCancel={props.onCancel}
         onUpdates={props.onUpdates}
         onMultiplayer={props.onMultiplayer}
+        {...(props.onBugReport === undefined ? {} : { onBugReport: props.onBugReport })}
+        {...(props.onBugTracker === undefined ? {} : { onBugTracker: props.onBugTracker })}
       />
     );
   } else if (props.kind === "problem") {
-    screen = <ProblemScreen note={props.note} onNew={props.onNew} onDump={props.onDump} />;
+    screen = (
+      <ProblemScreen
+        note={props.note}
+        onNew={props.onNew}
+        onDump={props.onDump}
+        {...(props.onBugReport === undefined ? {} : { onBugReport: props.onBugReport })}
+      />
+    );
   } else if (props.confirming) {
     screen = <ConfirmNewScreen onNew={props.onConfirmNew} onCancel={props.onCancel} />;
   } else {
@@ -45,6 +56,7 @@ export function StartupFlow(props: StartupFlowProps) {
         onNew={props.onAskNew}
         onDump={props.onDump}
         onRetry={props.onRetry}
+        {...(props.onBugReport === undefined ? {} : { onBugReport: props.onBugReport })}
       />
     );
   }

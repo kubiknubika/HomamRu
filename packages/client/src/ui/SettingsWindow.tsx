@@ -8,6 +8,7 @@ import { AudioSettings } from "./AudioSettings.tsx";
 import { Dialog, DialogButton } from "./Dialog.tsx";
 import { HudIcon } from "./HudArt.tsx";
 import { ResourceIcon } from "./Resources.tsx";
+import { useBugReportActions } from "./BugReportProvider.tsx";
 
 interface SettingsWindowProps {
   readonly channel: UpdateChannel;
@@ -24,6 +25,7 @@ interface SettingsWindowProps {
 
 /** Переходы ничего не скрывают; содержимое и предупреждения остаются в общем списке. */
 export function SettingsWindow(props: SettingsWindowProps) {
+  const { onBugReport, onBugTracker } = useBugReportActions();
   const dialog = useRef<HTMLDivElement>(null);
   const navigate = (id: string): void => {
     dialog.current?.querySelector(`#${id}`)?.scrollIntoView({ block: "start" });
@@ -163,6 +165,14 @@ export function SettingsWindow(props: SettingsWindowProps) {
           </div>
         )}
         {props.isAndroid && <DialogButton label="Проверить сейчас" onClick={props.onCheck} />}
+      </section>
+      <section className="settings-section" aria-labelledby="settings-bug-tracker">
+        <h2 id="settings-bug-tracker">Обратная связь</h2>
+        <div className="dialog-text">
+          Опишите ошибку в игре или проверьте статус уже отправленного обращения.
+        </div>
+        <DialogButton label="Сообщить об ошибке" onClick={onBugReport} />
+        <DialogButton label="Мои обращения" onClick={onBugTracker} />
       </section>
     </Dialog>
   );

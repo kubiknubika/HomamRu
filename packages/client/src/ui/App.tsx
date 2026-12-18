@@ -31,6 +31,7 @@ import { MultiplayerStatus } from "./MultiplayerLobby.tsx";
 import { MapPicker } from "./MapPicker.tsx";
 import { MultiplayerDialog } from "./MultiplayerDialog.tsx";
 import { useMultiplayer } from "./useMultiplayer.ts";
+import { useBugReportActions } from "./BugReportProvider.tsx";
 
 interface AppProps {
   /** Элемент страницы, в котором Phaser рисует карту. */
@@ -59,6 +60,7 @@ const noSnapshot = (): null => null;
 /** Держит партию, сохранение и холст Phaser. */
 export function App({ gameParent, storage }: AppProps) {
   const { settingsOpen, setSettingsOpen } = useUpdateSettings();
+  const bugActions = useBugReportActions();
   const openSettings = () => setSettingsOpen(true);
   const [phase, setPhase] = useState<Phase>({ kind: "loading" });
   const [overlay, setOverlay] = useState<Overlay>(NO_OVERLAY);
@@ -255,6 +257,7 @@ export function App({ gameParent, storage }: AppProps) {
         onRetry={retryUnreadable}
         onUpdates={() => setSettingsOpen(true)}
         onMultiplayer={openMultiplayer}
+        {...bugActions}
       />
     );
   }
@@ -331,6 +334,7 @@ export function App({ gameParent, storage }: AppProps) {
         onDump={exportDump}
         onUpdates={() => setSettingsOpen(true)}
         onMultiplayer={() => setMultiplayerOpen(true)}
+        {...bugActions}
       />
       <MultiplayerStatus snapshot={multiplayer.snapshot} session={multiplayer.session} />
       {multiplayerDialog}

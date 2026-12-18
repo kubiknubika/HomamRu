@@ -9,6 +9,10 @@ import { loadDefaults } from "./content.ts";
 import duelMapText from "../../../../data/maps/test-opponent.yaml?raw";
 import firstMapText from "../../../../data/maps/four-corners.yaml?raw";
 import twoPassesText from "../../../../data/maps/two-passes.yaml?raw";
+import twoRoutesText from "../../../../data/maps/two-routes.yaml?raw";
+import commonShelfText from "../../../../data/maps/common-shelf.yaml?raw";
+import outerLoopText from "../../../../data/maps/outer-loop.yaml?raw";
+import serpentineText from "../../../../data/maps/serpentine.yaml?raw";
 import openValleyText from "../../../../data/maps/open-valley.yaml?raw";
 import longDetourText from "../../../../data/maps/long-detour.yaml?raw";
 import threeTrailsText from "../../../../data/maps/three-trails.yaml?raw";
@@ -18,6 +22,7 @@ import fourGatesText from "../../../../data/maps/four-gates.yaml?raw";
 import fourArcsText from "../../../../data/maps/four-arcs.yaml?raw";
 import fourProvincesText from "../../../../data/maps/four-provinces.yaml?raw";
 import threeApproachesText from "../../../../data/maps/three-approaches.yaml?raw";
+import threeNodesText from "../../../../data/maps/three-nodes.yaml?raw";
 import guardsMapText from "../../../../data/maps/test-guards.yaml?raw";
 import largeMapText from "../../../../data/maps/test-large.yaml?raw";
 import mapSpellsMapText from "../../../../data/maps/test-map-spells.yaml?raw";
@@ -33,6 +38,10 @@ const SEED = 1;
 const MAP_FILES = [
   { file: "data/maps/four-corners.yaml", text: firstMapText, label: "Четыре края" },
   { file: "data/maps/two-passes.yaml", text: twoPassesText, label: "Два прохода (пробная)" },
+  { file: "data/maps/two-routes.yaml", text: twoRoutesText, label: "Две дороги (пробная)" },
+  { file: "data/maps/common-shelf.yaml", text: commonShelfText, label: "Общий уступ (пробная)" },
+  { file: "data/maps/outer-loop.yaml", text: outerLoopText, label: "Внешний круг (пробная)" },
+  { file: "data/maps/serpentine.yaml", text: serpentineText, label: "Серпантин (пробная)" },
   { file: "data/maps/open-valley.yaml", text: openValleyText, label: "Открытая долина (пробная)" },
   { file: "data/maps/long-detour.yaml", text: longDetourText, label: "Длинный обход (пробная)" },
   { file: "data/maps/three-trails.yaml", text: threeTrailsText, label: "Три тропы (пробная)" },
@@ -66,6 +75,7 @@ const MAP_FILES = [
     text: threeApproachesText,
     label: "Три подступа (пробная)",
   },
+  { file: "data/maps/three-nodes.yaml", text: threeNodesText, label: "Три узла (пробная)" },
   { file: "data/maps/test-opponent.yaml", text: duelMapText, label: "с противником" },
   { file: "data/maps/test-town.yaml", text: townMapText, label: "с городом" },
   { file: "data/maps/test-glade.yaml", text: gladeMapText, label: "с Чащей" },

@@ -8,7 +8,7 @@ describe("изображение Велены на карте", () => {
     const scene = sceneWith([assetKey("heroes", "velena"), assetKey("heroes", "ratibor")]);
     createHeroStub(scene.scene, "B", 1, "velena");
     expect(scene.parts).toContain("map-art:heroes:velena");
-    expect(scene.parts).toContain("size:64x64");
+    expect(scene.parts).toContain("size:68x68");
     expect(scene.parts).toContain("circle");
     expect(scene.parts).toContain("text:B");
     expect(scene.parts).not.toContain("map-art:heroes:ratibor");
@@ -35,7 +35,7 @@ describe("изображение Горислава на карте", () => {
     const scene = sceneWith([assetKey("heroes", "gorislav"), assetKey("heroes", "velena")]);
     createHeroStub(scene.scene, "C", 1, "gorislav");
     expect(scene.parts).toContain("map-art:heroes:gorislav");
-    expect(scene.parts).toContain("size:64x64");
+    expect(scene.parts).toContain("size:68x68");
     expect(scene.parts).toContain("circle");
     expect(scene.parts).toContain("text:C");
     expect(scene.parts).not.toContain("map-art:heroes:velena");
@@ -62,7 +62,7 @@ describe("изображение Милавы на карте", () => {
     const scene = sceneWith([assetKey("heroes", "milava"), assetKey("heroes", "velena")]);
     createHeroStub(scene.scene, "D", 1, "milava");
     expect(scene.parts).toContain("map-art:heroes:milava");
-    expect(scene.parts).toContain("size:64x64");
+    expect(scene.parts).toContain("size:68x68");
     expect(scene.parts).toContain("circle");
     expect(scene.parts).toContain("text:D");
     expect(scene.parts).not.toContain("map-art:heroes:velena");
@@ -89,7 +89,7 @@ describe("изображение Светозара на карте", () => {
     const scene = sceneWith([assetKey("heroes", "svetozar"), assetKey("heroes", "ratibor")]);
     createHeroStub(scene.scene, "E", 1, "svetozar");
     expect(scene.parts).toContain("map-art:heroes:svetozar");
-    expect(scene.parts).toContain("size:64x64");
+    expect(scene.parts).toContain("size:68x68");
     expect(scene.parts).toContain("circle");
     expect(scene.parts).toContain("text:E");
     expect(scene.parts).not.toContain("map-art:heroes:ratibor");
@@ -116,7 +116,7 @@ describe("изображение Жданы на карте", () => {
     const scene = sceneWith([assetKey("heroes", "zhdana"), assetKey("heroes", "milava")]);
     createHeroStub(scene.scene, "F", 1, "zhdana");
     expect(scene.parts).toContain("map-art:heroes:zhdana");
-    expect(scene.parts).toContain("size:64x64");
+    expect(scene.parts).toContain("size:68x68");
     expect(scene.parts).toContain("circle");
     expect(scene.parts).toContain("text:F");
     expect(scene.parts).not.toContain("map-art:heroes:milava");

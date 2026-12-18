@@ -28,7 +28,7 @@ it("отражает материал объекта под PNG и под код
   for (const keys of [objects.map(objectAsset), []]) {
     const { scene, ellipses } = sceneWith(keys);
     for (const object of objects) createObjectStub(scene, object, "Вепрь");
-    expect(ellipses.filter(({ alpha }) => alpha === 0.1).map(({ color }) => color)).toEqual(
+    expect(ellipses.filter(({ alpha }) => alpha === 0.045).map(({ color }) => color)).toEqual(
       expected,
     );
   }
@@ -38,7 +38,7 @@ it("не подменяет материал охранника при загр�
   const guard = objects[0];
   const { scene, ellipses } = sceneWith([assetKey("guards", guard.creature)]);
   createObjectStub(scene, guard, "Вепрь");
-  expect(ellipses.filter(({ alpha }) => alpha === 0.1).map(({ color }) => color)).toEqual([
+  expect(ellipses.filter(({ alpha }) => alpha === 0.045).map(({ color }) => color)).toEqual([
     0x8a6fa8,
   ]);
 });

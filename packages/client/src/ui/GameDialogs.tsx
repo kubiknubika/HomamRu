@@ -16,6 +16,8 @@ export type Overlay =
 
 export const NO_OVERLAY: Overlay = { kind: "none" };
 
+const doNothing = (): void => {};
+
 interface GameDialogsProps {
   readonly overlay: Overlay;
   readonly slowSave: boolean;
@@ -29,6 +31,8 @@ interface GameDialogsProps {
   readonly onDump: () => void;
   readonly onUpdates: () => void;
   readonly onMultiplayer: () => void;
+  readonly onBugReport?: () => void;
+  readonly onBugTracker?: () => void;
 }
 
 /** Окна поверх карты: меню, подтверждение новой игры, сообщение, «Победа» и «Поражение». */
@@ -44,6 +48,8 @@ export function GameDialogs(props: GameDialogsProps) {
     onDump,
     onUpdates,
     onMultiplayer,
+    onBugReport = doNothing,
+    onBugTracker = doNothing,
   } = props;
   function close(): void {
     setOverlay(NO_OVERLAY);
@@ -81,6 +87,8 @@ export function GameDialogs(props: GameDialogsProps) {
               onDump();
             }}
           />
+          <DialogButton label="Сообщить об ошибке" onClick={onBugReport} />
+          <DialogButton label="Мои обращения" onClick={onBugTracker} />
         </div>
       </Dialog>
     );

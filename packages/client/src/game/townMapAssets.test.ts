@@ -23,7 +23,7 @@ describe("изображения городов на карте", () => {
     const loaded = sceneWith([assetKey("towns", "glade")]);
     createObjectStub(loaded.scene, town, "");
     expect(loaded.parts).toContain("map-art:towns:glade");
-    expect(loaded.parts).toContain("size:64x64");
+    expect(loaded.parts).toContain("size:72x72");
     expect(loaded.parts).toContain("circle");
     expect(loaded.parts).toContain("text:2");
     const absent = sceneWith([assetKey("towns", "castle")]);
@@ -54,7 +54,7 @@ describe("изображения городов на карте", () => {
     const loaded = sceneWith([assetKey("towns", "tower"), assetKey("towns", "glade")]);
     createObjectStub(loaded.scene, town, "");
     expect(loaded.parts).toContain("map-art:towns:tower");
-    expect(loaded.parts).toContain("size:64x64");
+    expect(loaded.parts).toContain("size:72x72");
     expect(loaded.parts).toContain("circle");
     expect(loaded.parts).toContain("text:2");
     expect(loaded.parts).not.toContain("map-art:towns:glade");
@@ -86,7 +86,7 @@ describe("изображения городов на карте", () => {
     const loaded = sceneWith([assetKey("towns", "inferno"), assetKey("towns", "tower")]);
     createObjectStub(loaded.scene, town, "");
     expect(loaded.parts).toContain("map-art:towns:inferno");
-    expect(loaded.parts).toContain("size:64x64");
+    expect(loaded.parts).toContain("size:72x72");
     expect(loaded.parts).toContain("circle");
     expect(loaded.parts).toContain("text:2");
     expect(loaded.parts).not.toContain("map-art:towns:tower");
@@ -118,7 +118,7 @@ describe("изображения городов на карте", () => {
     const loaded = sceneWith([assetKey("towns", "dungeon"), assetKey("towns", "inferno")]);
     createObjectStub(loaded.scene, town, "");
     expect(loaded.parts).toContain("map-art:towns:dungeon");
-    expect(loaded.parts).toContain("size:64x64");
+    expect(loaded.parts).toContain("size:72x72");
     expect(loaded.parts).toContain("circle");
     expect(loaded.parts).toContain("text:2");
     expect(loaded.parts).not.toContain("map-art:towns:inferno");
@@ -150,7 +150,7 @@ describe("изображения городов на карте", () => {
     const loaded = sceneWith([assetKey("towns", "necropolis"), assetKey("towns", "dungeon")]);
     createObjectStub(loaded.scene, town, "");
     expect(loaded.parts).toContain("map-art:towns:necropolis");
-    expect(loaded.parts).toContain("size:64x64");
+    expect(loaded.parts).toContain("size:72x72");
     expect(loaded.parts).toContain("circle");
     expect(loaded.parts).toContain("text:2");
     expect(loaded.parts).not.toContain("map-art:towns:dungeon");
@@ -182,7 +182,7 @@ describe("изображения городов на карте", () => {
     const loaded = sceneWith([assetKey("towns", "stronghold"), assetKey("towns", "necropolis")]);
     createObjectStub(loaded.scene, town, "");
     expect(loaded.parts).toContain("map-art:towns:stronghold");
-    expect(loaded.parts).toContain("size:64x64");
+    expect(loaded.parts).toContain("size:72x72");
     expect(loaded.parts).toContain("circle");
     expect(loaded.parts).toContain("text:2");
     expect(loaded.parts).not.toContain("map-art:towns:necropolis");
@@ -214,7 +214,7 @@ describe("изображения городов на карте", () => {
     const loaded = sceneWith([assetKey("towns", "fortress"), assetKey("towns", "stronghold")]);
     createObjectStub(loaded.scene, town, "");
     expect(loaded.parts).toContain("map-art:towns:fortress");
-    expect(loaded.parts).toContain("size:64x64");
+    expect(loaded.parts).toContain("size:72x72");
     expect(loaded.parts).toContain("circle");
     expect(loaded.parts).toContain("text:2");
     expect(loaded.parts).not.toContain("map-art:towns:stronghold");
@@ -246,7 +246,7 @@ describe("изображения городов на карте", () => {
     const loaded = sceneWith([assetKey("towns", "conflux"), assetKey("towns", "fortress")]);
     createObjectStub(loaded.scene, town, "");
     expect(loaded.parts).toContain("map-art:towns:conflux");
-    expect(loaded.parts).toContain("size:64x64");
+    expect(loaded.parts).toContain("size:72x72");
     expect(loaded.parts).toContain("circle");
     expect(loaded.parts).toContain("text:2");
     expect(loaded.parts).not.toContain("map-art:towns:fortress");

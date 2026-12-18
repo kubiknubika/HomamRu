@@ -40,6 +40,36 @@ describe("карты экрана", () => {
     expect(state.map.daysLimit).toBe(120);
   });
 
+  it("two-routes доступна для двух игроков", () => {
+    const index = mapIndexOf("two-routes");
+    const state = startGame(index);
+    expect(index).not.toBe(0);
+    expect(mapLabel(index)).toBe("Две дороги (пробная)");
+    expect(state.map.id).toBe("two-routes");
+    expect(state.players.map((player) => player.kind)).toEqual(["human", "computer"]);
+    expect(state.map.daysLimit).toBe(120);
+  });
+
+  it("serpentine доступна для двух игроков", () => {
+    const index = mapIndexOf("serpentine");
+    const state = startGame(index);
+    expect(index).not.toBe(0);
+    expect(mapLabel(index)).toBe("Серпантин (пробная)");
+    expect(state.map.id).toBe("serpentine");
+    expect(state.players.map((player) => player.kind)).toEqual(["human", "computer"]);
+    expect(state.map.daysLimit).toBe(120);
+  });
+
+  it("common-shelf доступна для двух игроков", () => {
+    const index = mapIndexOf("common-shelf");
+    const state = startGame(index);
+    expect(index).not.toBe(0);
+    expect(mapLabel(index)).toBe("Общий уступ (пробная)");
+    expect(state.map.id).toBe("common-shelf");
+    expect(state.players.map((player) => player.kind)).toEqual(["human", "computer"]);
+    expect(state.map.daysLimit).toBe(120);
+  });
+
   it("four-arcs доступна для четырёх игроков", () => {
     const index = mapIndexOf("four-arcs");
     const state = startGame(index);
@@ -77,6 +107,31 @@ describe("карты экрана", () => {
     expect(mapLabel(index)).toBe("Три подступа (пробная)");
     expect(state.map.id).toBe("three-approaches");
     expect(state.players.map((player) => player.kind)).toEqual(["human", "computer", "computer"]);
+    expect(state.map.daysLimit).toBe(120);
+  });
+
+  it("three-nodes доступна для трёх игроков", () => {
+    const index = mapIndexOf("three-nodes");
+    const state = startGame(index);
+    expect(index).not.toBe(0);
+    expect(mapLabel(index)).toBe("Три узла (пробная)");
+    expect(state.map.id).toBe("three-nodes");
+    expect(state.players.map((player) => player.kind)).toEqual(["human", "computer", "computer"]);
+    expect(state.map.daysLimit).toBe(120);
+  });
+
+  it("outer-loop доступна для четырёх игроков", () => {
+    const index = mapIndexOf("outer-loop");
+    const state = startGame(index);
+    expect(index).not.toBe(0);
+    expect(mapLabel(index)).toBe("Внешний круг (пробная)");
+    expect(state.map.id).toBe("outer-loop");
+    expect(state.players.map((player) => player.kind)).toEqual([
+      "human",
+      "computer",
+      "computer",
+      "computer",
+    ]);
     expect(state.map.daysLimit).toBe(120);
   });
 

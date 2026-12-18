@@ -11,7 +11,7 @@ it("связывает мягкий свет героя с цветом игро
     for (const [owner] of playerColors.entries()) {
       createHeroStub(scene, `H${owner}`, owner, "ratibor");
     }
-    expect(ellipses.filter(({ alpha }) => alpha === 0.1).map(({ color }) => color)).toEqual(
+    expect(ellipses.filter(({ alpha }) => alpha === 0.045).map(({ color }) => color)).toEqual(
       playerColors,
     );
   }

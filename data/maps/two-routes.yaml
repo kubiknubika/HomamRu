@@ -1,0 +1,73 @@
+# Пробная карта: быстрый северный тракт и более затратный южный путь к редким ресурсам.
+id: two-routes
+name: Две дороги
+daysLimit: 120
+terrain:
+  - "...............#..............."
+  - "...............#..............."
+  - "...............#..............."
+  - "...............#..............."
+  - "...............#..............."
+  - "...............#..............."
+  - "==============================="
+  - "...............#..............."
+  - "...............#..............."
+  - "...............#..............."
+  - "...............#..............."
+  - "...............#..............."
+  - "...............#..............."
+  - "...............#..............."
+  - "...............#..............."
+  - "...............#..............."
+  - "...............#..............."
+  - "...............#..............."
+  - "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+  - "...............#..............."
+  - "...............#..............."
+  - "...............#..............."
+  - "...............#..............."
+  - "...............#..............."
+  - "...............#..............."
+players:
+  - hero:
+      x: 3
+      y: 12
+      attack: 1
+      defense: 1
+      army:
+        - { creature: militia, count: 20 }
+        - { creature: slinger, count: 8 }
+    resources: { gold: 12000, wood: 15, ore: 15 }
+  - kind: computer
+    hero:
+      x: 27
+      y: 12
+      attack: 1
+      defense: 1
+      army:
+        - { creature: militia, count: 20 }
+        - { creature: slinger, count: 8 }
+    resources: { gold: 12000, wood: 15, ore: 15 }
+objects:
+  - { type: town, x: 4, y: 12, owner: 0, buildings: [tavern, fort, militia-yard] }
+  - { type: town, x: 26, y: 12, owner: 1, buildings: [tavern, fort, militia-yard] }
+  - { type: pile, x: 2, y: 10, resource: gold, amount: 800 }
+  - { type: pile, x: 5, y: 12, resource: wood, amount: 6 }
+  - { type: pile, x: 2, y: 14, resource: ore, amount: 6 }
+  - { type: mine, x: 6, y: 10, kind: gold-mine }
+  - { type: mine, x: 6, y: 14, kind: sawmill }
+  - { type: mine, x: 9, y: 12, kind: ore-pit }
+  - { type: pile, x: 28, y: 10, resource: gold, amount: 800 }
+  - { type: pile, x: 25, y: 12, resource: wood, amount: 6 }
+  - { type: pile, x: 28, y: 14, resource: ore, amount: 6 }
+  - { type: mine, x: 24, y: 10, kind: gold-mine }
+  - { type: mine, x: 24, y: 14, kind: sawmill }
+  - { type: mine, x: 21, y: 12, kind: ore-pit }
+  - { type: guard, x: 15, y: 6, creature: armsman, count: 8 }
+  - { type: guard, x: 15, y: 18, creature: armsman, count: 8 }
+  - { type: mine, x: 11, y: 8, kind: gold-mine }
+  - { type: mine, x: 19, y: 8, kind: gold-mine }
+  - { type: mine, x: 11, y: 20, kind: gem-pond }
+  - { type: mine, x: 19, y: 20, kind: gem-pond }
+  - { type: pile, x: 10, y: 20, resource: crystal, amount: 4 }
+  - { type: pile, x: 20, y: 20, resource: crystal, amount: 4 }

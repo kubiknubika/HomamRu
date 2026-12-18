@@ -1,0 +1,77 @@
+# Пробная карта: общий проход четыре раза меняет сторону между двумя домами.
+id: serpentine
+name: Серпантин
+daysLimit: 120
+terrain:
+  - "..........#.............#.........."
+  - "..........#.............#.........."
+  - "..........#.............#.........."
+  - "..........#.............#.........."
+  - "........................#.........."
+  - "..........#.............#.........."
+  - "..........##########.####.........."
+  - "..........#.............#.........."
+  - "..........#.............#.........."
+  - "..........#.............#.........."
+  - "..........####.##########.........."
+  - "..........#.............#.........."
+  - "..........#.............#.........."
+  - "..........#.............#.........."
+  - "..........#.............#.........."
+  - "..........#.............#.........."
+  - "..........#.............#.........."
+  - "..........#.............#.........."
+  - "..........##########.####.........."
+  - "..........#.............#.........."
+  - "..........#.............#.........."
+  - "..........#.............#.........."
+  - "..........####.##########.........."
+  - "..........#.............#.........."
+  - "..........#........................"
+  - "..........#.............#.........."
+  - "..........#.............#.........."
+  - "..........#.............#.........."
+  - "..........#.............#.........."
+players:
+  - hero:
+      x: 4
+      y: 4
+      attack: 1
+      defense: 1
+      army:
+        - { creature: militia, count: 20 }
+        - { creature: slinger, count: 8 }
+    resources: { gold: 12000, wood: 15, ore: 15 }
+  - kind: computer
+    hero:
+      x: 30
+      y: 24
+      attack: 1
+      defense: 1
+      army:
+        - { creature: militia, count: 20 }
+        - { creature: slinger, count: 8 }
+    resources: { gold: 12000, wood: 15, ore: 15 }
+objects:
+  - { type: town, x: 6, y: 6, owner: 0, buildings: [tavern, fort, militia-yard] }
+  - { type: pile, x: 2, y: 2, resource: gold, amount: 800 }
+  - { type: pile, x: 2, y: 7, resource: wood, amount: 6 }
+  - { type: pile, x: 7, y: 3, resource: ore, amount: 6 }
+  - { type: mine, x: 2, y: 10, kind: gold-mine }
+  - { type: mine, x: 8, y: 8, kind: sawmill }
+  - { type: mine, x: 7, y: 12, kind: ore-pit }
+  - { type: town, x: 28, y: 22, owner: 1, buildings: [tavern, fort, militia-yard] }
+  - { type: pile, x: 32, y: 26, resource: gold, amount: 800 }
+  - { type: pile, x: 32, y: 21, resource: wood, amount: 6 }
+  - { type: pile, x: 27, y: 25, resource: ore, amount: 6 }
+  - { type: mine, x: 32, y: 18, kind: gold-mine }
+  - { type: mine, x: 26, y: 20, kind: sawmill }
+  - { type: mine, x: 27, y: 16, kind: ore-pit }
+  - { type: mine, x: 16, y: 2, kind: gold-mine }
+  - { type: mine, x: 18, y: 26, kind: gold-mine }
+  - { type: mine, x: 12, y: 8, kind: sawmill }
+  - { type: mine, x: 22, y: 20, kind: sawmill }
+  - { type: mine, x: 12, y: 14, kind: ore-pit }
+  - { type: mine, x: 22, y: 14, kind: ore-pit }
+  - { type: guard, x: 10, y: 4, creature: armsman, count: 8 }
+  - { type: guard, x: 24, y: 24, creature: armsman, count: 8 }

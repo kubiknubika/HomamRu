@@ -59,7 +59,7 @@ export function freePath(
   )[0]?.target.path;
 }
 
-/** Ближайшая исследуемая граница; сегодняшний маршрут не выходит из текущей видимости. */
+/** Ближайшая достижимая известная граница; команда проходит только видимый префикс пути. */
 export function explorationPath(
   state: GameState,
   hero: HeroState,
@@ -81,7 +81,6 @@ export function explorationPath(
         symbol === undefined ||
         symbol === UNKNOWN_TERRAIN ||
         !isPassableTerrain(symbol) ||
-        visible[y]?.[x] !== true ||
         occupied.has(`${String(x)},${String(y)}`)
       ) {
         continue;
@@ -109,17 +108,16 @@ export function explorationPath(
   const reachable = pathsTo(state, hero, frontier).filter(({ path }) => {
     let x = hero.x;
     let y = hero.y;
-    const today = path.steps.slice(0, path.stepsToday);
-    return (
-      today.length > 0 &&
-      today.every((direction) => {
-        const delta = deltaOf(direction);
-        if (delta === undefined) return false;
-        x += delta.dx;
-        y += delta.dy;
-        return visible[y]?.[x] === true;
-      })
-    );
+    for (const direction of path.steps.slice(0, path.stepsToday)) {
+      const delta = deltaOf(direction);
+      if (delta === undefined) return false;
+      const nextX = x + delta.dx;
+      const nextY = y + delta.dy;
+      if (visible[nextY]?.[nextX] !== true) break;
+      x = nextX;
+      y = nextY;
+    }
+    return x !== hero.x || y !== hero.y;
   });
   return reachable.toSorted(
     (a, b) =>

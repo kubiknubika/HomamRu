@@ -13,6 +13,8 @@ interface StartScreenProps {
   readonly onAskNew: () => void;
   readonly onNew: () => void;
   readonly onCancel: () => void;
+  readonly onBugReport?: () => void;
+  readonly onBugTracker?: () => void;
 }
 
 /** Одинаковое подтверждение для прочитанной и недоступной партии. */
@@ -45,6 +47,12 @@ export function StartScreen(props: StartScreenProps) {
         <DialogButton label="Новая игра" onClick={props.onAskNew} />
         <DialogButton label="Сетевая игра" onClick={props.onMultiplayer} />
         <DialogButton label="Настройки игры" onClick={props.onUpdates} />
+        {props.onBugReport !== undefined && (
+          <DialogButton label="Сообщить об ошибке" onClick={props.onBugReport} />
+        )}
+        {props.onBugTracker !== undefined && (
+          <DialogButton label="Мои обращения" onClick={props.onBugTracker} />
+        )}
       </div>
     </Dialog>
   );
@@ -55,6 +63,7 @@ interface ProblemScreenProps {
   readonly note: string | null;
   readonly onNew: () => void;
   readonly onDump: () => void;
+  readonly onBugReport?: () => void;
 }
 
 /**
@@ -67,11 +76,13 @@ export function UnreadableScreen({
   onNew,
   onDump,
   onRetry,
+  onBugReport,
 }: {
   readonly note: string | null;
   readonly onNew: () => void;
   readonly onDump: () => void;
   readonly onRetry: () => void;
+  readonly onBugReport?: () => void;
 }) {
   return (
     <Dialog title="Герои Ру" className="save-recovery-dialog">
@@ -79,6 +90,9 @@ export function UnreadableScreen({
       <DialogButton label="Прочитать ещё раз" onClick={onRetry} />
       <DialogButton label="Новая игра" onClick={onNew} />
       <DialogButton label="Сохранить дамп" onClick={onDump} />
+      {onBugReport !== undefined && (
+        <DialogButton label="Сообщить о проблеме" onClick={onBugReport} />
+      )}
       {note !== null && (
         <div className="dialog-text" role="alert">
           {note}
@@ -89,12 +103,15 @@ export function UnreadableScreen({
 }
 
 /** Окно запуска, когда сохранение повреждено. */
-export function ProblemScreen({ note, onNew, onDump }: ProblemScreenProps) {
+export function ProblemScreen({ note, onNew, onDump, onBugReport }: ProblemScreenProps) {
   return (
     <Dialog title="Герои Ру" className="save-recovery-dialog">
       <div className="dialog-text">{TEXT.corrupt}</div>
       <DialogButton label="Новая игра" onClick={onNew} />
       <DialogButton label="Сохранить дамп" onClick={onDump} />
+      {onBugReport !== undefined && (
+        <DialogButton label="Сообщить о проблеме" onClick={onBugReport} />
+      )}
       {note !== null && (
         <div className="dialog-text" role="alert">
           {note}
