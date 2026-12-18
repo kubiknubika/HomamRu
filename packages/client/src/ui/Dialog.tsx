@@ -4,15 +4,24 @@ interface DialogProps {
   readonly title: string;
   readonly children?: ReactNode;
   readonly className?: string;
+  readonly backdropClassName?: string;
   readonly ref?: Ref<HTMLDivElement>;
   readonly modal?: boolean;
   readonly onKeyDown?: KeyboardEventHandler<HTMLDivElement>;
 }
 
 /** Окно посреди экрана. Затемнение под ним не пропускает касания к карте. */
-export function Dialog({ title, children, className, ref, modal, onKeyDown }: DialogProps) {
+export function Dialog({
+  title,
+  children,
+  className,
+  backdropClassName,
+  ref,
+  modal,
+  onKeyDown,
+}: DialogProps) {
   return (
-    <div className="backdrop">
+    <div className={backdropClassName === undefined ? "backdrop" : `backdrop ${backdropClassName}`}>
       <div
         ref={ref}
         className={className === undefined ? "dialog" : `dialog ${className}`}

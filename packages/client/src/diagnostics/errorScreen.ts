@@ -4,6 +4,7 @@
  * Спецификация: docs/mechanics/05-diagnostics.md, раздел «Дамп ошибки».
  */
 import { saveDump, toDumpError } from "./dump.ts";
+import { OPEN_BUG_REPORT_EVENT } from "./events.ts";
 
 function button(label: string, onClick: () => void): HTMLButtonElement {
   const element = document.createElement("button");
@@ -49,6 +50,9 @@ export function showErrorScreen(reason: unknown): void {
           status.textContent = failure === null ? "" : `Не удалось сохранить дамп: ${failure}`;
         }
       });
+    }),
+    button("Сообщить об ошибке", () => {
+      window.dispatchEvent(new CustomEvent(OPEN_BUG_REPORT_EVENT, { detail: error }));
     }),
     button("Закрыть", () => {
       backdrop.remove();

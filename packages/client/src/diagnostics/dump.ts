@@ -45,6 +45,11 @@ function makeDump(error: DumpError | null): string {
   });
 }
 
+/** Builds the current diagnostic JSON without downloading or sharing it. */
+export function createCurrentDump(error: DumpError | null = null): string {
+  return makeDump(error);
+}
+
 function download(name: string, text: string): void {
   const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
   try {

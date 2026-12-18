@@ -1,0 +1,139 @@
+# Пробная карта: четыре дома выходят к кольцевому тракту вокруг пустого каменного ядра.
+id: outer-loop
+name: Внешний круг
+daysLimit: 120
+terrain:
+  - "....................#...................."
+  - "....................#...................."
+  - "....................#...................."
+  - "....................#...................."
+  - "....................#...................."
+  - "....................#...................."
+  - "....................#...................."
+  - "....................#...................."
+  - "....................#...................."
+  - "....................#...................."
+  - "....................#...................."
+  - "....................#...................."
+  - "............=================............"
+  - "............=#######.#######=............"
+  - "............=#######.#######=............"
+  - "............=#######.#######=............"
+  - "............=#######.#######=............"
+  - "............=#######.#######=............"
+  - "............=###############=............"
+  - "............=###############=............"
+  - "############=.....#####.....=############"
+  - "............=###############=............"
+  - "............=###############=............"
+  - "............=#######.#######=............"
+  - "............=#######.#######=............"
+  - "............=#######.#######=............"
+  - "............=#######.#######=............"
+  - "............=#######.#######=............"
+  - "............=================............"
+  - "....................#...................."
+  - "....................#...................."
+  - "....................#...................."
+  - "....................#...................."
+  - "....................#...................."
+  - "....................#...................."
+  - "....................#...................."
+  - "....................#...................."
+  - "....................#...................."
+  - "....................#...................."
+  - "....................#...................."
+  - "....................#...................."
+players:
+  - hero:
+      x: 5
+      y: 5
+      attack: 1
+      defense: 1
+      army:
+        - { creature: militia, count: 20 }
+        - { creature: slinger, count: 8 }
+    resources: { gold: 12000, wood: 15, ore: 15 }
+  - kind: computer
+    hero:
+      x: 35
+      y: 5
+      attack: 1
+      defense: 1
+      army:
+        - { creature: militia, count: 20 }
+        - { creature: slinger, count: 8 }
+    resources: { gold: 12000, wood: 15, ore: 15 }
+  - kind: computer
+    hero:
+      x: 35
+      y: 35
+      attack: 1
+      defense: 1
+      army:
+        - { creature: militia, count: 20 }
+        - { creature: slinger, count: 8 }
+    resources: { gold: 12000, wood: 15, ore: 15 }
+  - kind: computer
+    hero:
+      x: 5
+      y: 35
+      attack: 1
+      defense: 1
+      army:
+        - { creature: militia, count: 20 }
+        - { creature: slinger, count: 8 }
+    resources: { gold: 12000, wood: 15, ore: 15 }
+objects:
+  - { type: town, x: 7, y: 7, owner: 0, buildings: [tavern, fort, militia-yard] }
+  - { type: town, x: 33, y: 7, owner: 1, buildings: [tavern, fort, militia-yard] }
+  - { type: town, x: 33, y: 33, owner: 2, buildings: [tavern, fort, militia-yard] }
+  - { type: town, x: 7, y: 33, owner: 3, buildings: [tavern, fort, militia-yard] }
+  - { type: pile, x: 4, y: 4, resource: gold, amount: 800 }
+  - { type: pile, x: 4, y: 8, resource: wood, amount: 6 }
+  - { type: pile, x: 8, y: 4, resource: wood, amount: 6 }
+  - { type: pile, x: 8, y: 10, resource: ore, amount: 6 }
+  - { type: pile, x: 10, y: 8, resource: ore, amount: 6 }
+  - { type: mine, x: 4, y: 10, kind: gold-mine }
+  - { type: mine, x: 10, y: 4, kind: gold-mine }
+  - { type: mine, x: 7, y: 11, kind: sawmill }
+  - { type: mine, x: 11, y: 7, kind: sawmill }
+  - { type: mine, x: 10, y: 10, kind: ore-pit }
+  - { type: pile, x: 36, y: 4, resource: gold, amount: 800 }
+  - { type: pile, x: 32, y: 4, resource: wood, amount: 6 }
+  - { type: pile, x: 36, y: 8, resource: wood, amount: 6 }
+  - { type: pile, x: 30, y: 8, resource: ore, amount: 6 }
+  - { type: pile, x: 32, y: 10, resource: ore, amount: 6 }
+  - { type: mine, x: 30, y: 4, kind: gold-mine }
+  - { type: mine, x: 36, y: 10, kind: gold-mine }
+  - { type: mine, x: 33, y: 11, kind: sawmill }
+  - { type: mine, x: 29, y: 7, kind: sawmill }
+  - { type: mine, x: 30, y: 10, kind: ore-pit }
+  - { type: pile, x: 36, y: 36, resource: gold, amount: 800 }
+  - { type: pile, x: 36, y: 32, resource: wood, amount: 6 }
+  - { type: pile, x: 32, y: 36, resource: wood, amount: 6 }
+  - { type: pile, x: 32, y: 30, resource: ore, amount: 6 }
+  - { type: pile, x: 30, y: 32, resource: ore, amount: 6 }
+  - { type: mine, x: 36, y: 30, kind: gold-mine }
+  - { type: mine, x: 30, y: 36, kind: gold-mine }
+  - { type: mine, x: 33, y: 29, kind: sawmill }
+  - { type: mine, x: 29, y: 33, kind: sawmill }
+  - { type: mine, x: 30, y: 30, kind: ore-pit }
+  - { type: pile, x: 4, y: 36, resource: gold, amount: 800 }
+  - { type: pile, x: 8, y: 36, resource: wood, amount: 6 }
+  - { type: pile, x: 4, y: 32, resource: wood, amount: 6 }
+  - { type: pile, x: 10, y: 32, resource: ore, amount: 6 }
+  - { type: pile, x: 8, y: 30, resource: ore, amount: 6 }
+  - { type: mine, x: 10, y: 36, kind: gold-mine }
+  - { type: mine, x: 4, y: 30, kind: gold-mine }
+  - { type: mine, x: 7, y: 29, kind: sawmill }
+  - { type: mine, x: 11, y: 33, kind: sawmill }
+  - { type: mine, x: 10, y: 30, kind: ore-pit }
+  - { type: mine, x: 20, y: 17, kind: gold-mine }
+  - { type: guard, x: 20, y: 14, creature: armsman, count: 8 }
+  - { type: mine, x: 23, y: 20, kind: gold-mine }
+  - { type: guard, x: 26, y: 20, creature: armsman, count: 8 }
+  - { type: mine, x: 20, y: 23, kind: gold-mine }
+  - { type: guard, x: 20, y: 26, creature: armsman, count: 8 }
+  - { type: mine, x: 17, y: 20, kind: gold-mine }
+  - { type: guard, x: 14, y: 20, creature: armsman, count: 8 }

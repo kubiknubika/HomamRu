@@ -9837,6 +9837,305 @@ input[type="checkbox"] {
   bottom: auto;
   right: calc(50% - clamp(34px, 5.1vw, 54px));
 }
+
+/* In-game bug reporter and private per-ticket status tracker. */
+.bug-report-backdrop {
+  z-index: 30;
+}
+
+.bug-report-dialog,
+.bug-tracker-dialog {
+  width: min(680px, 100%);
+  max-height: min(92vh, 100%);
+  padding: 16px;
+  gap: 12px;
+}
+
+.bug-report-form,
+.bug-restore-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  user-select: text;
+}
+
+.bug-field {
+  display: grid;
+  gap: 5px;
+  color: #f0dda9;
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.bug-control {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 10px;
+  border: 1px solid #988458;
+  border-radius: 5px;
+  background: #151d19;
+  color: #f6f0dd;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.35;
+  user-select: text;
+}
+
+.bug-control::placeholder {
+  color: #b4b09e;
+  opacity: 0.75;
+}
+
+.bug-control:focus-visible,
+.bug-inline-button:focus-visible,
+.bug-restore-ticket summary:focus-visible,
+.bug-dump-preview summary:focus-visible {
+  outline: 2px solid #f2d789;
+  outline-offset: 2px;
+}
+
+.bug-control textarea,
+textarea.bug-control {
+  min-height: 76px;
+  resize: vertical;
+}
+
+.bug-report-form .dialog-button:disabled,
+.bug-restore-form .dialog-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.bug-dump-choice,
+.bug-report-privacy {
+  padding: 10px;
+  border: 1px solid rgb(193 166 108 / 55%);
+  border-radius: 6px;
+  background: rgb(10 15 12 / 34%);
+}
+
+.bug-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 15px;
+  line-height: 1.35;
+  user-select: text;
+}
+
+.bug-checkbox input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  accent-color: #d0b06a;
+}
+
+.bug-dump-choice > .dialog-text {
+  margin-top: 7px;
+  color: #e4d9bb;
+  font-size: 13px;
+}
+
+.bug-dump-preview,
+.bug-ticket-details,
+.bug-restore-ticket {
+  border: 1px solid rgb(193 166 108 / 45%);
+  border-radius: 5px;
+  background: rgb(9 14 11 / 42%);
+}
+
+.bug-dump-preview summary,
+.bug-ticket-details summary,
+.bug-restore-ticket summary {
+  padding: 9px;
+  color: #f0dda9;
+  cursor: pointer;
+  user-select: text;
+}
+
+.bug-dump-preview pre {
+  max-height: 220px;
+  overflow: auto;
+  margin: 0;
+  padding: 9px;
+  border-top: 1px solid rgb(193 166 108 / 30%);
+  color: #e2decf;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  user-select: text;
+}
+
+.bug-report-privacy {
+  color: #e8dec1;
+  font-size: 13px;
+  line-height: 1.4;
+  user-select: text;
+}
+
+.bug-ticket-code {
+  display: block;
+  max-height: 120px;
+  overflow: auto;
+  padding: 9px;
+  border: 1px solid #897950;
+  border-radius: 5px;
+  background: #101714;
+  color: #f5e6be;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.bug-ticket-list {
+  display: grid;
+  gap: 9px;
+  max-height: min(42vh, 360px);
+  overflow: auto;
+  padding: 1px 2px 1px 0;
+}
+
+.bug-ticket-card {
+  display: grid;
+  gap: 7px;
+  padding: 10px;
+  border: 1px solid rgb(193 166 108 / 56%);
+  border-radius: 6px;
+  background: linear-gradient(145deg, rgb(50 59 49 / 82%), rgb(22 30 26 / 94%));
+  user-select: text;
+}
+
+.bug-ticket-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  color: #f4e3b8;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.bug-ticket-status {
+  flex: none;
+  padding: 3px 7px;
+  border: 1px solid #9c8c5b;
+  border-radius: 999px;
+  background: #30372a;
+  color: #f0dda9;
+  font-family: system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.bug-ticket-status-resolved {
+  border-color: #879765;
+  background: #293a2c;
+  color: #d4e4ad;
+}
+
+.bug-ticket-status-declined {
+  border-color: #966f5f;
+  background: #3a2a25;
+  color: #e9b8a5;
+}
+
+.bug-ticket-meta {
+  color: #d0c8ad;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.bug-ticket-description {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.bug-ticket-details > .dialog-text {
+  padding: 0 9px 9px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.bug-admin-reply {
+  padding: 8px;
+  border-left: 3px solid #d0b06a;
+  background: rgb(10 15 12 / 40%);
+  color: #eee2c1;
+  font-size: 14px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.bug-inline-button {
+  min-height: 38px;
+  padding: 6px 8px;
+  border: 1px solid #80734f;
+  border-radius: 4px;
+  background: #29332b;
+  color: #f0e6ca;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.bug-inline-button:hover {
+  background: #394635;
+}
+
+.bug-restore-form {
+  padding: 0 9px 9px;
+}
+
+.bug-tracker-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.bug-tracker-actions > .dialog-button:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 560px) {
+  .bug-report-dialog,
+  .bug-tracker-dialog {
+    padding: 11px;
+    gap: 9px;
+  }
+
+  .bug-ticket-heading {
+    flex-direction: column;
+  }
+
+  .bug-ticket-list {
+    max-height: 36vh;
+  }
+}
+
+@media (max-height: 460px) {
+  .bug-report-dialog,
+  .bug-tracker-dialog {
+    padding: 8px;
+    gap: 7px;
+  }
+
+  .bug-ticket-list {
+    max-height: 25vh;
+  }
+
+  .bug-dump-preview pre {
+    max-height: 120px;
+  }
+}
 .town-landmarks[data-city-scene="castle-prototype"] .town-landmark-art {
   width: clamp(82px, 10.6vw, 118px);
   height: clamp(82px, 10.6vw, 118px);
